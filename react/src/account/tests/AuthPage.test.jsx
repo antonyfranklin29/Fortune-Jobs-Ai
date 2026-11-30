@@ -80,6 +80,19 @@ describe('LoginPage', () => {
     expect(screen.getByRole('heading', { name: 'Choose a new password' })).toBeTruthy();
   });
 
+  it('explains an email link opened in a different browser (no PKCE verifier here)', async () => {
+    mount(LoginPage, { href: 'https://fortunejobsai.com/login.html?code=abc&next=profile.html' });
+    await act(async () => {});
+    expect(document.body.textContent).toMatch(/you're all set\. Please sign in below/);
+  });
+
+  it('explains a reset link opened in a different browser', async () => {
+    mount(LoginPage, { href: 'https://fortunejobsai.com/login.html?mode=reset&code=abc' });
+    await act(async () => {});
+    expect(screen.getByRole('alert').textContent).toMatch(/only works in the browser where you asked for it/);
+    expect(screen.getByRole('button', { name: /reset link/i })).toBeTruthy();
+  });
+
   it('shows the callback error and stays put', async () => {
     const { loc } = mount(LoginPage, { href: 'https://fortunejobsai.com/login.html?error_code=otp_expired', user: { id: 'u1' } });
     await act(async () => {});

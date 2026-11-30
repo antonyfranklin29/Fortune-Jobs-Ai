@@ -63,6 +63,7 @@ function AuthPage({ area }) {
   const fj = useAccountServices();
   const params = useMemo(() => new URLSearchParams(fj.search()), [fj]);
   const incomingAuthError = useMemo(() => Flow.callbackError(fj.search(), fj.hash()), [fj]);
+  const crossBrowserLink = params.has('code');
   const employerFlow = area === 'employer' || Flow.isEmployerNext(params.get('next'));
   const modes = employerFlow ? EMPLOYER_MODES : BASE_MODES;
   const side = area === 'employer' ? SIDE.employer : employerFlow ? SIDE.employerViaJobseekerPage : SIDE.jobseeker;
@@ -114,7 +115,10 @@ function AuthPage({ area }) {
         const user = await fj.user();
         if (!active) return;
         if (user && modeRef.current !== 'reset' && !incomingAuthError) fj.replace(nextPage('profile.html'));
-        else if (!user && modeRef.current === 'reset') { setMode('forgot'); showMsg(incomingAuthError || 'Open a valid password-reset email link, or request a new one below.'); }
+        else if (!user && modeRef.current === 'reset') { setMode('forgot'); showMsg(incomingAuthError || (crossBrowserLink ? 'This reset link only works in the browser where you asked for it. Open it there, or request a new link below.' : 'Open a valid password-reset email link, or request a new one below.')); }
+        // Email links (PKCE) sign you in only in the browser that asked for them; elsewhere the
+        // email is still confirmed, so point the person to a normal sign-in.
+        else if (!user && crossBrowserLink && !incomingAuthError) showMsg('If you just confirmed your email, you\'re all set. Please sign in below. Email links sign you in automatically only in the browser where you created your account.', 'ok');
       } catch { if (active) showMsg('Your account session could not be checked. Please try again.'); }
     })();
     return () => { active = false; sub?.subscription?.unsubscribe?.(); };
