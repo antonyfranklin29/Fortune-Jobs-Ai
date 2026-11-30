@@ -1,10 +1,11 @@
 import '../../../source-tracking.js';
 import { createClient } from '@supabase/supabase-js';
+import { AUTH_OPTIONS } from './authOptions.js';
 import '../../../config.js';
 
 const { url, key } = window.FJ_CONFIG;
 export const supabase = createClient(url, key, {
-  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+  auth: AUTH_OPTIONS
 });
 
 export function jobKey(job) {

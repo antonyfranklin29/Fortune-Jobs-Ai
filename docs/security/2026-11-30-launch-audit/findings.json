@@ -1,0 +1,274 @@
+[
+  {
+    "verdict": "needs_validation",
+    "fingerprint": "employer-entitlement-expiry-existing-listings",
+    "title": "Existing employer listings may retain paid publication privileges after expiry",
+    "description": "Source reduces a company's allowance after paid-through expires but does not automatically remove excess existing public listings. The protected resource is the platform's paid company publication allowance, not confidential listing data. Approved grace/no-selection timing, deployment and reconciliation remain unobserved.",
+    "claimed_root_cause": "The latest active-limit function checks entitlement expiry, but catalogue visibility checks listing/organization eligibility without quota enforcement. The webhook only writes entitlement state. The service-only downgrade RPC is explicitly unscheduled and preserves rows when choices are absent or feeds exceed the allowance. Documented policy prohibits grandfathering, but unresolved grace and fallback decisions prevent asserting when a violation actually occurs.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "migrations/pending/20261016_employer_submissions.sql",
+        "line": 526,
+        "scope": "Authenticated employer activation",
+        "description": "Confirmed authentication, active company membership and reviewed content are required before the internal publisher accepts an employer-selected post."
+      },
+      {
+        "kind": "propagation",
+        "file": "supabase/functions/billing-webhook/index.ts",
+        "line": 31,
+        "scope": "Employer Plus events",
+        "description": "Accepts a signed employer subscription update after verification and Stripe re-read."
+      },
+      {
+        "kind": "propagation",
+        "file": "supabase/functions/billing-webhook/index.ts",
+        "line": 40,
+        "scope": "entitlement write",
+        "description": "Writes paid-through/status without reconciling excess listings."
+      },
+      {
+        "kind": "propagation",
+        "file": "migrations/pending/20261108_employer_work_email_verify.sql",
+        "line": 31,
+        "scope": "employer_active_limit",
+        "description": "Expired paid-through returns the free allowance without changing prior public rows."
+      },
+      {
+        "kind": "propagation",
+        "file": "migrations/pending/20261016_employer_submissions.sql",
+        "line": 911,
+        "scope": "employer_apply_downgrade",
+        "description": "Separate unscheduled function returns selection_required without closure when choices are absent."
+      },
+      {
+        "kind": "sink",
+        "file": "migrations/pending/20261017_employer_search_visibility.sql",
+        "line": 19,
+        "scope": "public catalogue policy",
+        "description": "Open, otherwise eligible existing rows remain readable without an entitlement/quota predicate."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "docs/claude-employer-pricing-update-2026-10-15.md",
+        "line": 11,
+        "description": "Intended policy pauses excess paid access after expiry and requires no-selection behavior to be settled."
+      },
+      {
+        "file": "migrations/pending/20261109c_employer_plus_billing.sql",
+        "line": 22,
+        "description": "Paid activation sets a 50-post limit."
+      },
+      {
+        "file": "migrations/pending/20261108_employer_work_email_verify.sql",
+        "line": 34,
+        "description": "Paid-through expiry restores free limit."
+      },
+      {
+        "file": "migrations/pending/20261016_employer_submissions.sql",
+        "line": 907,
+        "description": "Downgrade is unscheduled and requires keep choices."
+      },
+      {
+        "file": "migrations/pending/20261017_employer_search_visibility.sql",
+        "line": 11,
+        "description": "Public listing helper has no paid-quota predicate."
+      },
+      {
+        "file": "supabase/functions/billing-webhook/index.ts",
+        "line": 41,
+        "description": "Webhook returns after entitlement upsert without reconciling existing jobs."
+      }
+    ],
+    "blockers": [
+      "No OS-enforced sandbox; no effective SQL chain or dummy-company expiry transition was executed.",
+      "Actual migration definitions, paid activation and any external expiry reconciler are unobserved.",
+      "Approved effective downgrade time, notice/grace and no-selection fallback are not established; an authorized grace period is not a demonstrated violation."
+    ],
+    "validation_plan": {
+      "local": "In an approved isolated disposable database, use dummy principals and the maintained migration chain. Give a reviewer-confirmed company a paid entitlement and 16 open approved jobs closing after paid-through. Expire the entitlement without keep choices; inspect active_limit, anonymous visibility and downgrade selection_required. Repeat only with a small dummy eligible-feed set. No real jobs are touched. Test source is specification only and must not be presented as executed proof.",
+      "deployment": "Owner inspects effective migration definitions, paid-publishing state, approved notice/grace/no-selection policy and attached expiry reconciler, including feed jobs. Configuration review or isolated staging dummy records only; no real customer probes."
+    }
+  },
+  {
+    "verdict": "needs_validation",
+    "fingerprint": "partner-click/anonymous-rpc-bypasses-jobg8-admission",
+    "title": "Direct click RPC may bypass Jobg8 client admission",
+    "description": "Visitor telemetry authority is intentional. The supported concern is bypassing the additional Jobg8 client-admission control on operator-owned telemetry through the direct RPC. Bot filtering, field validation, private tables and the global 300/minute ceiling remain effective. Possible effects are bounded false records and shared logging-budget consumption, not provider billing, application navigation, account access or catalogue mutation.",
+    "claimed_root_cause": "The shared security-definer logging RPC accepts caller-selected Jobg8 records under retained visitor grants. Its replacement keeps field/bot/global checks but neither requires service-authorized Jobg8 writes nor invokes client admission; the pending feed migration only adds a service grant.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "migrations/20261122_partner_clicks.sql",
+        "line": 40,
+        "scope": "logging grant",
+        "description": "Grants anon/authenticated execute on direct click RPC."
+      },
+      {
+        "kind": "propagation",
+        "file": "migrations/20261122_partner_search_limits.sql",
+        "line": 26,
+        "scope": "replacement function",
+        "description": "Replaces the function body without revoking visitor grants."
+      },
+      {
+        "kind": "propagation",
+        "file": "migrations/20261122_partner_search_limits.sql",
+        "line": 32,
+        "scope": "partner validation",
+        "description": "Accepts caller-selected jobg8 without edge admission."
+      },
+      {
+        "kind": "propagation",
+        "file": "migrations/20261122_partner_search_limits.sql",
+        "line": 38,
+        "scope": "global bucket",
+        "description": "Limits all writes globally, not per client."
+      },
+      {
+        "kind": "sink",
+        "file": "migrations/20261122_partner_search_limits.sql",
+        "line": 43,
+        "scope": "click insert",
+        "description": "Persists caller-selected Jobg8 telemetry without admission proof."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "supabase/functions/partner-click/handler.mjs",
+        "line": 17,
+        "description": "Intended edge path requires admit(ip)."
+      },
+      {
+        "file": "migrations/20261122_partner_search_limits.sql",
+        "line": 19,
+        "description": "Persistent admission caps each client at 30 in ten minutes."
+      },
+      {
+        "file": "migrations/20261122_partner_clicks.sql",
+        "line": 40,
+        "description": "Direct RPC grants remain to visitors."
+      },
+      {
+        "file": "migrations/20261122_partner_search_limits.sql",
+        "line": 39,
+        "description": "The strongest remaining SQL bound is global 300/minute."
+      },
+      {
+        "file": "migrations/pending/20261122_jobg8_feed.sql",
+        "line": 156,
+        "description": "Adds service execution without removing visitor grants."
+      },
+      {
+        "file": "docs/partners/jobg8/README.md",
+        "line": 52,
+        "description": "Documents IP-hash admission for Jobg8 logging."
+      },
+      {
+        "file": "docs/HANDOFF-CODEX-2026-11-21-GROWTH.md",
+        "line": 14,
+        "description": "Anonymous edge/RPC logging is intentional; later requirements add per-IP limits for Jobg8 (line 50). Anonymous submission alone is not a vulnerability."
+      }
+    ],
+    "blockers": [
+      "No OS-enforced sandbox is available for a bounded disposable SQL proof.",
+      "Effective deployed grants, migration state and anonymous RPC exposure are unobserved."
+    ],
+    "validation_plan": {
+      "local": "Inside an approved no-network disposable database sandbox, load the source migration chain with dummy roles. Exhaust one dummy client admission window, set a browser-like agent, then assume anon and invoke log_partner_click once with valid dummy Jobg8 fields. Observe only the boolean and one dummy row; stop. Never open an application URL. Test source is specification only and must not be presented as executed proof.",
+      "deployment": "Owner inspects effective function ACLs/definition and PostgREST schema exposure from administrative configuration, without invoking production logging."
+    }
+  },
+  {
+    "verdict": "needs_validation",
+    "fingerprint": "react/shared/supabase:implicit-url-session-unbound",
+    "title": "URL session import lacks browser sign-in binding",
+    "description": "The committed implicit-flow client can import a valid account session from URL parameters without a login initiated by the receiving browser. A later explicit resume save could place that browser user's new document under the imported account. Browser acceptance, persistence and cross-principal mutation have not been demonstrated; this is not an account-takeover claim.",
+    "claimed_root_cause": "Persisted URL session detection leaves the committed SDK at implicit flow. Its /auth/v1/user check verifies the token owner but not the receiving browser's login intent. Exact destination allowlists and user-scoped writes do not supply that missing callback binding; the legacy helper shares this configuration.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "assets/supabase-CxFd3KyJ.js",
+        "line": 8,
+        "scope": "ur URL parser",
+        "description": "Reads callback access_token, refresh_token and related fields from browser URL parameters."
+      },
+      {
+        "kind": "propagation",
+        "file": "react/src/shared/supabase.js",
+        "line": 6,
+        "scope": "client construction",
+        "description": "Enables persisted URL session detection without overriding flowType."
+      },
+      {
+        "kind": "propagation",
+        "file": "assets/supabase-CxFd3KyJ.js",
+        "line": 10,
+        "scope": "Ci defaults and _initialize",
+        "description": "Defaults to implicit callback handling and saves successful imported sessions."
+      },
+      {
+        "kind": "propagation",
+        "file": "assets/supabase-CxFd3KyJ.js",
+        "line": 11,
+        "scope": "_getSessionFromURL",
+        "description": "Checks the supplied access token through /user but the implicit branch has no browser-issued state/PKCE verifier binding."
+      },
+      {
+        "kind": "propagation",
+        "file": "react/src/account/AuthPage.jsx",
+        "line": 114,
+        "scope": "initial session check",
+        "description": "Automatically navigates a session-bearing visitor to an approved profile destination."
+      },
+      {
+        "kind": "sink",
+        "file": "react/src/account/ProfilePage.jsx",
+        "line": 415,
+        "scope": "reviewed resume save",
+        "description": "After further user interaction, uploads under user.id and saves extracted text under that identity at line 417."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "react/src/shared/supabase.js",
+        "line": 7,
+        "description": "URL session detection enabled without explicit flow type."
+      },
+      {
+        "file": "auth.js",
+        "line": 7,
+        "description": "Legacy helper has the same implicit-default configuration."
+      },
+      {
+        "file": "assets/supabase-CxFd3KyJ.js",
+        "line": 11,
+        "description": "Committed implicit callback parser verifies token validity but does not require a browser-bound verifier."
+      },
+      {
+        "file": "react/src/account/AuthPage.jsx",
+        "line": 116,
+        "description": "Imports are followed by automatic profile navigation."
+      },
+      {
+        "file": "react/src/account/ProfilePage.jsx",
+        "line": 417,
+        "description": "Reviewed resume details are written under the current imported user ID."
+      },
+      {
+        "file": "login.html",
+        "line": 4,
+        "description": "Login HTML references the inspected committed Supabase bundle."
+      }
+    ],
+    "blockers": [
+      "No required OS-enforced sandbox is available; no target code, browser acceptance, navigation persistence or dummy resume mutation was executed.",
+      "Deployed asset/config equivalence, external Auth callback policy and effective storage/profile permissions are unobserved."
+    ],
+    "validation_plan": {
+      "local": "In an approved no-network, read-only-target, scratch-only sandbox with low resource/time limits, serve the committed app on isolated loopback using a local Auth/storage fixture. Account A has dummy tokens only. In clean browser B with no initiated login/verifier, open a fixture login URL carrying A tokens. Observe session identity and, only if imported, save one tiny dummy marker resume and inspect the fixture account A record; stop. Compare the same path with bound PKCE. Test source is specification only and must not be presented as executed proof.",
+      "deployment": "Owner compares deployed asset/config hashes and callback policy with reviewed source, using controlled dummy accounts in isolated staging only; no production identities or real resumes."
+    }
+  }
+]
