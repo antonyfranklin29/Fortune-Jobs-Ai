@@ -86,6 +86,14 @@ Deno.serve(async (req: Request) => {
       if (!input.resume_text) return json({ error: "Add your résumé to your profile first.", need: "resume" }, 400);
     }
 
+    const limit = await dailyLimit(user.id);
+    const spot = await reserve(user.id, task, limit);
+    if (spot.error === "user_limit") return json({ error: `You've used today's ${limit} AI actions. They reset at midnight UTC.${limit < LIMITS.proPerUserPerDay ? " Pro members get " + LIMITS.proPerUserPerDay + " a day." : ""}`, remaining: 0 }, 429);
+    if (spot.error === "global_limit") return json({ error: "AI features are busy today. Please try again tomorrow." }, 429);
+    if (!spot.id) throw new Error("no reservation");
+
+
+    // Only after a reservation, so an over-quota request never spends the USAJOBS key or calls a board.
     // Jobs from company career boards and USAJOBS are stored as links only; read the description
     // from the employer's board for this request (not stored). If that fails, the AI works from the
     // title and says so.
@@ -105,12 +113,6 @@ Deno.serve(async (req: Request) => {
         if (text.length > (input.job.description || "").length) input.job.description = stripTags(text.replace(/\u0000/g, "")).slice(0, 12000).trim();
       } catch { /* keep what we have */ }
     }
-
-    const limit = await dailyLimit(user.id);
-    const spot = await reserve(user.id, task, limit);
-    if (spot.error === "user_limit") return json({ error: `You've used today's ${limit} AI actions. They reset at midnight UTC.${limit < LIMITS.proPerUserPerDay ? " Pro members get " + LIMITS.proPerUserPerDay + " a day." : ""}`, remaining: 0 }, 429);
-    if (spot.error === "global_limit") return json({ error: "AI features are busy today. Please try again tomorrow." }, 429);
-    if (!spot.id) throw new Error("no reservation");
 
     const spec = buildPrompt(task, input);
     let answer;

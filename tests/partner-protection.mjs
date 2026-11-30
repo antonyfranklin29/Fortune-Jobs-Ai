@@ -35,3 +35,19 @@ test('persistent SQL limit rolls over atomically and hides counters from visitor
 test('robots excludes live query permutations and keeps public job pages available',()=>{
  const text=readFileSync('robots.txt','utf8');assert.ok(text.includes('Disallow: /results.html?mode=live'));assert.ok(text.includes('Disallow: /results.html?*mode=live'));assert.ok(text.includes('Allow: /jobs/'));assert.ok(!text.includes('Disallow: /jobs/'));
 });
+test('website visitors can log WhatJobs clicks but not Jobg8 clicks; the server can log Jobg8',async()=>{
+ const db=new PGlite();try{
+ await db.exec('create role anon;create role authenticated;create role service_role;create table saved_jobs(id int);');
+ await db.exec(readFileSync('migrations/20261122_partner_clicks.sql','utf8'));
+ await db.exec(readFileSync('migrations/20261122_partner_search_limits.sql','utf8'));
+ await db.exec('grant execute on function public.log_partner_click(text,text,text,text,text,text) to service_role');
+ await db.exec(readFileSync('migrations/pending/20261130_public_rpc_hardening.sql','utf8').split('create or replace function public.employer_apply_info')[0]);
+ const key='b'.repeat(64),click=p=>db.query("select log_partner_click($1,'organic','search','',$2,'us') as ok",[p,key]).then(r=>r.rows[0].ok);
+ for(const role of ['anon','authenticated']){
+  await db.exec(`reset role;set request.headers='{"user-agent":"Mozilla/5.0"}';set request.jwt.claims='{"role":"${role}"}';set role ${role}`);
+  assert.equal(await click('jobg8'),false,role+' cannot log jobg8');assert.equal(await click('whatjobs'),true,role+' can log whatjobs');
+ }
+ await db.exec(`reset role;set request.jwt.claims='{"role":"service_role"}';set role service_role`);assert.equal(await click('jobg8'),true);
+ await db.exec('reset role');assert.deepEqual((await db.query("select partner,count(*)::int n from partner_clicks group by 1 order by 1")).rows,[{partner:'jobg8',n:1},{partner:'whatjobs',n:2}]);
+ }finally{await db.close()}
+});

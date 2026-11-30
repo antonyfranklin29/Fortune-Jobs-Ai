@@ -27,12 +27,17 @@ end $$;
 -- Unique emails: account-email sends each (person, kind, key) once, so repeats are not sent.
 create function t.emails(k text) returns int language sql as $$ select count(distinct (body->>'user_id', body->>'key'))::int from net.calls where body->>'kind' = k $$;
 
-insert into t.ids values ('hr', gen_random_uuid()), ('free', gen_random_uuid()), ('other', gen_random_uuid()), ('rv', gen_random_uuid());
+insert into t.ids values ('hr', gen_random_uuid()), ('free', gen_random_uuid()), ('other', gen_random_uuid()), ('rv', gen_random_uuid()),
+  ('uk', gen_random_uuid()), ('alum', gen_random_uuid()), ('edu', gen_random_uuid()), ('isp', gen_random_uuid());
 insert into auth.users (id, email, email_confirmed_at) values
   (t.id('hr'), 'hr@rehearsal-co.com', now()),
   (t.id('free'), 'someone@gmail.com', now()),
   (t.id('other'), 'jane@elsewhere-co.com', now()),
-  (t.id('rv'), 'reviews@fortunejobsai.test', now());
+  (t.id('rv'), 'reviews@fortunejobsai.test', now()),
+  (t.id('uk'), 'me@dummy-small-co.co.uk', now()),
+  (t.id('alum'), 'grad@alumni.example-univ.edu', now()),
+  (t.id('edu'), 'hr@example-univ.edu', now()),
+  (t.id('isp'), 'someone@yahoo.co.uk', now());
 insert into public.employer_operators (user_id, note) values (t.id('rv'), 'test reviewer');
 
 -- 1. Registration rules are unchanged; a matching work email is verified at once.
@@ -49,6 +54,27 @@ end $$;
 select t.ok(t.emails('review_company') = 1, 'reviewers are told about the new company');
 select t.as('other');
 select t.fails($$select public.employer_register_org('Copycat', 'rehearsal-co.com')$$, 'email_domain_mismatch');
+
+-- 1b. Only an exact-domain mailbox verifies at once (security audit 2026-11-30). Undone afterwards so
+-- the review-queue checks below see only the original company.
+savepoint exact_domain;
+select t.as('isp');
+select t.fails($$select public.employer_register_org('Yahoo UK', 'yahoo.co.uk')$$, 'company_email_required');
+select t.as('uk');
+select t.fails($$select public.employer_register_org('Any UK Employer', 'co.uk')$$, 'domain_not_registrable');
+select t.as('alum');
+do $$ declare r jsonb := public.employer_register_org('Example University', 'example-univ.edu'); begin
+  perform t.ok(r->>'status' = 'pending', 'subdomain mailbox registering the parent stays pending: ' || r::text);
+  perform t.ok(r ? 'dns_record', 'pending registration gets DNS instructions: ' || r::text);
+end $$;
+select t.as('edu');
+do $$ declare r jsonb := public.employer_register_org('Example University', 'example-univ.edu'); begin
+  perform t.ok(r->>'status' = 'verified', 'the real owner can still register and verify: ' || r::text);
+end $$;
+select t.ok(not public.employer_free_email_domain('rehearsal-co.com') and public.employer_free_email_domain('hotmail.co.uk')
+  and public.employer_free_email_domain('comcast.net') and public.employer_registrable_domain('acme.co.uk')
+  and not public.employer_registrable_domain('com.au') and not public.employer_registrable_domain('localhost'), 'domain helpers');
+rollback to savepoint exact_domain;
 
 -- 2. Posts: routine ones go live automatically, up to 3 in the first week.
 select t.as('hr');

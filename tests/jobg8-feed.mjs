@@ -134,3 +134,19 @@ test('generated role/state helpers exactly match the canonical ingest configurat
  assert.deepEqual(ROLES,JSON.parse(readFileSync('config/job-roles.json','utf8')));
  assert.deepEqual(REGIONS,JSON.parse(readFileSync('config/us-regions.json','utf8')));
 });
+
+test('rows the SQL stage gate would reject are skipped in JS, so one odd partner row cannot fail the run',async()=>{
+ const{db,rpc}=await database();try{
+ const one=fixture.match(/<Job><SenderReference>RN-GA[\s\S]*?<\/Job>/)[0];
+ const url='https://click.example.test/apply/RN-GA?token=a%2fb+X&amp;signature=One%20Two';
+ const good=Array.from({length:20},(_,i)=>one.replaceAll('RN-GA','OK-'+i)).join('');
+ const odd=[['https://localhost/apply',null],['https://careers/apply',null],['https://[::1]/a',null],['HTTPS://careers.example.com/apply',null],[null,'Jobg8_Staffing']]
+  .map(([u,name],i)=>{let j=one.replaceAll('RN-GA','ODD-'+i);if(u)j=j.replace(url.replace('RN-GA','ODD-'+i),u);if(name)j=j.replace('Example Care Hospital',name);return j;}).join('');
+ const xml=fixture.replace('</Jobs>',good+odd+'</Jobs>');
+ const fetchImpl=async(_u,o)=>new Response(o.method==='HEAD'?null:archive(xml),{headers:{'last-modified':'v1'}});
+ const handler=createIngestHandler({getEnv:k=>({INGEST_SECRET:'fixture-secret',JOBG8_FEED_URL:'https://feed.example.test/private-feed.zip',JOBG8_MODE:'qa'})[k],rpc,fetchImpl,zip,context});
+ const res=await handler(request());const body=await res.json();
+ assert.equal(res.status,200,JSON.stringify(body));assert.equal(body.status,'succeeded');
+ assert.deepEqual(body.skipped,{invalid_application_url:4,invalid_identity:1});
+ }finally{await db.close()}
+});

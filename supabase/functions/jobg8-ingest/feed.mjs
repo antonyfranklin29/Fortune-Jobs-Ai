@@ -66,9 +66,18 @@ export async function readZip(body, onBatch, { Unzip, UnzipInflate, SaxesParser 
   } finally { await reader.cancel().catch(() => {}); }
 }
 
+// Must be at least as strict as the row gate in jobg8_stage (migrations/20261122_jobg8_feed.sql):
+// that gate raises for the whole batch, so anything it would reject has to be skipped here first.
+const STAGE_URL = /^https:\/\/[^/\s]+\.[^/\s]+/; // same pattern as SQL, case-sensitive, on the raw string
 export const safeHttps = value => {
-  try { if (typeof value !== 'string' || value.length > 4000 || /[\x00-\x1f\x7f]/.test(value)) return false; const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password && !/\s/.test(value); } catch { return false; }
+  try {
+    if (typeof value !== 'string' || value.length > 4000 || /[\x00-\x1f\x7f\s]/.test(value) || !STAGE_URL.test(value)) return false;
+    const u = new URL(value);
+    return u.protocol === 'https:' && !u.username && !u.password && u.hostname.includes('.') && !u.hostname.startsWith('[');
+  } catch { return false; }
 };
+// Same test as SQL: lower(company) ~ '^jobg8($|[^a-z0-9])'. JS \b treats '_' as a word character, SQL does not.
+export const isJobg8Name = company => /^jobg8($|[^a-z0-9])/.test(company.toLowerCase());
 
 export function normalize(raw, { stateIndex, classify, cleanText }) {
   const t = (key, max = 300) => cleanText(raw[key] || '', max);
@@ -76,7 +85,7 @@ export function normalize(raw, { stateIndex, classify, cleanText }) {
   // Missing optional nodes are normal. A row we cannot list (no identity, outside the US, unknown
   // state, unsafe link) is skipped and counted; the handler aborts the whole snapshot when too
   // many rows are skipped, so a malformed feed is never mistaken for provider deletions.
-  if (!id || !title || !company || /^jobg8(?:\b|$)/i.test(company)) return { skip: 'invalid_identity' };
+  if (!id || !title || !company || isJobg8Name(company)) return { skip: 'invalid_identity' };
   if (!/^(us|usa|u\.s\.a?\.?|united states|united states of america)$/i.test(t('Country'))) return { skip: 'non_us_job' };
   const state = stateFor(t('Location'), stateIndex) || stateFor(t('Area'), stateIndex);
   if (!state) return { skip: 'unknown_state' };
