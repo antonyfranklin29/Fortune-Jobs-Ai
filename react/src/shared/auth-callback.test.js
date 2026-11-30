@@ -1,5 +1,5 @@
-// Run only in the approved OS sandbox. These fixtures never use real tokens or
-// an Auth service; the injected fetch is the complete external boundary.
+// Fixtures never use real tokens or an Auth service; the injected fetch is the
+// complete external boundary. Run from react/ (npm test).
 import {afterEach,beforeEach,describe,expect,it,vi} from 'vitest';
 import {createClient} from '@supabase/supabase-js';
 import {readFileSync} from 'node:fs';
@@ -10,7 +10,7 @@ function legacyOptions(){
  let captured;const sentinel=new Error('configuration captured');
  const window={FJ_CONFIG:{url:'https://auth-fixture.example.test',key:'fixture-public-key'},supabase:{createClient:(_url,_key,options)=>{captured=options.auth;throw sentinel;}}};
  // VM here captures the policy; it is NOT the OS sandbox or an isolation claim.
- try{runInNewContext(readFileSync(new URL('../../../auth.js',import.meta.url),'utf8'),{window,console});}
+ try{runInNewContext(readFileSync(new URL('../auth.js','file://'+process.cwd()+'/'),'utf8'),{window,console});}
  catch(error){if(error!==sentinel)throw error;}
  return captured;
 }
@@ -20,7 +20,7 @@ function token(){const time=Math.floor(Date.now()/1000);return encode({alg:'HS25
 function fixtureClient(options,{verifier,respond}={}){
  const values=new Map(),storage={getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,value),removeItem:key=>values.delete(key)};
  const storageKey='fixture-'+crypto.randomUUID();
- if(verifier)values.set(storageKey+'-code-verifier',verifier);
+ if(verifier)values.set(storageKey+'-code-verifier',JSON.stringify(verifier)) // supabase-js stores JSON;
  const fetch=vi.fn(respond || (async()=>Response.json(account)));
  const client=createClient('https://auth-fixture.example.test','fixture-public-key',{global:{fetch},auth:{...options,autoRefreshToken:false,storage,storageKey}});
  return {client,fetch,values};

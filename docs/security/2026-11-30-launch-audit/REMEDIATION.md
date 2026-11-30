@@ -39,3 +39,9 @@ Review source fixes and runtime evidence separately. This branch does not clear 
 ## Independent source review
 
 A fresh remediation reviewer found no blocking source issue in the PKCE wiring, fixture SDK API shape or SQL grants/wrappers. That review did not execute tests or validate runtime effects. Generated root bundles remain unchanged, and rollout must not be described as active.
+
+## Update 2026-11-30 (Claude, validation run)
+- Ran the fixtures in an isolated Linux container. Two specs had test bugs (verifier stored as raw text instead of JSON; `auth.js` path not resolvable under Vitest); fixed, and all four auth-callback specs pass, including the negative control. React suite: 193/193. Root suite: same 32 known baseline failures as main.
+- Dropped the Jobg8 click-authority migration and partner-click change: the same gap was already closed live on 2026-11-30 by `migrations/pending/20261130_public_rpc_hardening.sql` (log_partner_click refuses jobg8 from anon/authenticated callers).
+- Added login-page messages for email links opened in a different browser (PKCE has no verifier there): signup links say the email is confirmed and to sign in; reset links say to open the link in the requesting browser or request a new one.
+- Rebuilt the React bundle into the root pages (also ships the already-merged `domain_not_registrable` employer message). Built-page smoke test: login, cross-browser signup link, cross-browser reset link, home and employer login render with no page errors.
