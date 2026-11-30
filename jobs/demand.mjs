@@ -1,6 +1,6 @@
 import {entryEvidence} from './levels.mjs';
 import {openListing,applicationUrl,newestFirst} from './catalogue.mjs';
-import {areaFacts,areaFaq,answerBlock,dateLabel,fmt,parsedPay,percentile,payRange,narrowPay} from './geo.mjs';
+import {areaFacts,areaFaq,answerBlock,dateLabel,fmt,parsedPay,percentile,payRange,narrowPay,shortPay,monthYear,snippet} from './geo.mjs';
 export const stateSlug = name => name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
 export const isRemote = job => job.is_remote === true || /remote/i.test(job.work_mode || '');
 export function publicRows(catalogue,now) {
@@ -66,7 +66,12 @@ function salaryModel(rows,role,state,date) {
  if(entry)faq.push({q:'What pay is listed for entry-level and new-grad jobs?',a:`The median listed midpoint is ${typicalPay(entry.median,stats.unit)} from ${entry.count} entry-level and new-grad postings with usable pay. Internship listings are excluded from this comparison.`});
  if(faq.length<4)faq.push({q:'Is this a salary survey?',a:'No. The figures are listed pay in current job postings on Fortune Jobs AI, not a salary survey or a prediction of an offer. Listings without usable pay are excluded.'});
  if(faq.length<3)faq.push({q:'How is the range calculated?',a:'We parse each listed pay range to its midpoint and compute the 25th and 75th percentiles. At least eight current postings with the same pay unit are required. Near-identical ranges are shown as one approximate figure.'});
- return {kind:'salary',path:'/salaries/'+role.id+'/'+(state?stateSlug(state.name)+'/':''),role:role.id,title:role.name,state:state?.code,stateName:state?.name,h1,answer,rows:stats.rows,stats,faq:faq.slice(0,5)};
+ // Search snippet: lead with the pay range, which is what the searcher asked for.
+ const withMonth=role.name+' Salary in '+place.replace(/^the /,'')+': '+shortPay(stats)+' ('+monthYear(date)+')';
+ const seoTitle=withMonth.length<=60?withMonth:role.name+' Salary in '+place.replace(/^the /,'')+': '+shortPay(stats);
+ const description=snippet([`${role.name} jobs in ${place} list ${payRange(stats)}${narrowPay(stats)?'':' (middle 50%)'}.`,
+  `Median ${typicalPay(stats.median,stats.unit)} from ${fmt(stats.count)} current postings, updated ${dateLabel(date)}.`,'Real listed pay, not a survey.']);
+ return {kind:'salary',path:'/salaries/'+role.id+'/'+(state?stateSlug(state.name)+'/':''),role:role.id,title:role.name,state:state?.code,stateName:state?.name,h1,seoTitle,description,answer,rows:stats.rows,stats,faq:faq.slice(0,5)};
 }
 export function planSalary(catalogue,roles,regions,now,date) {
  const rows=publicRows(catalogue,now),pages=[];
