@@ -66,36 +66,66 @@ export async function readZip(body, onBatch, { Unzip, UnzipInflate, SaxesParser 
   } finally { await reader.cancel().catch(() => {}); }
 }
 
+// Must be at least as strict as the row gate in jobg8_stage (migrations/20261122_jobg8_feed.sql):
+// that gate raises for the whole batch, so anything it would reject has to be skipped here first.
+const STAGE_URL = /^https:\/\/[^/\s]+\.[^/\s]+/; // same pattern as SQL, case-sensitive, on the raw string
 export const safeHttps = value => {
-  try { if (typeof value !== 'string' || value.length > 4000 || /[\x00-\x1f\x7f]/.test(value)) return false; const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password && !/\s/.test(value); } catch { return false; }
+  try {
+    if (typeof value !== 'string' || value.length > 4000 || /[\x00-\x1f\x7f\s]/.test(value) || !STAGE_URL.test(value)) return false;
+    const u = new URL(value);
+    return u.protocol === 'https:' && !u.username && !u.password && u.hostname.includes('.') && !u.hostname.startsWith('[');
+  } catch { return false; }
 };
+// Same test as SQL: lower(company) ~ '^jobg8($|[^a-z0-9])'. JS \b treats '_' as a word character, SQL does not.
+export const isJobg8Name = company => /^jobg8($|[^a-z0-9])/.test(company.toLowerCase());
 
 export function normalize(raw, { stateIndex, classify, cleanText }) {
   const t = (key, max = 300) => cleanText(raw[key] || '', max);
   const title = t('Position'), company = t('AdvertiserName'), id = t('SenderReference', 200);
-  // Missing optional nodes are normal. Missing identity or invalid US data aborts the snapshot,
-  // preserving existing jobs instead of mistaking malformed rows for provider deletions.
-  if (!id || !title || !company || /^jobg8(?:\b|$)/i.test(company)) throw new Error('invalid_identity');
-  if (!/^(us|usa|united states|united states of america)$/i.test(t('Country'))) throw new Error('non_us_job');
-  const region = t('Location'), code = region.toUpperCase();
-  const state = stateIndex.get(code) || stateIndex.get(region.toLowerCase());
-  if (!state) throw new Error('unknown_state');
+  // Missing optional nodes are normal. A row we cannot list (no identity, outside the US, unknown
+  // state, unsafe link) is skipped and counted; the handler aborts the whole snapshot when too
+  // many rows are skipped, so a malformed feed is never mistaken for provider deletions.
+  if (!id || !title || !company || isJobg8Name(company)) return { skip: 'invalid_identity' };
+  if (!/^(us|usa|u\.s\.a?\.?|united states|united states of america)$/i.test(t('Country'))) return { skip: 'non_us_job' };
+  const state = stateFor(t('Location'), stateIndex) || stateFor(t('Area'), stateIndex);
+  if (!state) return { skip: 'unknown_state' };
   const url = raw.ApplicationURL?.trim();
-  if (!safeHttps(url)) throw new Error('invalid_application_url');
+  if (!safeHttps(url)) return { skip: 'invalid_application_url' };
   const number = key => /^\d+(?:\.\d+)?$/.test(raw[key] || '') ? Number(raw[key]) : null;
   const min = number('SalaryMinimum'), max = number('SalaryMaximum');
   const currency = t('SalaryCurrency', 10);
-  const amount = n => (currency === 'USD' ? '$' : currency + ' ') + n.toLocaleString('en-US');
-  const salary = min || max ? [min, max].filter(n => n != null && n > 0).map(amount).join(' – ') + (t('SalaryPeriod') ? ' / ' + t('SalaryPeriod', 30) : '') : null;
+  // Feed sends e.g. "US Dollar (USD)", truncated by cleanText; treat any USD spelling as $.
+  const amount = n => (/^(usd\b|us\s*dollar|\$)/i.test(currency.trim()) ? '$' : currency.trim() + ' ') + n.toLocaleString('en-US');
+  const period = { annual: 'year', annually: 'year', yearly: 'year', hourly: 'hour', monthly: 'month', weekly: 'week', daily: 'day' }[t('SalaryPeriod').toLowerCase()] || t('SalaryPeriod', 30);
+  const bounds = [...new Set([min, max].filter(n => n != null && n > 0))];
+  const salary = bounds.length ? bounds.map(amount).join(' – ') + (period ? ' / ' + period : '') : null;
   // Reuse the portal's plain-text cleaner; remove active blocks first. Never insert feed HTML.
   const description = cleanText(String(raw.Description || '').replace(/<(script|style|iframe|object|svg)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' '), 10_000);
   const meta = Object.fromEntries(['Classification','SubClassification','AdditionalClassification1','AdditionalClassification2','AdditionalClassification3','AdditionalClassification4','AdvertiserType','DisplayReference','ConversionType','LogoURL','Language','StartDate','Duration','WorkHours','SalaryAdditional'].filter(k => raw[k]).map(k => [k, t(k, 1000)]));
   const canonical = classify(title);
-  return { source_listing_id: id, job_title: title, company, location: t('Area') ? t('Area') + ', ' + state : state,
+  return { source_listing_id: id, job_title: title, company, location: cityFor(t('Area') || t('Location'), state, stateIndex),
     state_code: state, country: 'us', canonical_role: canonical, category: canonical || t('Classification') || null,
     job_description: description, apply_url: url, salary, employment_type: t('EmploymentType') || null,
     jobg8_sell_price: number('SellPrice'), jobg8_sell_price_currency: t('SellPriceCurrency', 3) || null,
     jobg8_revenue_type: ['CPA','CPC'].includes(raw.RevenueType) ? raw.RevenueType : null,
     jobg8_job_type: ['APPLICATION','ATS','TRAFFIC'].includes(raw.JobType) ? raw.JobType : null,
     source_metadata: meta };
+}
+
+// Location is normally a state code or name, but tolerate "Atlanta, GA" / "Georgia, US" forms.
+function stateFor(value, stateIndex) {
+  const v = String(value || '').trim();
+  if (!v) return null;
+  const direct = stateIndex.get(v.toUpperCase()) || stateIndex.get(v.toLowerCase());
+  if (direct) return direct;
+  const parts = v.split(',').map(p => p.trim()).filter(p => p && !/^(us|usa|united states)$/i.test(p));
+  for (const part of parts.reverse()) {
+    const hit = stateIndex.get(part.toUpperCase()) || stateIndex.get(part.toLowerCase()) || stateIndex.get(part.replace(/\s+\d{5}(-\d{4})?$/, '').toUpperCase());
+    if (hit) return hit;
+  }
+  return null;
+}
+function cityFor(area, state, stateIndex) {
+  const city = String(area || '').split(',')[0].trim();
+  return city && stateFor(city, stateIndex) !== state ? city + ', ' + state : state;
 }

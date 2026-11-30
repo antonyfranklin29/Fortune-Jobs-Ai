@@ -51,6 +51,7 @@ const CHAIN = [
   'migrations/pending/20261107b_account_emails.sql',
   'migrations/pending/20261108_employer_work_email_verify.sql',
   'migrations/pending/20261109b_employer_apply_by_email.sql',
+  'migrations/pending/20261130_public_rpc_hardening.sql',
 ];
 
 const psql = (args) => spawnSync('psql', ['-X', '-v', 'ON_ERROR_STOP=1', '-d', db, ...args], { cwd: root, encoding: 'utf8' });

@@ -16,8 +16,8 @@ assert(handler, "ai-assist registers its request handler");
 const serve: Handler = handler;
 
 const UID = "11111111-1111-4111-8111-111111111111";
-const world = { confirmed: true, resume: "", usedToday: 0, globalToday: 0, employer: false, aiStatus: 200, aiAnswer: null as unknown, rows: [] as Record<string, unknown>[], aiBodies: [] as Record<string, unknown>[] };
-const reset = () => Object.assign(world, { confirmed: true, resume: "Data Analyst at Acme 2021–2025. SQL, Power BI, Python.", usedToday: 0, globalToday: 0, employer: false, aiStatus: 200, aiAnswer: null, rows: [], aiBodies: [] });
+const world = { confirmed: true, resume: "", usedToday: 0, globalToday: 0, employer: false, aiStatus: 200, aiAnswer: null as unknown, rows: [] as Record<string, unknown>[], aiBodies: [] as Record<string, unknown>[], lookups: 0 };
+const reset = () => Object.assign(world, { confirmed: true, resume: "Data Analyst at Acme 2021–2025. SQL, Power BI, Python.", usedToday: 0, globalToday: 0, employer: false, aiStatus: 200, aiAnswer: null, rows: [], aiBodies: [], lookups: 0 });
 reset();
 
 (globalThis as unknown as { fetch: typeof fetch }).fetch = (async (input: Request | URL | string, init?: RequestInit) => {
@@ -40,10 +40,11 @@ reset();
     if (method === "PATCH") { Object.assign(world.rows.find((r) => r.id === id) || {}, JSON.parse(String(init?.body))); return new Response(null, { status: 204 }); }
   }
   if (url.startsWith(SB + "/rest/v1/pre_scraped_jobs?apply_url=eq.")) {
+    world.lookups++;
     const u = decodeURIComponent(url.split("apply_url=eq.")[1].split("&")[0]);
     return Response.json(u === "https://boards.greenhouse.io/acme/jobs/42" ? [{ source: "greenhouse", source_listing_id: "acme:42", job_description: null }] : []);
   }
-  if (url === "https://boards-api.greenhouse.io/v1/boards/acme/jobs/42") return Response.json({ content: "&lt;p&gt;Lead &lt;strong&gt;Kafka&lt;/strong&gt; platform work for our payments team. You will design, build and run streaming services in Java and Go, own on-call for them, mentor engineers and work with product on the roadmap.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;8+ years of backend engineering&lt;/li&gt;&lt;/ul&gt;" });
+  if (url === "https://boards-api.greenhouse.io/v1/boards/acme/jobs/42") return world.lookups++,  Response.json({ content: "&lt;p&gt;Lead &lt;strong&gt;Kafka&lt;/strong&gt; platform work for our payments team. You will design, build and run streaming services in Java and Go, own on-call for them, mentor engineers and work with product on the roadmap.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;8+ years of backend engineering&lt;/li&gt;&lt;/ul&gt;" });
   if (url.startsWith(SB + "/rest/v1/profiles")) return Response.json(world.resume ? [{ resume_text: world.resume }] : [{ resume_text: null }]);
   if (url.startsWith(SB + "/rest/v1/employer_org_members")) return Response.json(world.employer ? [{ org_id: "o1" }] : []);
   if (url === "https://api.anthropic.com/v1/messages") {
@@ -194,4 +195,14 @@ Deno.test("job with no description anywhere: the AI still answers from the title
   assertEquals((await post({ task: "fit_explain", job: noDesc })).status, 200);
   const prompt = String((world.aiBodies[0] as { messages: { content: string }[] }).messages[0].content);
   assert(prompt.includes("could not be read"), "the prompt tells the AI the description is missing");
+});
+
+Deno.test("over the daily limit, no catalogue or provider lookup runs (USAJOBS key and boards untouched)", async () => {
+  reset(); Deno.env.set("ANTHROPIC_API_KEY", "fixture-ai-key"); world.usedToday = 25;
+  const res = await post({ task: "fit_explain", job: { title: "Platform Engineer", company: "Acme", apply_url: "https://boards.greenhouse.io/acme/jobs/42" } });
+  assertEquals(res.status, 429);
+  assertEquals(world.lookups, 0);
+  reset(); Deno.env.set("ANTHROPIC_API_KEY", "fixture-ai-key");
+  assertEquals((await post({ task: "fit_explain", job: { title: "Platform Engineer", company: "Acme", apply_url: "https://boards.greenhouse.io/acme/jobs/42" } })).status, 200);
+  assertEquals(world.lookups, 2);
 });
