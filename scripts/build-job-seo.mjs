@@ -12,7 +12,7 @@ import {
 import {planH1b,readH1b,employerKey,employerAnchor,DOL_SOURCE,FILING_CAVEAT} from '../jobs/h1b.mjs';
 import {entryEvidence} from '../jobs/levels.mjs';
 import {planRemote,planEntry,planSalary,typicalPay,planAllLevels,stateSlug} from '../jobs/demand.mjs';
-import { HUBS, MIN_HUB_JOBS, advertiserName, areaFacts, answerBlock, areaFaq, dateLabel, faqSchema, hubAnswer, hubFaq, payRange, fmt } from '../jobs/geo.mjs';
+import { HUBS, MIN_HUB_JOBS, advertiserName, areaFacts, answerBlock, areaFaq, dateLabel, faqSchema, hubAnswer, hubFaq, payRange, fmt, shortPay, monthYear, snippet } from '../jobs/geo.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const CITIES = [['Raleigh', 'NC'], ['Chicago', 'IL'], ['New York', 'NY'],
@@ -205,7 +205,7 @@ export function renderDemand(model,date,paths = new Set(),catalogue = []) {
  const links=(model.children || []).filter(child=>paths.has(child.path));
  const countLabel=child=>child.kind==='h1b'?child.employerCount+' employers':child.kind==='entry-level'?child.count+' jobs'+(child.internships?' + '+child.internships+(child.internships===1?' internship':' internships'):''):child.kind==='salary'?child.stats.count+' listed salaries':child.rows.length+' jobs';
  const list=links.length?'<section><h2>Browse roles and locations</h2><ul>'+links.map(child=>'<li>'+link(child.path,child.h1)+' ('+countLabel(child)+')</li>').join('')+'</ul></section>':'';
- return page({path:model.path,title:model.h1,description:model.answer,faq:model.faq,
+ return page({path:model.path,title:model.seoTitle||model.h1,description:model.description||model.answer,faq:model.faq,
   faqOnly:true,body:'<h1>'+escape(model.h1)+'</h1><p class="geo-answer">'+escape(model.answer)+'</p>'+updatedLine(date)+discoveryChips(model,paths)+(model.role && model.kind==='entry-level' && paths.has('/jobs/'+model.role+'/')?'<p>'+link('/jobs/'+model.role+'/','Browse this role at all experience levels')+'</p>':'')+(model.role && model.kind==='salary'?'<p>'+link('/results.html?'+new URLSearchParams({mode:'quick',country:'us',q:model.title,...(model.stateName?{location:model.stateName}:{})}),'See open jobs')+'</p>':'')+(model.kind==='salary'?salaryDetails(model):'')+h1bDetails(model,catalogue)+editorialSection(model.path,model.rows,model.role,paths)+list+
   (model.rows.length?'<ul class="listings">'+listingCards(model.rows)+'</ul>':'')+renderFaq(model.faq),
   trail:[['Home','/'],['Jobs','/jobs/'],[model.h1,model.path]]});
@@ -241,7 +241,14 @@ export function renderArea(target, rows, details, date, related = [], now = Date
     '" data-state="' + state + '" data-role="' + role + '" data-detail-ids="' + detailIds.join(',') +
     '"><p role="status">' + status + '</p><ul class="listings">' + items + '</ul></section>' + renderInsights(target, rows, now) + editorialSection(path,rows,role,discoveryPaths) + renderFaq(faq) + relatedLinks;
   const stateTrail = stateName ? [[stateName, directoryState(state)]] : [];
-  return page({ path, title: heading, description: 'Browse '+count+' open '+target.title+' jobs in '+place+'. Check listed pay and requirements, then review the original posting before applying.',
+  // Search snippet for indexable pages: real count, month, listed pay and top employers.
+  const seoBase = fmt(count) + ' ' + target.title + (count === 1 ? ' Job in ' : ' Jobs in ') + place;
+  const seoTitle = indexable && (seoBase + ' (' + monthYear(date) + ')').length <= 60 ? seoBase + ' (' + monthYear(date) + ')' : indexable ? seoBase : heading;
+  const hiring = facts.employers.slice(0, 2).map(item => item.name);
+  const description = indexable ? snippet([fmt(count) + ' open ' + target.title + ' jobs in ' + place + ', updated ' + dateLabel(date) + '.',
+    facts.pay ? 'Listed pay: ' + shortPay(facts.pay) + '.' : '', hiring.length ? 'Hiring: ' + hiring.join(', ').replace(/\.$/, '') + '.' : '', 'See pay, requirements and the original posting.'])
+    : 'Browse '+count+' open '+target.title+' jobs in '+place+'. Check listed pay and requirements, then review the original posting before applying.';
+  return page({ path, title: seoTitle, description,
     body, faq, noindex: !indexable, live: true,
     trail: [['Home', '/'], ['Jobs', '/jobs/'], ...stateTrail, [target.title + ' in ' + place, path]],
   });

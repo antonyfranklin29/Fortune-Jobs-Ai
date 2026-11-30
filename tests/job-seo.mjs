@@ -105,7 +105,10 @@ test('state pages require 40 distinct open listings and cities use the full taxo
   assert.equal(full.statePages[0].rows.length, 40);
   const html = renderArea(full.statePages[0].target, full.statePages[0].rows, new Set(), '2026-11-11',
     full.cityPages.filter(page => page.target.city === 'Raleigh' && page.rows.length));
-  assert.match(html, /<title>40 Data Analyst jobs in North Carolina/);
+  assert.match(html, /<title>40 Data Analyst Jobs in North Carolina \(Nov 2026\)/);
+  const description = html.match(/<meta name="description" content="([^"]*)"/)[1];
+  assert.match(description, /^40 open Data Analyst jobs in North Carolina, updated November 11, 2026\. Hiring: Sample Employer\./);
+  assert.ok(description.length <= 155, description);
   assert.match(html, /Showing 20 of 40 open listings/);
   assert.match(html, /href="\/jobs\/data-analyst\/raleigh-nc\/"/);
   assert.doesNotMatch(html, /noindex|JobPosting/);

@@ -32,6 +32,23 @@ const per = pay => pay.unit==='hour'?' an hour':' a year';
 export const narrowPay = pay => money(pay.low,pay.unit)===money(pay.high,pay.unit) || (pay.high-pay.low)/pay.low < 0.03;
 export const payRange = pay => narrowPay(pay) ? 'about '+money(pay.low,pay.unit)+per(pay) : money(pay.low,pay.unit)+'–'+money(pay.high,pay.unit)+per(pay);
 export const fmt = n => Number(n).toLocaleString('en-US');
+// Search-result snippets: short pay figures, a month label and a length-capped description.
+const kilo = value => value >= 1000 ? '$'+(Math.round(value/1000))+'K' : '$'+Math.round(value);
+const hourShort = value => { const v=Math.round(value*100)/100; return '$'+(Number.isInteger(v)?v:v.toFixed(2)); };
+export const shortPay = pay => {
+ const f = pay.unit==='hour' ? hourShort : kilo, unit = pay.unit==='hour' ? '/hr' : '/yr';
+ return narrowPay(pay) || f(pay.low)===f(pay.high) ? '~'+f(pay.low)+unit : f(pay.low)+'–'+f(pay.high)+unit;
+};
+export const monthYear = date => new Date(date+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'});
+// Join sentences while the result stays within Google's ~155-character snippet; never cut mid-sentence.
+export function snippet(parts, max = 155) {
+ let out = '';
+ for (const part of parts.filter(Boolean)) {
+  const next = out ? out+' '+part : part;
+  if (next.length <= max) out = next; else if (!out) return part.slice(0, max-1).replace(/\s+\S*$/, '')+'…';
+ }
+ return out;
+}
 export function areaFacts(rows, role) {
  const valid=rows.filter(job=>advertiserName(job.company));
  const companies=new Map();
@@ -55,7 +72,7 @@ export function answerBlock(target, facts, date, place) {
  const visa=facts.visa?`${facts.visa} ${facts.visa===1?'listing mentions':'listings mention'} visa sponsorship or OPT; confirm with the employer.`:'';
  const close='Check each original posting for current requirements and application instructions.';
  let names=facts.employers.slice(0,3).map(item=>item.name);
- const combine=()=>[lead,pay,names.length?'Top hiring employers: '+list(names)+'.':'',entry,remote,visa,close].filter(Boolean).join(' ');
+ const combine=()=>[lead,pay,names.length?'Top hiring employers: '+list(names).replace(/\.$/,'')+'.':'',entry,remote,visa,close].filter(Boolean).join(' ');
  while(names.length && words(combine())>80) names.pop();
  let answer=combine();
  if(words(answer)<40) answer+=' This job portal groups current openings from its catalogue so you can compare roles and locations.';

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {entryEvidence} from '../jobs/levels.mjs';
 import {planRemote,isRemote,planEntry,planSalary,salaryStats} from '../jobs/demand.mjs';
 import {renderDemand,discoveryChips,updateLlms} from '../scripts/build-job-seo.mjs';
+import {shortPay,monthYear,snippet} from '../jobs/geo.mjs';
 const date='2026-11-24',now=Date.parse(date+'T12:00:00Z'),roles=[{id:'software-engineer',name:'Software Engineer'}];
 const row=(i,patch={})=>({id:i+1,job_title:'Software Engineer',company:'Example '+i,location:'Austin, TX',state_code:'TX',canonical_role:'software-engineer',country:'us',posted_at:date,apply_url:'https://whatjobs.test/'+i+'?sig=a%2fb+X',source:'whatjobs',is_remote:true,...patch});
 test('remote matcher and exact hub/role thresholds use distinct open jobs',()=>{
@@ -38,6 +39,18 @@ test('salary pages use eight same-unit listings and report medians without inven
  const stats=salaryStats(rows,'software-engineer');assert.equal(stats.median,95000);assert.equal(stats.low,77500);assert.equal(stats.high,112500);assert.equal(stats.employers.length,1);
  const html=renderDemand(pages[2],date);assert(html.includes('not a salary survey'));assert(html.includes('Highest listed employer medians'));assert(!html.includes('How does remote pay compare'));
  const narrow=planSalary(rows.map(job=>({...job,salary:'$100,000/year'})),roles,[],now,date)[1];assert(narrow.answer.includes('about $100,000 a year'));assert(!narrow.answer.includes('$100,000–$100,000'));
+ assert.equal(narrow.seoTitle.includes('~$100K/yr'),true);
+});
+
+test('salary and area search snippets lead with real pay and stay within limits',()=>{
+ const rows=Array.from({length:8},(_,i)=>row(i,{salary:'$'+(60000+i*10000)+'/year',company:'Employer '+i}));
+ const page=planSalary(rows,roles,[{code:'TX',name:'Texas'}],now,date).find(model=>model.stateName==='Texas');
+ assert.ok(page.seoTitle.length<=60,page.seoTitle);assert.match(page.seoTitle,/Salary in Texas: \$78K–\$113K\/yr/);
+ assert.match(page.description,/\$77,500–\$112,500/);assert.ok(page.description.length<=155,page.description);
+ const html=renderDemand(page,date);assert(html.includes('<title>'+page.seoTitle));assert(html.includes('content="'+page.description+'"'));
+ assert.equal(shortPay({unit:'hour',low:22,high:28.5}),'$22–$28.50/hr');assert.equal(shortPay({unit:'year',low:100000,high:100400}),'~$100K/yr');
+ assert.equal(monthYear('2026-11-30'),'Nov 2026');
+ assert.equal(snippet(['a'.repeat(100),'b'.repeat(60),'c.'],155),'a'.repeat(100)+' c.');
 });
 
 test('role chips and llms links only point at generated targets',()=>{
