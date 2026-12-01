@@ -75,6 +75,10 @@ describe('blending WhatJobs into normal results', () => {
   it('hides an all-zero partner salary', () => {
     expect(partnerJob({ title: 'RN', url: 'https://x.test', salary: '0.000000 - 0.000000' }, 'whatjobs').salary).toBe('');
     expect(partnerJob({ title: 'RN', url: 'https://x.test', salary: '$30 - $40' }, 'whatjobs').salary).toBe('$30 - $40');
+    expect(partnerJob({ title: 'RN', url: 'https://x.test', salary: '65000.000000 - 90000.000000' }, 'whatjobs').salary).toBe('$65,000 – $90,000');
+    expect(partnerJob({ title: 'RN', url: 'https://x.test', salary: '25.500000 - 30.000000' }, 'whatjobs').salary).toBe('$25.50 – $30');
+    expect(partnerJob({ title: 'RN', url: 'https://x.test', salary: '72000.000000 - 72000.000000' }, 'whatjobs').salary).toBe('$72,000');
+    expect(partnerJob({ title: 'RN', url: 'https://x.test', salary: '0.000000 - 55000.000000' }, 'whatjobs').salary).toBe('$55,000');
   });
 
   it('asks only WhatJobs, and only with a keyword', async () => {

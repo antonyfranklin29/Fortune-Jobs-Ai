@@ -9,7 +9,9 @@ import { markStep } from './AiTools.jsx';
 import { workAuthorizationLabel } from './workAuthorization.js';
 
 function ListingTags({ job }) {
-  return <span className="listing-tags">{Object.values(jobTags(job)).flat().map(value => <span key={value}>{value}</span>)}</span>;
+  const tags = Object.values(jobTags(job)).flat();
+  // No tags: render nothing, or the empty wrapper shows as a blank pill.
+  return tags.length ? <span className="listing-tags">{tags.map(value => <span key={value}>{value}</span>)}</span> : null;
 }
 
 function WorkAuthorizationBadge({ job }) {
