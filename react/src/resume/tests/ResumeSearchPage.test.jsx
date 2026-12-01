@@ -61,6 +61,9 @@ describe('ResumeSearchPage', () => {
   });
 
   it('reads a resume locally, shows detected details and the estimate note', async () => {
+    // Years of experience are counted up to today; pin the date so the estimate is stable.
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-11-15T12:00:00Z'));
     const { pdfToText } = setup();
     upload(file('cv.pdf'));
     await waitFor(() => expect(document.getElementById('guestReview')).toBeTruthy());
@@ -70,6 +73,7 @@ describe('ResumeSearchPage', () => {
     expect(document.getElementById('guestYears').value).toBe('5.8');
     expect(document.getElementById('guestScope').value).toBe('city');
     expect(screen.getByText(/Experience is estimated from dated work history/)).toBeTruthy();
+    vi.useRealTimers();
   });
 
   it('rejects wrong types, empty or large files and unreadable text', async () => {
