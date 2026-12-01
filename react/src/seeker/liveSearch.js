@@ -27,11 +27,24 @@ export function partnerPostedAt(value, now = Date.now()) {
   return new Date(now - days * DAY).toISOString();
 }
 
+// WhatJobs sends raw numbers such as "65000.000000 - 90000.000000". Show "$65,000 – $90,000";
+// text that is already formatted ("$30 - $40 an hour") is kept as sent.
+const money = n => '$' + n.toLocaleString('en-US', { maximumFractionDigits: n < 1000 && n % 1 ? 2 : 0, minimumFractionDigits: n < 1000 && n % 1 ? 2 : 0 });
+export function partnerSalary(value) {
+  const text = String(value || '').trim();
+  const m = text.match(/^(\d+(?:\.\d+)?)(?:\s*-\s*(\d+(?:\.\d+)?))?$/);
+  if (!m) return text;
+  const nums = [Number(m[1]), Number(m[2] ?? m[1])].filter(n => n > 0);
+  if (!nums.length) return '';
+  const [low, high] = [Math.min(...nums), Math.max(...nums)];
+  return low === high ? money(low) : `${money(low)} – ${money(high)}`;
+}
+
 export function partnerJob(row, source) {
   return {
     job_title: row.title, company: row.company || '', location: row.location || '',
     // Partners send "0.000000 - 0.000000" when there is no pay range: show no salary then.
-    salary: /[1-9]/.test(String(row.salary || '')) ? row.salary : '',
+    salary: /[1-9]/.test(String(row.salary || '')) ? partnerSalary(row.salary) : '',
     apply_url: row.url, job_description: row.description || '', source, posted_at: partnerPostedAt(row.date),
     live_partner: partnerName(source),
   };
