@@ -46,7 +46,7 @@
 .footer-grid a { color: #9aabc3; text-decoration: none; font-size: 13px; }
 .footer-grid a:hover { color: #e0b45a; }
 .footer-grid .logo { display: inline-flex; color: white; font-size: 17px; }
-.footer-grid .logo-text { color: white; }
+footer .footer-grid .logo-text { color: #fff; }
 .footer-bottom { max-width: 1440px; margin: auto; color: #94a4ba; font-size: 12px; }
 .react-results-search { padding: 100px 24px 22px; }
 .react-results-search .search-panel { max-width: 1440px; margin: auto; }
