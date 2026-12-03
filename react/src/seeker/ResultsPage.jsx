@@ -82,7 +82,7 @@ async function rememberSearch(userId) {
   if (filters.error) console.warn('saved filters', filters.error.message);
 }
 
-export function ResultsPage({ afterSearch, afterDashboard }) {
+export function ResultsPage({ afterSearch, afterDashboard, heading, introLinks }) {
   useEffect(()=>{ window.FJSourceTracking?.recordSearch?.(); },[]);
   const [jobs, setJobs] = useState([]);
   const [sort, setSort] = useState('relevance');
@@ -214,7 +214,7 @@ export function ResultsPage({ afterSearch, afterDashboard }) {
         q: initial.q || (initial.resume === '1' ? profile?.current_title : ''),
         location: initial.location || (initial.resume === '1' ? [profile?.city, profile?.region].filter(Boolean).join(', ') : ''),
         country: initial.country || (initial.resume === '1' ? profile?.country : ''),
-      }} sort={sort} onSort={value => { setSort(value); setSelected(0); setPage(0); }} />
+      }} heading={heading} introLinks={introLinks} sort={sort} onSort={value => { setSort(value); setSelected(0); setPage(0); }} />
       {afterSearch}
       <div className="dashboard-body">
         {error && <p className="dashboard-status" role="alert">{error}</p>}
