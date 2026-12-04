@@ -24,7 +24,7 @@ jobs:
       - run: npm ci
         working-directory: react
       # Unit tests inject fakeSupabase: never invoke real auth or delivery.
-      - run: npm test -- src/account/tests/AuthPage.test.jsx
+      - run: npm test -- src/account/tests/AuthPage.test.jsx src/info/tests/parity.test.jsx
         working-directory: react
       - run: npm run build
         working-directory: react
