@@ -1,0 +1,35 @@
+name: Auth protection checks
+on:
+  pull_request:
+    paths:
+      - 'react/src/account/**'
+      - 'config.js'
+      - '.github/workflows/auth-protection-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mock-auth-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: react/package-lock.json
+      - run: npm ci
+        working-directory: react
+      # Unit tests inject fakeSupabase: never invoke real auth or delivery.
+      - run: npm test -- src/account/tests/AuthPage.test.jsx
+        working-directory: react
+      - run: npm run build
+        working-directory: react
+      - uses: actions/upload-artifact@v4
+        with:
+          name: auth-protection-site
+          path: react/dist
+          retention-days: 3

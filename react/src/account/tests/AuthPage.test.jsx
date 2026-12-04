@@ -72,6 +72,14 @@ describe('Authentication email abuse protection (mock Auth only)', () => {
     expect(screen.getByRole('button', { name: 'Sign in' }).disabled).toBe(true);
     expect(sb.calls.some((c) => c[0] === 'signInWithPassword')).toBe(false);
   });
+  it('does not bypass required protection if the site key is missing', async () => {
+    const { sb } = mount(LoginPage, { config: { ...CONFIG, authCaptchaRequired: true } });
+    expect(screen.getByRole('button', { name: 'Sign in' }).disabled).toBe(true);
+    expect(screen.getByRole('alert').textContent).toMatch(/verification is temporarily unavailable/);
+    type('Username (email)', 'person@example.com'); type('Password', 'fixturePassword7');
+    await act(async () => { fireEvent.submit(document.querySelector('form')); });
+    expect(sb.calls.some((c) => c[0] === 'signInWithPassword')).toBe(false);
+  });
 });
 
 describe('LoginPage', () => {

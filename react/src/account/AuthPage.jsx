@@ -87,7 +87,7 @@ function AuthPage({ area }) {
   const [captchaToken, setCaptchaToken] = useState('');
   const [captchaAttempt, setCaptchaAttempt] = useState(0);
   const captchaSiteKey = fj.config.authCaptchaSiteKey || '';
-  const needsCaptcha = Boolean(captchaSiteKey) && ['signin', 'signup', 'forgot'].includes(mode);
+  const needsCaptcha = Boolean(fj.config.authCaptchaRequired || captchaSiteKey) && ['signin', 'signup', 'forgot'].includes(mode);
   const modeRef = useRef(mode); modeRef.current = mode;
 
   const showMsg = (text, kind = 'error') => setMessage({ text, kind });
@@ -247,7 +247,9 @@ function AuthPage({ area }) {
               {shows('signin') && (
                 <div className="row-between"><span /><button type="button" className="link-btn" onClick={() => setMode('forgot')}>Forgot password?</button></div>
               )}
-              {needsCaptcha && <TurnstileChallenge key={`${mode}:${captchaAttempt}`} siteKey={captchaSiteKey} onToken={setCaptchaToken} />}
+              {needsCaptcha && (captchaSiteKey
+                ? <TurnstileChallenge key={`${mode}:${captchaAttempt}`} siteKey={captchaSiteKey} onToken={setCaptchaToken} />
+                : <p role="alert">Account verification is temporarily unavailable. Please try again later or contact support.</p>)}
               <button className="btn btn-primary btn-block" type="submit" disabled={busy || oauthBusy || (needsCaptcha && !captchaToken)}>{busy ? <Spinner /> : c.btn}</button>
             </form>
             {shows('signin signup') && (
