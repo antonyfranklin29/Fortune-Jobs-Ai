@@ -1,5 +1,5 @@
 // Job seeker profile (profile.html). Mirrors the legacy page: profile details,
-// photo, résumé upload with review, saved jobs, search history, saved filters,
+// photo, resume upload with review, saved jobs, search history, saved filters,
 // data export and self-service account deletion. Row-level security limits
 // every query to the signed-in person; the page never passes another user's id.
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -13,6 +13,7 @@ import { avatarPath, exportAccount, httpUrl, isAdzunaJob, removeResume } from '.
 import * as Deletion from './lib/accountDeletion.js';
 import { SavedMaterials } from './SavedMaterials.jsx';
 import { SkillGap } from '../seeker/AiTools.jsx';
+import { PartnerApply, isPartnerJob } from '../shared/PartnerApply.jsx';
 import { fixApplyUrl } from '../shared/applyUrl.js';
 import './account-base.css';
 import './profile-page.css';
@@ -236,7 +237,7 @@ function ProfileApp({ user, profile, setProfile, toast, leaving, onDeleted }) {
           <a href="#subscription">Subscription</a>
         </nav>
         <div className="stack">
-          {/* A saved résumé review changes title, experience and skills: remount to refill the form (legacy fillForm()). */}
+          {/* A saved resume review changes title, experience and skills: remount to refill the form (legacy fillForm()). */}
           <ProfileDetails key={formVersion} user={user} profile={profile} setProfile={setProfile} toast={toast} catalog={catalog} />
           <ResumeSection user={user} profile={profile} setProfile={setProfile} toast={toast} onReviewSaved={() => setFormVersion((n) => n + 1)} />
           <div className="card" id="skill-plan"><SkillGap /></div>
@@ -465,10 +466,10 @@ function ResumeSection({ user, profile, setProfile, toast, onReviewSaved }) {
   const editDraft = (k) => (e) => setDraft((d) => ({ ...d, [k]: e.target.value }));
   return (
     <section className="card" id="resume">
-      <div className="card-head"><div><h2>Resume</h2><p className="sub">Upload a text-based PDF or DOCX, review the extracted details, then save them for matching. Your document is read in your browser.</p><p><a href="resume-builder.html">Build a clean résumé from your own facts →</a></p></div></div>
+      <div className="card-head"><div><h2>Resume</h2><p className="sub">Upload a text-based PDF or DOCX, review the extracted details, then save them for matching. Your document is read in your browser.</p><p><a href="resume-builder.html">Build a clean resume from your own facts →</a></p></div></div>
       <StatusMessage text={message} />
-      <label htmlFor="pastedResume">Résumé or experience text</label>
-      <p className="hint">No résumé file? Paste your LinkedIn 'About' and 'Experience' text here.</p>
+      <label htmlFor="pastedResume">Resume or experience text</label>
+      <p className="hint">No resume file? Paste your LinkedIn 'About' and 'Experience' text here.</p>
       <textarea className="input" id="pastedResume" rows={6} maxLength={60000} value={pastedText} onChange={event => setPastedText(event.target.value)} />
       <button className="btn btn-outline btn-sm" type="button" disabled={saving || reading} onClick={savePastedText}>Save experience text</button>
       <div>
@@ -624,7 +625,7 @@ function SavedJobs({ toast, onCount }) {
                       <ApplicationProgress key={JSON.stringify([j.stage, j.application_note])} job={j} onSave={saveProgress} />
                       <SavedMaterials job={j} />
                       <div className="acts"><button className="btn btn-danger btn-sm" type="button" onClick={() => unsave(j.id)}>Remove</button>
-                        {url ? <a className="btn btn-dark btn-sm" href={url} target="_blank" rel="noopener">Apply →</a> : null}</div>
+                        {url ? isPartnerJob(j) ? <PartnerApply job={j} className="btn btn-dark btn-sm">Apply →</PartnerApply> : <a className="btn btn-dark btn-sm" href={url} target="_blank" rel="noopener">Apply →</a> : null}</div>
                       {isAdzunaJob(j) ? <AdzunaCredit /> : null}
                     </div>
                   );

@@ -32,6 +32,14 @@ it('does not expose one account’s pending draft or save it as another account'
   await expect(keepMaterial(job, 'tailor_resume', material, 'student-1', other)).rejects.toThrow(/account changed/);
   expect(other.rpc).not.toHaveBeenCalled();
 });
+it('discards contact details and saved drafts if the account changes during their lookup', async () => {
+  const sb = client('student-original', { cover_letter: material });
+  sb.auth.getSession = vi.fn()
+    .mockResolvedValueOnce({ data: { session: { user: { id: 'student-original' } } } })
+    .mockResolvedValueOnce({ data: { session: { user: { id: 'student-new' } } } });
+  await expect(loadMaterialContext(job, sb)).rejects.toThrow(/account changed/);
+  expect(sb.rpc).not.toHaveBeenCalled();
+});
 it('clears in-memory drafts when the authenticated account changes', async () => {
   const sb = client('student-3'); let authChange;
   sb.auth.onAuthStateChange = callback => { authChange = callback; return { data: { subscription: { unsubscribe: vi.fn() } } }; };

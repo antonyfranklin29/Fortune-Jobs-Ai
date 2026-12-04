@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { quickMatches, searchCity } from './catalogue.js';
+import { quickMatches, searchCity, searchState } from './catalogue.js';
 import { workAuthorizationLabel } from './workAuthorization.js';
 
 const now = new Date().toISOString();
@@ -19,7 +19,7 @@ describe('searchCity', () => {
 });
 
 describe('quickMatches with a city', () => {
-  it('finds the city jobs that the nationwide top 300 leaves out', async () => {
+  it('finds the city jobs that the nationwide top candidates leave out', async () => {
     const national = Array.from({ length: 300 }, (_, i) => job('Software Engineer', `Co ${i}`, 'Austin, TX', i));
     national[0] = job('DevOps Engineer', 'Chi Ops', 'Chicago, IL', 'devops');
     const chicago = [job('Software Engineer', 'Acme', 'Chicago, IL', 'a'), job('Software Engineer II', 'Beta', 'Chicago, IL', 'b')];
@@ -35,6 +35,14 @@ describe('quickMatches with a city', () => {
     expect(top.every(j => j.location.startsWith('Chicago'))).toBe(true);
   });
 
+  it('asks for at most 100 candidates per query', async () => {
+    const urls = [];
+    vi.stubGlobal('fetch', vi.fn(async (url) => { urls.push(String(url)); return new Response('[]', { status: 200, headers: { 'Content-Type': 'application/json' } }); }));
+    await quickMatches('data analyst', {});
+    expect(urls.length).toBeGreaterThan(0);
+    expect(urls.every(u => new URL(u).searchParams.get('limit') === '100')).toBe(true);
+  });
+
   it('does not add a city query when there is no city', async () => {
     const urls = [];
     vi.stubGlobal('fetch', vi.fn(async (url) => { urls.push(String(url)); return new Response('[]', { status: 200, headers: { 'Content-Type': 'application/json' } }); }));
@@ -43,12 +51,35 @@ describe('quickMatches with a city', () => {
   });
 });
 
+describe('state searches', () => {
+  it('recognises a state by name or code, but not city names', () => {
+    expect(searchState({ location: 'New Jersey' })).toBe('NJ');
+    expect(searchState({ location: 'nj' })).toBe('NJ');
+    expect(searchState({ location: 'Texas, USA' })).toBe('TX');
+    expect(searchState({ location: 'Ohio', location_scope: 'region', region: 'Ohio' })).toBe('OH');
+    expect(searchState({ location: 'Chicago, IL' })).toBe('');
+    expect(searchState({ location: 'New York' })).toBe('');
+    expect(searchState({ location: 'Washington' })).toBe('');
+    expect(searchState({ location: 'Edison' })).toBe('');
+  });
+
+  it('asks the database for that state and keeps its jobs', async () => {
+    const urls = [];
+    const nj = [job('Data Analyst', 'Acme', 'Newark, NJ', 'a'), job('Senior Data Analyst', 'Beta', 'Edison, NJ', 'b'), job('Data Analyst', 'Gamma', 'Parsippany, Morris County', 'c')];
+    vi.stubGlobal('fetch', vi.fn(async (url) => { urls.push(new URL(url)); return Response.json(nj); }));
+    const top = await quickMatches('Data Analyst', { location: 'New Jersey' });
+    expect(urls[0].searchParams.get('state_code')).toBe('eq.NJ');
+    expect(urls.some(u => u.searchParams.get('location'))).toBe(false);
+    expect(top.map(j => j.company)).toEqual(expect.arrayContaining(['Acme', 'Beta', 'Gamma']));
+  });
+});
+
 describe('catalogue retry', () => {
   it('retries once when the database times out', async () => {
     let n = 0;
     vi.stubGlobal('fetch', vi.fn(async () => (++n === 1 ? new Response('{}', { status: 500 }) : new Response('[]', { status: 200, headers: { 'Content-Type': 'application/json' } }))));
     await quickMatches('Data Analyst', {});
-    expect(n).toBe(2);
+    expect(n).toBe(3); // one retry, followed by the separate stored-partner candidate read
   });
 });
 
@@ -76,7 +107,7 @@ describe('work authorization', () => {
     await quickMatches('Data Analyst', { sponsorship: 'hide_no_sponsorship' });
     expect(urls[0].searchParams.get('and')).toBe('(or(search_text.ilike.*data*,search_text.ilike.*analyst*),or(sponsorship.is.null,sponsorship.neq.no_sponsorship))');
     await quickMatches('', { sponsorship: 'hide_no_sponsorship' });
-    expect(urls[1].searchParams.get('or')).toBe('(sponsorship.is.null,sponsorship.neq.no_sponsorship)');
+    expect(urls.at(-1).searchParams.get('or')).toBe('(sponsorship.is.null,sponsorship.neq.no_sponsorship)');
   });
 
   it('describes explicit signals and leaves unknown listings unbadged', () => {
@@ -84,5 +115,14 @@ describe('work authorization', () => {
     expect(workAuthorizationLabel('opt_friendly')).toBe('Mentions OPT/CPT');
     expect(workAuthorizationLabel(null)).toBe('');
     expect(workAuthorizationLabel('unknown')).toBe('');
+  });
+});
+
+describe('city and state locations', () => {
+  it('shows "City, ST" instead of a county', async () => {
+    const row = { ...job('Data Analyst', 'Acme', 'Parsippany Troy Hills, Morris County', 'p'), state_code: 'NJ' };
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json([row])));
+    const top = await quickMatches('Data Analyst', { location: 'New Jersey' });
+    expect(top[0].location).toBe('Parsippany Troy Hills, NJ');
   });
 });

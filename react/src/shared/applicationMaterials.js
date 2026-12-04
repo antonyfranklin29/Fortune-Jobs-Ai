@@ -16,6 +16,10 @@ export async function loadMaterialContext(job, sb) {
     sb.from('profiles').select('*').eq('id', user.id).maybeSingle(),
     sb.from('saved_jobs').select('materials').eq('user_id', user.id).eq('job_key', materialJobKey(job)).maybeSingle(),
   ]);
+  // A profile read may finish after another account signs in. Do not combine the
+  // former account's contact details or drafts with the new account's AI request.
+  const { data: current } = await sb.auth.getSession();
+  if (current?.session?.user?.id !== user.id) throw new Error('Your account changed. Open the tool again to prepare this draft.');
   if (profile.error) throw new Error('Could not read your profile. Try again before generating a document.');
   // A pending migration must not make the AI tool itself unusable. Saves report errors below.
   const materials = { ...(saved.data?.materials || {}) };

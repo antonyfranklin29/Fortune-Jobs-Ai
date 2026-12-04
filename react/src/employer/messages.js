@@ -11,6 +11,7 @@ export const MESSAGES = {
   company_email_required: 'Sign in with your work email address, such as name@yourcompany.com, to register a company. Personal email addresses cannot register one.',
   email_domain_mismatch: 'Your work email address must be at the company domain you enter, or at a subdomain of it. Check the domain, or sign in with an address at that company.',
   free_email_domain_not_allowed: "Personal email providers cannot be used as a company domain. Enter your company's own domain.",
+  domain_not_registrable: "Enter your company's own domain, such as yourcompany.com or yourcompany.co.uk.",
   too_many_organizations: 'You can belong to at most three organizations.',
   not_a_member: 'You are not a member of that organization.',
   organization_inactive: 'This organization is not active.',

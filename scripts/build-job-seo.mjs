@@ -1,11 +1,19 @@
+import {freshness} from './seo-freshness.mjs';
+import {editorialSection} from '../jobs/editorial.mjs';
 import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
 import {
-  SITE, MIN_CITY_JOBS, MIN_STATE_JOBS, DISPLAY_LIMIT, applicationUrl, areaListings, eligiblePosting,
-  getEmployerPostings, newestFirst, postingPath, readOpenCatalogue,
+  SITE, MIN_CITY_JOBS, MIN_STATE_JOBS, statePageMinimum, CARE_ROLES, DISPLAY_LIMIT, applicationUrl, areaListings, eligiblePosting,
+  getEmployerPostings, newestFirst, postingPath, readOpenCatalogue, openListing,
 } from '../jobs/catalogue.mjs';
+
+import {planH1b,readH1b,employerKey,employerAnchor,DOL_SOURCE,FILING_CAVEAT} from '../jobs/h1b.mjs';
+import {entryEvidence} from '../jobs/levels.mjs';
+import {TOP_JOB_PAGES, topAnswer} from '../jobs/top-answers.mjs';
+import {planRemote,planEntry,planSalary,typicalPay,planAllLevels,stateSlug} from '../jobs/demand.mjs';
+import { HUBS, MIN_HUB_JOBS, advertiserName, areaFacts, answerBlock, areaFaq, dateLabel, faqSchema, hubAnswer, hubFaq, payRange, fmt, shortPay, monthYear, snippet } from '../jobs/geo.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const CITIES = [['Raleigh', 'NC'], ['Chicago', 'IL'], ['New York', 'NY'],
@@ -31,7 +39,8 @@ const siteSearch = ({ title, city, state }) => '/results.html?' + new URLSearchP
   mode: 'quick', country: 'us', q: title, ...(city && { location: city + ', ' + state }),
 });
 
-function page({ path, title, description, body, noindex = false, live = false, trail = [['Home', '/'], ['Jobs', '/jobs/']] }) {
+function page({ path, title, description, body, faq = [], faqOnly = false, noindex = false, live = false, trail = [['Home', '/'], ['Jobs', '/jobs/']] }) {
+  description=description.length>165 ? description.slice(0,162).replace(/\s+\S*$/,'')+'…' : description;
   const breadcrumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: trail.map(([name, path], index) => ({
       '@type': 'ListItem', position: index + 1, name, item: SITE + path,
@@ -47,9 +56,10 @@ function page({ path, title, description, body, noindex = false, live = false, t
     socialTags(fullTitle(title), description, SITE + path) +
     (noindex ? '<meta name="robots" content="noindex,follow">\n' : '') +
     '<link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><link rel="stylesheet" href="/jobs/jobs.css">\n' +
-    (live ? '<script src="/config.js"></script><script type="module" src="/jobs/live.mjs"></script>\n' : '') +
+    '<script src="/config.js"></script>' + (live ? '<script type="module" src="/jobs/live.mjs"></script>\n' : '') +
     '<script type="application/ld+json">' + schema + '</script>\n' +
-    '</head><body><header><nav aria-label="Main navigation">' +
+    (faq.length ? '<script type="application/ld+json">' + JSON.stringify(faqSchema(faq)).replaceAll('<', '\\u003c') + '</script>\n' : '') +
+    '<script defer src="/source-tracking.js"></script></head><body><header><nav aria-label="Main navigation">' +
     '<a class="brand" href="/"><img src="/favicon.svg" alt="">Fortune Jobs AI</a>' +
     '<a href="/find-jobs.html">Find jobs</a></nav></header><main>\n' +
     nav + '\n' + body + '\n</main><footer><a href="/jobs/">Jobs by state and city</a> · ' +
@@ -67,12 +77,11 @@ export function fullTitle(title) {
 export function socialTags(title, description, url) {
   return '<meta property="og:type" content="website"><meta property="og:site_name" content="Fortune Jobs AI">' +
     '<meta property="og:title" content="' + escape(title) + '"><meta property="og:description" content="' + escape(description) + '">' +
-    '<meta property="og:url" content="' + url + '"><meta property="og:image" content="' + SITE + '/og-image.jpg">' +
-    '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="' + SITE + '/og-image.jpg">\n';
+    '<meta property="og:url" content="' + url + '"><meta property="og:image" content="' + SITE + '/og-image-v2.jpg">' +
+    '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="' + SITE + '/og-image-v2.jpg">\n';
 }
 
 const DAY = 86400000;
-const money = n => '$' + Math.round(n / 1000) + 'K';
 
 // Yearly pay from text like "$62,000 - $141,000 per year" or "$102,400–$179,000"; hourly or monthly figures are skipped.
 export function annualPay(text) {
@@ -110,7 +119,8 @@ export function areaInsights(rows, now = Date.now()) {
 
 function renderInsights(target, rows, now) {
   if (rows.length < 3) return '';
-  const { pay, companies, companyCount, remote, recent } = areaInsights(rows, now);
+  const { companies, companyCount, remote, recent } = areaInsights(rows, now);
+  const { pay } = areaFacts(rows, target.role);
   const place = areaName(target);
   const facts = [
     recent ? recent + ' posted in the last 7 days' : '',
@@ -119,48 +129,131 @@ function renderInsights(target, rows, now) {
   ].filter(Boolean).join(' · ');
   return '<section class="market" aria-label="Market snapshot"><h2>' + escape(target.title + ' job market in ' + place) + '</h2>' +
     '<p>' + escape(facts) + '.</p>' +
-    (pay ? '<p>Typical listed pay: <strong>' + money(pay.low) + '–' + money(pay.high) + '</strong> a year, median <strong>' + money(pay.median) +
-      '</strong> (middle half of ' + pay.count + ' listings that show yearly pay).</p>' : '') +
+    (pay ? '<p>Middle half of listed salary midpoints: <strong>' + escape(payRange(pay)) + '</strong> (' + pay.count + ' listings with usable pay).</p>' : '') +
     (companies.length ? '<h3>Top hiring companies</h3><ul>' + companies.map(([name, n]) =>
       '<li>' + escape(name) + ' (' + n + ')</li>').join('') + '</ul>' : '') +
-    '<p>' + link('/resume-search.html', 'Check how your résumé matches ' + target.title + ' jobs — free ATS score') + '</p></section>';
+    '<p>' + link('/resume-search.html', 'Check how your resume matches ' + target.title + ' jobs — free ATS score') + '</p></section>';
+}
+
+export function renderFaq(faq) {
+  return faq.length ? '<section class="faq" aria-label="Frequently asked questions"><h2>Frequently asked questions</h2>' +
+    faq.map(({q,a}) => '<h3>' + escape(q) + '</h3><p>' + escape(a) + '</p>').join('') + '</section>' : '';
+}
+const updatedLine = date => '<p class="updated">Updated <time datetime="' + date + '">' + escape(dateLabel(date)) + '</time></p>';
+
+export function listingCards(rows, details = new Set()) {
+  return rows.slice(0, DISPLAY_LIMIT).map(job => {
+    const detail = details.has(String(job.id));
+    return '<li><h2>' + escape(job.job_title) + '</h2><p>' + escape(job.company + ' · ' + job.location) +
+      '</p>' + (job.posted_at ? '<p>Posted ' + escape(job.posted_at.slice(0, 10)) + '</p>' : '') + (job.source === 'jobg8' && !detail
+        ? '<button type="button" data-partner-job="' + escape(JSON.stringify({source:job.source,apply_url:job.apply_url,job_title:job.job_title,company:job.company,country:job.country})) + '">Apply now</button>'
+        : '<a rel="noopener noreferrer" href="' + escape(detail ? postingPath(job.id) : applicationUrl(job.apply_url)) + '">' + (detail ? 'View job details' : 'View original listing') + '</a>') +
+      (entryEvidence(job).internship ? ' <span class="internship-label">Internship</span>' : '') +
+      (job.source === 'adzuna' ? ' <small>Job source: Adzuna</small>' : '') + '</li>';
+  }).join('\n');
+}
+export function salaryDetails(model) {
+ if(!model.stats)return '';
+ const stats=model.stats;
+ return '<section><h2>Listed pay summary</h2><p>'+stats.count+' usable listings; median listed midpoint: '+escape(typicalPay(stats.median,stats.unit))+'.</p>'+
+ (stats.employers.length?'<h3>Highest listed employer medians</h3><div class="hub-table" role="region" tabindex="0" aria-label="Listed employer pay medians"><table><thead><tr><th>Employer</th><th>Median listed midpoint</th><th>Listings</th></tr></thead><tbody>'+stats.employers.map(item=>'<tr><td>'+escape(item.name)+'</td><td>'+escape(typicalPay(item.median,stats.unit))+'</td><td>'+item.count+'</td></tr>').join('')+'</tbody></table></div>':'')+'</section>';
+}
+export function h1bDetails(model,catalogue = []) {
+ if(model.kind!=='h1b')return '';
+ const linked=new Set(),employers=new Map();for(const job of catalogue){const key=employerKey(job.company);if(!employers.has(key))employers.set(key,[]);employers.get(key).push(job);}
+ const rows=[...model.stats].sort((a,b)=>b.certified_lcas-a.certified_lcas || a.employer_name.localeCompare(b.employer_name));
+ return '<p>'+link(DOL_SOURCE,'Source: U.S. Department of Labor LCA Programs disclosure data')+'</p><p>'+escape(FILING_CAVEAT)+'</p>'+
+ '<p>Counts are certified LCA cases, not visas, workers or open jobs. Wage medians are shown separately for each employer, worksite state, SOC occupation, role and fiscal year; medians are not combined.</p>'+
+ '<div class="hub-table" role="region" tabindex="0" aria-label="Certified LCA history"><table><thead><tr><th>Employer</th><th>State</th><th>SOC</th><th>Fiscal year</th><th>Certified LCAs</th><th>Median annual offered wage</th></tr></thead><tbody>'+rows.map(row=>{
+  const anchor=employerAnchor(row.employer_key),id=linked.has(anchor)?'':' id="'+anchor+'"';linked.add(anchor);
+  const matches=(employers.get(row.employer_key)||[]).filter(job=>!model.role || job.canonical_role===model.role);
+  const jobs=matches.length?' '+link('/results.html?'+new URLSearchParams({mode:'quick',country:'us',company:matches[0].company,...(model.title?{q:model.title}:{})}),'See open jobs'):'';
+  return '<tr'+id+'><td>'+escape(row.employer_name)+jobs+'</td><td>'+escape(row.state_code)+'</td><td>'+escape(row.soc_code)+'</td><td>FY'+row.fiscal_year+'</td><td>'+row.certified_lcas+'</td><td>'+escape(row.median_wage_annual==null?'Not available':typicalPay(Number(row.median_wage_annual),'year'))+'</td></tr>';
+ }).join('')+'</tbody></table></div>';
+}
+export function discoveryChips(target,paths) {
+ if(!target.role)return '';
+ const state=target.stateName || '',role=target.role,choose=(prefix)=>{
+  const slice=prefix+role+'/'+(state?stateSlug(state)+'/':'');
+  return paths.has(slice)?slice:paths.has(prefix+role+'/')?prefix+role+'/':null;
+ };
+ const links=[['Remote','/jobs/remote/'+role+'/'],['Entry-level',choose('/jobs/entry-level/')],['Salary',choose('/salaries/')],['H-1B filers',choose('/h1b/')]].filter(([,path])=>path && paths.has(path));
+ return links.length?'<nav class="discovery-chips" aria-label="Related role pages">'+links.map(([label,path])=>link(path,label)).join(' ')+'</nav>':'';
+}
+export function demandDirectory(models) {
+ const labels={'/jobs/remote/':'Remote jobs','/jobs/entry-level/':'Entry-level and new-grad jobs','/salaries/':'Listed salaries','/h1b/':'H-1B filing history'};
+ return '<section><h2>More ways to explore</h2><ul>'+models.filter(model=>labels[model.path]).map(model=>'<li>'+link(model.path,labels[model.path])+'</li>').join('')+'<li>'+link('/application-tracker.html','Free application tracker')+'</li></ul></section>';
+}
+export function updateLlms(text,paths) {
+ const start='<!-- BEGIN DEMAND HUBS -->',end='<!-- END DEMAND HUBS -->';
+ text=text.replace(new RegExp(start+'[\\s\\S]*?'+end+'\\n?'),'');
+ const options=[['Remote jobs','/jobs/remote/'],['Entry-level and new-grad jobs','/jobs/entry-level/'],['Listed salaries from current postings','/salaries/'],['H-1B filer history (not a sponsorship guarantee)','/h1b/']];
+ const lines=options.filter(([,path])=>paths.has(path)).map(([label,path])=>'- ['+label+']('+SITE+path+')');
+ const at=text.indexOf('\n## ',text.indexOf('## Main pages')+13),block=start+'\n'+lines.join('\n')+'\n'+end+'\n';
+ return at<0?text.trimEnd()+'\n'+block:text.slice(0,at).trimEnd()+'\n'+block+text.slice(at);
+}
+async function retireDemandPages(paths) {
+ const manifest=join(ROOT,'jobs/demand-pages.json');
+ const previous=JSON.parse(await readFile(manifest,'utf8').catch(error=>{if(error.code==='ENOENT')return '{"paths":[]}';throw error;}));
+ for(const path of previous.paths || []){
+  if(paths.has(path) || !/^\/(?:jobs|salaries|h1b)\/(?:[a-z0-9-]+\/)*$/.test(path))continue;
+  const file=join(ROOT,path.slice(1),'index.html'),html=await readFile(file,'utf8').catch(error=>{if(error.code==='ENOENT')return '';throw error;});
+  if(html.startsWith('<!doctype html>\n'+GENERATED))await unlink(file);
+ }
+ await writeFile(manifest,JSON.stringify({paths:[...paths].sort()},null,2)+'\n');
+}
+export function renderDemand(model,date,paths = new Set(),catalogue = []) {
+ if(TOP_JOB_PAGES.has(model.path)) model={...model,...topAnswer({title:model.title,role:model.role,place:model.stateName || 'the United States',rows:model.rows,date,entry:model.kind==='entry-level'})};
+ const links=(model.children || []).filter(child=>paths.has(child.path));
+ const countLabel=child=>child.kind==='h1b'?child.employerCount+' employers':child.kind==='entry-level'?child.count+' jobs'+(child.internships?' + '+child.internships+(child.internships===1?' internship':' internships'):''):child.kind==='salary'?child.stats.count+' listed salaries':child.rows.length+' jobs';
+ const list=links.length?'<section><h2>Browse roles and locations</h2><ul>'+links.map(child=>'<li>'+link(child.path,child.h1)+' ('+countLabel(child)+')</li>').join('')+'</ul></section>':'';
+ return page({path:model.path,title:model.seoTitle||model.h1,description:model.description||model.answer,faq:model.faq,
+  faqOnly:true,body:'<h1>'+escape(model.h1)+'</h1><p class="geo-answer">'+escape(model.answer)+'</p>'+updatedLine(date)+discoveryChips(model,paths)+(model.role && model.kind==='entry-level' && paths.has('/jobs/'+model.role+'/')?'<p>'+link('/jobs/'+model.role+'/','Browse this role at all experience levels')+'</p>':'')+(model.role && model.kind==='salary'?'<p>'+link('/results.html?'+new URLSearchParams({mode:'quick',country:'us',q:model.title,...(model.stateName?{location:model.stateName}:{})}),'See open jobs')+'</p>':'')+(model.kind==='salary'?salaryDetails(model):'')+h1bDetails(model,catalogue)+editorialSection(model.path,model.rows,model.role,paths)+list+
+  (model.rows.length?'<ul class="listings">'+listingCards(model.rows)+'</ul>':'')+renderFaq(model.faq),
+  trail:[['Home','/'],['Jobs','/jobs/'],[model.h1,model.path]]});
 }
 
 export function renderCity(target, rows, details, date, related = []) {
   return renderArea(target, rows, details, date, related);
 }
 
-export function renderArea(target, rows, details, date, related = [], now = Date.parse(date + 'T12:00:00Z')) {
+export function renderArea(target, rows, details, date, related = [], now = Date.parse(date + 'T12:00:00Z'), discoveryPaths = new Set()) {
+  rows = rows.filter(job => advertiserName(job.company));
   const { role, city, state, stateName } = target;
   const place = areaName(target);
   const count = rows.length;
   const heading = count + ' ' + target.title + (count === 1 ? ' job in ' : ' jobs in ') + place;
   const path = areaPath(target);
+  const indexable = count >= (city ? MIN_CITY_JOBS : statePageMinimum(role));
+  const facts = areaFacts(rows, role);
+  const top = TOP_JOB_PAGES.has(path) ? topAnswer({title:target.title,role,place,rows,date}) : null;
+  if(top) facts.pay=top.pay;
+  const faq = top ? top.faq : indexable ? areaFaq(target, facts, date, place, rows) : [];
   const visible = rows.slice(0, DISPLAY_LIMIT);
   const detailIds = rows.filter(job => details.has(String(job.id))).map(job => job.id);
-  const items = visible.map(job => {
-    const detail = details.has(String(job.id));
-    return '<li><h2>' + escape(job.job_title) + '</h2><p>' + escape(job.company + ' · ' + job.location) +
-      '</p>' + (job.posted_at ? '<p>Posted ' + escape(job.posted_at.slice(0, 10)) + '</p>' : '') + '<a rel="noopener noreferrer" href="' +
-      escape(detail ? postingPath(job.id) : applicationUrl(job.apply_url)) + '">' +
-      (detail ? 'View job details' : 'View original listing') + '</a>' +
-      (job.source === 'adzuna' ? ' <small>Job source: Adzuna</small>' : '') + '</li>';
-  }).join('\n');
+  const items = listingCards(rows, details);
   const status = count
     ? 'Showing ' + visible.length + ' of ' + count + ' open listings as of ' + date + '.'
     : 'No open listings in the ' + date + ' snapshot.';
   const relatedLinks = related.length ? '<h2>Related job searches</h2><ul>' + related.map(({ target }) =>
     '<li>' + link(areaPath(target), target.title + ' jobs in ' + areaName(target)) + '</li>').join('') + '</ul>' : '';
-  const body = '<h1>' + escape(heading) + '</h1><p>' +
-    (count ? 'Browse open ' + escape(target.title) + ' listings in ' + escape(place) + '. Use the original listing to confirm requirements and apply.' :
+  const body = '<h1>' + escape(heading) + '</h1><p class="geo-answer">' +
+    (top ? escape(top.answer) : indexable ? escape(answerBlock(target, facts, date, place)) : count ? 'Browse open ' + escape(target.title) + ' listings in ' + escape(place) + '. Use the original listing to confirm requirements and apply.' :
       'Our catalogue has no open ' + escape(target.title) + ' listings in ' + escape(place) + ' in this snapshot. Try a broader search.') +
-    '</p><p>' + link(siteSearch(target), city ? 'Search this city in Quick Match' : 'Search this role nationwide') + '</p>' +
+    '</p>' + updatedLine(date) + discoveryChips(target,discoveryPaths) + '<p>' + link(siteSearch(target), city ? 'Search this city in Quick Match' : 'Search this role nationwide') + '</p>' +
     '<section aria-label="Open listings" data-job-page="area" data-city="' + escape(city || '') +
     '" data-state="' + state + '" data-role="' + role + '" data-detail-ids="' + detailIds.join(',') +
-    '"><p role="status">' + status + '</p><ul class="listings">' + items + '</ul></section>' + renderInsights(target, rows, now) + relatedLinks;
+    '"><p role="status">' + status + '</p><ul class="listings">' + items + '</ul></section>' + renderInsights(target, rows, now) + editorialSection(path,rows,role,discoveryPaths) + renderFaq(faq) + relatedLinks;
   const stateTrail = stateName ? [[stateName, directoryState(state)]] : [];
-  return page({ path, title: heading, description: heading + ' as of ' + date + '. Browse listings and check the original posting before applying.',
-    body, noindex: count < (city ? MIN_CITY_JOBS : MIN_STATE_JOBS), live: true,
+  // Search snippet for indexable pages: real count, month, listed pay and top employers.
+  const seoBase = fmt(count) + ' ' + target.title + (count === 1 ? ' Job in ' : ' Jobs in ') + place;
+  const seoTitle = indexable && (seoBase + ' (' + monthYear(date) + ')').length <= 60 ? seoBase + ' (' + monthYear(date) + ')' : indexable ? seoBase : heading;
+  const hiring = facts.employers.slice(0, 2).map(item => item.name);
+  const description = indexable ? snippet([fmt(count) + ' open ' + target.title + ' jobs in ' + place + ', updated ' + dateLabel(date) + '.',
+    facts.pay ? 'Listed pay: ' + shortPay(facts.pay) + '.' : '', hiring.length ? 'Hiring: ' + hiring.join(', ').replace(/\.$/, '') + '.' : '', 'See pay, requirements and the original posting.'])
+    : 'Browse '+count+' open '+target.title+' jobs in '+place+'. Check listed pay and requirements, then review the original posting before applying.';
+  return page({ path, title: seoTitle, description,
+    body, faq, noindex: !indexable, live: true,
     trail: [['Home', '/'], ['Jobs', '/jobs/'], ...stateTrail, [target.title + ' in ' + place, path]],
   });
 }
@@ -177,7 +270,8 @@ function renderPosting(job) {
   });
 }
 
-export function addSitemapUrls(xml, paths) {
+export function addSitemapUrls(xml, paths, date = new Date().toISOString().slice(0, 10), dates = {}) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) throw new Error('Invalid generation date');
   const oldStart = xml.indexOf(START);
   if (oldStart >= 0) {
     const oldEnd = xml.indexOf(END, oldStart);
@@ -187,11 +281,18 @@ export function addSitemapUrls(xml, paths) {
   const close = xml.lastIndexOf('</urlset>');
   if (close < 0) throw new Error('Expected sitemap urlset');
   return xml.slice(0, close) + START + '\n' +
-    paths.map(path => '  <url><loc>' + escape(SITE + path) + '</loc></url>\n').join('') +
+    paths.map(path => '  <url><loc>' + escape(SITE + path) + '</loc><lastmod>' + (dates[path]?.lastmod || date) + '</lastmod></url>\n').join('') +
     END + '\n' + xml.slice(close);
 }
 
-async function writePage(path, html) {
+let oldFreshness={}, newFreshness={};
+async function writePage(path, html, evidence=[]) {
+  const next=freshness(oldFreshness[path],html,new Date().toISOString().slice(0,10),evidence);
+  newFreshness[path]=next;
+  // Keep the original snapshot, including its visible date, when substantive content is unchanged.
+  if(oldFreshness[path]?.digest===next.digest){
+    try { await readFile(join(ROOT,path.slice(1),'index.html')); return; } catch(error) {if(error.code!=='ENOENT')throw error;}
+  }
   const file = join(ROOT, path.slice(1), 'index.html');
   await mkdir(dirname(file), { recursive: true });
   await writeFile(file, html);
@@ -228,30 +329,90 @@ export function planPages(catalogue, roles, regions, now) {
   const statePages = regions.flatMap(region => roles.map(role => {
     const target = targetFor(role, region);
     return { target, rows: rowsFor(target) };
-  })).filter(({ rows }) => rows.length >= MIN_STATE_JOBS);
+  })).filter(({ target, rows }) => rows.length >= statePageMinimum(target.role));
   const cityPages = CITIES.filter(([, code]) => regions.some(region => region.code === code)).flatMap(([city, code]) => roles.map(role => {
     const target = targetFor(role, regions.find(region => region.code === code), city);
     return { target, rows: rowsFor(target) };
   }));
-  return { statePages, cityPages };
+  return { statePages, cityPages: cityPages.filter(({target,rows}) => !CARE_ROLES.has(target.role) || rows.length>=5) };
+}
+
+export function planHubs(catalogue, roles, regions, now) {
+  const roleNames = new Map(roles.map(role => [role.id, role.name]));
+  const stateNames = new Map(regions.map(region => [region.code, region.name]));
+  return HUBS.flatMap(sector => {
+    const seen = new Set();
+    const rows = catalogue.filter(job => {
+      if (!sector.roles.includes(job.canonical_role) || !stateNames.has(job.state_code) || !openListing(job, now)) return false;
+      const key = applicationUrl(job.apply_url); if (seen.has(key)) return false; seen.add(key); return true;
+    });
+    if (rows.length < MIN_HUB_JOBS) return [];
+    const counts = key => [...new Set(rows.map(job => job[key]))].map(id => ({id,
+      name:(key === 'canonical_role' ? roleNames : stateNames).get(id) || id,
+      count:rows.filter(job => job[key] === id).length,
+    })).sort((a,b) => b.count-a.count || a.name.localeCompare(b.name));
+    return [{...sector, rows, roleCounts:counts('canonical_role'), stateCounts:counts('state_code')}];
+  });
+}
+
+export function renderHub(hub, indexed, date) {
+  const path = '/jobs/' + hub.id + '/', heading = hub.label + ' jobs in the United States';
+  const states = hub.stateCounts.slice(0,5);
+  const targets = new Map(indexed.filter(({target}) => !target.city).map(({target}) => [target.role+'/'+target.state,target]));
+  const table = '<div class="hub-table" role="region" aria-label="Open jobs by role and top states" tabindex="0"><table><caption>Open jobs by role and top states</caption><thead><tr><th scope="col">Role</th>' +
+    states.map(state => '<th scope="col">'+escape(state.name)+'</th>').join('') + '</tr></thead><tbody>' +
+    hub.roleCounts.map(role => '<tr><th scope="row">'+escape(role.name)+'</th>' + states.map(state => {
+      const count = hub.rows.filter(job => job.canonical_role===role.id && job.state_code===state.id).length;
+      const target = targets.get(role.id+'/'+state.id);
+      return '<td>'+(count && target ? link(areaPath(target), count+' '+(count===1?'job':'jobs')) : count || '—')+'</td>';
+    }).join('')+'</tr>').join('')+'</tbody></table></div>';
+  const faq = hubFaq(hub,date);
+  return page({path,title:heading,description:fmt(hub.rows.length)+' open '+hub.label.toLowerCase()+' jobs'+(hub.roleCounts.length===1?'':' across '+hub.roleCounts.length+' roles')+', updated '+dateLabel(date)+'.',faq,
+    body:'<h1>'+escape(heading)+'</h1><p class="geo-answer">'+escape(hubAnswer(hub,date))+'</p>'+updatedLine(date)+table+renderFaq(faq),
+    trail:[['Home','/'],['Jobs','/jobs/'],[hub.label,path]]});
+}
+
+export function hubDirectory(hubs) {
+  return hubs.length ? '<section class="category-hubs"><h2>Browse by job category</h2><ul>'+hubs.map(hub=>
+    '<li>'+link('/jobs/'+hub.id+'/',hub.label+' ('+fmt(hub.rows.length)+' open jobs)')+'</li>').join('')+'</ul></section>' : '';
 }
 
 async function build() {
+  oldFreshness=JSON.parse(await readFile(join(ROOT,'jobs/seo-freshness.json'),'utf8').catch(error=>{if(error.code==='ENOENT')return '{}';throw error;}));
+  newFreshness={};
   const window = {};
   runInNewContext(await readFile(join(ROOT, 'config.js'), 'utf8'), { window });
   const config = window.FJ_CONFIG;
   const now = Date.now();
   const date = new Date(now).toISOString().slice(0, 10);
-  const [{ roles }, { regions }, catalogue, candidates] = await Promise.all([
-    readFile(join(ROOT, 'config/job-roles.json'), 'utf8').then(JSON.parse),
-    readFile(join(ROOT, 'config/us-regions.json'), 'utf8').then(JSON.parse),
-    readOpenCatalogue(config),
-    getEmployerPostings(config),
-  ]);
+  const { roles } = JSON.parse(await readFile(join(ROOT, 'config/job-roles.json'), 'utf8'));
+  const { regions } = JSON.parse(await readFile(join(ROOT, 'config/us-regions.json'), 'utf8'));
+  // Finish each catalogue read before starting the next so they do not compete
+  // for the anonymous database connection's short statement timeout.
+  const catalogue = await readOpenCatalogue(config);
+  const candidates = await getEmployerPostings(config);
+  const h1b = await readH1b(config);
+  if(!h1b.metadata){
+    const previous=JSON.parse(await readFile(join(ROOT,'jobs/demand-pages.json'),'utf8').catch(error=>{if(error.code==='ENOENT')return '{"paths":[]}';throw error;}));
+    if(previous.paths?.some(path=>path.startsWith('/h1b/')))throw Error('H-1B data unavailable; preserving previously published pages.');
+  }
   const postings = candidates.filter(job => eligiblePosting(job, now));
   const details = new Set(postings.map(job => String(job.id)));
   const { cityPages, statePages } = planPages(catalogue, roles, regions, now);
   const indexed = [...statePages, ...cityPages.filter(({ rows }) => rows.length >= MIN_CITY_JOBS)];
+  const hubs = planHubs(catalogue, roles, regions, now);
+  const demand = [...planRemote(catalogue,roles,now,date),...planEntry(catalogue,roles,regions,now,date),...planSalary(catalogue,roles,regions,now,date),...planH1b(h1b.rows,h1b.metadata,roles,regions,date)];
+  demand.push(...planAllLevels(catalogue,roles,now,date,new Set(demand.map(model=>model.role).filter(Boolean))));
+  const allPaths=new Set([...demand.map(model=>model.path),...indexed.map(({target})=>areaPath(target))]);
+  for(const model of demand){
+    model.children=model.kind==='all-levels'
+      ? indexed.filter(({target})=>target.role===model.role && !target.city).map(({target,rows})=>({path:areaPath(target),h1:target.title+' jobs in '+target.stateName,rows}))
+      : demand.filter(child=>child!==model && child.kind===model.kind && (model.role?child.role===model.role && child.state && !model.state:child.role && !child.state));
+    await writePage(model.path,renderDemand(model,date,allPaths,catalogue),model.rows?.length?model.rows:(model.stats || []));
+  }
+  await retireDemandPages(new Set(demand.map(model=>model.path)));
+  for (const hub of hubs) await writePage('/jobs/' + hub.id + '/', renderHub(hub, indexed, date),hub.rows);
+  await prunePages('', new Set(hubs.map(hub => hub.id)), name => HUBS.some(hub => hub.id === name));
   for (const { target, rows } of [...statePages, ...cityPages]) {
     const others = indexed.filter(page => page.target !== target);
     const sameRole = others.filter(page => page.target.role === target.role)
@@ -259,14 +420,15 @@ async function build() {
     const samePlace = others.filter(page => page.target.role !== target.role && page.target.state === target.state &&
       (page.target.city || '') === (target.city || '')).sort((a, b) => b.rows.length - a.rows.length).slice(0, 6);
     const related = [...sameRole, ...samePlace];
-    await writePage(areaPath(target), renderArea(target, rows, details, date, related));
+    await writePage(areaPath(target), renderArea(target, rows, details, date, related, now, allPaths),rows);
   }
-  for (const job of postings) await writePage(postingPath(job.id), renderPosting(job));
+  for (const job of postings) await writePage(postingPath(job.id), renderPosting(job),[job]);
   await prunePages('posting', details, name => /^\d+$/.test(name));
   const stateSlugs = new Set(regions.map(region => slug(region.name)));
+  const citySlugs = new Set(CITIES.map(([city,state]) => cityPath({role:'role',city,state}).split('/').at(-2)));
   for (const role of roles) {
-    const active = new Set(statePages.filter(page => page.target.role === role.id).map(page => slug(page.target.stateName)));
-    await prunePages(role.id, active, name => stateSlugs.has(name));
+    const active = new Set([...statePages,...cityPages].filter(page => page.target.role === role.id).map(page => areaPath(page.target).split('/').at(-2)));
+    await prunePages(role.id, active, name => stateSlugs.has(name) || citySlugs.has(name));
   }
   const sections = [...regions].sort((a, b) => a.name.localeCompare(b.name)).map(region => {
     const pages = indexed.filter(page => page.target.state === region.code);
@@ -277,20 +439,32 @@ async function build() {
   }).join('\n');
   await writePage('/jobs/', page({
     path: '/jobs/', title: 'Browse jobs by state and city',
-    description: 'Browse ' + indexed.length + ' job search pages by state, city and role.',
+    description: 'Browse current U.S. job listings by state, city and role. Explore remote and entry-level searches, listed salaries and related job portal tools.',
     body: '<h1>Browse jobs by state and city</h1><p>Explore current openings by location and role, or ' +
-      link('/find-jobs.html', 'search all jobs') + '.</p>' + sections,
-    noindex: indexed.length === 0,
+      link('/find-jobs.html', 'search all jobs') + '.</p>' + hubDirectory(hubs) + demandDirectory(demand) + '<section><h2>Browse roles and focused searches</h2><ul>'+demand.filter(model=>model.role && !model.state).map(model=>'<li>'+link(model.path,model.h1)+'</li>').join('')+'</ul></section>' + sections,
+    noindex: indexed.length === 0 && demand.length === 0,
   }));
+  // Static tools in the generated sitemap section also keep content-based dates.
+  for(const path of ['/application-tracker.html']){
+    try{newFreshness[path]=freshness(oldFreshness[path],await readFile(join(ROOT,path.slice(1)),'utf8'),date);}
+    catch(error){if(error.code!=='ENOENT')throw error;}
+  }
   const sitemap = join(ROOT, 'sitemap.xml');
   const paths = [
-    ...(indexed.length ? ['/jobs/'] : []),
+    ...(indexed.length || demand.length ? ['/jobs/'] : []),
+    ...(newFreshness['/application-tracker.html']?['/application-tracker.html']:[]),
+    ...demand.map(model=>model.path),
+    ...hubs.map(hub => '/jobs/' + hub.id + '/'),
     ...indexed.map(({ target }) => areaPath(target)),
     ...postings.map(job => postingPath(job.id)),
   ];
-  await writeFile(sitemap, addSitemapUrls(await readFile(sitemap, 'utf8'), paths));
+  await writeFile(sitemap, addSitemapUrls(await readFile(sitemap, 'utf8'), paths, date, newFreshness));
+  await writeFile(join(ROOT,'jobs/seo-freshness.json'),JSON.stringify(newFreshness,null,2)+'\n');
+  const llms=join(ROOT,'llms.txt');
+  await writeFile(llms,updateLlms(await readFile(llms,'utf8'),allPaths));
+  console.log('Demand page counts: '+JSON.stringify(Object.fromEntries(['remote','entry-level','salary','h1b','all-levels'].map(kind=>[kind,demand.filter(model=>model.kind===kind).length]))));
   console.log(statePages.length + ' state pages, ' + cityPages.length + ' city pages, ' +
-    indexed.length + ' indexable area pages, ' + postings.length + ' eligible employer posting pages.');
+    hubs.length + ' category hubs, ' + indexed.length + ' indexable area pages, ' + postings.length + ' eligible employer posting pages.');
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) await build();

@@ -1,6 +1,6 @@
 import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { AiJobTools, SkillGap, SmartSearch, smartSearchParams, tailoredText } from './AiTools.jsx';
 import { AiPostWriter, postText } from '../employer/EmployerAi.jsx';
 import { salaryTop } from './catalogue.js';
@@ -36,13 +36,13 @@ describe('AI tools', () => {
     expect(call).toHaveBeenCalledTimes(1);
   });
 
-  it('signed-out and missing résumé errors link to the fix', async () => {
-    const call = vi.fn().mockResolvedValueOnce({ ok: false, status: 401, error: 'Sign in to use AI features.' }).mockResolvedValueOnce({ ok: false, status: 400, error: 'Add your résumé to your profile first.', need: 'resume' });
+  it('signed-out and missing resume errors link to the fix', async () => {
+    const call = vi.fn().mockResolvedValueOnce({ ok: false, status: 401, error: 'Sign in to use AI features.' }).mockResolvedValueOnce({ ok: false, status: 400, error: 'Add your resume to your profile first.', need: 'resume' });
     render(<AiJobTools job={job} call={call} />);
-    fireEvent.click(screen.getByRole('button', { name: /Tailor my résumé/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Tailor my resume/ }));
     expect((await screen.findByRole('link', { name: 'Sign in' })).getAttribute('href')).toMatch(/^\.\/login\.html\?next=/);
     fireEvent.click(screen.getByRole('button', { name: /Interview prep/ }));
-    expect((await screen.findByRole('link', { name: 'Add your résumé' })).getAttribute('href')).toBe('./profile.html#resume');
+    expect((await screen.findByRole('link', { name: 'Add your resume' })).getAttribute('href')).toBe('./profile.html#resume');
   });
 
   it('skill gap plan renders gaps', async () => {
@@ -105,7 +105,7 @@ describe('ready-to-send materials', () => {
     const result = { greeting: 'Dear Hiring Team,', paragraphs: ['One.', 'Two.', 'Three.'], closing: 'Kind regards,', not_supported: ['AWS'] };
     const call = vi.fn(async () => ({ ok: true, result }));
     render(<AiJobTools job={{ ...job, apply_url: 'https://example.test/material' }} call={call} materialServices={materialServices} />);
-    expect(screen.getByRole('button', { name: /Tailor my résumé/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Tailor my resume/ })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /Write a cover letter/ }));
     expect(await screen.findByText('Dear Hiring Team,')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Copy' })).toBeTruthy();
@@ -122,5 +122,21 @@ describe('ready-to-send materials', () => {
     await vi.waitFor(() => expect(materialServices.loadMaterialContext).toHaveBeenCalled());
     fireEvent.click(screen.getByRole('button', { name: /Write a cover letter/ }));
     expect(await screen.findByText('Stored letter')).toBeTruthy(); expect(call).not.toHaveBeenCalled();
+  });
+  it('discards an in-flight document when the signed-in account changes', async () => {
+    const materialServices = services();
+    let changed, finish;
+    materialServices.watchMaterialAccount = vi.fn(async callback => { changed = callback; return () => {}; });
+    const call = vi.fn(() => new Promise(resolve => { finish = resolve; }));
+    render(<AiJobTools job={{ ...job, apply_url: 'https://example.test/account-switch' }} call={call} materialServices={materialServices} />);
+    fireEvent.click(screen.getByRole('button', { name: /Write a cover letter/ }));
+    await vi.waitFor(() => expect(call).toHaveBeenCalledOnce());
+    materialServices.loadMaterialContext.mockResolvedValue({ userId: 'u2', identity: { name: 'Other Student' }, materials: {} });
+    await act(async () => {
+      changed();
+      finish({ ok: true, result: { greeting: 'Private original draft', paragraphs: ['A', 'B', 'C'], closing: 'Regards' } });
+    });
+    expect(screen.queryByText('Private original draft')).toBeNull();
+    expect(materialServices.keepMaterial).not.toHaveBeenCalled();
   });
 });

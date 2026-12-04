@@ -1,21 +1,86 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { AccountServicesProvider, createAccountServices } from '../services.jsx';
 import { EmployerLoginPage, LoginPage } from '../AuthPage.jsx';
 import { CONFIG, fakeLocation, fakeSupabase } from './fakeSupabase.js';
 
-afterEach(cleanup);
+afterEach(() => { cleanup(); delete window.turnstile; });
 
-function mount(Page, { href = 'https://fortunejobsai.com/login.html', user = null, google = false, auth } = {}) {
+function mount(Page, { href = 'https://fortunejobsai.com/login.html', user = null, google = false, auth, config = CONFIG } = {}) {
   const sb = fakeSupabase({ user, auth });
   const loc = fakeLocation(href);
   const navigated = [];
   const fetch = async () => ({ ok: true, json: async () => ({ external: { google } }) });
-  const services = createAccountServices({ sb, config: CONFIG, location: loc, fetch, navigate: (u) => navigated.push(u) });
+  const services = createAccountServices({ sb, config, location: loc, fetch, navigate: (u) => navigated.push(u) });
   render(<AccountServicesProvider services={services}><Page /></AccountServicesProvider>);
   return { sb, loc, navigated };
 }
 const type = (label, value) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
+
+describe('Authentication email abuse protection (mock Auth only)', () => {
+  const protectedConfig = { ...CONFIG, authCaptchaSiteKey: 'public-test-site-key' };
+  function challenge() {
+    let callbacks;
+    window.turnstile = { render: vi.fn((host, opts) => { callbacks = opts; return 'widget-fixture'; }), remove: vi.fn() };
+    return async () => { await waitFor(() => expect(callbacks).toBeTruthy()); return callbacks; };
+  }
+  it.each([
+    ['signup', 'Create account', 'signUp'],
+    ['signin', 'Sign in', 'signInWithPassword'],
+    ['forgot', 'Send reset link', 'resetPasswordForEmail'],
+  ])('requires and forwards a fresh token for %s', async (mode, button, method) => {
+    const callbacks = challenge();
+    const { sb } = mount(LoginPage, { href: `https://fortunejobsai.com/login.html?mode=${mode}`, config: protectedConfig });
+    const api = await callbacks();
+    type(mode === 'signin' ? 'Username (email)' : 'Email', 'person@example.com');
+    if (mode !== 'forgot') type('Password', 'fixturePassword7');
+    expect(screen.getByRole('button', { name: button }).disabled).toBe(true);
+    await act(async () => { fireEvent.submit(document.querySelector('form')); });
+    expect(sb.calls.some((c) => c[0] === method)).toBe(false);
+    await act(async () => { api.callback('one-time-fixture-token'); });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: button })); });
+    const sent = sb.calls.find((c) => c[0] === method);
+    expect(method === 'resetPasswordForEmail' ? sent[2].captchaToken : sent[1].options.captchaToken).toBe('one-time-fixture-token');
+    expect(window.turnstile.remove).toHaveBeenCalledWith('widget-fixture');
+  });
+  it('invalidates expired tokens without sending an email', async () => {
+    const callbacks = challenge();
+    const { sb } = mount(LoginPage, { href: 'https://fortunejobsai.com/login.html?mode=signup', config: protectedConfig });
+    const api = await callbacks();
+    await act(async () => { api.callback('expired-fixture'); api['expired-callback'](); });
+    expect(screen.getByRole('button', { name: 'Create account' }).disabled).toBe(true);
+    expect(sb.calls.some((c) => c[0] === 'signUp')).toBe(false);
+  });
+  it('locks synchronous duplicate submissions and never auto-retries signup', async () => {
+    let finish;
+    const { sb } = mount(LoginPage, {
+      href: 'https://fortunejobsai.com/login.html?mode=signup',
+      auth: { signUp: () => new Promise((resolve) => { finish = resolve; }) },
+    });
+    type('Email', 'person@example.com'); type('Password', 'fixturePassword7');
+    act(() => { fireEvent.submit(document.querySelector('form')); fireEvent.submit(document.querySelector('form')); });
+    expect(sb.calls.filter((c) => c[0] === 'signUp')).toHaveLength(1);
+    await act(async () => { finish({ data: { user: { identities: [{}] }, session: null }, error: null }); });
+    expect(sb.calls.filter((c) => c[0] === 'signUp')).toHaveLength(1);
+  });
+  it('fails closed on challenge errors and offers a manual retry', async () => {
+    const callbacks = challenge();
+    const { sb } = mount(EmployerLoginPage, { config: protectedConfig });
+    const api = await callbacks();
+    await act(async () => { api['error-callback'](); });
+    expect(screen.getByRole('button', { name: 'retry verification' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Sign in' }).disabled).toBe(true);
+    expect(sb.calls.some((c) => c[0] === 'signInWithPassword')).toBe(false);
+  });
+  it('does not bypass required protection if the site key is missing', async () => {
+    const { sb } = mount(LoginPage, { config: { ...CONFIG, authCaptchaRequired: true } });
+    expect(screen.getByRole('button', { name: 'Sign in' }).disabled).toBe(true);
+    expect(screen.getByText(/Account verification is temporarily unavailable/)).toBeTruthy();
+    type('Username (email)', 'person@example.com'); type('Password', 'fixturePassword7');
+    await act(async () => { fireEvent.submit(document.querySelector('form')); });
+    expect(sb.calls.some((c) => c[0] === 'signInWithPassword')).toBe(false);
+  });
+});
 
 describe('LoginPage', () => {
   it('shows job seeker wording and checks sign-in providers', async () => {
@@ -78,6 +143,19 @@ describe('LoginPage', () => {
     const { sb } = mount(LoginPage);
     await act(async () => { sb.emit('PASSWORD_RECOVERY'); });
     expect(screen.getByRole('heading', { name: 'Choose a new password' })).toBeTruthy();
+  });
+
+  it('explains an email link opened in a different browser (no PKCE verifier here)', async () => {
+    mount(LoginPage, { href: 'https://fortunejobsai.com/login.html?code=abc&next=profile.html' });
+    await act(async () => {});
+    expect(document.body.textContent).toMatch(/you're all set\. Please sign in below/);
+  });
+
+  it('explains a reset link opened in a different browser', async () => {
+    mount(LoginPage, { href: 'https://fortunejobsai.com/login.html?mode=reset&code=abc' });
+    await act(async () => {});
+    expect(screen.getByRole('alert').textContent).toMatch(/only works in the browser where you asked for it/);
+    expect(screen.getByRole('button', { name: /reset link/i })).toBeTruthy();
   });
 
   it('shows the callback error and stays put', async () => {

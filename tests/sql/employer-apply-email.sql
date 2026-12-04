@@ -65,6 +65,18 @@ do $$ declare r jsonb := public.employer_apply_info(t.id('p')); begin
   perform t.ok(r->>'apply_email' = 'recruiter@vendorco.com' and r->>'company' = 'VendorCo' and (r->>'live')::boolean, 'public apply info: ' || coalesce(r::text, 'null'));
 end $$;
 
+-- 3b. Edits wait for review: visitors keep seeing the reviewed text, also after a rejection.
+select t.as('hr');
+select public.employer_save_post(t.id('org'), t.id('p'), jsonb_build_object('description', 'Edited, unreviewed text: pay a placement fee before your interview. Placeholder fixture text for the test only.'));
+select t.as('');
+select t.ok(public.employer_apply_info(t.id('p'))->>'description' !~ 'unreviewed', 'unreviewed edit is not public: ' || coalesce(public.employer_apply_info(t.id('p'))->>'description', 'null'));
+select t.as('hr');
+select t.ok(public.employer_apply_info(t.id('p'))->>'description' ~ 'unreviewed', 'the company previews its edit');
+select t.as('rv');
+select public.operator_review_post(t.id('p'), (select revision from employer_posts where id = t.id('p')), 'reject', 'fees');
+select t.as('');
+select t.ok(public.employer_apply_info(t.id('p'))->>'description' !~ 'unreviewed', 'rejected edit is not public');
+
 -- 4. Switching back to a link; an empty switch without a link is refused.
 select t.as('hr');
 select t.fails($$select public.employer_save_post(t.id('org'), t.id('p'), jsonb_build_object('apply_email', ''))$$, 'apply_link_required');

@@ -14,6 +14,10 @@
 .dashboard-intro h1 { margin:0; font-size:clamp(31px,3.35vw,53px); letter-spacing:-.055em; line-height:1.1; font-weight:820; color:var(--ink); }
 .dashboard-intro h1::after { content:''; display:block; width:62px; height:5px; margin:12px 0; background:linear-gradient(90deg,#e8b04e,#c68b23); border-radius:4px; }
 .dashboard-intro p { max-width:510px; margin:0; line-height:1.55; color:#263558; }
+.dashboard-intro .dashboard-eyebrow { margin:0 0 8px; font-size:13px; font-weight:750; letter-spacing:.08em; text-transform:uppercase; color:#a8761d; }
+.dashboard-intro h1.dashboard-title-keyword { font-size:clamp(28px,2.7vw,44px); letter-spacing:-.045em; }
+.dashboard-intro .dashboard-intro-links { margin-top:12px; font-weight:650; }
+.dashboard-intro .dashboard-intro-links a { color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
 .dashboard-search-card,.dashboard-card,.dashboard .featured-detail { background:var(--glass); border:1px solid #fff; border-radius:20px; box-shadow:0 9px 22px #364d8420,inset 0 0 0 1px #e0e8f8; min-width:0; }
 .dashboard-search-card { padding:15px 18px; background:#f5f8ff91; }
 .dashboard .mode-toggle { display:flex; max-width:600px; width:100%; margin:0 0 16px; padding:3px; border-radius:30px; background:#f8fbffb0; border:1px solid var(--line); box-shadow:0 3px 7px #364d8418; }
@@ -168,7 +172,6 @@
   .dashboard .featured-location { color:#5b6880; }
   .dashboard .featured-location::before { content:none; }
   .dashboard .featured-card .featured-source { grid-column:2; font-size:13px; color:#5b6880; margin-top:4px; }
-  .dashboard-back { display:inline-flex; align-items:center; gap:6px; justify-self:start; margin:4px 0 -4px; padding:8px 4px; border:0; background:none; color:#1d2b47; font-weight:600; font-size:15px; scroll-margin-top:84px; }
 }
 
 /* Phones: frosted-glass floating tab bar (see-through, blurred, soft edge light). */
@@ -193,7 +196,7 @@
 @media(max-width:768px) and (prefers-reduced-transparency:reduce), (max-width:768px) and (prefers-contrast:more) {
   .dashboard nav.mobile-tabs { background:#fff; -webkit-backdrop-filter:none; backdrop-filter:none; border-color:#dfe5ef; }
 }
-/* Résumé Match: AI fit and the full job description */
+/* Resume Match: AI fit and the full job description */
 .match-ring strong.match-level { font-size:clamp(17px,1.8vw,26px); }
 .match-ring-strong { background:conic-gradient(#1f9d61 var(--score),#dce4f1 0); }
 .match-ring-good { background:conic-gradient(#4f9a3a var(--score),#dce4f1 0); }
@@ -262,3 +265,50 @@
 .signup-nudge-cta:hover, .signup-nudge-cta:focus-visible { background: #e2bb5c; }
 .signup-nudge-close { position: absolute; top: 6px; right: 8px; width: 32px; height: 32px; border: 0; background: transparent; color: #c9d6e2; font-size: 1.3rem; cursor: pointer; border-radius: 8px; }
 .signup-nudge-close:hover, .signup-nudge-close:focus-visible { background: rgba(255,255,255,.1); color: #fff; }
+.featured-partner { display:block; margin:6px 0 0; font-size:12px; font-weight:600; color:#7A5A12; }
+.dashboard-live-link { display:block; margin:14px 0 4px; padding:12px 16px; border-radius:12px; background:#FFF7E6; border:1px solid #E7C873; color:#7A5A12; font-weight:700; text-decoration:none; text-align:center; }
+.dashboard-live-link:hover { background:#FCEFCF; }
+
+.category-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 3%}.category-tiles a{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:1px solid #d4a84366;background:#fffaf0;border-radius:18px;padding:22px;color:#10243b;text-decoration:none}.category-tiles strong{font-size:18px}.category-tiles span:last-child{margin-left:auto;color:#9e7317}.listing-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.listing-tags>span{border:1px solid #d4a84355;border-radius:20px;padding:4px 9px;background:#fff7e6;color:#10243b;font-size:12px}.search-alternatives{padding:20px;border:1px solid #d4a84366;border-radius:18px;margin-bottom:20px;background:#fffaf0}.search-alternatives h2{font-size:20px}.search-alternatives h3{font-size:15px}.search-alternatives a{display:inline-block;margin:5px 12px 5px 0;color:#10243b}@media(max-width:600px){.category-tiles{grid-template-columns:1fr}.category-tiles a{padding:16px}.dashboard-filterbar{flex-wrap:wrap}.filter-pill{max-width:100%}.listing-tags{max-width:100%}}
+
+.dashboard-page-note{font-weight:500;font-size:.8em;color:var(--muted,#54657a)}
+.dashboard-pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;margin:14px 0 10px;padding:0;height:auto;position:static;background:none;border:0}
+.dashboard-pager button{min-width:32px;height:32px;margin:0;padding:0 8px;border-radius:8px;border:1px solid #e1e5eb;background:#fff;color:#10243b;font-size:14px;font-weight:600;line-height:1;cursor:pointer;box-shadow:none}
+.dashboard-pager button:hover:not(:disabled){border-color:#d4a843}
+.dashboard-pager button.active{background:#10243b;color:#fff;border-color:#10243b}
+.dashboard-pager button:disabled{opacity:.4;cursor:default}
+@media (max-width:480px){.dashboard-pager{gap:3px}.dashboard-pager button{min-width:30px;height:30px;padding:0 6px;font-size:13px}}
+/* Sticky detail + match panels: the list scrolls, the open job stays in view (desktop and tablet).
+   Each panel scrolls on its own; Apply / Save stay pinned at the top of the detail panel. */
+.dashboard-side{display:contents}
+@media(min-width:721px){
+  .dashboard-grid{align-items:start}
+  .dashboard-side .featured-detail,.dashboard-side .dashboard-match,.dashboard-side{scrollbar-width:thin;overscroll-behavior:contain}
+  .dashboard .dashboard-side .react-actions-top{position:sticky;top:calc(-1 * clamp(14px,1.5vw,24px));z-index:3;margin:0 calc(-1 * clamp(14px,1.5vw,24px));padding:10px clamp(14px,1.5vw,24px);background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #e6ebf3}
+}
+@media(min-width:1051px){
+  .dashboard-side .featured-detail,.dashboard-side .dashboard-match{position:sticky;top:calc(var(--dash-top,72px) + 12px);max-height:calc(100vh - var(--dash-top,72px) - 24px);overflow-y:auto}
+}
+@media(min-width:721px) and (max-width:1050px){
+  .dashboard-side{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1;position:sticky;top:calc(var(--dash-top,72px) + 12px);max-height:calc(100vh - var(--dash-top,72px) - 24px);overflow-y:auto;border-radius:20px}
+  .dashboard-side .dashboard-match{grid-column:auto}
+  .dashboard-side>*{flex-shrink:0}
+  .dashboard .dashboard-side .react-actions-top{top:0}
+}
+/* Phones: the open job is a full-screen card over the list. */
+.dashboard-sheet-bar{display:none}
+@media(max-width:720px){
+  .dashboard-side{display:none}
+  .dashboard-side.sheet-open{display:block;position:fixed;inset:0;z-index:1000;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#f4f7fc;padding:0 12px calc(24px + env(safe-area-inset-bottom));animation:fja-sheet-up .22s ease-out}
+  .dashboard-side.sheet-open>*+*{margin-top:12px}
+  .dashboard-sheet-bar{display:flex;align-items:center;gap:6px;position:sticky;top:0;z-index:4;margin:0 -12px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #e1e8f1}
+  .dashboard-back{display:inline-flex;align-items:center;padding:8px 6px;border:0;background:none;color:#10243b;font-weight:700;font-size:16px;cursor:pointer}
+  .dashboard-sheet-count{margin-left:auto;font-size:13px;color:#5b6880}
+  .dashboard-sheet-step{width:38px;height:38px;border-radius:10px;border:1px solid #e1e5eb;background:#fff;color:#10243b;font-size:20px;line-height:1;cursor:pointer}
+  .dashboard-sheet-step:disabled{opacity:.35}
+  .dashboard .dashboard-side.sheet-open .react-actions-top{position:sticky;top:calc(55px + env(safe-area-inset-top));z-index:3;margin:0 calc(-1 * clamp(14px,1.5vw,24px));padding:10px clamp(14px,1.5vw,24px);background:rgba(255,255,255,.97);border-bottom:1px solid #e6ebf3}
+  body.job-sheet-open{overflow:hidden}
+  body.job-sheet-open nav.mobile-tabs{display:none}
+}
+@keyframes fja-sheet-up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.dashboard-side.sheet-open{animation:none}}

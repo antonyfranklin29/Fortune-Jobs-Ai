@@ -55,7 +55,7 @@ try {
   });
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:8891/results.html?mode=quick&q=Data+Analyst');
-  await page.getByRole('button', { name: '✨ Tailor my résumé', exact: true }).click();
+  await page.getByRole('button', { name: '✨ Tailor my resume', exact: true }).click();
   await page.getByText(resume.summary, { exact: true }).waitFor();
   assert.equal(await page.getByRole('button', { name: /Write a cover letter/ }).count(), 1);
   await page.getByRole('button', { name: 'Copy', exact: true }).click();
@@ -79,16 +79,16 @@ try {
   const detail = await page.locator('.featured-detail').boundingBox();
   await page.screenshot({ path: out('docs/screenshots/ready-to-send.png'), clip: { ...detail, height: Math.min(detail.height, 1450) } });
   await page.setViewportSize({ width: 390, height: 844 });
+  // Current mobile results open details in a sheet only after the job is tapped.
+  await page.getByRole('button', { name: /Data Analyst.*Example Analytics/ }).click();
+  await page.getByRole('dialog', { name: 'Data Analyst', exact: true }).waitFor();
   await page.getByRole('region', { name: 'Fortune AI Coach for this job' }).scrollIntoViewIfNeeded();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  await page.setViewportSize({ width: 390, height: 3200 });
-  await page.evaluate(() => window.scrollTo(0, 0));
-  const coach = await page.getByRole('region', { name: 'Fortune AI Coach for this job' }).boundingBox();
-  await page.screenshot({ path: out('docs/screenshots/ready-to-send-mobile.png'), clip: coach });
+  await page.screenshot({ path: out('docs/screenshots/ready-to-send-mobile.png') });
   await page.goto('http://127.0.0.1:8891/profile.html#saved');
   await page.getByRole('button', { name: 'Cover letter ✓', exact: true }).click();
   await page.getByText(letter.greeting, { exact: true }).waitFor();
-  assert.equal(await page.getByRole('button', { name: 'Résumé ✓', exact: true }).count(), 1);
+  assert.equal(await page.getByRole('button', { name: 'Resume ✓', exact: true }).count(), 1);
   assert.deepEqual(aiCalls, ['tailor_resume', 'cover_letter']);
   assert.deepEqual(Object.keys(saved.materials).sort(), ['cover_letter', 'tailor_resume']);
   console.log('Built-site QA passed: both tools, copy, two browser downloads, mobile fit and tracker reopen. All remote calls were stubbed.');
