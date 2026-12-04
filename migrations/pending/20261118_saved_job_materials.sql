@@ -1,4 +1,6 @@
--- Pending review. Materials live on the existing owner-scoped saved_jobs row.
+-- Applied to production hqgakkcxcyspqhnlnscv on 2026-12-04 after Franklin approved PR #23.
+-- Retained at the original path for the test fixtures; do not apply again.
+-- Materials live on the existing owner-scoped saved_jobs row.
 -- Deleting that row (including account deletion) removes both documents.
 begin;
 -- cover_letter uses the same ai_reserve and daily limits as the existing tasks.

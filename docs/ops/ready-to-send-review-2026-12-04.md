@@ -45,3 +45,11 @@ All samples are fictional. No resume, contact detail or credential from a real u
 4. Validate signed-in generation/save/reopen/download with an authorized test account, including normal cancellation/account deletion retention behavior in an isolated fixture. Real AI calls and emails were not part of this refresh.
 
 Do not merge or deploy this branch solely because its tests pass. The production SQL/function/client release remains a separate approval.
+
+## Approved release December 4
+
+Franklin subsequently approved the updates in chat. The SQL was applied once through the authenticated Supabase CLI, after read-only confirmation that the materials column and RPC did not exist and saved-job RLS/owner guards were active. Follow-up checks confirm the column, RPC and cover-letter usage constraint exist; the RPC is an invoker with a fixed empty search path; anonymous execution and owner changes are denied.
+
+`ai-assist` was deployed as **version 19**, active, with application authentication retained (`verify_jwt=false`, the existing function policy). Public-origin OPTIONS returns **204**; an unauthenticated cover-letter POST returns **401** “Sign in to use AI features.” No Anthropic call or email is made by these checks. Daily limits, secrets and candidate shortlisting were not changed.
+
+The approved validated React build is exported to the published root with existing hashed assets retained. This entry records release preparation and backend verification; the PR release comment records the eventual website deployment and public checks. Native Word preview remains unavailable on this host; the fictional samples and unchanged document builder have the earlier PR's Word review plus current OOXML/browser export coverage.
