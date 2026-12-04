@@ -62,3 +62,7 @@ npm run build
 The SEO tests cover the eight-listing boundary, same-unit pay, internship/senior exclusion, answer length, visible/schema parity, scope isolation and the generator. The React suite covers the homepage answer directly after H1 and the shared FAQ source. Final results are recorded in the PR description.
 
 No open data questions. Counts are dated snapshots; they will change as the catalogue changes. Review and the normal React release/export are still required before visitors see the homepage changes.
+
+## Approved release preparation
+
+Franklin approved PR #48 on December 4. The verified React homepage has now been exported to the repository root with its three new hashed JavaScript assets. Existing assets are retained for cached pages. No other root application entry, robots file, workflow, service setting or database data is changed. GitHub React checks passed on the source commit (run 47372350043). Deployment and public-page verification are tracked in the PR release comment.
