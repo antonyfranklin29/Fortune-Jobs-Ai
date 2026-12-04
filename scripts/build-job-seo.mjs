@@ -11,6 +11,7 @@ import {
 
 import {planH1b,readH1b,employerKey,employerAnchor,DOL_SOURCE,FILING_CAVEAT} from '../jobs/h1b.mjs';
 import {entryEvidence} from '../jobs/levels.mjs';
+import {TOP_JOB_PAGES, topAnswer} from '../jobs/top-answers.mjs';
 import {planRemote,planEntry,planSalary,typicalPay,planAllLevels,stateSlug} from '../jobs/demand.mjs';
 import { HUBS, MIN_HUB_JOBS, advertiserName, areaFacts, answerBlock, areaFaq, dateLabel, faqSchema, hubAnswer, hubFaq, payRange, fmt, shortPay, monthYear, snippet } from '../jobs/geo.mjs';
 
@@ -202,6 +203,7 @@ async function retireDemandPages(paths) {
  await writeFile(manifest,JSON.stringify({paths:[...paths].sort()},null,2)+'\n');
 }
 export function renderDemand(model,date,paths = new Set(),catalogue = []) {
+ if(TOP_JOB_PAGES.has(model.path)) model={...model,...topAnswer({title:model.title,role:model.role,place:model.stateName || 'the United States',rows:model.rows,date,entry:model.kind==='entry-level'})};
  const links=(model.children || []).filter(child=>paths.has(child.path));
  const countLabel=child=>child.kind==='h1b'?child.employerCount+' employers':child.kind==='entry-level'?child.count+' jobs'+(child.internships?' + '+child.internships+(child.internships===1?' internship':' internships'):''):child.kind==='salary'?child.stats.count+' listed salaries':child.rows.length+' jobs';
  const list=links.length?'<section><h2>Browse roles and locations</h2><ul>'+links.map(child=>'<li>'+link(child.path,child.h1)+' ('+countLabel(child)+')</li>').join('')+'</ul></section>':'';
@@ -224,7 +226,9 @@ export function renderArea(target, rows, details, date, related = [], now = Date
   const path = areaPath(target);
   const indexable = count >= (city ? MIN_CITY_JOBS : statePageMinimum(role));
   const facts = areaFacts(rows, role);
-  const faq = indexable ? areaFaq(target, facts, date, place, rows) : [];
+  const top = TOP_JOB_PAGES.has(path) ? topAnswer({title:target.title,role,place,rows,date}) : null;
+  if(top) facts.pay=top.pay;
+  const faq = top ? top.faq : indexable ? areaFaq(target, facts, date, place, rows) : [];
   const visible = rows.slice(0, DISPLAY_LIMIT);
   const detailIds = rows.filter(job => details.has(String(job.id))).map(job => job.id);
   const items = listingCards(rows, details);
@@ -234,7 +238,7 @@ export function renderArea(target, rows, details, date, related = [], now = Date
   const relatedLinks = related.length ? '<h2>Related job searches</h2><ul>' + related.map(({ target }) =>
     '<li>' + link(areaPath(target), target.title + ' jobs in ' + areaName(target)) + '</li>').join('') + '</ul>' : '';
   const body = '<h1>' + escape(heading) + '</h1><p class="geo-answer">' +
-    (indexable ? escape(answerBlock(target, facts, date, place)) : count ? 'Browse open ' + escape(target.title) + ' listings in ' + escape(place) + '. Use the original listing to confirm requirements and apply.' :
+    (top ? escape(top.answer) : indexable ? escape(answerBlock(target, facts, date, place)) : count ? 'Browse open ' + escape(target.title) + ' listings in ' + escape(place) + '. Use the original listing to confirm requirements and apply.' :
       'Our catalogue has no open ' + escape(target.title) + ' listings in ' + escape(place) + ' in this snapshot. Try a broader search.') +
     '</p>' + updatedLine(date) + discoveryChips(target,discoveryPaths) + '<p>' + link(siteSearch(target), city ? 'Search this city in Quick Match' : 'Search this role nationwide') + '</p>' +
     '<section aria-label="Open listings" data-job-page="area" data-city="' + escape(city || '') +

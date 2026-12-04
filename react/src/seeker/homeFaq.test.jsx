@@ -2,7 +2,8 @@ import React from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import { createRequire } from 'node:module';
-import { HOME_FAQ } from './homeFaq.js';
+import { HOME_FAQ, HOME_ANSWER } from './homeFaq.js';
+import { SearchForm } from './SearchForm.jsx';
 import { HomeSections } from './HomeSections.jsx';
 
 const require = createRequire(import.meta.url);
@@ -22,6 +23,14 @@ function prerenderFaq() {
 }
 
 describe('home page FAQ', () => {
+  it('uses the same 40–80 word answer immediately below the H1 after hydration', () => {
+    const html = fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../index.html'), 'utf8');
+    expect(html).toContain(HOME_ANSWER);
+    expect(HOME_ANSWER.split(/\s+/).length).toBeGreaterThanOrEqual(40);
+    expect(HOME_ANSWER.split(/\s+/).length).toBeLessThanOrEqual(80);
+    render(<SearchForm heading="Free AI job search and ATS resume score" answer={HOME_ANSWER} />);
+    expect(screen.getByRole('heading', {level: 1}).nextElementSibling.textContent).toBe(HOME_ANSWER);
+  });
   it('matches the prerendered FAQ that feeds the FAQPage structured data', () => {
     expect(HOME_FAQ).toEqual(prerenderFaq());
   });

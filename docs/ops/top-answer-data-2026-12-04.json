@@ -1,0 +1,79 @@
+{
+  "fetchedAt": "2026-12-04T16:02:27.072Z",
+  "queries": [
+    {
+      "filters": {
+        "country": "eq.us",
+        "closed_at": "is.null"
+      },
+      "select": "id,salary,company",
+      "rows": 29466
+    },
+    {
+      "filters": {
+        "country": "eq.us",
+        "closed_at": "is.null",
+        "or": "(canonical_role.eq.accountant,and(canonical_role.eq.business-analyst,state_code.in.(AL,VA)),and(canonical_role.eq.software-engineer,state_code.eq.VA))"
+      },
+      "select": "id,job_title,company,location,state_code,canonical_role,country,posted_at,expires_at,closed_at,source,apply_url,salary,is_remote,sponsorship,job_description,work_mode",
+      "rows": 525
+    }
+  ],
+  "home": {
+    "count": 29466,
+    "pay": {
+      "unit": "year",
+      "count": 7045,
+      "low": 48880,
+      "median": 95500,
+      "high": 142000
+    }
+  },
+  "pages": [
+    {
+      "path": "/jobs/entry-level/business-analyst/virginia/",
+      "rawOpen": 128,
+      "rows": 9,
+      "count": 9,
+      "entryCount": 9,
+      "pay": null
+    },
+    {
+      "path": "/jobs/entry-level/software-engineer/virginia/",
+      "rawOpen": 236,
+      "rows": 10,
+      "count": 8,
+      "entryCount": 8,
+      "pay": null
+    },
+    {
+      "path": "/jobs/accountant/",
+      "rawOpen": 98,
+      "rows": 98,
+      "count": 98,
+      "entryCount": 1,
+      "pay": {
+        "unit": "year",
+        "count": 39,
+        "low": 94719.75,
+        "median": 117778.5,
+        "high": 142349.25
+      }
+    },
+    {
+      "path": "/jobs/business-analyst/alabama/",
+      "rawOpen": 63,
+      "rows": 63,
+      "count": 63,
+      "entryCount": 3,
+      "pay": {
+        "unit": "year",
+        "count": 13,
+        "low": 82000,
+        "median": 90000,
+        "high": 115430
+      }
+    }
+  ],
+  "countMethod": "Homepage: all US rows with closed_at IS NULL. Focused pages: existing publicRows/areaListings validity and URL deduplication; entryEvidence excludes internships. Pay: jobs/demand.mjs salaryStats, minimum 8, interpolated p25/p50/p75; no currency or period conversion."
+}
