@@ -32,7 +32,7 @@ const catalogue=await read('id,job_title,company,location,state_code,canonical_r
 const pay=salaryStats(summaries.filter(job=>advertiserName(job.company)),'');
 const payText=pay?`Listed pay: ${payRange(pay)} (25th–75th percentile of ${fmt(pay.count)} listed salary midpoints).`:'There is not enough listed pay to show a range.';
 const home={date,dateLabel:dateLabel(date),count:summaries.length,payText,
-  answer:`Fortune Jobs AI lists ${fmt(summaries.length)} open jobs across roles in the United States, updated ${dateLabel(date)}. ${payText} This job portal helps you compare opportunities and match your resume to listings. Check each original posting for current availability, requirements and application instructions.`};
+  answer:`Fortune Jobs AI is a free job portal for U.S. college students, new graduates and job seekers. Search open jobs across the United States, compare listed pay, and match your resume to each listing. Check each original posting for current details.`};
 await writeFile(resolve(root,'react/src/seeker/homeCatalogue.json'),JSON.stringify(home,null,2)+'\n');
 const {roles}=JSON.parse(await readFile(resolve(root,'config/job-roles.json'),'utf8'));
 const {regions}=JSON.parse(await readFile(resolve(root,'config/us-regions.json'),'utf8'));
