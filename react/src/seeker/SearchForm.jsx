@@ -11,7 +11,7 @@ const flagOf = (cc) => (cc && cc.length === 2 ? String.fromCodePoint(...[...cc.t
 const countries = [['','🌍 Any country'],['us','🇺🇸 United States'],['ca','🇨🇦 Canada'],['gb','🇬🇧 United Kingdom'],['in','🇮🇳 India']];
 // heading/introLinks: the home page passes a keyword H1 (with the tagline kept as an eyebrow) and
 // crawlable links to /jobs/; the results page keeps the plain tagline H1.
-export function SearchForm({ initial = {}, sort, onSort, heading, introLinks }) {
+export function SearchForm({ initial = {}, sort, onSort, heading, answer, introLinks }) {
   const resume = initial.resume || '';
   const resumeId = initial.resume_id || '';
   const [mode, setMode] = useState(initial.mode === 'live' ? 'live' : 'quick');
@@ -53,7 +53,7 @@ export function SearchForm({ initial = {}, sort, onSort, heading, introLinks }) 
     <div className="dashboard-hero">
       <div className="dashboard-intro">{heading
         ? <><p className="dashboard-eyebrow">Make your next move.</p><h1 className="dashboard-title-keyword">{heading}</h1></>
-        : <h1>Make your next move.</h1>}<p>Find promising roles, see how your skills match, and build a resume for what comes next.</p>{introLinks}</div>
+        : <h1>Make your next move.</h1>}<p className={answer ? 'geo-answer' : undefined}>{answer || 'Find promising roles, see how your skills match, and build a resume for what comes next.'}</p>{introLinks}</div>
       <div className="dashboard-search-card">
     <div className="mode-toggle" role="group" aria-label="Search mode">
       <button type="button" className={`mode-btn ${mode === 'quick' ? 'active' : ''}`} aria-pressed={mode === 'quick'} onClick={() => { setMode('quick'); setError(''); }}>✧ Quick Match</button>

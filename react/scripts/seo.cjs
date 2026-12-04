@@ -77,9 +77,15 @@ function head(file, p, html = '') {
 }
 
 const root = path.resolve(__dirname, '..');
+async function main() {
+const {HOME_FAQ, HOME_ANSWER} = await import('../src/seeker/homeFaq.js');
 for (const [file, p] of Object.entries(PAGES)) {
   const f = path.join(root, file);
   let html = fs.readFileSync(f, 'utf8');
+  if(file==='index.html') {
+    html=html.replace(/(<main class="prerender"[^>]*><h1>)[\s\S]*?(<\/h1><p>)[\s\S]*?<\/p>/, (_,open,close)=>open+'Free AI job search and ATS resume score'+close+esc(HOME_ANSWER)+'</p>');
+    html=html.replace(/(<h2>Frequently asked questions<\/h2>)[\s\S]*?(<\/main>)/, (_,open,close)=>open+HOME_FAQ.map(({q,a})=>'<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>').join('')+close);
+  }
   if(file==='resume-search.html'){
     const score=JSON.parse(fs.readFileSync(path.join(root,'src/resume/score-content.json'),'utf8'));
     const block='<style>.prerender{visibility:hidden;animation:fja-prerender 0s 4s forwards}@keyframes fja-prerender{to{visibility:visible}}</style><main class="prerender" style="max-width:760px;margin:auto;padding:24px;font-family:Inter,Arial,sans-serif;color:#10243b"><h1>'+esc(score.heading)+'</h1><p>'+esc(score.answer)+'</p><h2>Frequently asked questions</h2>'+score.faq.map(({q,a})=>'<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>').join('')+'<p><a href="/privacy.html">Privacy Policy</a></p></main>';
@@ -104,4 +110,6 @@ for (const file of fs.readdirSync(root).filter(file => file.endsWith('.html'))) 
   const html = fs.readFileSync(location, 'utf8');
   if (!html.includes('src="/source-tracking.js"')) fs.writeFileSync(location, html.replace('</head>', '<script defer src="/source-tracking.js"></script></head>'));
 }
+}
+main().catch(error=>{console.error(error);process.exitCode=1;});
 module.exports = { PAGES };
