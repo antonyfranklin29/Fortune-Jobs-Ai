@@ -72,7 +72,15 @@ Franklin explicitly approved an exception for normal secret-free GitHub Actions
 validation with mock Auth. `.github/workflows/auth-protection-check.yml` runs
 only mock account tests plus the static build on a hosted runner, without
 production secrets, persisted checkout credentials or auth-delivery calls.
-Runtime results are still pending. Earlier skipped CI is not a passing result.
+Validation for source 73dde2dc passed: the 20 mock authentication tests, four
+informational-page parity tests and static build in
+[Auth protection checks](https://github.com/antonyfranklin29/Fortune-Jobs-Ai/actions/runs/47265517551).
+The full React suite and build also passed in
+[React migration checks](https://github.com/antonyfranklin29/Fortune-Jobs-Ai/actions/runs/47265517262).
+The root release HTML/assets are copied from that validated build artifact;
+historical hashed assets are retained for already-open pages. Generated
+Supabase vendor code includes its upstream whitespace; handwritten source
+passes whitespace checks. Earlier skipped CI is not a passing result.
 
 ## Rollback and residual risks
 
