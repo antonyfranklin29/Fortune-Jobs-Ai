@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {ROLES} from '../supabase/functions/job-ingest/config.mjs';
 import assert from 'node:assert/strict';
 import {assessCatalogue, readCatalogue, US_STATE_CODES} from '../scripts/catalogue-health.mjs';
 
@@ -19,7 +20,23 @@ test('read-only catalogue fetch uses public fields and pages without sending dat
     assert.equal(request.options.method, undefined); // GET only
     assert.match(request.url, /select=id%2Csource%2Cstate_code%2Cposted_at%2Clast_seen_at/);
     assert.doesNotMatch(request.url, /resume|profile|email/);
+    assert.equal(new URL(request.url).searchParams.get('country'), 'eq.us');
   }
+});
+
+test('coverage reports distinct recently seen jobs, not the gross open count', () => {
+  const now = new Date('2026-12-05T00:00:00Z');
+  const row = { source: 'adzuna', state_code: 'TX', canonical_role: 'data-analyst',
+    job_title: 'Data Analyst', company: 'Example', location: 'Austin, TX',
+    posted_at: '2026-12-01T00:00:00Z', last_seen_at: '2026-12-04T00:00:00Z' };
+  const rows = Array.from({length: 50}, (_, i) => ({...row, company: `Example ${i}`}));
+  const covered = assessCatalogue([...rows, ...rows], {now}).role_state_coverage;
+  assert.equal(covered.filled, 1);
+  assert.equal(covered.cells, ROLES.roles.length * 51);
+  assert.equal(assessCatalogue(rows.slice(1), {now}).role_state_coverage.filled, 0);
+  const stale = rows.map(job => ({...job, last_seen_at: '2026-11-15T00:00:00Z'}));
+  assert.equal(assessCatalogue(stale, {now}).role_state_coverage.filled, 0);
+  assert.equal(assessCatalogue(stale.map(job => ({...job, ingest_feed: 'adzuna-us-it'})), {now}).role_state_coverage.filled, 1);
 });
 
 test('catalogues over 20,000 jobs are read in full', async () => {

@@ -1,6 +1,6 @@
 # Backup activation and recovery
 
-Status October 11, 2026: tooling prepared and tested with synthetic files only. No real backup, external destination, schedule or restore drill is active. Payments integration remains deferred.
+Status December 5, 2026: Supabase reports seven completed daily physical database backups (November 28–December 4; latest December 4 at 12:28:36 UTC). PITR is off. Private-file encryption tooling is tested with synthetic files; an off-site Storage copy and a real isolated restore drill remain unverified. The historical October activation steps below are a runbook, not evidence that those steps ran. See `docs/ops/feed-recovery-2026-12-05.md` for current checks and dependencies.
 
 Recommended setup: Supabase Pro daily database backups plus a separate encrypted copy of private resumes and avatars outside the live project. Database backups exclude Storage file objects. Pro starts at $25/month, with seven days of daily backups; usage can add charges. Sources: https://supabase.com/docs/guides/platform/backups and https://supabase.com/pricing.
 
