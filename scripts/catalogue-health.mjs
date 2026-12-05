@@ -21,7 +21,8 @@ export async function readCatalogue({fetchImpl = fetch, key = publicKey(), url =
   let after = null;
   for (let page = 0; page < MAX_PAGES; page++) {
     const endpoint = new URL('/rest/v1/pre_scraped_jobs', url);
-    endpoint.searchParams.set('select', 'id,source,state_code,posted_at,last_seen_at');
+    endpoint.searchParams.set('select', 'id,source,state_code,posted_at,last_seen_at,canonical_role,ingest_feed,job_title,company,location');
+    endpoint.searchParams.set('country', 'eq.us');
     endpoint.searchParams.set('closed_at', 'is.null');
     endpoint.searchParams.set('order', 'id.asc');
     endpoint.searchParams.set('limit', String(PAGE_SIZE));
@@ -64,8 +65,29 @@ export function assessCatalogue(rows, {now = new Date(), minRecentJobs = 300,
   if (recent.length < minRecentJobs) failures.push('too_few_recent_jobs');
   if (missingStates.length) failures.push('missing_recent_states');
   if (seenAgeHours === null || seenAgeHours > maxSeenAgeHours) failures.push('catalogue_not_refreshed');
+  const taxonomy = JSON.parse(readFileSync(new URL('../config/job-roles.json', import.meta.url), 'utf8'));
+  const cells = new Map();
+  for (const row of recent) {
+    const seen = Date.parse(row.last_seen_at || '');
+    const days = row.ingest_feed ? taxonomy.seen_within_days_by_feed : taxonomy.seen_within_days;
+    if (!row.canonical_role || !row.job_title || !Number.isFinite(seen) || seen < nowMs - days * DAY_MS || seen > nowMs) continue;
+    const key = `${row.canonical_role}:${row.state_code}`;
+    const titles = cells.get(key) || new Set();
+    titles.add([row.job_title, row.company || '', row.location || ''].map(value => value.trim().toLowerCase()).join('|'));
+    cells.set(key, titles);
+  }
+  const coverage = taxonomy.roles.flatMap(role => [...US_STATE_CODES, 'DC'].map(state => ({
+    role: role.id, state, fresh_distinct: cells.get(`${role.id}:${state}`)?.size || 0
+  })));
+  const target = 50, filled = coverage.filter(cell => cell.fresh_distinct >= target).length;
   return {checked_at: now.toISOString(), status: failures.length ? 'attention_required' : 'healthy',
+    status_scope: 'Catalogue availability and overall freshness only; see role_state_coverage for launch target.',
     open_jobs: rows.length, posted_within_30_days: recent.length, states_with_recent_jobs: states.size,
+    outside_30_day_window: rows.length - recent.length,
+    role_state_coverage: { target, cells: coverage.length, filled,
+      incomplete: coverage.length - filled, status: filled === coverage.length ? 'complete' : 'incomplete',
+      near_target: coverage.filter(cell => cell.fresh_distinct > 0 && cell.fresh_distinct < target)
+        .sort((a, b) => b.fresh_distinct - a.fresh_distinct || a.role.localeCompare(b.role) || a.state.localeCompare(b.state)).slice(0, 12) },
     missing_states: missingStates,
     latest_seen_at: newestSeen === null ? null : new Date(newestSeen).toISOString(),
     latest_seen_age_hours: seenAgeHours, by_source: sources, failures,

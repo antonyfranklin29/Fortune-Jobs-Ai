@@ -1,0 +1,94 @@
+{
+  "checked_at": "2026-12-05T05:15:49.098Z",
+  "status": "healthy",
+  "status_scope": "Catalogue availability and overall freshness only; see role_state_coverage for launch target.",
+  "open_jobs": 30492,
+  "posted_within_30_days": 19650,
+  "states_with_recent_jobs": 50,
+  "outside_30_day_window": 10842,
+  "role_state_coverage": {
+    "target": 50,
+    "cells": 1989,
+    "filled": 34,
+    "incomplete": 1955,
+    "status": "incomplete",
+    "near_target": [
+      {
+        "role": "cdl-truck-driver",
+        "state": "ID",
+        "fresh_distinct": 49
+      },
+      {
+        "role": "cdl-truck-driver",
+        "state": "MA",
+        "fresh_distinct": 49
+      },
+      {
+        "role": "cdl-truck-driver",
+        "state": "ME",
+        "fresh_distinct": 49
+      },
+      {
+        "role": "cdl-truck-driver",
+        "state": "MI",
+        "fresh_distinct": 49
+      },
+      {
+        "role": "cdl-truck-driver",
+        "state": "ND",
+        "fresh_distinct": 49
+      },
+      {
+        "role": "cdl-truck-driver",
+        "state": "NH",
+        "fresh_distinct": 49
+      },
+      {
+        "role": "cdl-truck-driver",
+        "state": "NV",
+        "fresh_distinct": 49
+      },
+      {
+        "role": "certified-nursing-assistant",
+        "state": "AL",
+        "fresh_distinct": 49
+      },
+      {
+        "role": "certified-nursing-assistant",
+        "state": "GA",
+        "fresh_distinct": 49
+      },
+      {
+        "role": "certified-nursing-assistant",
+        "state": "IL",
+        "fresh_distinct": 49
+      },
+      {
+        "role": "certified-nursing-assistant",
+        "state": "NJ",
+        "fresh_distinct": 49
+      },
+      {
+        "role": "certified-nursing-assistant",
+        "state": "TN",
+        "fresh_distinct": 49
+      }
+    ]
+  },
+  "missing_states": [],
+  "latest_seen_at": "2026-12-05T04:40:07.455Z",
+  "latest_seen_age_hours": 0.6,
+  "by_source": {
+    "adzuna": 26411,
+    "greenhouse": 1915,
+    "ashby": 628,
+    "smartrecruiters": 387,
+    "lever": 222,
+    "usajobs": 526,
+    "breezy": 372,
+    "workable": 28,
+    "recruitee": 3
+  },
+  "failures": [],
+  "note": "Counts measure public listings, not role/state relevance or valid application links."
+}

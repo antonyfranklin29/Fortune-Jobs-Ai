@@ -235,7 +235,7 @@ export function planRequests({ cells, roles, regions, target, budget, maxPagesPe
   }
   // A limited hourly budget must reach every role/state before revisiting
   // the first alphabetic cells once their cooldown expires.
-  due.sort((a, b) => (a.lastAttemptAt === null ? -1 : b.lastAttemptAt === null ? 1
+  due.sort((a, b) => (a.lastAttemptAt === b.lastAttemptAt ? 0 : a.lastAttemptAt === null ? -1 : b.lastAttemptAt === null ? 1
     : new Date(a.lastAttemptAt) - new Date(b.lastAttemptAt))
     || b.shortage - a.shortage || a.role.localeCompare(b.role) || a.region.localeCompare(b.region));
   const plan = [], deferred = [];
