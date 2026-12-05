@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { compileRoles, classifyRole } from '../supabase/functions/job-ingest/lib.mjs';
 import { ROLES as adzuna } from '../supabase/functions/job-ingest/config.mjs';
 import { ROLES as usa } from '../supabase/functions/usajobs-ingest/config.mjs';
+import { ROLES as jobg8 } from '../supabase/functions/jobg8-ingest/config.mjs';
 import { ROLES as ats } from '../supabase/functions/ats-ingest/config.mjs';
 const config = JSON.parse(readFileSync(new URL('../config/job-roles.json', import.meta.url)));
 const roles = compileRoles(config);
@@ -34,7 +35,7 @@ test('unrelated job titles do not become tech roles', () => {
   }
 });
 test('existing roles keep first priority even in overlapping titles', () => {
-  const old = compileRoles({ roles: config.roles.slice(0, 26) });
+  const old = compileRoles({ roles: config.roles.filter(role => !Object.hasOwn(cases, role.id)) });
   for (const [title, expected] of [
     ['Data Engineer - Cloud Architecture', 'data-engineer'],
     ['Cloud Architect', 'cloud-engineer'], ['Site Reliability Engineer', 'devops-engineer'],
@@ -48,7 +49,7 @@ test('existing roles keep first priority even in overlapping titles', () => {
   }
 });
 test('all generated worker configs match the canonical taxonomy', () => {
-  for (const generated of [adzuna, usa, ats]) assert.deepEqual(generated, config);
+  for (const generated of [adzuna, usa, ats, jobg8]) assert.deepEqual(generated, config);
 });
 import { PGlite } from '@electric-sql/pglite';
 import { compileRoles as atsCompile, classifyRole as atsClassify } from '../supabase/functions/ats-ingest/core.mjs';
@@ -74,6 +75,6 @@ test('pending SQL classifier agrees with workers and seeds all roles without tou
       assert.equal(rows[0].role, classifyRole(title, roles), title);
     }
     const { rows } = await db.query('select count(*)::int as count from public.ingest_roles');
-    assert.equal(rows[0].count, 37);
+    assert.equal(rows[0].count, 50);
   } finally { await db.close(); }
 });

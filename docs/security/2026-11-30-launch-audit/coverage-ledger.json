@@ -1,0 +1,2093 @@
+[
+  {
+    "coverage_id": ".github%2Fworkflows%2Freact-check.yml::whole%20supply-chain%20and%20deployment%20review::profile%2Fquick%2Fall-in-scope-subsystems::ATTACK-CLASSES.md%23Access%20control",
+    "canonical_refs": {
+      "surface": ".github/workflows/react-check.yml",
+      "boundary": "whole supply-chain and deployment review",
+      "subsystem": "profile/quick/all-in-scope-subsystems",
+      "attack_class": "ATTACK-CLASSES.md#Access control"
+    },
+    "surface": ".github/workflows/react-check.yml",
+    "boundary": "whole supply-chain and deployment review",
+    "subsystem": "all four requested areas (quick coarsening)",
+    "attack_class": "Access control",
+    "starting_paths": [
+      ".github/workflows/react-check.yml"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Access control",
+    "selected_companion_blocks": [],
+    "excluded_blocks": [],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "out_of_scope",
+    "agent_id": null,
+    "reviewed_paths": [],
+    "local_checks": [],
+    "result_fingerprints": [],
+    "unresolved": [
+      "Not requested in this focused login/payments/Jobg8/partner-link pass."
+    ]
+  },
+  {
+    "coverage_id": "auth.js%23session-lifecycle::react%2Fsrc%2Faccount%2Fservices.jsx%23signOut::profile%2Fquick%2Fall-in-scope-subsystems::ATTACK-CLASSES.md%23Feature%20abuse%20and%20data%20leakage",
+    "canonical_refs": {
+      "surface": "auth.js#session-lifecycle",
+      "boundary": "react/src/account/services.jsx#signOut",
+      "subsystem": "profile/quick/all-in-scope-subsystems",
+      "attack_class": "ATTACK-CLASSES.md#Feature abuse and data leakage"
+    },
+    "surface": "auth.js#session-lifecycle",
+    "boundary": "react/src/account/services.jsx#signOut",
+    "subsystem": "all four requested areas (quick coarsening)",
+    "attack_class": "Feature abuse and data leakage",
+    "starting_paths": [
+      "auth.js",
+      "react/src/account/services.jsx",
+      "react/src/shared/supabase.js",
+      "react/src/account/AuthPage.jsx"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Feature abuse and data leakage",
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#Core discipline",
+      "WEB-PROTOCOL-AND-AUTH.md#Session fixation and invalidation",
+      "WEB-PROTOCOL-AND-AUTH.md#Universal moves",
+      "WEB-PROTOCOL-AND-AUTH.md#Validation rules",
+      "CLIENT-SIDE.md#Core discipline",
+      "CLIENT-SIDE.md#Browser-storage disclosure and stale authorization",
+      "CLIENT-SIDE.md#Universal moves",
+      "CLIENT-SIDE.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "ATTACK-CLASSES.md#Injection",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Access control",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Resource and file handling",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Cryptography and secrets",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Business logic",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Chained vulnerabilities and trust boundaries",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Wildcard",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Obvious things",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Request framing and desynchronization",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Web cache poisoning through unkeyed input",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Cache deception and private-response caching",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Host and forwarded-header trust",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Response-header injection",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Ordinary CSRF",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Cookie scope and transport",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#JWT verification and claim binding",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#OAuth/OIDC request and callback binding",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#SAML signed-object and assertion binding",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#MFA enrollment and assurance downgrade",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Step-up binding and bypass",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#WebAuthn and passkey verification",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Account linking and identity collision",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Password reset and broader recovery",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#API-key scope and resource binding",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#API-key exposure and unsafe transport",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#mTLS peer and application-identity confusion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Certificate lifecycle fallback",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#DOM-based XSS",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#DOM clobbering",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Prototype pollution and gadget chain",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#`postMessage` origin and source trust",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Cross-site WebSocket request use",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Credentialed CORS trust",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Service-worker registration and scope takeover",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Service-worker cache and identity confusion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Cross-context storage and broadcast confusion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#XS-Leaks and cross-origin state oracles",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Window and opener state disclosure",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Clickjacking",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Client-side navigation confusion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunt_login",
+    "reviewed_paths": [
+      "account-flow.js",
+      "assets/supabase-CxFd3KyJ.js",
+      "auth.js",
+      "login-form.js",
+      "login.html",
+      "react/src/account/AuthPage.jsx",
+      "react/src/account/ProfilePage.jsx",
+      "react/src/account/lib/accountFlow.js",
+      "react/src/account/services.jsx",
+      "react/src/shared/supabase.js"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunt_login",
+        "reviewed_paths": [
+          "auth.js",
+          "react/src/account/services.jsx",
+          "react/src/shared/supabase.js",
+          "react/src/account/AuthPage.jsx",
+          "react/src/account/lib/accountFlow.js",
+          "account-flow.js",
+          "login-form.js",
+          "assets/supabase-CxFd3KyJ.js",
+          "react/src/account/ProfilePage.jsx",
+          "login.html"
+        ],
+        "invariant": "Callbacks must bind the persisted identity to the receiving browser login intent.",
+        "method": "source",
+        "result": "Exact local-page return allowlists and nonprivileged signup metadata prevent the inspected redirect/role claims. Recovery requires an SDK session; ignored signOut errors alone do not establish retained local authentication. The committed SDK defaults to implicit URL-token import, verifies token identity via /user, saves the imported session and AuthPage navigates onward; subsequent profile writes use that identity. This is a source-grounded login-CSRF lead requiring a sandboxed dummy-browser observation.",
+        "artifact": null
+      },
+      {
+        "agent_id": "verify_login",
+        "reviewed_paths": [
+          "assets/supabase-CxFd3KyJ.js",
+          "auth.js",
+          "login.html",
+          "react/src/account/AuthPage.jsx",
+          "react/src/account/ProfilePage.jsx",
+          "react/src/shared/supabase.js"
+        ],
+        "invariant": "Independently refute the source path, verify the strongest controls and preserve only evidence-supported final records.",
+        "method": "source",
+        "result": "Fresh source verifier retained needs_validation, verified source references and bounded the claimed effect. Runtime/deployment observations remain missing; no severity or confirmed exploit is assigned.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "react/shared/supabase:implicit-url-session-unbound"
+    ],
+    "unresolved": [
+      "No OS-enforced sandbox for dummy-account browser validation."
+    ],
+    "assignment_group": "login",
+    "verification_decisions": {
+      "react/shared/supabase:implicit-url-session-unbound": "needs_validation"
+    }
+  },
+  {
+    "coverage_id": "react%2Fsrc%2Faccount%2FAuthPage.jsx%23AuthPage::react%2Fsrc%2Faccount%2Flib%2FaccountFlow.js%23next::profile%2Fquick%2Fall-in-scope-subsystems::ATTACK-CLASSES.md%23Access%20control",
+    "canonical_refs": {
+      "surface": "react/src/account/AuthPage.jsx#AuthPage",
+      "boundary": "react/src/account/lib/accountFlow.js#next",
+      "subsystem": "profile/quick/all-in-scope-subsystems",
+      "attack_class": "ATTACK-CLASSES.md#Access control"
+    },
+    "surface": "react/src/account/AuthPage.jsx#AuthPage",
+    "boundary": "react/src/account/lib/accountFlow.js#next",
+    "subsystem": "all four requested areas (quick coarsening)",
+    "attack_class": "Access control",
+    "starting_paths": [
+      "react/src/account/AuthPage.jsx",
+      "react/src/account/lib/accountFlow.js",
+      "account-flow.js",
+      "auth.js",
+      "login-form.js"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Access control",
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#Core discipline",
+      "WEB-PROTOCOL-AND-AUTH.md#OAuth/OIDC request and callback binding",
+      "WEB-PROTOCOL-AND-AUTH.md#Universal moves",
+      "WEB-PROTOCOL-AND-AUTH.md#Validation rules",
+      "WEB-PROTOCOL-AND-AUTH.md#Password reset and broader recovery",
+      "CLIENT-SIDE.md#Core discipline",
+      "CLIENT-SIDE.md#Client-side navigation confusion",
+      "CLIENT-SIDE.md#Universal moves",
+      "CLIENT-SIDE.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "ATTACK-CLASSES.md#Injection",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Resource and file handling",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Cryptography and secrets",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Business logic",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Feature abuse and data leakage",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Chained vulnerabilities and trust boundaries",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Wildcard",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Obvious things",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Request framing and desynchronization",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Web cache poisoning through unkeyed input",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Cache deception and private-response caching",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Host and forwarded-header trust",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Response-header injection",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Ordinary CSRF",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Session fixation and invalidation",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Cookie scope and transport",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#JWT verification and claim binding",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#SAML signed-object and assertion binding",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#MFA enrollment and assurance downgrade",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Step-up binding and bypass",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#WebAuthn and passkey verification",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Account linking and identity collision",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#API-key scope and resource binding",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#API-key exposure and unsafe transport",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#mTLS peer and application-identity confusion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Certificate lifecycle fallback",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#DOM-based XSS",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#DOM clobbering",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Prototype pollution and gadget chain",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#`postMessage` origin and source trust",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Cross-site WebSocket request use",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Credentialed CORS trust",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Service-worker registration and scope takeover",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Service-worker cache and identity confusion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Browser-storage disclosure and stale authorization",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Cross-context storage and broadcast confusion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#XS-Leaks and cross-origin state oracles",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Window and opener state disclosure",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Clickjacking",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunt_login",
+    "reviewed_paths": [
+      "account-flow.js",
+      "assets/supabase-CxFd3KyJ.js",
+      "auth.js",
+      "login-form.js",
+      "login.html",
+      "react/src/account/AuthPage.jsx",
+      "react/src/account/ProfilePage.jsx",
+      "react/src/account/lib/accountFlow.js",
+      "react/src/account/services.jsx",
+      "react/src/shared/supabase.js"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunt_login",
+        "reviewed_paths": [
+          "auth.js",
+          "react/src/account/services.jsx",
+          "react/src/shared/supabase.js",
+          "react/src/account/AuthPage.jsx",
+          "react/src/account/lib/accountFlow.js",
+          "account-flow.js",
+          "login-form.js",
+          "assets/supabase-CxFd3KyJ.js",
+          "react/src/account/ProfilePage.jsx",
+          "login.html"
+        ],
+        "invariant": "Callbacks must bind the persisted identity to the receiving browser login intent.",
+        "method": "source",
+        "result": "Exact local-page return allowlists and nonprivileged signup metadata prevent the inspected redirect/role claims. Recovery requires an SDK session; ignored signOut errors alone do not establish retained local authentication. The committed SDK defaults to implicit URL-token import, verifies token identity via /user, saves the imported session and AuthPage navigates onward; subsequent profile writes use that identity. This is a source-grounded login-CSRF lead requiring a sandboxed dummy-browser observation.",
+        "artifact": null
+      },
+      {
+        "agent_id": "verify_login",
+        "reviewed_paths": [
+          "assets/supabase-CxFd3KyJ.js",
+          "auth.js",
+          "login.html",
+          "react/src/account/AuthPage.jsx",
+          "react/src/account/ProfilePage.jsx",
+          "react/src/shared/supabase.js"
+        ],
+        "invariant": "Independently refute the source path, verify the strongest controls and preserve only evidence-supported final records.",
+        "method": "source",
+        "result": "Fresh source verifier retained needs_validation, verified source references and bounded the claimed effect. Runtime/deployment observations remain missing; no severity or confirmed exploit is assigned.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "react/shared/supabase:implicit-url-session-unbound"
+    ],
+    "unresolved": [
+      "No OS-enforced sandbox for dummy-account browser validation."
+    ],
+    "assignment_group": "login",
+    "verification_decisions": {
+      "react/shared/supabase:implicit-url-session-unbound": "needs_validation"
+    }
+  },
+  {
+    "coverage_id": "scripts%2Fprivate-backup.ps1::backups%20and%20restore::profile%2Fquick%2Fall-in-scope-subsystems::ATTACK-CLASSES.md%23Access%20control",
+    "canonical_refs": {
+      "surface": "scripts/private-backup.ps1",
+      "boundary": "backups and restore",
+      "subsystem": "profile/quick/all-in-scope-subsystems",
+      "attack_class": "ATTACK-CLASSES.md#Access control"
+    },
+    "surface": "scripts/private-backup.ps1",
+    "boundary": "backups and restore",
+    "subsystem": "all four requested areas (quick coarsening)",
+    "attack_class": "Access control",
+    "starting_paths": [
+      "scripts/private-backup.ps1"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Access control",
+    "selected_companion_blocks": [],
+    "excluded_blocks": [],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "out_of_scope",
+    "agent_id": null,
+    "reviewed_paths": [],
+    "local_checks": [],
+    "result_fingerprints": [],
+    "unresolved": [
+      "Not requested in this focused login/payments/Jobg8/partner-link pass."
+    ]
+  },
+  {
+    "coverage_id": "source-tracking.js%23navigate::source-tracking.js%23appendJobg8::profile%2Fquick%2Fall-in-scope-subsystems::ATTACK-CLASSES.md%23Injection",
+    "canonical_refs": {
+      "surface": "source-tracking.js#navigate",
+      "boundary": "source-tracking.js#appendJobg8",
+      "subsystem": "profile/quick/all-in-scope-subsystems",
+      "attack_class": "ATTACK-CLASSES.md#Injection"
+    },
+    "surface": "source-tracking.js#navigate",
+    "boundary": "source-tracking.js#appendJobg8",
+    "subsystem": "all four requested areas (quick coarsening)",
+    "attack_class": "Injection",
+    "starting_paths": [
+      "source-tracking.js",
+      "react/src/shared/PartnerApply.jsx",
+      "react/src/seeker/JobViews.jsx",
+      "data-safety.js",
+      "react/src/seeker/catalogue.js",
+      "jobs/catalogue.mjs",
+      "scripts/build-job-seo.mjs"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Injection",
+    "selected_companion_blocks": [
+      "CLIENT-SIDE.md#Core discipline",
+      "CLIENT-SIDE.md#Client-side navigation confusion",
+      "CLIENT-SIDE.md#Universal moves",
+      "CLIENT-SIDE.md#Validation rules",
+      "CLIENT-SIDE.md#DOM-based XSS"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "ATTACK-CLASSES.md#Access control",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Resource and file handling",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Cryptography and secrets",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Business logic",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Feature abuse and data leakage",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Chained vulnerabilities and trust boundaries",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Wildcard",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Obvious things",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#DOM clobbering",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Prototype pollution and gadget chain",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#`postMessage` origin and source trust",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Cross-site WebSocket request use",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Credentialed CORS trust",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Service-worker registration and scope takeover",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Service-worker cache and identity confusion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Browser-storage disclosure and stale authorization",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Cross-context storage and broadcast confusion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#XS-Leaks and cross-origin state oracles",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Window and opener state disclosure",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Clickjacking",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "hunt_links",
+    "reviewed_paths": [
+      "source-tracking.js",
+      "react/src/shared/PartnerApply.jsx",
+      "react/src/seeker/JobViews.jsx",
+      "data-safety.js",
+      "react/src/seeker/catalogue.js",
+      "jobs/catalogue.mjs",
+      "scripts/build-job-seo.mjs",
+      "tests/source-tracking.cjs",
+      "tests/partner-protection.mjs",
+      "tests/jobg8-feed.mjs",
+      "docs/partners/jobg8/README.md"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunt_links",
+        "reviewed_paths": [
+          "source-tracking.js",
+          "react/src/shared/PartnerApply.jsx",
+          "react/src/seeker/JobViews.jsx",
+          "data-safety.js",
+          "react/src/seeker/catalogue.js",
+          "jobs/catalogue.mjs",
+          "scripts/build-job-seo.mjs",
+          "tests/source-tracking.cjs",
+          "tests/partner-protection.mjs",
+          "tests/jobg8-feed.mjs",
+          "docs/partners/jobg8/README.md"
+        ],
+        "invariant": "All Jobg8 persistent click writes must pass admission; rendered listings must remain data and application navigation must be interaction-only.",
+        "method": "source",
+        "result": "HTTPS/no-userinfo Jobg8 URL validation, bounded encoded attribution, noopener/noreferrer, React text interpolation, static escaping and click-only buttons prevent the inspected executable/navigation claims. Other partner read paths validate URLs. Tests inspected, never executed.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "assignment_group": "links"
+  },
+  {
+    "coverage_id": "supabase%2Ffunctions%2Fai-assist%2Findex.ts::AI%2FLLM%20execution::profile%2Fquick%2Fall-in-scope-subsystems::ATTACK-CLASSES.md%23Access%20control",
+    "canonical_refs": {
+      "surface": "supabase/functions/ai-assist/index.ts",
+      "boundary": "AI/LLM execution",
+      "subsystem": "profile/quick/all-in-scope-subsystems",
+      "attack_class": "ATTACK-CLASSES.md#Access control"
+    },
+    "surface": "supabase/functions/ai-assist/index.ts",
+    "boundary": "AI/LLM execution",
+    "subsystem": "all four requested areas (quick coarsening)",
+    "attack_class": "Access control",
+    "starting_paths": [
+      "supabase/functions/ai-assist/index.ts"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Access control",
+    "selected_companion_blocks": [],
+    "excluded_blocks": [],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "out_of_scope",
+    "agent_id": null,
+    "reviewed_paths": [],
+    "local_checks": [],
+    "result_fingerprints": [],
+    "unresolved": [
+      "Not requested in this focused login/payments/Jobg8/partner-link pass."
+    ]
+  },
+  {
+    "coverage_id": "supabase%2Ffunctions%2Fbilling%2Findex.ts%23Deno.serve::supabase%2Ffunctions%2Fbilling%2Femployer.ts%23employerBilling::profile%2Fquick%2Fall-in-scope-subsystems::ATTACK-CLASSES.md%23Access%20control",
+    "canonical_refs": {
+      "surface": "supabase/functions/billing/index.ts#Deno.serve",
+      "boundary": "supabase/functions/billing/employer.ts#employerBilling",
+      "subsystem": "profile/quick/all-in-scope-subsystems",
+      "attack_class": "ATTACK-CLASSES.md#Access control"
+    },
+    "surface": "supabase/functions/billing/index.ts#Deno.serve",
+    "boundary": "supabase/functions/billing/employer.ts#employerBilling",
+    "subsystem": "all four requested areas (quick coarsening)",
+    "attack_class": "Access control",
+    "starting_paths": [
+      "supabase/functions/billing/index.ts",
+      "supabase/functions/billing/employer.ts",
+      "react/src/shared/billing.js",
+      "migrations/pending/20261107a_subscriptions.sql"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Access control",
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#Core discipline",
+      "WEB-PROTOCOL-AND-AUTH.md#JWT verification and claim binding",
+      "WEB-PROTOCOL-AND-AUTH.md#Universal moves",
+      "WEB-PROTOCOL-AND-AUTH.md#Validation rules",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Core discipline",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Missing tenant or owner enforcement",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Universal moves",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Validation rules",
+      "WEB-PROTOCOL-AND-AUTH.md#API-key scope and resource binding"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "ATTACK-CLASSES.md#Injection",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Resource and file handling",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Cryptography and secrets",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Business logic",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Feature abuse and data leakage",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Chained vulnerabilities and trust boundaries",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Wildcard",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Obvious things",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Request framing and desynchronization",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Web cache poisoning through unkeyed input",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Cache deception and private-response caching",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Host and forwarded-header trust",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Response-header injection",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Ordinary CSRF",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Session fixation and invalidation",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Cookie scope and transport",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#OAuth/OIDC request and callback binding",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#SAML signed-object and assertion binding",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#MFA enrollment and assurance downgrade",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Step-up binding and bypass",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#WebAuthn and passkey verification",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Account linking and identity collision",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Password reset and broader recovery",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#API-key exposure and unsafe transport",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#mTLS peer and application-identity confusion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Certificate lifecycle fallback",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Composite-key and namespace collision",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Policy and query disagreement",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Blob and signed-reference overreach",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Search, cache, and index ACL drift",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Analytics, logs, traces, and diagnostics as alternate readers",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Enumeration and aggregate oracles",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Export and backup scope expansion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Import and restore authority expansion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Migration default and ownership confusion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Backup and replication boundary drift",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Soft-delete and tombstone bypass",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Stale authorization and derived copy use",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Retention and queued-work overrun",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Restore reintroduces invalid state",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "hunt_payments",
+    "reviewed_paths": [
+      "supabase/functions/billing/index.ts",
+      "supabase/functions/billing/employer.ts",
+      "react/src/shared/billing.js",
+      "migrations/pending/20261107a_subscriptions.sql",
+      "supabase/functions/billing/stripe.ts",
+      "tests/billing.ts"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunt_payments",
+        "reviewed_paths": [
+          "supabase/functions/billing/index.ts",
+          "supabase/functions/billing/employer.ts",
+          "react/src/shared/billing.js",
+          "migrations/pending/20261107a_subscriptions.sql",
+          "supabase/functions/billing/stripe.ts",
+          "tests/billing.ts"
+        ],
+        "invariant": "Authenticated owners select only their customer resources; signed webhook state precedes privileged writes.",
+        "method": "source",
+        "result": "Source verifies a confirmed Supabase bearer, selects personal customer by returned user ID, verifies active company ownership, chooses prices and redirects server-side, and checks raw-payload HMAC/timestamp before event processing. Current Stripe state is re-read and subscription storage grants restrict writes. No cross-principal access or unsigned-write path survived source review; tests not run.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "assignment_group": "payments"
+  },
+  {
+    "coverage_id": "supabase%2Ffunctions%2Fbilling%2Findex.ts%23test-key-mode::migrations%2Fpending%2F20261107a_subscriptions.sql%23is_pro::profile%2Fquick%2Fall-in-scope-subsystems::ATTACK-CLASSES.md%23Business%20logic",
+    "canonical_refs": {
+      "surface": "supabase/functions/billing/index.ts#test-key-mode",
+      "boundary": "migrations/pending/20261107a_subscriptions.sql#is_pro",
+      "subsystem": "profile/quick/all-in-scope-subsystems",
+      "attack_class": "ATTACK-CLASSES.md#Business logic"
+    },
+    "surface": "supabase/functions/billing/index.ts#test-key-mode",
+    "boundary": "test-mode checkout and webhook state to shared paid-entitlement consumers",
+    "subsystem": "all four requested areas (quick coarsening)",
+    "attack_class": "Business logic",
+    "starting_paths": [
+      "supabase/functions/billing/index.ts",
+      "supabase/functions/billing/employer.ts",
+      "supabase/functions/billing-webhook/index.ts",
+      "migrations/pending/20261107a_subscriptions.sql"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Business logic",
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#Core discipline",
+      "WEB-PROTOCOL-AND-AUTH.md#API-key scope and resource binding",
+      "WEB-PROTOCOL-AND-AUTH.md#Universal moves",
+      "WEB-PROTOCOL-AND-AUTH.md#Validation rules",
+      "CLOUD-AND-DEPLOYMENT.md#Core discipline",
+      "CLOUD-AND-DEPLOYMENT.md#Event-source identity confusion",
+      "CLOUD-AND-DEPLOYMENT.md#Universal moves",
+      "CLOUD-AND-DEPLOYMENT.md#Validation rules",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Core discipline",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Policy and query disagreement",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Universal moves",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Validation rules"
+    ],
+    "excluded_blocks": [],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "deferred",
+    "agent_id": null,
+    "reviewed_paths": [],
+    "local_checks": [],
+    "result_fingerprints": [],
+    "unresolved": [
+      "quick_profile_final_critic: independent critic identified mode-transition coverage requiring a separate future pass; no second hunter wave allowed."
+    ]
+  },
+  {
+    "coverage_id": "supabase%2Ffunctions%2Fbilling-webhook%2Findex.ts%23Deno.serve::supabase%2Ffunctions%2Fbilling-webhook%2Fstripe.ts%23verifySignature::profile%2Fquick%2Fall-in-scope-subsystems::ATTACK-CLASSES.md%23Cryptography%20and%20secrets",
+    "canonical_refs": {
+      "surface": "supabase/functions/billing-webhook/index.ts#Deno.serve",
+      "boundary": "supabase/functions/billing-webhook/stripe.ts#verifySignature",
+      "subsystem": "profile/quick/all-in-scope-subsystems",
+      "attack_class": "ATTACK-CLASSES.md#Cryptography and secrets"
+    },
+    "surface": "supabase/functions/billing-webhook/index.ts#Deno.serve",
+    "boundary": "supabase/functions/billing-webhook/stripe.ts#verifySignature",
+    "subsystem": "all four requested areas (quick coarsening)",
+    "attack_class": "Cryptography and secrets",
+    "starting_paths": [
+      "supabase/functions/billing-webhook/index.ts",
+      "supabase/functions/billing-webhook/stripe.ts",
+      "supabase/functions/billing/stripe.ts"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Cryptography and secrets",
+    "selected_companion_blocks": [
+      "CLOUD-AND-DEPLOYMENT.md#Core discipline",
+      "CLOUD-AND-DEPLOYMENT.md#Event-source identity confusion",
+      "CLOUD-AND-DEPLOYMENT.md#Universal moves",
+      "CLOUD-AND-DEPLOYMENT.md#Validation rules",
+      "WEB-PROTOCOL-AND-AUTH.md#Core discipline",
+      "WEB-PROTOCOL-AND-AUTH.md#API-key scope and resource binding",
+      "WEB-PROTOCOL-AND-AUTH.md#Universal moves",
+      "WEB-PROTOCOL-AND-AUTH.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "ATTACK-CLASSES.md#Injection",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Access control",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Resource and file handling",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Business logic",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Feature abuse and data leakage",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Chained vulnerabilities and trust boundaries",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Wildcard",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Obvious things",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Request framing and desynchronization",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Web cache poisoning through unkeyed input",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Cache deception and private-response caching",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Host and forwarded-header trust",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Response-header injection",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Ordinary CSRF",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Session fixation and invalidation",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Cookie scope and transport",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#JWT verification and claim binding",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#OAuth/OIDC request and callback binding",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#SAML signed-object and assertion binding",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#MFA enrollment and assurance downgrade",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Step-up binding and bypass",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#WebAuthn and passkey verification",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Account linking and identity collision",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Password reset and broader recovery",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#API-key exposure and unsafe transport",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#mTLS peer and application-identity confusion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Certificate lifecycle fallback",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Workload identity overreach",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Cross-account or cross-tenant role confusion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Application authorization delegated to cloud metadata",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Unexpected service or management-plane reachability",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Trusted-proxy and mesh identity bypass",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Metadata and internal-service reachability",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Host or control-plane capability exposure",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Admission and policy path inconsistency",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Namespace and label trust confusion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Security-control precedence drift",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Secret exposure across workload boundaries",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Credential renewal and outage fallback",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Object and signed-URL policy confusion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Edge/runtime boundary mismatch",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "hunt_payments",
+    "reviewed_paths": [
+      "supabase/functions/billing-webhook/index.ts",
+      "supabase/functions/billing-webhook/stripe.ts",
+      "supabase/functions/billing/stripe.ts",
+      "tests/billing.ts"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunt_payments",
+        "reviewed_paths": [
+          "supabase/functions/billing-webhook/index.ts",
+          "supabase/functions/billing-webhook/stripe.ts",
+          "supabase/functions/billing/stripe.ts",
+          "tests/billing.ts"
+        ],
+        "invariant": "Authenticated owners select only their customer resources; signed webhook state precedes privileged writes.",
+        "method": "source",
+        "result": "Source verifies a confirmed Supabase bearer, selects personal customer by returned user ID, verifies active company ownership, chooses prices and redirects server-side, and checks raw-payload HMAC/timestamp before event processing. Current Stripe state is re-read and subscription storage grants restrict writes. No cross-principal access or unsigned-write path survived source review; tests not run.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "assignment_group": "payments"
+  },
+  {
+    "coverage_id": "supabase%2Ffunctions%2Fbilling-webhook%2Findex.ts%23subscription-update::migrations%2Fpending%2F20261107a_subscriptions.sql%23is_pro::profile%2Fquick%2Fall-in-scope-subsystems::ATTACK-CLASSES.md%23Business%20logic",
+    "canonical_refs": {
+      "surface": "supabase/functions/billing-webhook/index.ts#subscription-update",
+      "boundary": "migrations/pending/20261107a_subscriptions.sql#is_pro",
+      "subsystem": "profile/quick/all-in-scope-subsystems",
+      "attack_class": "ATTACK-CLASSES.md#Business logic"
+    },
+    "surface": "supabase/functions/billing-webhook/index.ts#subscription-update",
+    "boundary": "migrations/pending/20261107a_subscriptions.sql#is_pro",
+    "subsystem": "all four requested areas (quick coarsening)",
+    "attack_class": "Business logic",
+    "starting_paths": [
+      "supabase/functions/billing/index.ts",
+      "supabase/functions/billing-webhook/index.ts",
+      "migrations/pending/20261107a_subscriptions.sql",
+      "migrations/pending/20261016_employer_submissions.sql",
+      "migrations/pending/20261109c_employer_plus_billing.sql"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Business logic",
+    "selected_companion_blocks": [
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Core discipline",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Policy and query disagreement",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Universal moves",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Validation rules",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Stale authorization and derived copy use"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "ATTACK-CLASSES.md#Injection",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Access control",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Resource and file handling",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Cryptography and secrets",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Feature abuse and data leakage",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Chained vulnerabilities and trust boundaries",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Wildcard",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Obvious things",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Missing tenant or owner enforcement",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Composite-key and namespace collision",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Blob and signed-reference overreach",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Search, cache, and index ACL drift",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Analytics, logs, traces, and diagnostics as alternate readers",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Enumeration and aggregate oracles",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Export and backup scope expansion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Import and restore authority expansion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Migration default and ownership confusion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Backup and replication boundary drift",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Soft-delete and tombstone bypass",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Retention and queued-work overrun",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Restore reintroduces invalid state",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunt_payments",
+    "reviewed_paths": [
+      "docs/claude-employer-pricing-update-2026-10-15.md",
+      "migrations/pending/20261016_employer_submissions.sql",
+      "migrations/pending/20261017_employer_search_visibility.sql",
+      "migrations/pending/20261024_employer_url_conflicts.sql",
+      "migrations/pending/20261107a_subscriptions.sql",
+      "migrations/pending/20261108_employer_work_email_verify.sql",
+      "migrations/pending/20261109c_employer_plus_billing.sql",
+      "supabase/functions/billing-webhook/index.ts",
+      "supabase/functions/billing/index.ts",
+      "supabase/functions/billing/stripe.ts",
+      "tests/billing.ts"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunt_payments",
+        "reviewed_paths": [
+          "supabase/functions/billing/index.ts",
+          "supabase/functions/billing-webhook/index.ts",
+          "migrations/pending/20261107a_subscriptions.sql",
+          "migrations/pending/20261016_employer_submissions.sql",
+          "migrations/pending/20261109c_employer_plus_billing.sql",
+          "supabase/functions/billing/stripe.ts",
+          "tests/billing.ts",
+          "migrations/pending/20261108_employer_work_email_verify.sql",
+          "migrations/pending/20261017_employer_search_visibility.sql",
+          "migrations/pending/20261024_employer_url_conflicts.sql",
+          "docs/claude-employer-pricing-update-2026-10-15.md"
+        ],
+        "invariant": "Paid entitlement expiry must reconcile already-public employer catalogue copies under the approved downgrade policy.",
+        "method": "source",
+        "result": "Source active_limit drops after paid_through, but public listing visibility lacks a quota predicate, the webhook only writes entitlement state, and the downgrade RPC is unscheduled and returns selection_required without closure when keep choices are absent. Current deployment/grace/scheduler and actual dummy-company transition are unobserved.",
+        "artifact": null
+      },
+      {
+        "agent_id": "verify_expiry",
+        "reviewed_paths": [
+          "docs/claude-employer-pricing-update-2026-10-15.md",
+          "migrations/pending/20261016_employer_submissions.sql",
+          "migrations/pending/20261017_employer_search_visibility.sql",
+          "migrations/pending/20261108_employer_work_email_verify.sql",
+          "migrations/pending/20261109c_employer_plus_billing.sql",
+          "supabase/functions/billing-webhook/index.ts"
+        ],
+        "invariant": "Independently refute the source path, verify the strongest controls and preserve only evidence-supported final records.",
+        "method": "source",
+        "result": "Fresh source verifier retained needs_validation, verified source references and bounded the claimed effect. Runtime/deployment observations remain missing; no severity or confirmed exploit is assigned.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "employer-entitlement-expiry-existing-listings"
+    ],
+    "unresolved": [
+      "Sandbox execution and effective deployment downgrade/grace policy not available."
+    ],
+    "assignment_group": "payments",
+    "verification_decisions": {
+      "employer-entitlement-expiry-existing-listings": "needs_validation"
+    }
+  },
+  {
+    "coverage_id": "supabase%2Ffunctions%2Fjobg8-ingest%2Ffeed.mjs%23readZip::supabase%2Ffunctions%2Fjobg8-ingest%2Ffeed.mjs%23normalize::profile%2Fquick%2Fall-in-scope-subsystems::ATTACK-CLASSES.md%23Resource%20and%20file%20handling",
+    "canonical_refs": {
+      "surface": "supabase/functions/jobg8-ingest/feed.mjs#readZip",
+      "boundary": "supabase/functions/jobg8-ingest/feed.mjs#normalize",
+      "subsystem": "profile/quick/all-in-scope-subsystems",
+      "attack_class": "ATTACK-CLASSES.md#Resource and file handling"
+    },
+    "surface": "supabase/functions/jobg8-ingest/feed.mjs#readZip",
+    "boundary": "supabase/functions/jobg8-ingest/feed.mjs#normalize",
+    "subsystem": "all four requested areas (quick coarsening)",
+    "attack_class": "Resource and file handling",
+    "starting_paths": [
+      "supabase/functions/jobg8-ingest/feed.mjs",
+      "supabase/functions/jobg8-ingest/handler.mjs",
+      "supabase/functions/_shared/live-job-partner.mjs"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Resource and file handling",
+    "selected_companion_blocks": [
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Core discipline",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Decompression and representation amplification",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Universal moves",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Validation rules",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Unbounded buffering and cardinality",
+      "CLIENT-SIDE.md#Core discipline",
+      "CLIENT-SIDE.md#DOM-based XSS",
+      "CLIENT-SIDE.md#Universal moves",
+      "CLIENT-SIDE.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "ATTACK-CLASSES.md#Injection",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Access control",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Cryptography and secrets",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Business logic",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Feature abuse and data leakage",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Chained vulnerabilities and trust boundaries",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Wildcard",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Obvious things",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#DOM clobbering",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Prototype pollution and gadget chain",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#`postMessage` origin and source trust",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Cross-site WebSocket request use",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Credentialed CORS trust",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Service-worker registration and scope takeover",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Service-worker cache and identity confusion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Browser-storage disclosure and stale authorization",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Cross-context storage and broadcast confusion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#XS-Leaks and cross-origin state oracles",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Window and opener state disclosure",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Clickjacking",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLIENT-SIDE.md#Client-side navigation confusion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Superlinear parsing, matching, or evaluation",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Database and downstream query amplification",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#File descriptor, handle, and temporary-resource leaks",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Detached work after cancellation",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Pre-authentication work imbalance",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Quota-accounting scope and reset gaps",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Worker, pool, and priority starvation",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Reachable fatal error or deadlock",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Retry storm and fail-open amplification",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Poison-record and head-of-line blocking",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Unsafe recovery and capacity rollback",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "hunt_jobg8",
+    "reviewed_paths": [
+      "supabase/functions/jobg8-ingest/feed.mjs",
+      "supabase/functions/jobg8-ingest/handler.mjs",
+      "supabase/functions/jobg8-ingest/index.ts",
+      "migrations/pending/20261122_jobg8_feed.sql",
+      "supabase/functions/_shared/live-job-partner.mjs",
+      "tests/jobg8-feed.mjs",
+      "docs/partners/jobg8/README.md"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunt_jobg8",
+        "reviewed_paths": [
+          "supabase/functions/jobg8-ingest/feed.mjs",
+          "supabase/functions/jobg8-ingest/handler.mjs",
+          "supabase/functions/jobg8-ingest/index.ts",
+          "migrations/pending/20261122_jobg8_feed.sql",
+          "supabase/functions/_shared/live-job-partner.mjs",
+          "tests/jobg8-feed.mjs",
+          "docs/partners/jobg8/README.md"
+        ],
+        "invariant": "Only authorized ingestion can publish a bounded, complete source-scoped snapshot.",
+        "method": "source",
+        "result": "Source-only hunt found ingest-secret checking before work, server-configured no-redirect HTTPS fetch, DTD and archive/member checks, bounded streaming, source-scoped service-only SQL, lease fencing, readiness and unpublished-row checks before closure. QA is documented live-feed billing state, not confidentiality isolation. React renders normalized description text. No candidate survived. Tests were inspected, not executed.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "assignment_group": "jobg8",
+    "hardening": [
+      "Consider explicit XML nesting/attribute/token/unknown-field caps; existing aggregate limits prevent a demonstrated finding without runtime proof."
+    ]
+  },
+  {
+    "coverage_id": "supabase%2Ffunctions%2Fjobg8-ingest%2Fhandler.mjs%23createIngestHandler::migrations%2Fpending%2F20261122_jobg8_feed.sql%23jobg8_assert::profile%2Fquick%2Fall-in-scope-subsystems::ATTACK-CLASSES.md%23Access%20control",
+    "canonical_refs": {
+      "surface": "supabase/functions/jobg8-ingest/handler.mjs#createIngestHandler",
+      "boundary": "migrations/pending/20261122_jobg8_feed.sql#jobg8_assert",
+      "subsystem": "profile/quick/all-in-scope-subsystems",
+      "attack_class": "ATTACK-CLASSES.md#Access control"
+    },
+    "surface": "supabase/functions/jobg8-ingest/handler.mjs#createIngestHandler",
+    "boundary": "migrations/pending/20261122_jobg8_feed.sql#jobg8_assert",
+    "subsystem": "all four requested areas (quick coarsening)",
+    "attack_class": "Access control",
+    "starting_paths": [
+      "supabase/functions/jobg8-ingest/handler.mjs",
+      "supabase/functions/jobg8-ingest/index.ts",
+      "migrations/pending/20261122_jobg8_feed.sql"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Access control",
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#Core discipline",
+      "WEB-PROTOCOL-AND-AUTH.md#API-key scope and resource binding",
+      "WEB-PROTOCOL-AND-AUTH.md#Universal moves",
+      "WEB-PROTOCOL-AND-AUTH.md#Validation rules",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Core discipline",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Import and restore authority expansion",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Universal moves",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "ATTACK-CLASSES.md#Injection",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Resource and file handling",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Cryptography and secrets",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Business logic",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Feature abuse and data leakage",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Chained vulnerabilities and trust boundaries",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Wildcard",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Obvious things",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Request framing and desynchronization",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Web cache poisoning through unkeyed input",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Cache deception and private-response caching",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Host and forwarded-header trust",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Response-header injection",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Ordinary CSRF",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Session fixation and invalidation",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Cookie scope and transport",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#JWT verification and claim binding",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#OAuth/OIDC request and callback binding",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#SAML signed-object and assertion binding",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#MFA enrollment and assurance downgrade",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Step-up binding and bypass",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#WebAuthn and passkey verification",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Account linking and identity collision",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Password reset and broader recovery",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#API-key exposure and unsafe transport",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#mTLS peer and application-identity confusion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Certificate lifecycle fallback",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Missing tenant or owner enforcement",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Composite-key and namespace collision",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Policy and query disagreement",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Blob and signed-reference overreach",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Search, cache, and index ACL drift",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Analytics, logs, traces, and diagnostics as alternate readers",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Enumeration and aggregate oracles",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Export and backup scope expansion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Migration default and ownership confusion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Backup and replication boundary drift",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Soft-delete and tombstone bypass",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Stale authorization and derived copy use",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Retention and queued-work overrun",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "DATA-ISOLATION-AND-LIFECYCLE.md#Restore reintroduces invalid state",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "hunt_jobg8",
+    "reviewed_paths": [
+      "supabase/functions/jobg8-ingest/feed.mjs",
+      "supabase/functions/jobg8-ingest/handler.mjs",
+      "supabase/functions/jobg8-ingest/index.ts",
+      "migrations/pending/20261122_jobg8_feed.sql",
+      "supabase/functions/_shared/live-job-partner.mjs",
+      "tests/jobg8-feed.mjs",
+      "docs/partners/jobg8/README.md"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunt_jobg8",
+        "reviewed_paths": [
+          "supabase/functions/jobg8-ingest/feed.mjs",
+          "supabase/functions/jobg8-ingest/handler.mjs",
+          "supabase/functions/jobg8-ingest/index.ts",
+          "migrations/pending/20261122_jobg8_feed.sql",
+          "supabase/functions/_shared/live-job-partner.mjs",
+          "tests/jobg8-feed.mjs",
+          "docs/partners/jobg8/README.md"
+        ],
+        "invariant": "Only authorized ingestion can publish a bounded, complete source-scoped snapshot.",
+        "method": "source",
+        "result": "Source-only hunt found ingest-secret checking before work, server-configured no-redirect HTTPS fetch, DTD and archive/member checks, bounded streaming, source-scoped service-only SQL, lease fencing, readiness and unpublished-row checks before closure. QA is documented live-feed billing state, not confidentiality isolation. React renders normalized description text. No candidate survived. Tests were inspected, not executed.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "assignment_group": "jobg8",
+    "hardening": [
+      "Consider explicit XML nesting/attribute/token/unknown-field caps; existing aggregate limits prevent a demonstrated finding without runtime proof."
+    ]
+  },
+  {
+    "coverage_id": "supabase%2Ffunctions%2Fpartner-click%2Fhandler.mjs%23createClickHandler::migrations%2F20261122_partner_search_limits.sql%23log_partner_click::profile%2Fquick%2Fall-in-scope-subsystems::ATTACK-CLASSES.md%23Access%20control",
+    "canonical_refs": {
+      "surface": "supabase/functions/partner-click/handler.mjs#createClickHandler",
+      "boundary": "migrations/20261122_partner_search_limits.sql#log_partner_click",
+      "subsystem": "profile/quick/all-in-scope-subsystems",
+      "attack_class": "ATTACK-CLASSES.md#Access control"
+    },
+    "surface": "supabase/functions/partner-click/handler.mjs#createClickHandler",
+    "boundary": "migrations/20261122_partner_search_limits.sql#log_partner_click",
+    "subsystem": "all four requested areas (quick coarsening)",
+    "attack_class": "Access control",
+    "starting_paths": [
+      "supabase/functions/partner-click/handler.mjs",
+      "supabase/functions/partner-click/index.ts",
+      "supabase/functions/_shared/partner-protection.mjs",
+      "migrations/20261122_partner_clicks.sql",
+      "migrations/20261122_partner_search_limits.sql"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Access control",
+    "selected_companion_blocks": [
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Core discipline",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Quota-accounting scope and reset gaps",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Universal moves",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Validation rules",
+      "CLOUD-AND-DEPLOYMENT.md#Core discipline",
+      "CLOUD-AND-DEPLOYMENT.md#Trusted-proxy and mesh identity bypass",
+      "CLOUD-AND-DEPLOYMENT.md#Universal moves",
+      "CLOUD-AND-DEPLOYMENT.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "ATTACK-CLASSES.md#Injection",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Resource and file handling",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Cryptography and secrets",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Business logic",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Feature abuse and data leakage",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Chained vulnerabilities and trust boundaries",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Wildcard",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Obvious things",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Superlinear parsing, matching, or evaluation",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Decompression and representation amplification",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Database and downstream query amplification",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Unbounded buffering and cardinality",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#File descriptor, handle, and temporary-resource leaks",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Detached work after cancellation",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Pre-authentication work imbalance",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Worker, pool, and priority starvation",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Reachable fatal error or deadlock",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Retry storm and fail-open amplification",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Poison-record and head-of-line blocking",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Unsafe recovery and capacity rollback",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Workload identity overreach",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Cross-account or cross-tenant role confusion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Application authorization delegated to cloud metadata",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Unexpected service or management-plane reachability",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Metadata and internal-service reachability",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Host or control-plane capability exposure",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Admission and policy path inconsistency",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Namespace and label trust confusion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Security-control precedence drift",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Secret exposure across workload boundaries",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Credential renewal and outage fallback",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Object and signed-URL policy confusion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Event-source identity confusion",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      },
+      {
+        "block": "CLOUD-AND-DEPLOYMENT.md#Edge/runtime boundary mismatch",
+        "reason": "Outside this narrow assignment; other in-scope boundaries have separate units, and unused domains have no selected path in this unit."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunt_links",
+    "reviewed_paths": [
+      "docs/HANDOFF-CODEX-2026-11-21-GROWTH.md",
+      "docs/partners/jobg8/README.md",
+      "migrations/20261122_partner_clicks.sql",
+      "migrations/20261122_partner_search_limits.sql",
+      "migrations/pending/20261122_jobg8_feed.sql",
+      "supabase/functions/_shared/partner-protection.mjs",
+      "supabase/functions/partner-click/handler.mjs",
+      "supabase/functions/partner-click/index.ts",
+      "tests/jobg8-feed.mjs",
+      "tests/partner-protection.mjs",
+      "tests/source-tracking.cjs"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunt_links",
+        "reviewed_paths": [
+          "supabase/functions/partner-click/handler.mjs",
+          "supabase/functions/partner-click/index.ts",
+          "supabase/functions/_shared/partner-protection.mjs",
+          "migrations/20261122_partner_clicks.sql",
+          "migrations/20261122_partner_search_limits.sql",
+          "tests/source-tracking.cjs",
+          "tests/partner-protection.mjs",
+          "tests/jobg8-feed.mjs",
+          "docs/partners/jobg8/README.md"
+        ],
+        "invariant": "All Jobg8 persistent click writes must pass admission; rendered listings must remain data and application navigation must be interaction-only.",
+        "method": "source",
+        "result": "Edge checks origin, bot, apparent IP and persistent admission, but direct log_partner_click remains granted to anon/authenticated and accepts jobg8 without that admission. Field validation and global 300/minute ceiling remain effective; only bounded telemetry mutation is alleged, not provider billing.",
+        "artifact": null
+      },
+      {
+        "agent_id": "verify_clicks",
+        "reviewed_paths": [
+          "docs/HANDOFF-CODEX-2026-11-21-GROWTH.md",
+          "docs/partners/jobg8/README.md",
+          "migrations/20261122_partner_clicks.sql",
+          "migrations/20261122_partner_search_limits.sql",
+          "migrations/pending/20261122_jobg8_feed.sql",
+          "supabase/functions/partner-click/handler.mjs"
+        ],
+        "invariant": "Independently refute the source path, verify the strongest controls and preserve only evidence-supported final records.",
+        "method": "source",
+        "result": "Fresh source verifier retained needs_validation, verified source references and bounded the claimed effect. Runtime/deployment observations remain missing; no severity or confirmed exploit is assigned.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "partner-click/anonymous-rpc-bypasses-jobg8-admission"
+    ],
+    "unresolved": [
+      "Approved SQL execution sandbox and effective deployed grants unavailable."
+    ],
+    "assignment_group": "links",
+    "verification_decisions": {
+      "partner-click/anonymous-rpc-bypasses-jobg8-admission": "needs_validation"
+    }
+  }
+]

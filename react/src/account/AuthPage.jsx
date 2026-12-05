@@ -8,6 +8,7 @@ import { AccountNav, StatusMessage, Spinner, useDocumentTitle } from './componen
 import * as Flow from './lib/accountFlow.js';
 import './account-base.css';
 import './auth-page.css';
+import { TurnstileChallenge } from './TurnstileChallenge.jsx';
 
 const BASE_MODES = {
   signin: { title: 'Welcome back', sub: 'Sign in to see your profile, saved jobs and history.', btn: 'Sign in', pwLabel: 'Password', pwAuto: 'current-password' },
@@ -49,6 +50,7 @@ export function friendlyAuthError(err) {
   if (/email not confirmed/i.test(m)) return 'Please confirm your email first. Check your inbox for the link we sent.';
   if (/already registered|already been registered/i.test(m)) return 'An account with this email already exists. Sign in instead.';
   if (/rate limit|too many/i.test(m)) return 'Too many attempts. Please wait a few minutes and try again.';
+  if (/captcha|turnstile/i.test(m)) return 'Please complete the security check again, then retry.';
   if (/password should be at least|weak password/i.test(m)) return 'Please choose a stronger password (at least 8 characters).';
   if (/failed to fetch|network/i.test(m)) return "Can't reach the server. Check your connection and try again.";
   if (/session missing|jwt expired|refresh token/i.test(m)) return 'Your session has expired. Sign in again or request a new reset link.';
@@ -63,6 +65,7 @@ function AuthPage({ area }) {
   const fj = useAccountServices();
   const params = useMemo(() => new URLSearchParams(fj.search()), [fj]);
   const incomingAuthError = useMemo(() => Flow.callbackError(fj.search(), fj.hash()), [fj]);
+  const crossBrowserLink = params.has('code');
   const employerFlow = area === 'employer' || Flow.isEmployerNext(params.get('next'));
   const modes = employerFlow ? EMPLOYER_MODES : BASE_MODES;
   const side = area === 'employer' ? SIDE.employer : employerFlow ? SIDE.employerViaJobseekerPage : SIDE.jobseeker;
@@ -80,10 +83,15 @@ function AuthPage({ area }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const emailRef = useRef(null), passwordRef = useRef(null);
+  const requestInFlight = useRef(false);
+  const [captchaToken, setCaptchaToken] = useState('');
+  const [captchaAttempt, setCaptchaAttempt] = useState(0);
+  const captchaSiteKey = fj.config.authCaptchaSiteKey || '';
+  const needsCaptcha = Boolean(fj.config.authCaptchaRequired || captchaSiteKey) && ['signin', 'signup', 'forgot'].includes(mode);
   const modeRef = useRef(mode); modeRef.current = mode;
 
   const showMsg = (text, kind = 'error') => setMessage({ text, kind });
-  const setMode = useCallback((m) => { setModeState(m); setShowPassword(false); setMessage({ text: '', kind: 'error' }); }, []);
+  const setMode = useCallback((m) => { setModeState(m); setCaptchaToken(''); setShowPassword(false); setMessage({ text: '', kind: 'error' }); }, []);
 
   // Only allow returning to our own pages (blocks redirects to other sites).
   const nextPage = (fallback) => {
@@ -114,7 +122,10 @@ function AuthPage({ area }) {
         const user = await fj.user();
         if (!active) return;
         if (user && modeRef.current !== 'reset' && !incomingAuthError) fj.replace(nextPage('profile.html'));
-        else if (!user && modeRef.current === 'reset') { setMode('forgot'); showMsg(incomingAuthError || 'Open a valid password-reset email link, or request a new one below.'); }
+        else if (!user && modeRef.current === 'reset') { setMode('forgot'); showMsg(incomingAuthError || (crossBrowserLink ? 'This reset link only works in the browser where you asked for it. Open it there, or request a new link below.' : 'Open a valid password-reset email link, or request a new one below.')); }
+        // Email links (PKCE) sign you in only in the browser that asked for them; elsewhere the
+        // email is still confirmed, so point the person to a normal sign-in.
+        else if (!user && crossBrowserLink && !incomingAuthError) showMsg('If you just confirmed your email, you\'re all set. Please sign in below. Email links sign you in automatically only in the browser where you created your account.', 'ok');
       } catch { if (active) showMsg('Your account session could not be checked. Please try again.'); }
     })();
     return () => { active = false; sub?.subscription?.unsubscribe?.(); };
@@ -125,21 +136,24 @@ function AuthPage({ area }) {
   async function onSubmit(e) {
     e.preventDefault();
     if (!fj.sb) { showMsg('Accounts are temporarily unavailable. Please try again later.'); return; }
-    if (busy || oauthBusy) return;
+    if (requestInFlight.current || busy || oauthBusy) return;
     const mail = email.trim();
     if (mode !== 'reset' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { showMsg('Please enter a valid email address.'); emailRef.current?.focus(); return; }
     if ((mode === 'signup' || mode === 'reset') && (password.length < 8 || !/[a-z]/i.test(password) || !/\d/.test(password))) { showMsg('Use at least 8 characters, with letters and numbers.'); passwordRef.current?.focus(); return; }
     if (mode === 'signin' && !password) { showMsg('Please enter your password.'); passwordRef.current?.focus(); return; }
+    if (needsCaptcha && !captchaToken) { showMsg('Please complete the security check before continuing.'); return; }
+    const captchaOptions = needsCaptcha ? { captchaToken } : {};
+    requestInFlight.current = true;
     setBusy(true);
     try {
       if (mode === 'signin') {
-        const { error } = await fj.sb.auth.signInWithPassword({ email: mail, password });
+        const { error } = await fj.sb.auth.signInWithPassword({ email: mail, password, ...(needsCaptcha ? { options: captchaOptions } : {}) });
         if (error) throw error;
         fj.navigate(nextPage('profile.html'));
       } else if (mode === 'signup') {
         const { data, error } = await fj.sb.auth.signUp({
           email: mail, password,
-          options: { data: { full_name: fullName.trim().slice(0, 120) }, emailRedirectTo: fj.baseUrl() + 'login.html?next=' + encodeURIComponent(nextPage('profile.html')) },
+          options: { ...captchaOptions, data: { full_name: fullName.trim().slice(0, 120), ...(window.FJSourceTracking?.signupContext?.() ? { seo_first_touch: window.FJSourceTracking.signupContext() } : {}) }, emailRedirectTo: fj.baseUrl() + 'login.html?next=' + encodeURIComponent(nextPage('profile.html')) },
         });
         if (error) throw error;
         if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) throw new Error('already registered');
@@ -148,7 +162,7 @@ function AuthPage({ area }) {
         setEmail(mail);
         showMsg(`Almost done! We sent a confirmation link to ${mail}. Click it, then sign in here.`, 'ok');
       } else if (mode === 'forgot') {
-        const { error } = await fj.sb.auth.resetPasswordForEmail(mail, { redirectTo: fj.baseUrl() + 'login.html?mode=reset' + (employerFlow ? '&next=employers.html' : '') });
+        const { error } = await fj.sb.auth.resetPasswordForEmail(mail, { ...captchaOptions, redirectTo: fj.baseUrl() + 'login.html?mode=reset' + (employerFlow ? '&next=employers.html' : '') });
         if (error) throw error;
         showMsg(`If an account exists for ${mail}, a reset link is on its way. Check your inbox.`, 'ok');
       } else if (mode === 'reset') {
@@ -162,6 +176,9 @@ function AuthPage({ area }) {
     } catch (err) {
       showMsg(friendlyAuthError(err));
     } finally {
+      requestInFlight.current = false;
+      setCaptchaToken('');
+      setCaptchaAttempt((n) => n + 1);
       setBusy(false);
     }
   }
@@ -230,7 +247,10 @@ function AuthPage({ area }) {
               {shows('signin') && (
                 <div className="row-between"><span /><button type="button" className="link-btn" onClick={() => setMode('forgot')}>Forgot password?</button></div>
               )}
-              <button className="btn btn-primary btn-block" type="submit" disabled={busy || oauthBusy}>{busy ? <Spinner /> : c.btn}</button>
+              {needsCaptcha && (captchaSiteKey
+                ? <TurnstileChallenge key={`${mode}:${captchaAttempt}`} siteKey={captchaSiteKey} onToken={setCaptchaToken} />
+                : <p role="alert">Account verification is temporarily unavailable. Please try again later or contact support.</p>)}
+              <button className="btn btn-primary btn-block" type="submit" disabled={busy || oauthBusy || (needsCaptcha && !captchaToken)}>{busy ? <Spinner /> : c.btn}</button>
             </form>
             {shows('signin signup') && (
               <div>

@@ -1,18 +1,22 @@
+import { advertiserName } from './geo.mjs';
+import sectors from '../config/care-sectors.json' with { type: 'json' };
 // Public catalogue reads use the same anonymous access and visibility rules as Quick Match.
 import { fixApplyUrl } from '../react/src/shared/applyUrl.js';
 
 export const SITE = 'https://fortunejobsai.com';
 export const MIN_CITY_JOBS = 5;
 export const MIN_STATE_JOBS = 40;
+export const CARE_ROLES = new Set([...sectors.healthcare, ...sectors.transport]);
+export const statePageMinimum = role => CARE_ROLES.has(role) ? 5 : MIN_STATE_JOBS;
 export const DISPLAY_LIMIT = 20;
 const PAGE_SIZE = 1000;
-const summaryFields = 'id,job_title,company,location,state_code,canonical_role,country,posted_at,expires_at,closed_at,source,apply_url,salary,is_remote';
-const postingFields = summaryFields + ',job_description,is_remote,work_mode';
+const summaryFields = 'id,job_title,company,location,state_code,canonical_role,country,posted_at,expires_at,closed_at,source,apply_url,salary,is_remote,sponsorship,job_description,work_mode';
+const postingFields = summaryFields;
 
 export function applicationUrl(value) {
   try {
     const url = new URL(fixApplyUrl(value));
-    if (url.protocol === 'https:' && !url.username && !url.password) return url.href;
+    if (url.protocol === 'https:' && !url.username && !url.password) return fixApplyUrl(value);
   } catch { /* An unparseable link cannot be used to apply. */ }
   return '';
 }
@@ -22,7 +26,7 @@ export function openListing(job, now = Date.now()) {
   const expiry = job?.expires_at == null ? Infinity : Date.parse(job.expires_at);
   return !['remotive', 'himalayas'].includes(job?.source) && /^\d+$/.test(String(job?.id)) && job.country === 'us' && job.closed_at == null &&
     (job.posted_at == null || posted <= now) && expiry > now &&
-    Boolean(job.job_title?.trim() && job.company?.trim() && job.location?.trim() && applicationUrl(job.apply_url)) &&
+    Boolean(job.job_title?.trim() && advertiserName(job.company) && job.location?.trim() && applicationUrl(job.apply_url)) &&
     !/\b(?:please ignore|do not apply|test listing|test posting|fortune jobs ai test)\b/i.test(job.job_title);
 }
 
@@ -83,16 +87,34 @@ export function jobPosting(job, now = Date.now()) {
   };
 }
 
+// Adzuna lists U.S. places as "City, Some County"; show "City, ST" (Franklin, Nov 19 2026).
+export function cityStateRow(job) {
+  const text = String(job.location || '');
+  if (!/^[A-Z]{2}$/.test(job.state_code || '') || !/,\s*[^,]*\bcounty\s*$/i.test(text)) return job;
+  return { ...job, location: text.split(',')[0].trim() + ', ' + job.state_code };
+}
+
 async function read(config, params) {
-  const response = await fetch(config.url + '/rest/v1/pre_scraped_jobs?' + new URLSearchParams(params), {
-    headers: { apikey: config.key, Authorization: 'Bearer ' + config.key },
-    signal: AbortSignal.timeout(8000),
-    redirect: 'error',
-  });
-  if (!response.ok) throw new Error('Public catalogue returned HTTP ' + response.status);
-  const rows = await response.json();
-  if (!Array.isArray(rows)) throw new Error('Expected a catalogue row array');
-  return rows;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const response = await fetch(config.url + '/rest/v1/pre_scraped_jobs?' + new URLSearchParams(params), {
+        headers: { apikey: config.key, Authorization: 'Bearer ' + config.key },
+        signal: AbortSignal.timeout(8000),
+        redirect: 'error',
+      });
+      if (!response.ok) {
+        await response.body?.cancel();
+        throw Object.assign(new Error('Public catalogue returned HTTP ' + response.status), { status: response.status });
+      }
+      const rows = await response.json();
+      if (!Array.isArray(rows)) throw new Error('Expected a catalogue row array');
+      return rows.map(cityStateRow);
+    } catch (error) {
+      const transient = [500, 503, 504].includes(error.status) || ['TimeoutError', 'AbortError'].includes(error.name);
+      if (attempt === 1 || !transient) throw error;
+      await new Promise(resolve => setTimeout(resolve, 2000));
+    }
+  }
 }
 
 async function readPages(config, filters, select = summaryFields) {

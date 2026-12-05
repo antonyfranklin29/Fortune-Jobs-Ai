@@ -33,17 +33,30 @@ insert into public.ingest_roles (id, name, review, sort) values
   ('human-resources-manager', 'Human Resources Manager', 'initial', 23),
   ('sales-representative', 'Sales Representative', 'initial', 24),
   ('customer-service-representative', 'Customer Service Representative', 'initial', 25),
-  ('network-engineer', 'Network Engineer', 'reviewed-2026-11-17', 26),
-  ('systems-administrator', 'Systems Administrator', 'reviewed-2026-11-17', 27),
-  ('it-support', 'IT Support / Help Desk', 'reviewed-2026-11-17', 28),
-  ('database-administrator', 'Database Administrator', 'reviewed-2026-11-17', 29),
-  ('solutions-architect', 'Solutions / Cloud Architect', 'reviewed-2026-11-17', 30),
-  ('security-engineer', 'Security Engineer', 'reviewed-2026-11-17', 31),
-  ('sap-consultant', 'SAP / ERP Consultant', 'reviewed-2026-11-17', 32),
-  ('embedded-engineer', 'Embedded / Firmware Engineer', 'reviewed-2026-11-17', 33),
-  ('ux-ui-designer', 'UX / UI Designer', 'reviewed-2026-11-17', 34),
-  ('technical-program-manager', 'Technical Program Manager', 'reviewed-2026-11-17', 35),
-  ('it-auditor', 'IT Auditor / GRC Analyst', 'reviewed-2026-11-17', 36)
+  ('licensed-practical-nurse', 'Licensed Practical Nurse', 'reviewed-2026-11-22', 26),
+  ('certified-nursing-assistant', 'Certified Nursing Assistant', 'reviewed-2026-11-22', 27),
+  ('medical-assistant', 'Medical Assistant', 'reviewed-2026-11-22', 28),
+  ('pharmacy-technician', 'Pharmacy Technician', 'reviewed-2026-11-22', 29),
+  ('physical-therapist', 'Physical Therapist', 'reviewed-2026-11-22', 30),
+  ('respiratory-therapist', 'Respiratory Therapist', 'reviewed-2026-11-22', 31),
+  ('home-health-aide', 'Home Health Aide', 'reviewed-2026-11-22', 32),
+  ('cdl-truck-driver', 'CDL Truck Driver', 'reviewed-2026-11-22', 33),
+  ('delivery-driver', 'Delivery Driver', 'reviewed-2026-11-22', 34),
+  ('warehouse-associate', 'Warehouse Associate', 'reviewed-2026-11-22', 35),
+  ('forklift-operator', 'Forklift Operator', 'reviewed-2026-11-22', 36),
+  ('dispatcher', 'Dispatcher', 'reviewed-2026-11-22', 37),
+  ('logistics-coordinator', 'Logistics Coordinator', 'reviewed-2026-11-22', 38),
+  ('network-engineer', 'Network Engineer', 'reviewed-2026-11-17', 39),
+  ('systems-administrator', 'Systems Administrator', 'reviewed-2026-11-17', 40),
+  ('it-support', 'IT Support / Help Desk', 'reviewed-2026-11-17', 41),
+  ('database-administrator', 'Database Administrator', 'reviewed-2026-11-17', 42),
+  ('solutions-architect', 'Solutions / Cloud Architect', 'reviewed-2026-11-17', 43),
+  ('security-engineer', 'Security Engineer', 'reviewed-2026-11-17', 44),
+  ('sap-consultant', 'SAP / ERP Consultant', 'reviewed-2026-11-17', 45),
+  ('embedded-engineer', 'Embedded / Firmware Engineer', 'reviewed-2026-11-17', 46),
+  ('ux-ui-designer', 'UX / UI Designer', 'reviewed-2026-11-17', 47),
+  ('technical-program-manager', 'Technical Program Manager', 'reviewed-2026-11-17', 48),
+  ('it-auditor', 'IT Auditor / GRC Analyst', 'reviewed-2026-11-17', 49)
 on conflict (id) do update set name = excluded.name, review = excluded.review, sort = excluded.sort;
 
 insert into public.ingest_regions (code, name, separate) values
@@ -130,12 +143,25 @@ begin
   if (t ~* '\yanaplan\y') and not false then return 'anaplan-model-builder'; end if;
   if (t ~* '\yproduct\s+manager\y') and not false then return 'product-manager'; end if;
   if (t ~* '\yproject\s+manager\y') and not false then return 'project-manager'; end if;
-  if (t ~* '\yregistered\s+nurse\y' or t ~* '\yrn\y') and not (t ~* '\ynurse\s+practitioner\y') then return 'registered-nurse'; end if;
+  if (t ~* '\yregistered\s+nurse\y' or t ~* '\yrn\y' or t ~* '\y(?:travel|staff)\s+nurse\y') and not (t ~* '\ynurse\s+practitioner\y' or t ~* '\y(?:lpn|lvn|cna|recruiter|instructor)\y') then return 'registered-nurse'; end if;
   if (t ~* '\yaccountant\y') and not false then return 'accountant'; end if;
   if (t ~* '\ymarketing\s+manager\y') and not false then return 'marketing-manager'; end if;
   if (t ~* '\y(?:human\s+resources|hr)\s+manager\y') and not false then return 'human-resources-manager'; end if;
   if (t ~* '\ysales\s+(?:representative|rep)\y') and not false then return 'sales-representative'; end if;
   if (t ~* '\ycustomer\s+service\s+(?:representative|rep|associate)\y') and not false then return 'customer-service-representative'; end if;
+  if (t ~* '\y(?:licensed\s+(?:practical|vocational)\s+nurse|lpn|lvn)\y') and not (t ~* '\y(?:recruiter|instructor|sales)\y') then return 'licensed-practical-nurse'; end if;
+  if (t ~* '\y(?:certified\s+nurs(?:ing|e)\s+assistants?|cna)\y') and not (t ~* '\y(?:recruiter|instructor|sales)\y') then return 'certified-nursing-assistant'; end if;
+  if (t ~* '\ymedical\s+assistant\y') and not (t ~* '\y(?:recruiter|instructor|sales)\y') then return 'medical-assistant'; end if;
+  if (t ~* '\ypharmacy\s+(?:technician|tech)\y') and not (t ~* '\y(?:recruiter|instructor|sales)\y') then return 'pharmacy-technician'; end if;
+  if (t ~* '\yphysical\s+therapist\y') and not (t ~* '\y(?:recruiter|instructor|sales)\y') then return 'physical-therapist'; end if;
+  if (t ~* '\yrespiratory\s+therapist\y') and not (t ~* '\y(?:recruiter|instructor|sales)\y') then return 'respiratory-therapist'; end if;
+  if (t ~* '\y(?:home\s+health\s+aide|hha)\y') and not (t ~* '\y(?:recruiter|instructor|sales)\y') then return 'home-health-aide'; end if;
+  if (t ~* '\y(?:cdl(?:[ -]?[ab])?\s+(?:truck\s+)?driver|truck\s+driver)\y') and not (t ~* '\y(?:recruiter|instructor|sales)\y') then return 'cdl-truck-driver'; end if;
+  if (t ~* '\ydelivery\s+driver\y') and not (t ~* '\y(?:recruiter|instructor|sales)\y') then return 'delivery-driver'; end if;
+  if (t ~* '\ywarehouse\s+(?:associate|worker)\y') and not (t ~* '\y(?:recruiter|instructor|sales)\y') then return 'warehouse-associate'; end if;
+  if (t ~* '\yforklift\s+operator\y') and not (t ~* '\y(?:recruiter|instructor|sales)\y') then return 'forklift-operator'; end if;
+  if (t ~* '\y(?:dispatcher|dispatch\s+coordinator)\y') and not (t ~* '\y(?:recruiter|instructor|sales)\y') then return 'dispatcher'; end if;
+  if (t ~* '\ylogistics\s+coordinator\y') and not (t ~* '\y(?:recruiter|instructor|sales)\y') then return 'logistics-coordinator'; end if;
   if (t ~* '\ynetwork\s+(?:engineer|architect)\y') and not (t ~* '\y(?:sales|social|marketing)\y') then return 'network-engineer'; end if;
   if (t ~* '\y(?:systems?|linux|unix|windows)\s+admin(?:istrator)?\y' or t ~* '\ysysadmin\y') and not false then return 'systems-administrator'; end if;
   if (t ~* '\yhelp[\s-]*desk\y' or t ~* '\y(?:it|information\s+technology|desktop|technical)\s+support\s+(?:specialist|technician|analyst|engineer|associate)\y' or t ~* '\yit\s+support\y' or t ~* '\yservice\s+desk\s+(?:analyst|technician|engineer)\y') and not (t ~* '\y(?:sales|customer\s+service)\y') then return 'it-support'; end if;

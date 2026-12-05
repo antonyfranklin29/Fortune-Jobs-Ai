@@ -30,6 +30,8 @@
 .fja-login .link-btn:hover{color:var(--navy);}
 .fja-login .account-area{font-size:11px;font-weight:800;letter-spacing:.13em;color:#8A6414;margin-bottom:12px;}
 .fja-login .account-switch{padding-top:18px;border-top:1px solid var(--gray-200);}
+.fja-login .auth-verification{min-height:112px;margin-bottom:16px;}
+.fja-login .auth-verification .fine{margin:0 0 10px;text-align:left;}
 .fja-login .fine{font-size:12px;color:var(--gray-500);text-align:center;margin-top:18px;}
 @media(max-width:860px){.fja-login .auth-wrap{grid-template-columns:1fr;}
 .fja-login .auth-side{display:none;}

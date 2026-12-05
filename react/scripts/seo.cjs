@@ -4,19 +4,20 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const SITE = 'https://fortunejobsai.com';
-const IMAGE = `${SITE}/og-image.jpg`;
+const IMAGE = `${SITE}/og-image-v2.jpg`;
 
 const PAGES = {
-  'index.html': { url: '/', title: 'Fortune Jobs AI: AI Job Search & Free ATS Résumé Score',
-    description: 'Search 17,000+ U.S. jobs from employer career sites and trusted job networks. Get a free ATS résumé score, AI job matching and AI interview coaching.' },
+  'index.html': { url: '/', title: 'Fortune Jobs AI: AI Job Search & Free ATS Resume Score',
+    description: 'Free AI-powered job portal: search jobs from employer career sites and trusted job networks, updated daily. Get a free ATS resume score, AI job matching and AI interview coaching.' },
   'find-jobs.html': { url: '/find-jobs.html', title: 'Find U.S. Jobs by Title and City | Fortune Jobs AI',
     description: 'Search U.S. jobs by title, city or state, including remote jobs. Each listing links to the original posting. Free job search with AI matching.' },
-  'resume-search.html': { url: '/resume-search.html', title: 'Free ATS Résumé Score and Job Matches | Fortune Jobs AI',
-    description: 'Upload your résumé (PDF or DOCX) to get a free ATS readiness score, see missing keywords and find matching jobs. Your file stays in your browser.' },
-  'resume-builder.html': { url: '/resume-builder.html', title: 'Free Résumé Builder with ATS Score Checker | Fortune Jobs AI',
-    description: 'Build an ATS-friendly résumé for free. See your ATS readiness score as you type, check a job description’s keywords and download a clean PDF.' },
+  'application-tracker.html': { url:'/application-tracker.html',title:'Free Job Application Tracker | Fortune Jobs AI',description:'Track saved jobs, applications, interviews and offers in your free Fortune Jobs AI account. Update stages and keep private notes.' },
+  'resume-search.html': { url: '/resume-search.html', title: 'Free ATS Resume Score and Job Matches | Fortune Jobs AI',
+    description: 'Upload your resume (PDF or DOCX) to get a free ATS readiness score, see missing keywords and find matching jobs. Your file stays in your browser.' },
+  'resume-builder.html': { url: '/resume-builder.html', title: 'Free Resume Builder with ATS Score Checker | Fortune Jobs AI',
+    description: 'Build an ATS-friendly resume for free. See your ATS readiness score as you type, check a job description’s keywords and download a clean PDF.' },
   'about.html': { url: '/about.html', title: 'About Fortune Jobs AI: Honest, AI-Powered Job Search',
-    description: 'Fortune Jobs AI helps job seekers find real U.S. jobs, with free AI résumé tools and clear, honest job matching. Every listing links to the original posting.' },
+    description: 'Fortune Jobs AI helps job seekers find real U.S. jobs, with free AI resume tools and clear, honest job matching. Every listing links to the original posting.' },
   'contact.html': { url: '/contact.html', title: 'Contact Fortune Jobs AI',
     description: 'Questions, feedback or employer partnerships? Contact the Fortune Jobs AI team at info@fortunejobsai.com.' },
   'privacy.html': { url: '/privacy.html', title: 'Privacy Policy | Fortune Jobs AI', description: 'How Fortune Jobs AI collects, uses and protects your information.' },
@@ -28,21 +29,34 @@ const PAGES = {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const ORG = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Fortune Jobs AI', url: `${SITE}/`, logo: `${SITE}/newsletter-logo.png`,
-    email: 'info@fortunejobsai.com', sameAs: ['https://www.instagram.com/fortunejobs_ai/', 'https://www.facebook.com/profile.php?id=61596142272586', 'https://www.linkedin.com/company/fortunejobsai/'] },
+    email: 'info@fortunejobsai.com', description: 'Free AI-powered job portal for college students, new graduates and job seekers.',
+    parentOrganization: { '@type': 'Organization', name: 'YOU DO LMS INC.' },
+    sameAs: ['https://www.instagram.com/fortunejobs_ai/', 'https://www.facebook.com/profile.php?id=61596142272586', 'https://www.linkedin.com/company/fortunejobsai/', 'https://www.threads.com/@fortunejobs_ai'] },
   { '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'Fortune Jobs AI', url: `${SITE}/`, publisher: { '@id': `${SITE}/#org` },
     potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: `${SITE}/results.html?mode=quick&q={search_term_string}` }, 'query-input': 'required name=search_term_string' } },
 ] };
 
 // Free tools: describe them as software so Google can show them as apps.
 const APP = {
-  'resume-search.html': { name: 'Free ATS Résumé Score', description: 'Upload a résumé (PDF or DOCX) to get an ATS readiness score with line-by-line feedback and matching U.S. jobs.' },
-  'resume-builder.html': { name: 'Free ATS Résumé Builder', description: 'Build an ATS-friendly résumé, see the ATS readiness score as you type and download a PDF.' },
+  'resume-search.html': { name: 'Free ATS Resume Score', description: 'Upload a resume (PDF or DOCX) to get an ATS readiness score with line-by-line feedback and matching U.S. jobs.' },
+  'resume-builder.html': { name: 'Free ATS Resume Builder', description: 'Build an ATS-friendly resume, see the ATS readiness score as you type and download a PDF.' },
 };
 const appSchema = (file, url) => ({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: APP[file].name,
   description: APP[file].description, url, applicationCategory: 'BusinessApplication', operatingSystem: 'Web',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: 'Fortune Jobs AI', url: `${SITE}/` } });
 
-function head(file, p) {
+// FAQ structured data mirrors the visible FAQ in the page's crawler-readable block (<h3> question, <p> answer).
+const unhtml = (t) => t.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&quot;/g, '"').replace(/&amp;/g, '&').trim();
+function faqSchema(html) {
+  const block = html.match(/<h2>Frequently asked questions<\/h2>([\s\S]*?)<\/main>/);
+  if (!block) return null;
+  const items = [...block[1].matchAll(/<h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p>/g)]
+    .map(([, q, a]) => ({ '@type': 'Question', name: unhtml(q), acceptedAnswer: { '@type': 'Answer', text: unhtml(a) } }));
+  return items.length ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items } : null;
+}
+const ABOUT = { '@context': 'https://schema.org', '@type': 'AboutPage', url: `${SITE}/about.html`, mainEntity: { '@id': `${SITE}/#org` } };
+
+function head(file, p, html = '') {
   const url = SITE + p.url;
   const tags = [
     `<meta name="description" content="${esc(p.description)}">`,
@@ -55,15 +69,47 @@ function head(file, p) {
     '<meta name="theme-color" content="#10243b">',
   ];
   if (file === 'index.html') tags.push(`<script type="application/ld+json">${JSON.stringify(ORG)}</script>`);
-  if (APP[file]) tags.push(`<script type="application/ld+json">${JSON.stringify(appSchema(file, url)).replace(/</g, '\\u003c')}</script>`);
+  const faq = faqSchema(html);
+  if (faq) tags.push(`<script type="application/ld+json">${JSON.stringify(faq).replace(/</g, '\\u003c')}</script>`);
+  if (file === 'about.html') tags.push(`<script type="application/ld+json">${JSON.stringify({ ...ABOUT, mainEntity: ORG['@graph'][0] })}</script>`);
+  if (APP[file] && file !== 'resume-search.html') tags.push(`<script type="application/ld+json">${JSON.stringify(appSchema(file, url)).replace(/</g, '\\u003c')}</script>`);
   return `<!--seo-->${tags.join('')}<!--/seo-->`;
 }
 
 const root = path.resolve(__dirname, '..');
+async function main() {
+const {HOME_FAQ, HOME_ANSWER} = await import('../src/seeker/homeFaq.js');
 for (const [file, p] of Object.entries(PAGES)) {
   const f = path.join(root, file);
   let html = fs.readFileSync(f, 'utf8');
-  html = html.replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, '').replace(/<title>[^<]*<\/title>/, `<title>${esc(p.title)}</title>${head(file, p)}`);
+  if(file==='index.html') {
+    html=html.replace(/(<main class="prerender"[^>]*><h1>)[\s\S]*?(<\/h1><p>)[\s\S]*?<\/p>/, (_,open,close)=>open+'Free AI job search and ATS resume score'+close+esc(HOME_ANSWER)+'</p>');
+    html=html.replace(/(<h2>Frequently asked questions<\/h2>)[\s\S]*?(<\/main>)/, (_,open,close)=>open+HOME_FAQ.map(({q,a})=>'<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>').join('')+close);
+  }
+  if(file==='resume-search.html'){
+    const score=JSON.parse(fs.readFileSync(path.join(root,'src/resume/score-content.json'),'utf8'));
+    const block='<style>.prerender{visibility:hidden;animation:fja-prerender 0s 4s forwards}@keyframes fja-prerender{to{visibility:visible}}</style><main class="prerender" style="max-width:760px;margin:auto;padding:24px;font-family:Inter,Arial,sans-serif;color:#10243b"><h1>'+esc(score.heading)+'</h1><p>'+esc(score.answer)+'</p><h2>Frequently asked questions</h2>'+score.faq.map(({q,a})=>'<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>').join('')+'<p><a href="/privacy.html">Privacy Policy</a></p></main>';
+    html=html.replace(/(<div id="root">)[\s\S]*?(<\/div>)/,'$1'+block+'$2');
+  }
+  if(['find-jobs.html','resume-builder.html','contact.html','privacy.html','terms.html'].includes(file)){
+    const copy={
+      'find-jobs.html':['Find jobs by role and location','Search the Fortune Jobs AI job portal by job title, skill, company, city or state. Quick Match uses our saved catalogue. You can search without uploading a resume. Add your experience or use the resume tools if you want a fit estimate. Review each original posting for current requirements and application instructions.','Browse jobs by state and city','https://fortunejobsai.com/jobs/'],
+      'resume-builder.html':['Free resume builder','Build a resume from experience and qualifications you can verify. Review standard sections, check keyword gaps against a job description you provide, and download a PDF. The readiness score is guidance, not an employer ATS decision or a promise of an interview. You remain responsible for the facts you include.','Check your resume','/resume-search.html'],
+      'contact.html':['Contact Fortune Jobs AI','Send questions, feedback or employer enquiries to info@fortunejobsai.com. Include enough context to explain a website problem, but do not send passwords, payment details or API keys. Fortune Jobs AI is a job portal operated by YOU DO LMS INC. Job availability and application requirements should be checked on each original posting.','About the job portal','/about.html'],
+      'privacy.html':['Privacy Policy','Fortune Jobs AI is operated by YOU DO LMS INC. Accounts store the information you choose to save. Resume files saved to profiles use private storage. Some optional AI features send the information needed for the request to Anthropic. Stripe processes payments. This introduction does not replace the full Privacy Policy shown in the application.','Contact us about privacy','/contact.html'],
+      'terms.html':['Terms of Use and Refund Policy','These terms cover the Fortune Jobs AI job portal operated by YOU DO LMS INC. Listings and AI suggestions should be checked before you rely on them. No result guarantees a job, interview or sponsorship. Pro subscription and refund details are described in the full terms shown in the application.','Contact us about these terms','/contact.html']
+    }[file];
+    const fallback='<style>.prerender{visibility:hidden;animation:fja-prerender 0s 4s forwards}@keyframes fja-prerender{to{visibility:visible}}</style><main class="prerender" style="max-width:760px;margin:auto;padding:24px;font-family:Inter,Arial,sans-serif;color:#10243b"><h1>'+esc(copy[0])+'</h1><p>'+esc(copy[1])+'</p><p><a href="'+copy[3]+'">'+esc(copy[2])+'</a> · <a href="/application-tracker.html">Free application tracker</a> · <a href="/resume-builder.html">Resume builder</a> · <a href="/index.html">Home</a></p></main>';
+    html=html.replace(/(<div id="root">)[\s\S]*?(<\/div>)/,'$1'+fallback+'$2');
+  }
+  html = html.replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, '').replace(/<title>[^<]*<\/title>/, `<title>${esc(p.title)}</title>${head(file, p, html)}`);
   fs.writeFileSync(f, html);
 }
+for (const file of fs.readdirSync(root).filter(file => file.endsWith('.html'))) {
+  const location = path.join(root, file);
+  const html = fs.readFileSync(location, 'utf8');
+  if (!html.includes('src="/source-tracking.js"')) fs.writeFileSync(location, html.replace('</head>', '<script defer src="/source-tracking.js"></script></head>'));
+}
+}
+main().catch(error=>{console.error(error);process.exitCode=1;});
 module.exports = { PAGES };

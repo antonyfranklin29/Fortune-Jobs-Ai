@@ -141,6 +141,12 @@ a.upload-btn{text-decoration:none;}
 .why-icon{width:44px;height:44px;background:rgba(212,168,67,0.1);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:18px;}
 .why-card h3{font-size:16px;font-weight:700;color:var(--white);margin-bottom:8px;letter-spacing:-0.3px;}
 .why-card p{font-size:13px;color:var(--gray-500);line-height:1.75;}
+.home-faq{padding:80px 64px;background:var(--gray-50);text-align:center;}
+.home-faq .section-title{margin-bottom:36px;}
+.home-faq-list{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:900px;margin:0 auto;text-align:left;}
+.home-faq-item{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-xl);padding:22px 24px;}
+.home-faq-item h3{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px;letter-spacing:-0.3px;}
+.home-faq-item p{font-size:14px;color:var(--gray-600);line-height:1.7;}
 
 /* ── TESTIMONIALS ── */
 .testimonials{padding:96px 64px;background:var(--white);text-align:center;}
@@ -246,7 +252,8 @@ footer{background:#080E1A;padding:52px 64px 32px;}
 nav{padding:0 20px;}
 .hero{padding:64px 20px 56px;}
 .stats{padding:24px 20px;gap:28px;}
-.how-it-works,.categories,.why-us,.testimonials,.cta-section{padding:64px 20px;}
+.how-it-works,.categories,.why-us,.testimonials,.home-faq,.cta-section{padding:64px 20px;}
+.home-faq-list{grid-template-columns:1fr;}
 .steps-grid,.categories-grid,.why-grid,.testimonials-grid{grid-template-columns:1fr;}
 footer{padding:40px 20px 24px;}
 .results-section{padding:32px 20px 56px;}

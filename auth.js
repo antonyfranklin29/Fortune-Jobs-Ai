@@ -4,7 +4,8 @@
   if (!window.supabase || !window.FJ_CONFIG) { console.warn('Accounts unavailable: supabase-js or config.js missing'); return; }
 
   const sb = window.supabase.createClient(window.FJ_CONFIG.url, window.FJ_CONFIG.key, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    // PKCE prevents importing an unrelated account's implicit URL-token session.
+    auth: { flowType: 'pkce', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
   });
 
   const esc = s => String(s == null ? '' : s)

@@ -2,6 +2,7 @@
 // Port of newsletter-preferences.js. The choice is read and saved only through
 // the email-preferences Edge Function with the person's own session token.
 import React, { useEffect, useRef, useState } from 'react';
+import logo from '../../../newsletter-logo.png';
 
 const NOT_AVAILABLE = 'Newsletter preferences are not available yet. Your choice has not been changed.';
 
@@ -34,7 +35,7 @@ export function createPreferenceClient({ sb, config, fetch: fetchImpl = (...a) =
 
 export function EmailPreferencesPage({ client }) {
   const [subscribed, setSubscribed] = useState(false);
-  const [frequency, setFrequency] = useState('daily');
+  const [frequency, setFrequency] = useState('weekly');
   const [ready, setReady] = useState(false);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('Checking your preferences…');
@@ -67,7 +68,7 @@ export function EmailPreferencesPage({ client }) {
     try {
       const data = await client.request({ subscribed, frequency, consent_version: 'alerts-v2' });
       setSubscribed(!!data.subscribed);
-      const how = data.frequency === 'daily' ? 'every morning' : 'once a week';
+      const how = data.frequency === 'daily' ? 'every morning' : 'on Mondays';
       setStatus(!data.subscribed ? 'Saved. You won’t get job alert emails.' : data.delivery_active ? `Saved. We’ll email new matching jobs ${how}.` : `Saved. Job alerts start soon; we’ll email you ${how}.`);
     } catch (error) {
       setStatus(error.message);
@@ -78,7 +79,7 @@ export function EmailPreferencesPage({ client }) {
 
   const disabled = !ready || busy;
   return <>
-    <nav className="top-nav"><a className="logo-text" href="index.html">Fortune Jobs AI</a><a className="nav-link" href="profile.html">Back to profile</a></nav>
+    <nav className="top-nav"><a className="logo" href="index.html" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}><img className="brand-mark" src={logo} width="34" height="34" alt="" style={{ borderRadius: 9 }} /><span className="logo-text">Fortune Jobs AI</span></a><a className="nav-link" href="profile.html">Back to profile</a></nav>
     <main>
       <h1>Job alert emails</h1>
       <p>New jobs matching your role and area, up to five per email. If there are no new matches, we don't send anything.</p>
@@ -86,9 +87,9 @@ export function EmailPreferencesPage({ client }) {
         <label><input type="checkbox" id="weekly" disabled={disabled} checked={subscribed} onChange={(e) => setSubscribed(e.target.checked)} /><span>Yes, email me job alerts from Fortune Jobs AI. I can unsubscribe at any time.</span></label>
         <fieldset className="alert-frequency" disabled={disabled || !subscribed}><legend>How often?</legend>
           <label><input type="radio" name="frequency" value="daily" checked={frequency === 'daily'} onChange={() => setFrequency('daily')} /><span>Daily, each morning</span></label>
-          <label><input type="radio" name="frequency" value="weekly" checked={frequency === 'weekly'} onChange={() => setFrequency('weekly')} /><span>Weekly</span></label>
+          <label><input type="radio" name="frequency" value="weekly" checked={frequency === 'weekly'} onChange={() => setFrequency('weekly')} /><span>Weekly, Mondays</span></label>
         </fieldset>
-        <p style={{ fontSize: '14px' }}>Optional. Creating an account or signing in with Google does not subscribe you. Matches use the job title on your profile and the location from your last search or profile. Résumé documents are not sent to the email provider.</p>
+        <p style={{ fontSize: '14px' }}>Optional. Creating an account or signing in with Google does not subscribe you. Matches use the job title on your profile and the location from your last search or profile. Resume documents are not sent to the email provider.</p>
         <button className="btn btn-primary" type="submit" id="save" disabled={disabled}>Save email preference</button>
       </form>
       <p id="status" role="status" aria-live="polite">{status}{signIn && <a href="login.html?next=email-preferences.html"> Sign in</a>}</p>

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { applicationUrl, cityListings, jobPosting, readOpenCatalogue } from '../jobs/catalogue.mjs';
+import { CARE_ROLES, applicationUrl, cityListings, jobPosting, readOpenCatalogue } from '../jobs/catalogue.mjs';
 import { addSitemapUrls, planPages, renderArea, renderCity } from '../scripts/build-job-seo.mjs';
 import { readFileSync } from 'node:fs';
 
@@ -101,11 +101,14 @@ test('state pages require 40 distinct open listings and cities use the full taxo
   assert.equal(nearly.statePages.length, 0);
   const full = planPages(rows, roles, regions, now);
   assert.equal(full.statePages.length, 1);
-  assert.equal(full.cityPages.length, 19 * roles.length);
+  assert.equal(full.cityPages.length, 19 * roles.filter(role => !CARE_ROLES.has(role.id)).length);
   assert.equal(full.statePages[0].rows.length, 40);
   const html = renderArea(full.statePages[0].target, full.statePages[0].rows, new Set(), '2026-11-11',
     full.cityPages.filter(page => page.target.city === 'Raleigh' && page.rows.length));
-  assert.match(html, /<title>40 Data Analyst jobs in North Carolina/);
+  assert.match(html, /<title>40 Data Analyst Jobs in North Carolina \(Nov 2026\)/);
+  const description = html.match(/<meta name="description" content="([^"]*)"/)[1];
+  assert.match(description, /^40 open Data Analyst jobs in North Carolina, updated November 11, 2026\. Hiring: Sample Employer\./);
+  assert.ok(description.length <= 155, description);
   assert.match(html, /Showing 20 of 40 open listings/);
   assert.match(html, /href="\/jobs\/data-analyst\/raleigh-nc\/"/);
   assert.doesNotMatch(html, /noindex|JobPosting/);
@@ -139,7 +142,36 @@ test('area pages show a market snapshot built from their own listings', async ()
   assert.equal(facts.remote, 1);
   const html = renderArea({ role: 'data-analyst', title: 'Data Analyst', city: 'Raleigh', state: 'NC', stateName: 'North Carolina' }, rows, new Set(), '2026-11-15');
   assert.match(html, /Data Analyst job market in Raleigh, NC/);
-  assert.match(html, /\$80K–\$100K/);
+  assert.doesNotMatch(html, /Middle half of listed salary midpoints/); // Fewer than five usable salaries.
   assert.match(html, /Top hiring companies/);
   assert.match(html, /resume-search\.html/);
+});
+
+
+test('catalogue retries transient failures once with the same page after two seconds', async t => {
+  for (const failure of [500, 503, 504, 'TimeoutError', 'AbortError']) {
+    const urls = [], waits = [];
+    t.mock.method(globalThis, 'setTimeout', (callback, ms) => { waits.push(ms); queueMicrotask(callback); return 0; });
+    t.mock.method(globalThis, 'fetch', async url => {
+      urls.push(url);
+      if (urls.length === 1) {
+        if (typeof failure === 'string') throw new DOMException('timed out', failure);
+        return new Response('{}', { status: failure });
+      }
+      return Response.json([{ id: 5 }]);
+    });
+    assert.deepEqual(await readOpenCatalogue({ url: 'https://fixture.test', key: 'public-fixture' }), [{ id: 5 }]);
+    assert.equal(urls.length, 2); assert.equal(urls[0], urls[1]); assert.deepEqual(waits, [2000]);
+    t.mock.restoreAll();
+  }
+});
+test('catalogue stops after a second 500 and does not retry permanent errors', async t => {
+  for (const status of [500, 401, 404]) {
+    let calls = 0;
+    t.mock.method(globalThis, 'setTimeout', callback => { queueMicrotask(callback); return 0; });
+    t.mock.method(globalThis, 'fetch', async () => { calls++; return new Response('{}', { status }); });
+    await assert.rejects(readOpenCatalogue({ url: 'https://fixture.test', key: 'public-fixture' }), new RegExp('HTTP ' + status));
+    assert.equal(calls, status === 500 ? 2 : 1);
+    t.mock.restoreAll();
+  }
 });
