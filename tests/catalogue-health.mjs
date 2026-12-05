@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {ROLES} from '../supabase/functions/job-ingest/config.mjs';
 import assert from 'node:assert/strict';
 import {assessCatalogue, readCatalogue, US_STATE_CODES} from '../scripts/catalogue-health.mjs';
 
@@ -31,7 +32,7 @@ test('coverage reports distinct recently seen jobs, not the gross open count', (
   const rows = Array.from({length: 50}, (_, i) => ({...row, company: `Example ${i}`}));
   const covered = assessCatalogue([...rows, ...rows], {now}).role_state_coverage;
   assert.equal(covered.filled, 1);
-  assert.equal(covered.cells, 39 * 51);
+  assert.equal(covered.cells, ROLES.roles.length * 51);
   assert.equal(assessCatalogue(rows.slice(1), {now}).role_state_coverage.filled, 0);
   const stale = rows.map(job => ({...job, last_seen_at: '2026-11-15T00:00:00Z'}));
   assert.equal(assessCatalogue(stale, {now}).role_state_coverage.filled, 0);
