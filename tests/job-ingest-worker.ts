@@ -169,7 +169,10 @@ globalThis.fetch = (async (input: Request | URL | string, init?: RequestInit) =>
     const k = `${body.source}:${body.canonical_role}:${body.state_code}`;
     db.cells.set(k, { ...(db.cells.get(k) ?? {}), ...body }); return new Response(null, { status: 201 });
   }
-  if (p === "/rest/v1/ingest_cells") return Response.json([...db.cells.values()]);
+  if (p === "/rest/v1/ingest_cells") {
+    const offset = Number(q.get('offset') || 0), limit = Number(q.get('limit') || 1000);
+    return Response.json([...db.cells.values()].slice(offset, offset + limit));
+  }
   if (p === "/rest/v1/ingest_source_coverage") {
     assertEquals(q.get("source"), "eq.adzuna");
     const rolesQ = q.get("role_id")!.slice(4, -1).split(","), statesQ = q.get("state")!.slice(4, -1).split(",");
@@ -508,4 +511,21 @@ Deno.test("DC is searched by place name, never as an Adzuna location1 (which ret
   const { adzunaLocation } = await import("../supabase/functions/job-ingest/index.ts?dc-check");
   assertEquals(adzunaLocation("District of Columbia"), { where: "Washington, DC" });
   assertEquals(adzunaLocation("North Carolina"), { location1: "North Carolina" });
+});
+
+Deno.test('cooldown reads beyond 1,000 cells and blocks force without spending', async () => {
+  freshRuns();
+  db.cells.clear();
+  for (let i = 0; i < 1000; i++) db.cells.set(`other:${i}`, {source: 'adzuna', canonical_role: `other-${i}`, state_code: 'TX'});
+  for (const state of ['AL', 'CA', 'TX']) db.cells.set(`adzuna:data-analyst:${state}`, {
+    source: 'adzuna', canonical_role: 'data-analyst', state_code: state,
+    last_error: 'source_503', last_failure_at: new Date().toISOString()
+  });
+  const calls = adzunaCalls;
+  try {
+    const r = await workerRaw({mode: 'cells', roles: ['data-analyst'], regions: ['NC'], budget: 1, force: true});
+    assertEquals(r.body.status, 'nothing_due', JSON.stringify(r.body));
+    assertEquals(adzunaCalls, calls, 'no paid provider request during cooldown');
+    assert(r.body.role_cooldowns['data-analyst']);
+  } finally { db.cells.clear(); }
 });

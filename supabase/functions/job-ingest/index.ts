@@ -435,20 +435,43 @@ async function runCells(body: Record<string, unknown>): Promise<Response> {
   // Count only this provider's eligible listings. Other sources may already
   // serve a visitor but cannot certify that an Adzuna sweep was complete.
   const cov = await db(`/rest/v1/ingest_source_coverage?source=eq.${L.SOURCE_ADZUNA}&select=role_id,state,fresh_distinct&role_id=in.(${runRoles.map((r) => r.id).join(",")})&state=in.(${runRegions.map((r: { code: string }) => r.code).join(",")})`);
-  const due = await db(`/rest/v1/ingest_cells?source=eq.${L.SOURCE_ADZUNA}&select=canonical_role,state_code,next_due_at,consecutive_failures,last_full_sweep_at,last_attempt_at`);
-  if (!cov.ok || !due.ok) {
+  const dueRows = [];
+  let dueOK = false;
+  // PostgREST caps responses at 1,000 rows; there are already >1,000 cells.
+  // Read all pages before deciding whether a role is safe to query.
+  for (let offset = 0; offset < 10000; offset += 1000) {
+    const page = await db(`/rest/v1/ingest_cells?source=eq.${L.SOURCE_ADZUNA}&select=source,canonical_role,state_code,next_due_at,consecutive_failures,last_full_sweep_at,last_attempt_at,last_error,last_failure_at,last_success_at&order=canonical_role.asc,state_code.asc&limit=1000&offset=${offset}`);
+    if (!page.ok) break;
+    const rows = await page.json();
+    if (!Array.isArray(rows)) break;
+    dueRows.push(...rows);
+    if (rows.length < 1000) { dueOK = true; break; }
+  }
+  if (!cov.ok || !dueOK) {
     if (runId !== null) await finishRun(runId, { status: "blocked", note: "provider coverage unavailable" });
     return json({ status: "blocked", reason: "provider_coverage_unavailable" }, 503);
   }
   type Cell = { fresh: number; nextDueAt: string | null; failures: number; lastFullSweepAt: string | null; lastAttemptAt: string | null };
   const cells = new Map<string, Cell>();
   for (const c of await cov.json()) cells.set(`${c.role_id}:${c.state}`, { fresh: c.fresh_distinct, nextDueAt: null, failures: 0, lastFullSweepAt: null, lastAttemptAt: null });
-  for (const c of await due.json()) {
+  const { roleCooldowns } = await import('./role-cooldown.mjs');
+  const coolingRoles = roleCooldowns(dueRows);
+  for (const c of dueRows) {
     const k = `${c.canonical_role}:${c.state_code}`;
     const cur = cells.get(k) ?? { fresh: 0, nextDueAt: null, failures: 0, lastFullSweepAt: null, lastAttemptAt: null };
     cells.set(k, { ...cur, nextDueAt: body.force === true ? null : c.next_due_at,
                    failures: c.consecutive_failures, lastFullSweepAt: c.last_full_sweep_at,
                    lastAttemptAt: c.last_attempt_at });
+  }
+
+  // This also covers never-attempted states, not just the failed cells.
+  // force can bypass a cell refresh delay, but cannot bypass this cost guard.
+  for (const role of runRoles) for (const reg of runRegions) {
+    const until = coolingRoles.get(role.id);
+    if (!until) continue;
+    const key = `${role.id}:${reg.code}`;
+    const cur = cells.get(key) ?? { fresh: 0, nextDueAt: null, failures: 0, lastFullSweepAt: null, lastAttemptAt: null };
+    cells.set(key, { ...cur, nextDueAt: cur.nextDueAt && cur.nextDueAt > until ? cur.nextDueAt : until });
   }
 
   const { plan, deferred } = L.planRequests({ cells, roles: runRoles, regions: runRegions,
@@ -459,7 +482,8 @@ async function runCells(body: Record<string, unknown>): Promise<Response> {
       await finishRun(runId, { status: budget === 0 ? "blocked" : "succeeded", deferred_cells: deferred.length,
                                note: budget === 0 ? "blocked: provider allowance exhausted" : "nothing due" });
     }
-    return json({ status: budget === 0 ? "blocked" : "nothing_due", budget, used, deferred });
+    return json({ status: budget === 0 ? "blocked" : "nothing_due", budget, used, deferred,
+      role_cooldowns: Object.fromEntries(coolingRoles) });
   }
 
   const sweepStarted = new Date();
