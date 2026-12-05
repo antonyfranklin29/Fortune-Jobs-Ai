@@ -290,11 +290,11 @@ Deno.test("a second run cannot start while one is in progress", async () => {
 
 
 // ── nationwide IT feed ─────────────────────────────────────────────────────────
-const FEED_TITLES = ["Data Analyst", "Java Developer", "DevOps Engineer", "IT Support Specialist", "IT Project Manager", "Data Engineer"];
+const FEED_TITLES = ["Data Analyst", "Java Developer", "DevOps Engineer", "IT Support Specialist", "IT Project Manager", "Data Engineer", "Applications Engineer - Sales"];
 const FEED_STATES = [["US", "Texas", "Travis County", "Austin"], ["US", "North Carolina"], ["US", "Wyoming"], ["US", "California"], ["US"]];
 function seedFeed(n: number, from = 0, newestHoursAgo = 1) {
   const now = Date.now(), out: FeedListing[] = [];
-  for (let i = 0; i < n; i++) out.push({ id: `f-${from + i}`, title: FEED_TITLES[(from + i) % 6], area: FEED_STATES[(from + i) % 5],
+  for (let i = 0; i < n; i++) out.push({ id: `f-${from + i}`, title: FEED_TITLES[(from + i) % FEED_TITLES.length], area: FEED_STATES[(from + i) % 5],
     created: new Date(now - (newestHoursAgo + i) * 3600000).toISOString() });
   return out;
 }
@@ -311,7 +311,7 @@ Deno.test("feed dry run classifies nationwide listings and writes nothing", asyn
   assertEquals(db.jobs.length, before, "no writes");
   assertEquals(db.feeds.size, 0, "cursor untouched");
   assert(r.rejected.no_role > 0 && r.rejected.out_of_scope > 0 && r.rejected.no_state_evidence > 0, JSON.stringify(r.rejected));
-  assert(Object.keys(r.kept_by_role_state).every((k) => /^(data-analyst|software-engineer|devops-engineer|data-engineer):(TX|NC|WY|CA)$/.test(k)), JSON.stringify(r.kept_by_role_state));
+  assert(Object.keys(r.kept_by_role_state).every((k) => /^(data-analyst|software-engineer|devops-engineer|data-engineer|it-support):(TX|NC|WY|CA)$/.test(k)), JSON.stringify(r.kept_by_role_state));
 });
 
 Deno.test("feed run 1: walks the first pages of the whole country and checkpoints the pass", async () => {
@@ -325,9 +325,10 @@ Deno.test("feed run 1: walks the first pages of the whole country and checkpoint
   assertEquals(db.feeds.get("adzuna-us-it").next_page, 4);
   assert(db.feeds.get("adzuna-us-it").pass_started_at);
   assertEquals(r.written.inserted, r.kept);
-  assert(feedRows().length > 0 && feedRows().every((j) => ["data-analyst", "software-engineer", "devops-engineer", "data-engineer"].includes(j.canonical_role)));
+  assert(feedRows().length > 0 && feedRows().every((j) => ["data-analyst", "software-engineer", "devops-engineer", "data-engineer", "it-support"].includes(j.canonical_role)));
   assert(feedRows().every((j) => j.attribution === "Adzuna" && j.state_code), "attributed, with a real state");
-  assertEquals(db.jobs.filter((j) => /Support Specialist|Project Manager/.test(j.job_title)).length, 0, "no padding");
+  assertEquals(db.jobs.filter((j) => /Applications Engineer - Sales|Project Manager/.test(j.job_title)).length, 0, "no padding");
+  assert(feedRows().some(j => j.canonical_role === 'it-support'), 'newly approved IT Support titles are retained');
 });
 
 Deno.test("feed run 2: the head picks up new postings, the pass resumes and completes without wrong closures", async () => {
