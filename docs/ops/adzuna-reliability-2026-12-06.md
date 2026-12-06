@@ -27,7 +27,9 @@ Move **only minute 00 to minute 05**: `*/20 * * * *` becomes `5,20,40 * * * *`.
 
 ## Validation
 
-`node --test tests/adzuna-schedule.mjs`: **8 passed, 0 failed**. Isolated PGlite executes the migration with only the clock source pinned. Covers exact preservation of command and active state, other jobs, explicit old schedule, reruns, paused/unknown jobs, unsafe application times, missing/duplicate jobs, and unchanged daily/remaining call counts.
+`node --test tests/adzuna-schedule.mjs`: **9 passed, 0 failed**. Isolated PGlite executes the migration with only the clock source pinned. Covers exact preservation of command and active state, other jobs, explicit old schedule, reruns, paused/unknown jobs, unsafe application times, missing/duplicate jobs, and unchanged daily/remaining call counts. A restricted-reader test reproduces Supabase's cron-table permissions: direct row locking is denied, but the supported security-definer `cron.alter_job` API works.
+
+The first production application attempted `FOR UPDATE` on the extension-owned cron table and was denied. Its transaction rolled back without changing the schedule. The corrected migration reads the job and writes only through `cron.alter_job`; no permissions are broadened.
 
 `git diff --check`: clean. No worker or frontend implementation changes, so no new live search, auth, AI, email or Apply test is needed. The root suite was not rerun for this SQL-only fix; the last combined release run had 342 passes and 31 existing legacy failures. Do not report that suite as green.
 

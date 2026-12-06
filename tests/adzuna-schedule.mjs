@@ -39,6 +39,20 @@ test('explicit old 0,20,40 schedule is accepted',async()=>{
   try {await db.exec(at(6));assert.equal((await db.query('select schedule from cron.job')).rows[0].schedule,'5,20,40 * * * *');}
   finally {await db.close();}
 });
+test('restricted cron-table reader updates through the supported security-definer API',async()=>{
+  const db=await setup();
+  try {
+    await db.exec(`create role migration_operator;
+      grant usage on schema cron to migration_operator;
+      grant select on cron.job to migration_operator;
+      alter function cron.alter_job(bigint,text) security definer;
+      grant execute on function cron.alter_job(bigint,text) to migration_operator;
+      set role migration_operator;`);
+    await assert.rejects(db.exec('select * from cron.job for update;'),/permission denied/);
+    await db.exec(at(31));
+    assert.equal((await db.query('select schedule from cron.job')).rows[0].schedule,'5,20,40 * * * *');
+  } finally {await db.close();}
+});
 for(const [label,schedule,active,minute,error] of [
   ['unexpected schedule','*/10 * * * *',true,31,/Unexpected coverage schedule/],
   ['paused job','*/20 * * * *',false,31,/paused/],
