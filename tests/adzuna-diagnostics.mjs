@@ -10,6 +10,8 @@ test('classify a timeout with fixed fields, never credentials, URLs or raw heade
 });
 for(const [status,body,expected] of [
   [429,'arbitrary text','rate_limit'],[503,'Monthly quota exceeded','rate_limit'],
+  [503,'usage limits are exceeded','rate_limit'],[503,'Adzuna::API::Exception::TooManyRequests','rate_limit'],
+  [503,'Request throttled','rate_limit'],
   [503,'Service unavailable','service_unavailable'],[503,'Planned maintenance','maintenance'],
   [403,'Forbidden access denied','access_restricted'],[400,'Unknown location supplied','invalid_location'],
   [503,'Query too complex','invalid_query'],[503,'Bot detection challenge','access_challenge'],
