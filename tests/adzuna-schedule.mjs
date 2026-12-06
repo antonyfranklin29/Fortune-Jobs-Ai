@@ -87,3 +87,23 @@ test('same daily allowance, no activation catch-up, feed slot unchanged',()=>{
   assert.equal(next.includes(7),false);
   assert.doesNotMatch(migration,/net\.http_post|decrypted_secret|functions\/v1|create\s+(?:or replace\s+)?function/i);
 });
+const stable=readFileSync(new URL('../migrations/pending/20261206e_adzuna_stable_slots.sql',import.meta.url),'utf8');
+test('temporary stable slots reduce calls and retain all request/security settings',async()=>{
+ const db=await setup();try{
+ const before=(await db.query('select * from cron.job')).rows[0];await db.exec(stable);
+ const after=(await db.query('select * from cron.job')).rows[0];assert.deepEqual(after,{...before,schedule:'20,40 * * * *'});
+ await db.exec(stable);assert.deepEqual((await db.query('select * from cron.job')).rows[0],after);
+ }finally{await db.close();}
+});
+test('stable-slot migration refuses an unexpected schedule or paused job',async()=>{
+ for(const[schedule,active]of[['5,20,40 * * * *',true],['*/20 * * * *',false]]){
+ const db=await setup(schedule,active);try{const before=(await db.query('select * from cron.job')).rows;
+ await assert.rejects(db.exec(stable),/Unexpected coverage schedule|paused/);await db.exec('rollback;');
+ assert.deepEqual((await db.query('select * from cron.job')).rows,before);
+ }finally{await db.close();}}
+});
+test('removing a slot cannot add a call at any application minute',()=>{
+ for(let minute=0;minute<60;minute++)assert.ok([20,40].filter(slot=>slot>minute).length<=[0,20,40].filter(slot=>slot>minute).length);
+ assert.equal([20,40].length*24+4,52);
+ assert.doesNotMatch(stable,/net\.http_post|decrypted_secret|functions\/v1|\bcommand\s*:=/i);
+});
