@@ -519,7 +519,7 @@
     {
       "id": "it-support",
       "name": "IT Support / Help Desk",
-      "query": "IT support help desk",
+      "query": "IT support",
       "review": "reviewed-2026-11-17",
       "include": [
         "\\bhelp[\\s-]*desk\\b",
@@ -534,7 +534,7 @@
     {
       "id": "database-administrator",
       "name": "Database Administrator",
-      "query": "database administrator DBA",
+      "query": "database administrator",
       "review": "reviewed-2026-11-17",
       "include": [
         "\\b(?:database|sql\\s+server|oracle)\\s+admin(?:istrator)?\\b",
@@ -547,7 +547,7 @@
     {
       "id": "solutions-architect",
       "name": "Solutions / Cloud Architect",
-      "query": "solutions architect cloud architect",
+      "query": "solutions architect",
       "review": "reviewed-2026-11-17",
       "include": [
         "\\b(?:solutions?|cloud|data|enterprise|aws|azure)\\s+architect\\b"
@@ -559,7 +559,7 @@
     {
       "id": "security-engineer",
       "name": "Security Engineer",
-      "query": "security engineer penetration tester",
+      "query": "security engineer",
       "review": "reviewed-2026-11-17",
       "include": [
         "\\b(?:cyber[\\s-]*security|information\\s+security|application\\s+security|network\\s+security|security)\\s+engineer\\b",
@@ -573,7 +573,7 @@
     {
       "id": "sap-consultant",
       "name": "SAP / ERP Consultant",
-      "query": "SAP ERP consultant",
+      "query": "SAP consultant",
       "review": "reviewed-2026-11-17",
       "include": [
         "\\b(?:sap|erp)\\b.*\\b(?:consultant|developer|engineer|architect|analyst)\\b",
@@ -584,7 +584,7 @@
     {
       "id": "embedded-engineer",
       "name": "Embedded / Firmware Engineer",
-      "query": "embedded firmware engineer",
+      "query": "embedded engineer",
       "review": "reviewed-2026-11-17",
       "include": [
         "\\b(?:embedded|firmware)\\s+(?:software\\s+)?(?:engineer|developer)\\b"
@@ -594,7 +594,7 @@
     {
       "id": "ux-ui-designer",
       "name": "UX / UI Designer",
-      "query": "UX UI designer",
+      "query": "UX designer",
       "review": "reviewed-2026-11-17",
       "include": [
         "\\b(?:ux|ui|ux\\s*/\\s*ui|ui\\s*/\\s*ux|user\\s+experience|user\\s+interface)\\s+(?:product\\s+)?designer\\b"
@@ -604,7 +604,7 @@
     {
       "id": "technical-program-manager",
       "name": "Technical Program Manager",
-      "query": "technical program manager TPM",
+      "query": "technical program manager",
       "review": "reviewed-2026-11-17",
       "include": [
         "\\btechnical\\s+program\\s+manager\\b",
@@ -617,7 +617,7 @@
     {
       "id": "it-auditor",
       "name": "IT Auditor / GRC Analyst",
-      "query": "IT auditor GRC analyst",
+      "query": "IT auditor",
       "review": "reviewed-2026-11-17",
       "include": [
         "\\b(?:it|information\\s+(?:technology|systems)|technology)\\s+(?:internal\\s+)?auditor\\b",

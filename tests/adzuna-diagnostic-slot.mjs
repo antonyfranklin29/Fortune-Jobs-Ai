@@ -29,3 +29,15 @@ test('expired preparation refuses to replace the normal command',async()=>{const
  await db.exec('rollback;');assert.equal((await db.query('select command from cron.job')).rows[0].command,original);
  assert.equal((await db.query('select count(*)::int n from requests')).rows[0].n,0);
 }finally{await db.close();}});
+test('later query-validation slot also substitutes exactly one call and restores the original',async()=>{
+ const db=await setup();try{
+ const original=(await db.query('select command from cron.job')).rows[0].command;
+ const later=readFileSync(new URL('../migrations/pending/20261206d_adzuna_query_validation_slot.sql',import.meta.url),'utf8');
+ await db.exec(later.replaceAll('clock_timestamp()',"timestamptz '2026-12-06 08:35:00+00'"));
+ const command=(await db.query('select command from cron.job')).rows[0].command;
+ await db.exec(command.replaceAll("'2026-12-06 08:35:00+00'","'2026-12-06 08:40:00+00'"));
+ assert.equal((await db.query('select command from cron.job')).rows[0].command,original);
+ const rows=(await db.query('select body from requests')).rows;assert.equal(rows.length,1);
+ assert.deepEqual(rows[0].body.roles,['technical-program-manager']);assert.deepEqual(rows[0].body.regions,['NY']);assert.equal(rows[0].body.budget,1);
+ }finally{await db.close();}
+});
