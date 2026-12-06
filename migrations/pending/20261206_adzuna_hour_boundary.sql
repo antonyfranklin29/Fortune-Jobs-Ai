@@ -6,7 +6,7 @@ do $$
 declare j record; applied_at timestamptz := clock_timestamp();
 begin
   select jobid, schedule, active into strict j from cron.job
-    where jobname = 'fortune-us-coverage-50-all-roles' for update;
+    where jobname = 'fortune-us-coverage-50-all-roles';
   if j.schedule = '5,20,40 * * * *' then return; end if;
   if j.schedule not in ('*/20 * * * *', '0,20,40 * * * *') then
     raise exception 'Unexpected coverage schedule; inspect before changing';
