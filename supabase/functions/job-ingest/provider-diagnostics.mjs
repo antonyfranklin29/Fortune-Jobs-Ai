@@ -25,7 +25,7 @@ export async function providerDiagnostic(response) {
   };
   const type=(response.headers.get('content-type')||'').toLowerCase();
   const server=(response.headers.get('server')||'').toLowerCase();
-  const category = response.status===429 || /rate.?limit|quota|too many requests/.test(prefix) ? 'rate_limit'
+  const category = response.status===429 || /rate.?limit|usage.?limits?|quota|too.?many.?requests|limits?.{0,20}exceed|exceed.{0,20}limits?|throttl/.test(prefix) ? 'rate_limit'
     : /timed?\s*out|timeout|time.?out|deadline exceeded/.test(prefix) ? 'upstream_timeout'
     : /unauthori[sz]ed|invalid.{0,20}(?:key|app)|access denied|forbidden|not authorized/.test(prefix) ? 'access_restricted'
     : /(?:invalid|unknown|unrecogni[sz]ed).{0,30}location/.test(prefix) ? 'invalid_location'
