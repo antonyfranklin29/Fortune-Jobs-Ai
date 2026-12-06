@@ -1,5 +1,15 @@
 # Adzuna hour-boundary failures
 
+## Query correction
+
+Nine recently added roles used a concatenation of different aliases as a single title query. Examples: `technical program manager TPM`, `database administrator DBA`, `security engineer penetration tester`. Such strings unnecessarily require canonical titles to include additional aliases when all terms are required. They are not a documented phrase-alternatives expression.
+
+Use one focused primary phrase per request instead. All title include/exclude rules and precedence remain identical; aliases still classify in career feeds. Regenerated all four worker configurations. The generated SQL classifier is unchanged after newline normalization, so no taxonomy migration is necessary. This does not claim that every alias is separately queried.
+
+Before correction, the same TPM/NY query failed at08:05 and completed at08:20 with **0 source results**, not just rejected rows. A self-restoring substitution in the existing08:40 slot will validate the focused query against the same state/role, still budget1 and no extra call. Its08:39–08:41 window must never be replayed later.
+
+Validation:30 focused Node/PGlite tests and28 mocked worker tests pass. Includes a provider test requiring all query terms, where ordinary `Technical Program Manager` must remain eligible without the redundant acronym; classifier aliases and four generated copies agree. No existing job is relabeled.
+
 ## Trial result — timing hypothesis insufficient
 
 The 08:05 UTC shifted request (run2316, Technical Program Manager / New York) also failed with `source_503`. The normal07:40 request (run2315, same role/New Jersey) returned a partial pass. The original `*/20` cadence was restored at approximately08:09 UTC; do not reapply the obsolete phase experiment. No additional provider test request was made.

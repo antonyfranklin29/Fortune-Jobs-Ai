@@ -76,6 +76,7 @@ let adzunaCalls = 0;
 const failures = new Map<string, number[]>();       // "NC:1" -> status codes to return first
 let failureBody = 'fail';
 let failureHeaders: Record<string,string> = {};
+let requireAllTitleTerms = false;
 const stateName = (c: string) => REGIONS.regions.find((r: any) => r.code === c).name;
 function seedMarket() {
   const now = Date.now(), m: Listing[] = [];
@@ -110,7 +111,9 @@ function adzuna(url: URL) {
   const key = `${state}:${page}`;
   const queued = failures.get(key);
   if (queued?.length) { const s = queued.shift()!; return new Response(failureBody, { status: s, headers: failureHeaders }); }
-  const all = market.filter((l) => l.state === state).sort((a, b) => b.created.localeCompare(a.created));
+  const queryTerms = (url.searchParams.get('title_only') || '').toLowerCase().match(/[a-z0-9]+/g) || [];
+  const all = market.filter((l) => l.state === state && (!requireAllTitleTerms || queryTerms.every(term =>
+    (l.title.toLowerCase().match(/[a-z0-9]+/g)||[]).includes(term)))).sort((a, b) => b.created.localeCompare(a.created));
   // A real API sometimes mixes in a neighbouring state; prove it is rejected.
   const leak = state === "NC" ? market.filter((l) => l.state === "SC").slice(0, 2) : [];
   const per = Number(url.searchParams.get("results_per_page"));
@@ -546,4 +549,15 @@ Deno.test('failed cell returns bounded category diagnostics without exposing pro
     assertEquals(r.body.cells['data-analyst:NC'].diagnostic.category,'upstream_timeout');
     assert(!JSON.stringify(r.body).includes('adzuna-test-key'));assert(!JSON.stringify(r.body).includes('secret.example'));
   } finally {failureBody='fail';failureHeaders={};failures.clear();db.cells.clear();}
+});
+
+Deno.test('ordinary Technical Program Manager title is eligible without a redundant TPM acronym',async()=>{
+  freshRuns();db.cells.clear();failures.clear();const previous=market;const calls=adzunaCalls;
+  market=[{id:'primary-query-tpm',title:'Technical Program Manager',state:'NY',created:new Date().toISOString(),company:'Fixture Only'}];
+  requireAllTitleTerms=true;
+  try {
+    const r=await workerRaw({mode:'cells',roles:['technical-program-manager'],regions:['NY'],budget:1,force:true});
+    assertEquals(r.body.kept,1,JSON.stringify(r.body));assertEquals(r.body.written.inserted,1);
+    assertEquals(adzunaCalls-calls,1);assertEquals(db.jobs.find(job=>job.source_listing_id==='primary-query-tpm')?.canonical_role,'technical-program-manager');
+  }finally{market=previous;requireAllTitleTerms=false;db.cells.clear();}
 });
