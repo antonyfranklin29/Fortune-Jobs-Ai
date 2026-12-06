@@ -1,5 +1,15 @@
 # Adzuna hour-boundary failures
 
+## Trial result — timing hypothesis insufficient
+
+The 08:05 UTC shifted request (run2316, Technical Program Manager / New York) also failed with `source_503`. The normal07:40 request (run2315, same role/New Jersey) returned a partial pass. The original `*/20` cadence was restored at approximately08:09 UTC; do not reapply the obsolete phase experiment. No additional provider test request was made.
+
+The next step preserves error status but adds fixed-category, numeric diagnostics from at most4KiB of the provider error body. No raw text, credentials, URLs or arbitrary header values leave the helper. A one-slot, self-restoring command rechecks the failed NY query INSTEAD OF the already-budgeted08:20 request, retaining budget1 and all worker guards. Its08:19–08:21UTC window expires automatically. If the expected window is missed, the original command runs and is restored; it never adds a provider request.
+
+Validation:12 diagnostic helper tests,27 mocked worker tests and3 isolated one-slot SQL tests pass. The slot tests verify one request, correct substitution, normal fallback, self-restoration and expired-preparation refusal. The latest full root suite before this diagnostic change had351 passes/31 unchanged legacy failures; do not claim it is green.
+
+The sections below describe the earlier hypothesis and experiment, not a completed repair of Adzuna's service.
+
 ## Diagnosis
 
 Read-only production checks at approximately **2026-12-06 07:31 UTC** over the previous 72 hours:

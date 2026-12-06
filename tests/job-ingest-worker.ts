@@ -74,6 +74,8 @@ type Listing = { id: string; title: string; state: string; created: string; comp
 let market: Listing[] = [];
 let adzunaCalls = 0;
 const failures = new Map<string, number[]>();       // "NC:1" -> status codes to return first
+let failureBody = 'fail';
+let failureHeaders: Record<string,string> = {};
 const stateName = (c: string) => REGIONS.regions.find((r: any) => r.code === c).name;
 function seedMarket() {
   const now = Date.now(), m: Listing[] = [];
@@ -107,7 +109,7 @@ function adzuna(url: URL) {
   const state = url.searchParams.get("where") === "Washington, DC" ? "DC" : REGIONS.regions.find((r: any) => r.name === url.searchParams.get("location1")).code;
   const key = `${state}:${page}`;
   const queued = failures.get(key);
-  if (queued?.length) { const s = queued.shift()!; return new Response("fail", { status: s }); }
+  if (queued?.length) { const s = queued.shift()!; return new Response(failureBody, { status: s, headers: failureHeaders }); }
   const all = market.filter((l) => l.state === state).sort((a, b) => b.created.localeCompare(a.created));
   // A real API sometimes mixes in a neighbouring state; prove it is rejected.
   const leak = state === "NC" ? market.filter((l) => l.state === "SC").slice(0, 2) : [];
@@ -529,4 +531,19 @@ Deno.test('cooldown reads beyond 1,000 cells and blocks force without spending',
     assertEquals(adzunaCalls, calls, 'no paid provider request during cooldown');
     assert(r.body.role_cooldowns['data-analyst']);
   } finally { db.cells.clear(); }
+});
+
+Deno.test('failed cell returns bounded category diagnostics without exposing provider response text',async()=>{
+  freshRuns();db.cells.clear();
+  failures.set('NC:1',[503]);
+  failureBody=JSON.stringify({error:'upstream query timeout',app_key:'adzuna-test-key',url:'https://secret.example/?app_key=adzuna-test-key'});
+  failureHeaders={'content-type':'application/json','retry-after':'30'};
+  const before=adzunaCalls;
+  try {
+    const r=await workerRaw({mode:'cells',roles:['data-analyst'],regions:['NC'],budget:1,force:true});
+    assertEquals(r.body.status,'failed');assertEquals(adzunaCalls-before,1);
+    assertEquals(r.body.cells['data-analyst:NC'].error,'source_503');
+    assertEquals(r.body.cells['data-analyst:NC'].diagnostic.category,'upstream_timeout');
+    assert(!JSON.stringify(r.body).includes('adzuna-test-key'));assert(!JSON.stringify(r.body).includes('secret.example'));
+  } finally {failureBody='fail';failureHeaders={};failures.clear();db.cells.clear();}
 });
