@@ -1,5 +1,17 @@
 # Adzuna hour-boundary failures
 
+## Current findings and temporary containment
+
+The normal09:00UTC request (run2320, Software Engineer/Maryland) failed with a providerHTTP503, HTML response and nginx server header. The bounded diagnostic category was `unclassified`, with no numericRetry-After or cacheAge. This does **not** prove a quota, timeout or validation cause. The provider/its gateway needs further review; do not report the503 issue as permanently repaired.
+
+Temporarily retain only minutes20/40 (`20,40 * * * *`), where all144 observed requests in the checked72-hour window returned partial results without provider errors. This is **containment**, not proof of future reliability. Maximum planned use falls from76 to52calls/day (48coverage+4feed); per-runbudget1 and all sharedcaps remain unchanged. It may slow coverage compared with a fully healthy3-slot schedule. No extra API calls, retries, plan purchases or credential changes.
+
+The query correction is separately proven:08:40sameTPM/NY search reported122sourcejobs/fetched50/kept46/inserted45 (one database rejection preserved canonical priority), versus0sourcejobs with the old query at08:20. Live Quick Match finds a new job on desktop1440px and phone390px without pageerrors or horizontal overflow. The original command was restored after each one-slot check; no forcedretry remains.
+
+Latest full root run after query correction:408tests/377passed/31unchanged legacy failures. Subsequently widened quota-wording recognition:15helper+28mockworker tests passed; this is diagnostic coverage, not evidence of a quota fault.
+
+Adzuna's account dashboard was signed out, so actual account limits/billing could not be reverified. Owner sign-in and provider support may be needed if gateway503s recur. No account or plan change was attempted. Keep the successful code/query fix and safe diagnostics; review the source incident before restoring a third slot.
+
 ## Query correction
 
 Nine recently added roles used a concatenation of different aliases as a single title query. Examples: `technical program manager TPM`, `database administrator DBA`, `security engineer penetration tester`. Such strings unnecessarily require canonical titles to include additional aliases when all terms are required. They are not a documented phrase-alternatives expression.
