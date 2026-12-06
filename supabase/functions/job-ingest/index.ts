@@ -31,6 +31,7 @@
 
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import * as L from "./lib.mjs";
+import {providerDiagnostic} from './provider-diagnostics.mjs';
 import { ROLES, REGIONS } from "./config.mjs";
 
 const SUPABASE_URL  = Deno.env.get("SUPABASE_URL") ?? "";
@@ -138,8 +139,8 @@ async function fetchAdzuna(page: number, params: Record<string, string>) {
   u.searchParams.set("content-type", "application/json");
   for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
   const r = await fetch(u, { signal: AbortSignal.timeout(REQUEST_TIMEOUT) });
-  if (r.status === 429 || r.status >= 500) return { retry: true, status: r.status };
-  if (!r.ok) return { retry: false, status: r.status };
+  if (!r.ok) return { retry: r.status === 429 || r.status >= 500, status: r.status,
+    diagnostic: await providerDiagnostic(r) };
   const body = await r.json().catch(() => null);
   if (!body || !Array.isArray(body.results)) return { retry: true, status: 0 };
   return { ok: true, count: Number(body.count) || 0, results: body.results };
@@ -152,7 +153,7 @@ export const adzunaLocation = (regionName: string): Record<string, string> =>
 const fetchPage = (roleQuery: string, regionName: string, page: number, maxDaysOld: number) =>
   fetchAdzuna(page, { title_only: roleQuery, ...adzunaLocation(regionName), max_days_old: String(maxDaysOld) });
 
-type Page = { ok?: boolean; retry?: boolean; status?: number; count?: number; results?: unknown[] };
+type Page = { ok?: boolean; retry?: boolean; status?: number; count?: number; results?: unknown[]; diagnostic?: Record<string, unknown> };
 class SpendRecordError extends Error {}
 async function fetchWithRetry(get: () => Promise<Page>, spend: () => boolean): Promise<Page | null> {
   let page: Page | null = null;
@@ -266,10 +267,13 @@ async function runFeed(body: Record<string, unknown>): Promise<Response> {
   const rejected: Record<string, number> = {};
   const rows: Record<string, unknown>[] = [];
   const spend = () => (requestsUsed < budget ? (requestsUsed++, true) : false);
+  const providerDiagnostics: Record<string, unknown>[] = [];
   const get = (page: number) => async (): Promise<Page> => {
     if (fixture) return { ok: true, ...(fixture[fixtureIdx++] ?? { count: 0, results: [] }) };
     await recordSpend(runId, requestsUsed);
-    return fetchAdzuna(page, params);
+    const result = await fetchAdzuna(page, params);
+    if (result.diagnostic) providerDiagnostics.push(result.diagnostic);
+    return result;
   };
 
   const take = (results: unknown[]) => {
@@ -377,7 +381,7 @@ async function runFeed(body: Record<string, unknown>): Promise<Response> {
     budget, used_before: used, requests_used: requestsUsed, fetched, kept: unique.length, rejected, written, closed,
     pass: { outcome, head_pages: headPages, resumed_at: L.resumePage({ nextPage: st.next_page, headPages, newSinceWatermark }),
             last_page: lastDone, source_reported: reportedCount, completed: outcome === "end" && !error },
-    kept_by_role_state: byCell,
+    kept_by_role_state: byCell, provider_diagnostics: providerDiagnostics,
     sample: dryRun ? unique.slice(0, 5).map((r: Record<string, unknown>) => ({ id: r.source_listing_id, title: r.job_title, role: r.canonical_role, state: r.state_code })) : undefined,
   });
 }
@@ -491,7 +495,7 @@ async function runCells(body: Record<string, unknown>): Promise<Response> {
   let requestsUsed = 0, fetched = 0;
   const rejected: Record<string, number> = {};
   const rows: Record<string, unknown>[] = [];
-  const cellResult = new Map<string, { ok: boolean; error: string | null; complete: boolean; pages: number; reported: number }>();
+  const cellResult = new Map<string, { ok: boolean; error: string | null; complete: boolean; pages: number; reported: number; diagnostic?: Record<string, unknown> }>();
   const plannedPages = new Map<string, { mode: string; requestedPages: number }>();
   for (const s of plan) {
     const k = `${s.role}:${s.region}`;
@@ -505,7 +509,7 @@ async function runCells(body: Record<string, unknown>): Promise<Response> {
 
     const role = runRoles.find((r) => r.id === step.role)!;
     const region = idx.byCode.get(step.region)!;
-    let page: { ok?: boolean; retry?: boolean; status?: number; count?: number; results?: unknown[] } | null = null;
+    let page: Page | null = null;
 
     for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
       if (fixture) { page = { ok: true, count: Number(fixture.count) || 0, results: (fixture.results as unknown[]) ?? [] }; break; }
@@ -520,7 +524,7 @@ async function runCells(body: Record<string, unknown>): Promise<Response> {
     if (!fixture) await sleep(SPACING_MS);
 
     if (!page?.ok) {
-      cellResult.set(key, { ...state, ok: false, error: `source_${page?.status ?? "budget"}` });
+      cellResult.set(key, { ...state, ok: false, error: `source_${page?.status ?? "budget"}`, diagnostic: page?.diagnostic });
       continue;
     }
     fetched += page.results!.length;
@@ -570,7 +574,7 @@ async function runCells(body: Record<string, unknown>): Promise<Response> {
     status: dryRun ? `dry_run:${status}` : status,
     budget, used_before: used, requests_used: requestsUsed, fetched,
     kept: unique.length, rejected, written, closed,
-    cells: Object.fromEntries([...cellResult].map(([k, s]) => [k, { ok: s.ok, complete: s.complete, pages: s.pages, source_reported: s.reported, error: s.error }])),
+    cells: Object.fromEntries([...cellResult].map(([k, s]) => [k, { ok: s.ok, complete: s.complete, pages: s.pages, source_reported: s.reported, error: s.error, diagnostic: s.diagnostic }])),
     deferred,
     sample: dryRun ? unique.slice(0, 5).map((r: Record<string, unknown>) => ({ id: r.source_listing_id, title: r.job_title, state: r.state_code, posted_at: r.posted_at })) : undefined,
   });
