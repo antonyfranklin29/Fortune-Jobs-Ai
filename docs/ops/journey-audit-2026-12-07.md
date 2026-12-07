@@ -109,6 +109,14 @@ Franklin's existing 7 PM laptop checklist holds sign-in and release dependencies
   from this filter change. No generated bundles are copied to the published root.
 - `git diff --check` — clean before commit.
 
+The first hosted check for `0a683003` passed all 221 assertions but failed on
+three unhandled `window is not defined` errors during JobViews test teardown.
+The display tests were starting real asynchronous material/auth context work and
+did not explicitly clean up their roots. The test fixture now supplies a mocked
+material context, unmounts each render and drains pending React work. No error
+suppression or production behavior change is used to hide the failure. The hosted
+check must be rerun on the amended head before reporting CI as passed.
+
 No production writes, migrations, schedules, secrets, merges, deployments, emails,
 public social posts or paid research/provider/AI calls. After release approval,
 the normal React export/deployment is required for bundled pages to receive this
