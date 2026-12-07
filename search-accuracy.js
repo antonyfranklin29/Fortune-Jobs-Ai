@@ -6,6 +6,10 @@
   const countryCode = value => ({uk:'gb',usa:'us','united states':'us','united states of america':'us','united kingdom':'gb',india:'in',canada:'ca',australia:'au'})[normalize(value)] || normalize(value);
   const cityName = value => ({'new york city':'new york',nyc:'new york',bangalore:'bengaluru','saint louis':'st louis'})[normalize(value)] || normalize(value);
   const stem = word => ({engineers:'engineer',developers:'developer',analysts:'analyst',managers:'manager',mgr:'manager',designers:'designer',sr:'senior',jr:'junior'})[word] || word;
+  // Search forms and saved URLs use readable labels; older callers use codes.
+  // Compare both with listing evidence without relaxing an unknown filter.
+  const experienceFilter = value => ({'entry level':'entry','mid senior level':'mid_senior','mid senior':'mid_senior'})[normalize(value)] || normalize(value);
+  const workModeFilter = value => normalize(value)==='on site' ? 'onsite' : normalize(value);
   function metadata(job) {
     let value = job.source_metadata;
     for (let i=0; i<2 && typeof value==='string'; i++) { try { value=JSON.parse(value); } catch { return {}; } }
@@ -87,12 +91,12 @@
     if (!locationMatches(job,filters,data)) return false;
     if (filters.country && countryCode(job.country || data.location?.country)!==countryCode(filters.country)) return false;
     if (filters.company && !normalize(job.company).includes(normalize(filters.company))) return false;
-    if (filters.work_mode && workMode(job,data)!==normalize(filters.work_mode)) return false;
+    if (filters.work_mode && workMode(job,data)!==workModeFilter(filters.work_mode)) return false;
     if (filters.job_type) {
       const types=[job.employment_type,...(Array.isArray(data.classification?.jobType)?data.classification.jobType:[])].filter(Boolean).map(v=>employment(typeof v==='string'?v:v.label || v.text));
       if (!types.includes(employment(filters.job_type))) return false;
     }
-    if (filters.experience && experience(job,data)!==filters.experience) return false;
+    if (filters.experience && experience(job,data)!==experienceFilter(filters.experience)) return false;
     const expiry=Date.parse(data.dates?.validThrough);
     if (data.meta?.isExpired===true || (Number.isFinite(expiry)&&expiry<now)) return false;
     if (filters.date_posted) {
