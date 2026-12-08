@@ -8,9 +8,9 @@
   const KEY = 'fj_optional_analytics_v1';
   const MAX_AGE = 90 * 86400000;
   const PUBLIC = new Set(['/', '/find-jobs.html', '/results.html', '/about.html', '/contact.html', '/privacy.html', '/terms.html', '/application-tracker.html']);
-  const SOURCES = new Set(['google', 'bing', 'linkedin', 'instagram', 'facebook', 'reddit', 'threads', 'youtube', 'tiktok', 'newsletter', 'career_center', 'chatgpt', 'perplexity']);
-  const MEDIUMS = new Set(['organic', 'social', 'email', 'referral']);
-  const CAMPAIGNS = new Set(['launch_2027', 'weekly_jobs', 'daily_jobs', 'career_centers', 'evergreen']);
+  const SOURCES = new Set(['google', 'bing', 'linkedin', 'instagram', 'facebook', 'reddit', 'threads', 'youtube', 'tiktok', 'newsletter', 'career_center', 'chatgpt', 'perplexity', 'internal_qa']);
+  const MEDIUMS = new Set(['organic', 'social', 'email', 'referral', 'test']);
+  const CAMPAIGNS = new Set(['launch_2027', 'weekly_jobs', 'daily_jobs', 'career_centers', 'evergreen', 'qa_analytics']);
   const REFERRERS = ['google.com', 'bing.com', 'linkedin.com', 'instagram.com', 'facebook.com', 'reddit.com', 'threads.net', 'youtube.com', 'tiktok.com', 'chatgpt.com', 'perplexity.ai'];
   function privacySignal(env) { return !!env.navigator?.globalPrivacyControl || ['1', 'yes'].includes(env.navigator?.doNotTrack); }
   function context(env) {

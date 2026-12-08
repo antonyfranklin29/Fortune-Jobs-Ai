@@ -67,6 +67,10 @@ it('expires old consent and future-dated consent', () => {
     const s = setup('/', { choice: 'allow', at }); expect(s.env.dataLayer).toBeUndefined(); s.close();
   }
 });
+it('labels the approved diagnostic as test traffic instead of a marketing visit', () => {
+  const s = setup('/about.html?utm_source=internal_qa&utm_medium=test&utm_campaign=qa_analytics', { choice: 'allow' });
+  expect(calls(s.env).find(c => c[0] === 'event')[2]).toMatchObject({ campaign_source: 'internal_qa', campaign_medium: 'test', campaign_name: 'qa_analytics' }); s.close();
+});
 it('withdrawal disables the loaded library and removes analytics cookies', () => {
   const s = setup('/', { choice: 'allow' }); s.env.document.cookie = '_ga=test; path=/';
   const before = calls(s.env).length; s.controller.choose('deny');
