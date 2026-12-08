@@ -8,6 +8,8 @@ on:
     paths:
       - 'react/**'
       - 'glass.css'
+      - 'google-analytics.js'
+      - 'source-tracking.js'
   workflow_dispatch:
 
 permissions:
