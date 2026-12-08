@@ -9,6 +9,9 @@ const required = [
   'terms.html', 'about.html', 'contact.html', 'email-preferences.html', 'apply.html'
 ];
 const missing = [];
+for (const helper of ['source-tracking.js', 'google-analytics.js']) {
+  if (!fs.existsSync(path.join(dist, helper))) missing.push(helper);
+}
 
 for (const page of required) {
   const file = path.join(dist, page);

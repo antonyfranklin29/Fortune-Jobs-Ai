@@ -1,12 +1,61 @@
-// Selected from the query examples supplied by the owner, plus their useful hubs.
-// This is a priority list, not a claim to have accessed the private GSC property.
+// Initial pages came from owner-supplied query examples and their useful hubs.
+// The eight December pages were selected from the dated Dec 7 dashboard review.
+export const WEEK_FOCUS_PAGES=new Set([
+ '/salaries/machine-learning-engineer/', '/jobs/entry-level/machine-learning-engineer/',
+ '/jobs/registered-nurse/pennsylvania/', '/jobs/entry-level/software-engineer/',
+ '/salaries/data-analyst/', '/jobs/entry-level/data-analyst/',
+ '/jobs/entry-level/software-engineer/virginia/', '/jobs/entry-level/business-analyst/virginia/',
+]);
 export const PRIORITY_PAGES=new Set([
  '/jobs/business-analyst/new-york-ny/','/jobs/business-analyst/new-york/',
  '/jobs/qa-engineer/washington-dc/','/jobs/qa-engineer/',
  '/jobs/data-analyst/raleigh-nc/','/jobs/data-analyst/washington-dc/','/jobs/data-analyst/north-carolina/',
  '/jobs/remote/','/jobs/remote/software-engineer/','/jobs/entry-level/','/jobs/entry-level/data-analyst/',
  '/salaries/','/salaries/data-analyst/','/salaries/software-engineer/','/salaries/data-analyst/texas/',
+ ...WEEK_FOCUS_PAGES,
 ]);
+const FOCUS_GUIDANCE={
+ '/salaries/machine-learning-engineer/':{
+  heading:'Compare ML pay with the actual role',
+  text:'Machine learning titles can cover model development, evaluation or production engineering. Compare the responsibilities and seniority before treating two advertised ranges as equivalent. Listed salary midpoints exclude postings without usable pay and do not predict an offer.',
+  links:[['/jobs/machine-learning-engineer/','Browse Machine Learning Engineer jobs'],['/jobs/entry-level/machine-learning-engineer/','Explore entry-level ML listings']],
+ },
+ '/jobs/entry-level/machine-learning-engineer/':{
+  heading:'Check what an entry-level ML role involves',
+  text:'Read whether the role focuses on experiments, model evaluation or deploying software. Use projects to explain your own contribution and results without claiming tools you have not used. Check education and experience requirements individually; an entry-level title does not guarantee eligibility.',
+  links:[['/jobs/machine-learning-engineer/','Browse ML jobs at all experience levels'],['/salaries/machine-learning-engineer/','Compare listed Machine Learning Engineer pay'],['/jobs/entry-level/software-engineer/','Explore entry-level Software Engineer jobs']],
+ },
+ '/jobs/registered-nurse/pennsylvania/':{
+  heading:'Check the nursing role before applying',
+  text:'Compare the care setting, specialty, shift pattern and location in the original listing. Confirm the license and certification requirements stated there; a Pennsylvania location alone does not establish license eligibility. Where pay is shown, check whether it is hourly or annual and what conditions apply.',
+  links:[['/jobs/registered-nurse/','Browse Registered Nurse jobs nationwide'],['/jobs/registered-nurse/new-jersey/','Explore Registered Nurse jobs in New Jersey'],['/jobs/registered-nurse/new-york/','Explore Registered Nurse jobs in New York']],
+ },
+ '/jobs/entry-level/software-engineer/':{
+  heading:'Compare junior engineering responsibilities',
+  text:'Check the programming stack, testing expectations and location before applying. Explain a project you built, the decisions you made and what you learned. Junior and graduate titles are search signals, not a promise that every listing accepts the same experience or education.',
+  links:[['/jobs/software-engineer/','Browse Software Engineer jobs at all experience levels'],['/jobs/entry-level/software-engineer/virginia/','Explore entry-level Software Engineer jobs in Virginia'],['/salaries/software-engineer/','Compare listed Software Engineer pay']],
+ },
+ '/salaries/data-analyst/':{
+  heading:'Compare analyst pay within its scope',
+  text:'Compare the reporting, SQL and business responsibilities as well as seniority and location. Similar analyst titles can describe different work. The range here summarizes listed salary midpoints from the usable sample; it is not an estimate for listings that omit pay.',
+  links:[['/jobs/data-analyst/','Browse current Data Analyst jobs'],['/jobs/entry-level/data-analyst/','Explore entry-level Data Analyst jobs'],['/salaries/data-analyst/texas/','Compare listed Data Analyst pay in Texas']],
+ },
+ '/jobs/entry-level/data-analyst/':{
+  heading:'Show how you turn data into decisions',
+  text:'Read which reporting tools and business tasks the listing actually names. In a project example, explain the question, the data checks and the result you communicated. Check requirements individually; a junior title does not mean the role needs no prior experience.',
+  links:[['/jobs/data-analyst/','Browse Data Analyst jobs at all experience levels'],['/salaries/data-analyst/','Compare listed Data Analyst pay'],['/jobs/entry-level/business-analyst/','Explore entry-level Business Analyst jobs']],
+ },
+ '/jobs/entry-level/software-engineer/virginia/':{
+  heading:'Check the Virginia worksite and requirements',
+  text:'Confirm the city and work arrangement in each original posting rather than assuming a Virginia listing is remote. Check any education, experience or clearance requirements individually. Use the national entry-level search to broaden the location while keeping the same role and experience focus.',
+  links:[['/jobs/entry-level/software-engineer/','Browse entry-level Software Engineer jobs nationwide'],['/jobs/software-engineer/virginia/','Browse Virginia Software Engineer jobs at all levels'],['/jobs/entry-level/business-analyst/virginia/','Explore entry-level Business Analyst jobs in Virginia']],
+ },
+ '/jobs/entry-level/business-analyst/virginia/':{
+  heading:'Check the analyst work behind the title',
+  text:'Look for the actual mix of requirements gathering, process work and data analysis. Explain how a project helped you clarify a problem or communicate a decision. Confirm the Virginia worksite and each listed requirement; an entry-level label alone does not establish eligibility.',
+  links:[['/jobs/entry-level/business-analyst/','Browse entry-level Business Analyst jobs nationwide'],['/jobs/business-analyst/virginia/','Browse Virginia Business Analyst jobs at all levels'],['/jobs/entry-level/data-analyst/','Explore entry-level Data Analyst jobs']],
+ },
+};
 const NEARBY={
  'new-york-ny':['jersey-city-nj','newark-nj'], 'raleigh-nc':['charlotte-nc'],
  'washington-dc':['arlington-va'], 'arlington-va':['washington-dc'],
@@ -20,6 +69,7 @@ const RELATED={
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const label=slug=>slug.split('-').map(word=>word==='qa'?'QA':word==='it'?'IT':word[0].toUpperCase()+word.slice(1)).join(' ');
 export function editorialLinks(path,role,paths){
+ if(WEEK_FOCUS_PAGES.has(path))return FOCUS_GUIDANCE[path].links.filter(([url])=>url!==path && paths.has(url));
  const tail=path.split('/').filter(Boolean).at(-1);
  const rolePaths=(RELATED[role]||[]).flatMap(id=>{
   const same='/jobs/'+id+'/'+tail+'/';const national='/jobs/'+id+'/';
@@ -30,13 +80,13 @@ export function editorialLinks(path,role,paths){
 }
 export function editorialSection(path,rows,role,paths){
  if(!PRIORITY_PAGES.has(path))return '';
- const own=rows.filter(row=>row.company && !/^jobg8\b/i.test(row.company));
+ const own=rows.filter(row=>String(row.company || '').trim() && !/^jobg8\b/i.test(String(row.company).trim()));
  const companies=new Set(own.map(row=>row.company.trim().toLowerCase()));
  const states=new Set(own.map(row=>row.state_code).filter(Boolean));
  const terms=[['SQL',/\bsql\b/i],['Python',/\bpython\b/i],['Excel',/\bexcel\b/i],['Tableau',/\btableau\b/i],['Power BI',/\bpower\s*bi\b/i],['JavaScript',/\bjavascript\b/i],['testing',/\btesting\b/i],['AWS',/\baws\b/i]];
  const counts=terms.map(([name,re])=>[name,own.filter(job=>re.test([job.job_title,job.job_description].join(' '))).length]).filter(([,n])=>n>=2).sort((a,b)=>b[1]-a[1]).slice(0,3);
- const snapshot=own.length?`${own.length.toLocaleString('en-US')} listings from ${companies.size.toLocaleString('en-US')} distinct advertised company names${states.size>1?' across '+states.size+' states':''} are represented in this snapshot. Company names are counted as listed, not as a verified ownership group.`:'This directory links to qualifying slices of the current catalogue. Each linked page states its own sample and scope.';
+ const snapshot=own.length?`${own.length.toLocaleString('en-US')} ${own.length===1?'listing':'listings'} from ${companies.size.toLocaleString('en-US')} distinct advertised company ${companies.size===1?'name':'names'}${states.size>1?' across '+states.size+' states':''} ${own.length===1?'is':'are'} represented in this snapshot. Company names are counted as listed, not as a verified ownership group.`:'This directory links to qualifying slices of the current catalogue. Each linked page states its own sample and scope.';
  const guidance=path.startsWith('/salaries/')?'Compare the pay unit and sample size before comparing locations. These are advertised amounts from current postings; they do not measure accepted offers, total compensation or the whole labor market.':path.includes('/entry-level/')?'A junior or graduate title is a starting point. Read the original requirements and highlight only relevant coursework, projects and experience you can verify. Internship listings are labelled separately.':path.includes('/remote/')?'Check location restrictions and work hours in the original posting. Remote is a catalogue work-mode flag; it does not mean you can work from every state or country.':'Compare the actual responsibilities before broadening your search to a related role. Similar job titles can require different tools, experience and work authorization. This job portal does not guarantee eligibility or availability.';
- const links=editorialLinks(path,role,paths);
- return '<section class="market"><h2>How to use this search</h2><p>'+escape(snapshot)+'</p>'+(counts.length?'<p>Explicit mentions in this page’s available listing text: '+counts.map(([name,n])=>escape(name)+' ('+n+')').join(', ')+'. These are text mentions, not a complete skill survey.</p>':'')+'<p>'+escape(guidance)+'</p>'+(links.length?'<h3>Related roles and other cities in the region</h3><ul>'+links.map(([url,name])=>'<li><a href="'+escape(url)+'">'+escape(name)+'</a></li>').join('')+'</ul>':'')+'</section>';
+ const links=editorialLinks(path,role,paths),focus=FOCUS_GUIDANCE[path];
+ return '<section class="market"><h2>'+escape(focus?.heading || 'How to use this search')+'</h2><p>'+escape(snapshot)+'</p>'+(counts.length?'<p>Explicit mentions in this page’s available listing text: '+counts.map(([name,n])=>escape(name)+' ('+n+')').join(', ')+'. These are text mentions, not a complete skill survey.</p>':'')+'<p>'+escape(focus?.text || guidance)+'</p>'+(links.length?'<h3>'+escape(focus?'Continue with a related search':'Related roles and other cities in the region')+'</h3><ul>'+links.map(([url,name])=>'<li><a href="'+escape(url)+'">'+escape(name)+'</a></li>').join('')+'</ul>':'')+'</section>';
 }
