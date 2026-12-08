@@ -1,0 +1,78 @@
+{
+  "generatedAt": "2026-12-07T16:07:16.799Z",
+  "mode": "public HTTP GET",
+  "sitemapUrls": 1078,
+  "pagesChecked": 1078,
+  "truncated": false,
+  "robotsStatus": 200,
+  "samples": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/jobs/",
+      "status": 200
+    },
+    {
+      "path": "/jobs/software-engineer/",
+      "status": 200
+    },
+    {
+      "path": "/jobs/software-engineer/texas/",
+      "status": 200
+    },
+    {
+      "path": "/jobs/data-analyst/raleigh-nc/",
+      "status": 200
+    },
+    {
+      "path": "/jobs/remote/",
+      "status": 200
+    },
+    {
+      "path": "/jobs/remote/software-engineer/",
+      "status": 200
+    },
+    {
+      "path": "/jobs/entry-level/",
+      "status": 200
+    },
+    {
+      "path": "/jobs/entry-level/data-analyst/",
+      "status": 200
+    },
+    {
+      "path": "/salaries/",
+      "status": 200
+    },
+    {
+      "path": "/salaries/data-analyst/",
+      "status": 200
+    },
+    {
+      "path": "/application-tracker.html",
+      "status": 200
+    },
+    {
+      "path": "/resume-search.html",
+      "status": 200
+    }
+  ],
+  "findings": {
+    "description_length": 1,
+    "little_crawler_content": 5,
+    "broken_internal_link": 8,
+    "title_length": 6,
+    "http_status": 1
+  },
+  "transient_recheck": {
+    "path": "/jobs/data-engineer/washington/",
+    "initialStatus": 503,
+    "targetedRecheckStatus": 200,
+    "h1Present": true,
+    "canonicalSelf": true,
+    "affectedIncomingPages": 8,
+    "note": "Separate targeted GET after the baseline crawl; not a second full crawl."
+  }
+}
