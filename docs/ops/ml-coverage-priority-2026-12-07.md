@@ -60,6 +60,16 @@ Rollback removes only the marked expression and preserves other settings.
 
 ## Verification after approval
 
+December 8 read-only preflight: Claude verified the active live job still uses
+`20,40 * * * *`, has no ML marker, and contains the expected DC/attempt sort needle
+once. Its eight-role `IN` term sorts ascending: false before true, so roles outside
+that list (including ML) already precede the eight deprioritized roles. Claude
+corrected its initial reversed-boolean interpretation after rechecking. The
+fixture now uses all eight real role IDs; the migration's existing term position
+is correct and does not require moving ML ahead of the normal role grouping.
+The inert term remains after December 14 until rollback; its effect expires
+automatically, and cleanup is an operational follow-up rather than a new call.
+
 1. Check only job name, cadence, active state and marker presence; never log full
    cron commands. Do not manually invoke the provider.
 2. Observe an ordinary eligible priority slot in `cron.job_run_details`, safe

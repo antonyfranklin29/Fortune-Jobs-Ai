@@ -7,7 +7,9 @@ const rollback=readFileSync(new URL('../migrations/pending/20261207_ml_coverage_
 const original=`select c.state,c.role_id from public.ingest_coverage c
 left join public.ingest_cells r on r.state_code=c.state and r.canonical_role=c.role_id and r.source='adzuna'
 where c.fresh_distinct < 50 and coalesce(r.next_due_at,'-infinity'::timestamptz)<=now()
-order by (c.role_id in ('registered-nurse','accountant')), (c.state = 'DC'), r.last_attempt_at nulls first, c.fresh_distinct desc,c.role_id,c.state limit 1`;
+order by (c.role_id in ('customer-service-representative','human-resources-manager','marketing-manager','product-manager',
+                      'project-manager','registered-nurse','sales-representative','accountant')),
+         (c.state = 'DC'), r.last_attempt_at nulls first, c.fresh_distinct desc,c.role_id,c.state limit 1`;
 const at=(sql,time)=>sql.replace(/now\(\)/g,`timestamptz '${time}'`);
 // Pin the installation guard only: never freeze the clock inside stored cron SQL.
 const installAt=time=>migration.replace('if now() >=',`if timestamptz '${time}' >=`);
