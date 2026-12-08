@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-08T18:11:01.192Z",
+  "expires_at": "2026-12-15T18:11:01.192Z",
+  "publish_enabled": false,
+  "_about": "REVIEW ONLY. Not connected to the live rotation. Rebuild and re-review before release. No provider calls, AI generation or customer data.",
+  "posts": [
+    {
+      "id": "2026-12-08-machine-learning-engineer",
+      "role": "machine-learning-engineer",
+      "title": "Machine Learning Engineer",
+      "approved": false,
+      "post_caption": "Looking for your next ML role?\n\nCompare the model, deployment and experience requirements before applying.\nBrowse Machine Learning Engineer roles on our U.S. job portal. Search before creating an account.\n\nhttps://fortunejobsai.com/results.html?mode=quick&country=us&q=Machine+Learning+Engineer&utm_source=threads&utm_medium=social&utm_campaign=weekly_jobs",
+      "career_center_caption": "Machine Learning Engineer search resource for students and early-career candidates: Compare the model, deployment and experience requirements before applying. Listings include different experience levels; check each requirement. Search without an account: https://fortunejobsai.com/results.html?mode=quick&country=us&q=Machine+Learning+Engineer&utm_source=career_center&utm_medium=email&utm_campaign=career_centers",
+      "evidence": {
+        "checked_at": "2026-12-08T18:11:01.192Z",
+        "sample_only": true,
+        "examples": [
+          {
+            "id": "57268",
+            "title": "AI Engineer 4 (AI Foundations: Benchmarking, Evaluation, and Explainability) - Capital One",
+            "company": "Capital One",
+            "location": "Grand Central, Manhattan",
+            "state": "NY",
+            "source": "adzuna",
+            "posted_at": "2026-12-08T12:44:32+00:00"
+          },
+          {
+            "id": "56745",
+            "title": "AI/ML Engineer",
+            "company": "Booz Allen Hamilton",
+            "location": "Arlington, Arlington County",
+            "state": "VA",
+            "source": "adzuna",
+            "posted_at": "2026-12-08T06:29:53+00:00"
+          },
+          {
+            "id": "56220",
+            "title": "2027 Summer Intern, MS/PhD, Waymo Planner Technology - Machine Learning Engineer",
+            "company": "Waymo",
+            "location": "Mountain View, California",
+            "state": "CA",
+            "source": "greenhouse",
+            "posted_at": "2026-12-07T19:47:50+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-08-data-analyst",
+      "role": "data-analyst",
+      "title": "Data Analyst",
+      "approved": false,
+      "post_caption": "Data Analyst search getting noisy?\n\nCompare the SQL, reporting and experience requirements before applying.\nBrowse Data Analyst roles on our U.S. job portal. Search before creating an account.\n\nhttps://fortunejobsai.com/results.html?mode=quick&country=us&q=Data+Analyst&utm_source=threads&utm_medium=social&utm_campaign=weekly_jobs",
+      "career_center_caption": "Data Analyst search resource for students and early-career candidates: Compare the SQL, reporting and experience requirements before applying. Listings include different experience levels; check each requirement. Search without an account: https://fortunejobsai.com/results.html?mode=quick&country=us&q=Data+Analyst&utm_source=career_center&utm_medium=email&utm_campaign=career_centers",
+      "evidence": {
+        "checked_at": "2026-12-08T18:11:01.192Z",
+        "sample_only": true,
+        "examples": [
+          {
+            "id": "56735",
+            "title": "Data Governance Analyst Associate",
+            "company": "Geisinger",
+            "location": "Danville, Montour County",
+            "state": "PA",
+            "source": "adzuna",
+            "posted_at": "2026-12-08T06:35:35+00:00"
+          },
+          {
+            "id": "55453",
+            "title": "Healthcare Data Analyst – Healthcare Finance & Insurance",
+            "company": "Medical City Healthcare",
+            "location": "Fort Worth, Tarrant County",
+            "state": "TX",
+            "source": "adzuna",
+            "posted_at": "2026-12-07T06:55:41+00:00"
+          },
+          {
+            "id": "56811",
+            "title": "Data Quality Analyst- Autonomous Vehicles",
+            "company": "Avride",
+            "location": "Austin, Texas",
+            "state": "TX",
+            "source": "greenhouse",
+            "posted_at": "2026-12-07T02:16:34+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-08-software-engineer",
+      "role": "software-engineer",
+      "title": "Software Engineer",
+      "approved": false,
+      "post_caption": "Make your software job search focused.\n\nCompare the stack, location and experience requirements before applying.\nBrowse Software Engineer roles on our U.S. job portal. Search before creating an account.\n\nhttps://fortunejobsai.com/results.html?mode=quick&country=us&q=Software+Engineer&utm_source=threads&utm_medium=social&utm_campaign=weekly_jobs",
+      "career_center_caption": "Software Engineer search resource for students and early-career candidates: Compare the stack, location and experience requirements before applying. Listings include different experience levels; check each requirement. Search without an account: https://fortunejobsai.com/results.html?mode=quick&country=us&q=Software+Engineer&utm_source=career_center&utm_medium=email&utm_campaign=career_centers",
+      "evidence": {
+        "checked_at": "2026-12-08T18:11:01.192Z",
+        "sample_only": true,
+        "examples": [
+          {
+            "id": "56734",
+            "title": "Lead Software Engineer - Java/Full Stack/React/Cloud/AI",
+            "company": "JPMorganChase",
+            "location": "Houston, Harris County",
+            "state": "TX",
+            "source": "adzuna",
+            "posted_at": "2026-12-08T06:41:01+00:00"
+          },
+          {
+            "id": "56733",
+            "title": "Senior Software Engineer, AI/ML",
+            "company": "Google",
+            "location": "Los Angeles, Los Angeles County",
+            "state": "CA",
+            "source": "adzuna",
+            "posted_at": "2026-12-08T06:41:01+00:00"
+          },
+          {
+            "id": "56736",
+            "title": "Principal Software Engineer (Storage)",
+            "company": "Hewlett Packard Enterprise",
+            "location": "Durham, Durham County",
+            "state": "NC",
+            "source": "adzuna",
+            "posted_at": "2026-12-08T06:30:05+00:00"
+          }
+        ]
+      }
+    }
+  ],
+  "skipped": []
+}
