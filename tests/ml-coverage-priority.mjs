@@ -68,5 +68,4 @@ test('unexpected schedule, paused job, changed order and expired installation fa
 });
 test('neither migration introduces a provider request, budget, secret or scheduled execution',()=>{
  for(const sql of[migration,rollback])assert.doesNotMatch(sql,/net\.http_post|decrypted_secret|functions\/v1|cron\.schedule\(|\bbudget\s*[:=]|\bschedule\s*:=/i);
- assert.equal(2*24+4,52);
 });
