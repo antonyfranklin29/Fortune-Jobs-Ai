@@ -78,3 +78,15 @@ used by these tests. Final command results are recorded in the PR description.
 - https://developers.google.com/analytics/devguides/collection/ga4/reference/config
 - https://support.google.com/analytics/answer/9216061
 - https://support.google.com/analytics/answer/6366371
+
+## Approved release preparation
+
+Franklin explicitly approved PR61 activation on December7, including automatic
+measurement off, release and one marked diagnostic visit. Confirmed the GA4
+Enhanced Measurement switch is off after its Turn off confirmation. The existing
+property setup was completed to reach Realtime; no new property was created.
+Exported only privacy.html and its two new referenced JS assets from the verified
+React build; seven reachable assets verified, existing assets retained. Other
+application entry HTML/bundles are untouched. The consent helper and shared loader
+are released in the same PR. Final merge/deployment and observed diagnostic
+results are recorded in the PR release comment after verification.
