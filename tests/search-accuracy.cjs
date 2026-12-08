@@ -39,6 +39,30 @@ test('unknown work setting is not automatically treated as onsite',()=>{
   assert.equal(a.matches(hybrid,'software engineer',{work_mode:'remote'},now),false);
   assert.equal(a.matches(hybrid,'software engineer',{work_mode:'hybrid'},now),true);
 });
+
+test('visible experience labels and legacy codes filter against the same evidence',()=>{
+  for(const [title,labels] of [
+    ['Junior Software Engineer',['Entry level','entry','entry-level']],
+    ['Software Engineer Associate',['Associate','associate']],
+    ['Senior Software Engineer',['Mid-Senior level','mid_senior','mid-senior']]
+  ]) for(const experience of labels) {
+    const row={...job,job_title:title};
+    assert.equal(a.matches(row,'software engineer',{experience},now),true,experience);
+    assert.equal(a.matches(row,'software engineer',{experience:'unrecognized level'},now),false);
+  }
+  assert.equal(a.matches({...job,job_title:'Senior Software Engineer'},'software engineer',{experience:'Entry level'},now),false);
+  assert.equal(a.matches({...job,job_title:'Software Engineer Intern'},'software engineer',{experience:'Entry level'},now),false);
+  assert.equal(a.matches(job,'software engineer',{experience:'Entry level'},now),false);
+});
+
+test('On-site form label matches only explicit onsite evidence, like the legacy code',()=>{
+  for(const work_mode of ['On-site','on site','onsite']){
+    assert.equal(a.matches({...job,work_mode:'onsite'},'software engineer',{work_mode},now),true);
+    assert.equal(a.matches({...job,is_remote:false},'software engineer',{work_mode},now),false);
+    assert.equal(a.matches({...job,work_mode:'hybrid'},'software engineer',{work_mode},now),false);
+    assert.equal(a.matches({...job,work_mode:'remote'},'software engineer',{work_mode},now),false);
+  }
+});
 test('date filter uses posting time, rejects stale or unknown dates and expired jobs',()=>{
   assert.equal(a.matches(sourced,'software engineer',{date_posted:'3'},now),true);
   assert.equal(a.matches({...job,created_at:'2026-10-10',posted_at:'2026-09-01'},'software engineer',{date_posted:'7'},now),false);

@@ -19,6 +19,24 @@ describe('searchCity', () => {
 });
 
 describe('quickMatches with a city', () => {
+  it.each([
+    ['Entry level','Junior Software Engineer'],
+    ['Associate','Software Engineer Associate'],
+    ['Mid-Senior level','Senior Software Engineer']
+  ])('honours the visible %s experience filter instead of rejecting every candidate',async(experience,title)=>{
+    const rows=['Junior Software Engineer','Software Engineer Associate','Senior Software Engineer','Software Engineer'].map((t,i)=>job(t,`Employer ${i}`,'Reston, VA',i));
+    vi.stubGlobal('fetch',vi.fn(async()=>new Response(JSON.stringify(rows))));
+    const matches=await quickMatches('Software Engineer',{experience,location:'Virginia',country:'us'});
+    expect(matches.map(row=>row.job_title)).toEqual([title]);
+  });
+
+  it('honours On-site without inventing the work mode of unknown listings',async()=>{
+    const rows=[{...job('Software Engineer','Office employer','Reston, VA',1),work_mode:'onsite'},job('Software Engineer','Unknown employer','Reston, VA',2),{...job('Software Engineer','Hybrid employer','Reston, VA',3),work_mode:'hybrid'}];
+    vi.stubGlobal('fetch',vi.fn(async()=>new Response(JSON.stringify(rows))));
+    const matches=await quickMatches('Software Engineer',{work_mode:'On-site',country:'us'});
+    expect(matches.map(row=>row.company)).toEqual(['Office employer']);
+  });
+
   it('finds the city jobs that the nationwide top candidates leave out', async () => {
     const national = Array.from({ length: 300 }, (_, i) => job('Software Engineer', `Co ${i}`, 'Austin, TX', i));
     national[0] = job('DevOps Engineer', 'Chi Ops', 'Chicago, IL', 'devops');
