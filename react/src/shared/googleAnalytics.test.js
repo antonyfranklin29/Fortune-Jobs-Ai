@@ -38,7 +38,26 @@ it('allows exactly one sanitized page view and one existing-stream tag after con
   expect(calls(s.env).filter(c => c[0] === 'event' && c[1] === 'page_view')).toHaveLength(1);
   expect(s.env.document.querySelectorAll('#fj-ga4-tag')).toHaveLength(1);
   expect(s.env.document.querySelector('#fj-ga4-tag').getAttribute('referrerpolicy')).toBe('no-referrer');
+  expect(typeof s.env.gtag).toBe('function');
+  expect(calls(s.env)[0]).toMatchObject(['set', { page_location: 'https://fortunejobsai.com/results.html', page_title: 'Fortune Jobs AI results', send_page_view: false }]);
   expect(calls(s.env).find(c => c[0] === 'config')[2]).toMatchObject({ send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false }); s.close();
+});
+it('has global safe defaults in place at the moment the SDK is requested', () => {
+  const s = setup('/results.html?q=private-query#private-fragment');
+  const append = s.env.document.head.appendChild.bind(s.env.document.head);
+  let checked = false;
+  s.env.document.head.appendChild = node => {
+    if (node.id === 'fj-ga4-tag') {
+      const defaults = calls(s.env).find(c => c[0] === 'set')[1];
+      expect(typeof s.env.gtag).toBe('function');
+      expect(defaults.send_page_view).toBe(false);
+      expect(defaults.page_location).toBe('https://fortunejobsai.com/results.html');
+      expect(JSON.stringify(defaults)).not.toMatch(/private-query|private-fragment/);
+      checked = true;
+    }
+    return append(node);
+  };
+  s.controller.choose('allow'); expect(checked).toBe(true); s.close();
 });
 it.each(['globalPrivacyControl', 'doNotTrack'])('honors %s even over prior consent', signal => {
   const s = setup('/', { signal, choice: 'allow' });
