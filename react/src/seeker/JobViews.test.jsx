@@ -1,6 +1,14 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
-import { expect, it, vi } from 'vitest';
+import { act, cleanup, render, screen } from '@testing-library/react';
+import { afterEach, expect, it, vi } from 'vitest';
+
+// These are display tests. Do not start real auth/material loads that can
+// resolve after jsdom has been torn down (or leak requests outside the fixture).
+vi.mock('../shared/applicationMaterials.js', () => ({
+  loadMaterialContext: async () => ({ userId: null, identity: {}, materials: {} }),
+  watchMaterialAccount: async () => () => {},
+}));
+afterEach(async () => { cleanup(); await act(async () => {}); });
 
 vi.mock('./catalogue.js', () => ({
   cleanDescription: value => value || '',
