@@ -3,6 +3,13 @@
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (root) {
     root.FJSourceTracking = api; api.capture(root.location.search); api.captureLanding();
+    // Shared by React and generated SEO pages. This local helper asks before
+    // loading Google; blocked analytics must never block the product.
+    try { if (typeof root.document?.createElement === 'function' && !root.document.getElementById('fj-optional-analytics-loader')) {
+      const analytics = root.document?.createElement('script');
+      if (analytics) { analytics.id = 'fj-optional-analytics-loader'; analytics.defer = true;
+        analytics.src = '/google-analytics.js'; root.document.head?.appendChild(analytics); }
+    } } catch { /* Optional analytics never interrupts navigation or attribution. */ }
     root.document?.addEventListener('DOMContentLoaded', () => { api.logFunnel('landing'); });
     root.document?.addEventListener('click', event => {
       const button = event.target.closest?.('[data-partner-job]');
