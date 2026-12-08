@@ -8,7 +8,7 @@
     try { if (typeof root.document?.createElement === 'function' && !root.document.getElementById('fj-optional-analytics-loader')) {
       const analytics = root.document?.createElement('script');
       if (analytics) { analytics.id = 'fj-optional-analytics-loader'; analytics.defer = true;
-        analytics.src = '/google-analytics.js'; root.document.head?.appendChild(analytics); }
+        analytics.src = '/google-analytics.js?v=20261207-2'; root.document.head?.appendChild(analytics); }
     } } catch { /* Optional analytics never interrupts navigation or attribution. */ }
     root.document?.addEventListener('DOMContentLoaded', () => { api.logFunnel('landing'); });
     root.document?.addEventListener('click', event => {

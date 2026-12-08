@@ -90,3 +90,20 @@ React build; seven reachable assets verified, existing assets retained. Other
 application entry HTML/bundles are untouched. The consent helper and shared loader
 are released in the same PR. Final merge/deployment and observed diagnostic
 results are recorded in the PR release comment after verification.
+
+## Initial live diagnostic and bootstrap follow-up
+
+The approved PR61 release was merged as 6c27f289 and GitHub Pages deployed it.
+Public helper/policy assets matched approved bytes. Decline kept the external
+Google tag absent; opt-in loaded the correct stream. Realtime then reported one
+test browser and TWO page views on /about.html: one original document title and
+one sanitized title. These are diagnostic views, not two customers. Consent was
+withdrawn and the diagnostic closed. No additional customer action was performed.
+
+The follow-up installs Google's documented global gtag bootstrap and safe global
+defaults (including send_page_view:false) before the SDK request, retaining
+target-specific defaults and the single manual event. A versioned same-origin
+helper URL avoids the earlier helper cache. Unit tests verify ordering but cannot
+prove Google SDK behavior. Independent review found no blocker, explicitly
+conditional on a corrected marked live test proving a single sanitized view.
+The cause of the initial automatic view is not established by unit tests.

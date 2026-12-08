@@ -49,6 +49,12 @@
       const data = context(env); if (!data) return false;
       started = true;
       env.dataLayer = env.dataLayer || [];
+      // Use the documented global bootstrap and install sanitized defaults before
+      // the SDK can initialize any automatic event. Stream-level settings can
+      // take time to propagate; target-level config alone is not a privacy fence.
+      env.gtag = command;
+      command('set', { ...data, send_page_view: false, allow_google_signals: false,
+        allow_ad_personalization_signals: false });
       command('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
       command('js', new Date());
       command('config', ID, { ...data, send_page_view: false, allow_google_signals: false,
