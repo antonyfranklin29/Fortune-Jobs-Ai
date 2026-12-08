@@ -1,0 +1,31 @@
+name: SEO priority checks
+on:
+  pull_request:
+    paths:
+      - 'scripts/build-job-seo.mjs'
+      - 'scripts/seo-audit.mjs'
+      - 'scripts/seo-freshness.mjs'
+      - 'jobs/*.mjs'
+      - 'tests/seo-*.mjs'
+      - 'jobs/**/index.html'
+      - 'salaries/**/index.html'
+      - '.github/workflows/seo-priority-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      # Generator tests use fixture fetches; artifact checks only read repository files.
+      # No provider searches, production writes or secret credentials.
+      - run: npm run test:seo-priority

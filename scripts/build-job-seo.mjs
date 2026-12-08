@@ -1,6 +1,6 @@
 import {freshness} from './seo-freshness.mjs';
-import {editorialSection} from '../jobs/editorial.mjs';
-import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
+import {editorialSection,WEEK_FOCUS_PAGES} from '../jobs/editorial.mjs';
+import { access, mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
@@ -204,13 +204,23 @@ async function retireDemandPages(paths) {
 }
 export function renderDemand(model,date,paths = new Set(),catalogue = []) {
  if(TOP_JOB_PAGES.has(model.path)) model={...model,...topAnswer({title:model.title,role:model.role,place:model.stateName || 'the United States',rows:model.rows,date,entry:model.kind==='entry-level'})};
+ const editorialRows=model.kind==='entry-level'?model.rows.filter(job=>!entryEvidence(job).internship):model.rows;
  const links=(model.children || []).filter(child=>paths.has(child.path));
  const countLabel=child=>child.kind==='h1b'?child.employerCount+' employers':child.kind==='entry-level'?child.count+' jobs'+(child.internships?' + '+child.internships+(child.internships===1?' internship':' internships'):''):child.kind==='salary'?child.stats.count+' listed salaries':child.rows.length+' jobs';
  const list=links.length?'<section><h2>Browse roles and locations</h2><ul>'+links.map(child=>'<li>'+link(child.path,child.h1)+' ('+countLabel(child)+')</li>').join('')+'</ul></section>':'';
  return page({path:model.path,title:model.seoTitle||model.h1,description:model.description||model.answer,faq:model.faq,
-  faqOnly:true,body:'<h1>'+escape(model.h1)+'</h1><p class="geo-answer">'+escape(model.answer)+'</p>'+updatedLine(date)+discoveryChips(model,paths)+(model.role && model.kind==='entry-level' && paths.has('/jobs/'+model.role+'/')?'<p>'+link('/jobs/'+model.role+'/','Browse this role at all experience levels')+'</p>':'')+(model.role && model.kind==='salary'?'<p>'+link('/results.html?'+new URLSearchParams({mode:'quick',country:'us',q:model.title,...(model.stateName?{location:model.stateName}:{})}),'See open jobs')+'</p>':'')+(model.kind==='salary'?salaryDetails(model):'')+h1bDetails(model,catalogue)+editorialSection(model.path,model.rows,model.role,paths)+list+
+  faqOnly:true,body:'<h1>'+escape(model.h1)+'</h1><p class="geo-answer">'+escape(model.answer)+'</p>'+updatedLine(date)+focusedSearch(model)+(discoveryChips(model,paths))+(model.role && model.kind==='entry-level' && paths.has('/jobs/'+model.role+'/')?'<p>'+link('/jobs/'+model.role+'/','Browse this role at all experience levels')+'</p>':'')+(model.role && model.kind==='salary' && !WEEK_FOCUS_PAGES.has(model.path)?'<p>'+link('/results.html?'+new URLSearchParams({mode:'quick',country:'us',q:model.title,...(model.stateName?{location:model.stateName}:{})}),'See open jobs')+'</p>':'')+(model.kind==='salary'?salaryDetails(model):'')+h1bDetails(model,catalogue)+editorialSection(model.path,editorialRows,model.role,paths)+list+
   (model.rows.length?'<ul class="listings">'+listingCards(model.rows)+'</ul>':'')+renderFaq(model.faq),
   trail:[['Home','/'],['Jobs','/jobs/'],[model.h1,model.path]]});
+}
+
+export function focusedSearch(model) {
+ if(!WEEK_FOCUS_PAGES.has(model.path) || !model.title)return '';
+ const params=new URLSearchParams({mode:'quick',country:'us',q:model.title});
+ if(model.stateName){params.set('location',model.stateName);params.set('location_scope','region');params.set('region',model.stateName);if(model.state)params.set('state_code',model.state);}
+ if(model.kind==='entry-level')params.set('experience','entry');
+ const label=model.kind==='entry-level'?'Search recent entry-level '+model.title+' jobs': 'Search recent '+model.title+' jobs';
+ return '<section class="market" aria-label="Continue this job search"><p>'+link('/results.html?'+params,label+(model.stateName?' in '+model.stateName:''))+'</p><p>Search without an account or resume. Quick Match shows recent listings, so its results can differ from this dated catalogue snapshot. '+(model.kind==='salary'?'Pay is shown only when available; listings without pay remain in search.':'Check each listing’s requirements before applying.')+'</p></section>';
 }
 
 export function renderCity(target, rows, details, date, related = []) {
@@ -240,7 +250,7 @@ export function renderArea(target, rows, details, date, related = [], now = Date
   const body = '<h1>' + escape(heading) + '</h1><p class="geo-answer">' +
     (top ? escape(top.answer) : indexable ? escape(answerBlock(target, facts, date, place)) : count ? 'Browse open ' + escape(target.title) + ' listings in ' + escape(place) + '. Use the original listing to confirm requirements and apply.' :
       'Our catalogue has no open ' + escape(target.title) + ' listings in ' + escape(place) + ' in this snapshot. Try a broader search.') +
-    '</p>' + updatedLine(date) + discoveryChips(target,discoveryPaths) + '<p>' + link(siteSearch(target), city ? 'Search this city in Quick Match' : 'Search this role nationwide') + '</p>' +
+    '</p>' + updatedLine(date) + (WEEK_FOCUS_PAGES.has(path)?focusedSearch({...target,path}):'') + discoveryChips(target,discoveryPaths) + (WEEK_FOCUS_PAGES.has(path)?'':'<p>' + link(siteSearch(target), city ? 'Search this city in Quick Match' : 'Search this role nationwide') + '</p>') +
     '<section aria-label="Open listings" data-job-page="area" data-city="' + escape(city || '') +
     '" data-state="' + state + '" data-role="' + role + '" data-detail-ids="' + detailIds.join(',') +
     '"><p role="status">' + status + '</p><ul class="listings">' + items + '</ul></section>' + renderInsights(target, rows, now) + editorialSection(path,rows,role,discoveryPaths) + renderFaq(faq) + relatedLinks;
@@ -377,9 +387,27 @@ export function hubDirectory(hubs) {
     '<li>'+link('/jobs/'+hub.id+'/',hub.label+' ('+fmt(hub.rows.length)+' open jobs)')+'</li>').join('')+'</ul></section>' : '';
 }
 
-async function build() {
+export function updateSelectedLastmods(xml, dates) {
+ const found=new Set();
+ const next=xml.replace(/<url>[^]*?<\/url>/g,entry=>{
+  const loc=entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
+  const path=loc?.startsWith(SITE+'/')?loc.slice(SITE.length):'';
+  if(!dates[path])return entry;
+  found.add(path);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(dates[path].lastmod))throw Error('Invalid selected lastmod');
+  return /<lastmod>[^<]*<\/lastmod>/.test(entry)?entry.replace(/<lastmod>[^<]*<\/lastmod>/,'<lastmod>'+dates[path].lastmod+'</lastmod>'):entry.replace('</url>','<lastmod>'+dates[path].lastmod+'</lastmod></url>');
+ });
+ if(Object.keys(dates).some(path=>!found.has(path)))throw Error('Selected page missing from existing sitemap; no mass sitemap rewrite');
+ return next;
+}
+
+export function selectiveDiscoveryPaths(planned,existing) {
+ return new Set([...planned].filter(path=>existing.has(path) || WEEK_FOCUS_PAGES.has(path)));
+}
+
+async function build({onlyPriority=false}={}) {
   oldFreshness=JSON.parse(await readFile(join(ROOT,'jobs/seo-freshness.json'),'utf8').catch(error=>{if(error.code==='ENOENT')return '{}';throw error;}));
-  newFreshness={};
+  newFreshness=onlyPriority?{...oldFreshness}:{};
   const window = {};
   runInNewContext(await readFile(join(ROOT, 'config.js'), 'utf8'), { window });
   const config = window.FJ_CONFIG;
@@ -390,9 +418,9 @@ async function build() {
   // Finish each catalogue read before starting the next so they do not compete
   // for the anonymous database connection's short statement timeout.
   const catalogue = await readOpenCatalogue(config);
-  const candidates = await getEmployerPostings(config);
-  const h1b = await readH1b(config);
-  if(!h1b.metadata){
+  const candidates = onlyPriority?[]:await getEmployerPostings(config);
+  const h1b = onlyPriority?{rows:[],metadata:null}:await readH1b(config);
+  if(!onlyPriority && !h1b.metadata){
     const previous=JSON.parse(await readFile(join(ROOT,'jobs/demand-pages.json'),'utf8').catch(error=>{if(error.code==='ENOENT')return '{"paths":[]}';throw error;}));
     if(previous.paths?.some(path=>path.startsWith('/h1b/')))throw Error('H-1B data unavailable; preserving previously published pages.');
   }
@@ -403,7 +431,36 @@ async function build() {
   const hubs = planHubs(catalogue, roles, regions, now);
   const demand = [...planRemote(catalogue,roles,now,date),...planEntry(catalogue,roles,regions,now,date),...planSalary(catalogue,roles,regions,now,date),...planH1b(h1b.rows,h1b.metadata,roles,regions,date)];
   demand.push(...planAllLevels(catalogue,roles,now,date,new Set(demand.map(model=>model.role).filter(Boolean))));
-  const allPaths=new Set([...demand.map(model=>model.path),...indexed.map(({target})=>areaPath(target))]);
+  let allPaths=new Set([...demand.map(model=>model.path),...indexed.map(({target})=>areaPath(target))]);
+  if(onlyPriority){
+    const existing=new Set((await Promise.all([...allPaths].map(async path=>{
+      try{await access(join(ROOT,path.slice(1),'index.html'));return path;}
+      catch(error){if(error.code==='ENOENT')return null;throw error;}
+    }))).filter(Boolean));
+    allPaths=selectiveDiscoveryPaths(allPaths,existing);
+    const models=demand.filter(model=>WEEK_FOCUS_PAGES.has(model.path));
+    const areas=[...statePages,...cityPages].filter(({target})=>WEEK_FOCUS_PAGES.has(areaPath(target)));
+    const available=new Set([...models.map(model=>model.path),...areas.map(({target})=>areaPath(target))]);
+    if([...WEEK_FOCUS_PAGES].some(path=>!available.has(path)))throw Error('A selected page no longer meets its evidence threshold; preserving existing files for review.');
+    const sitemap=join(ROOT,'sitemap.xml'),xml=await readFile(sitemap,'utf8');
+    // Validate the eight existing entries before writing any artifacts.
+    updateSelectedLastmods(xml,Object.fromEntries([...available].map(path=>[path,{lastmod:date}])));
+    for(const model of models){
+      model.children=demand.filter(child=>child!==model && child.kind===model.kind && child.role===model.role && child.state && !model.state);
+      await writePage(model.path,renderDemand(model,date,allPaths,catalogue),model.rows);
+    }
+    for(const {target,rows} of areas){
+      const others=indexed.filter(page=>page.target!==target && allPaths.has(areaPath(page.target)));
+      const sameRole=others.filter(page=>page.target.role===target.role).sort((a,b)=>(b.target.state===target.state)-(a.target.state===target.state)||b.rows.length-a.rows.length).slice(0,6);
+      const samePlace=others.filter(page=>page.target.role!==target.role && page.target.state===target.state && (page.target.city || '')===(target.city || '')).sort((a,b)=>b.rows.length-a.rows.length).slice(0,6);
+      await writePage(areaPath(target),renderArea(target,rows,details,date,[...sameRole,...samePlace],now,allPaths),rows);
+    }
+    const selected=Object.fromEntries([...available].map(path=>[path,newFreshness[path]]));
+    await writeFile(sitemap,updateSelectedLastmods(xml,selected));
+    await writeFile(join(ROOT,'jobs/seo-freshness.json'),JSON.stringify(newFreshness,null,2)+'\n');
+    console.log('Refreshed exactly '+available.size+' evidence-selected pages; other pages, sitemap entries and fingerprints preserved.');
+    return;
+  }
   for(const model of demand){
     model.children=model.kind==='all-levels'
       ? indexed.filter(({target})=>target.role===model.role && !target.city).map(({target,rows})=>({path:areaPath(target),h1:target.title+' jobs in '+target.stateName,rows}))
@@ -467,4 +524,4 @@ async function build() {
     hubs.length + ' category hubs, ' + indexed.length + ' indexable area pages, ' + postings.length + ' eligible employer posting pages.');
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) await build();
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) await build({onlyPriority:process.argv.includes('--only-priority')});
