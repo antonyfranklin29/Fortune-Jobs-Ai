@@ -56,6 +56,15 @@ normal full rebuild remains available and continues to use the improved template
 - Local Chrome check: Virginia entry page at desktop and 390×844; ML salary at
   390×844. No body horizontal overflow; focused CTA visible/readable. No signup,
   account write, purchase, email or partner Apply click performed.
+- End-to-end local exported React check against the public read-only catalogue:
+  Virginia entry CTA returned two recent junior Software Engineer roles in
+  Gainesville/Richmond; Pennsylvania nursing CTA returned four relevant PA roles.
+  The CTA uses the UI value `Entry level` so the dropdown also displays the active
+  filter. Search totals deliberately differ from the older-open catalogue snapshot.
+- Claude queried the nursing company count concern; a focused anonymous recheck
+  at 21:57 UTC confirmed 157 total, including 139 BAYADA, 12 Veterans Health
+  Administration, four Vitality Hospice and one each of two other advertised
+  companies. The company insight is computed from those same rows; it was not stale.
 - Content-date behavior tests preserve lastmod for clock-only changes. Exactly
   eight current fingerprints changed; no unrelated entries were removed.
 - No React application code changed in this PR; a new React build is not claimed.

@@ -8,12 +8,12 @@ const params=html=>new URL(decode(html.match(/href="([^"]+results.html[^\"]+)"/)
 test('Virginia entry landing preserves role, state and experience and keeps resume optional',()=>{
  const model={path:'/jobs/entry-level/software-engineer/virginia/',title:'Software Engineer',state:'VA',stateName:'Virginia',kind:'entry-level'};
  const html=focusedSearch(model),p=params(html);
- assert.equal(p.get('q'),'Software Engineer');assert.equal(p.get('state_code'),'VA');assert.equal(p.get('location'),'Virginia');assert.equal(p.get('location_scope'),'region');assert.equal(p.get('experience'),'entry');assert.equal(p.get('country'),'us');
+ assert.equal(p.get('q'),'Software Engineer');assert.equal(p.get('state_code'),'VA');assert.equal(p.get('location'),'Virginia');assert.equal(p.get('location_scope'),'region');assert.equal(p.get('experience'),'Entry level');assert.equal(p.get('country'),'us');
  assert.match(html,/without an account or resume/);assert.match(html,/differ from this dated catalogue snapshot/);
 });
 test('national entry and salary searches preserve intent without inventing a salary filter',()=>{
  const entry=params(focusedSearch({path:'/jobs/entry-level/data-analyst/',title:'Data Analyst',kind:'entry-level'}));
- assert.equal(entry.get('experience'),'entry');assert.equal(entry.has('location'),false);
+ assert.equal(entry.get('experience'),'Entry level');assert.equal(entry.has('location'),false);
  const salary=params(focusedSearch({path:'/salaries/machine-learning-engineer/',title:'Machine Learning Engineer',kind:'salary'}));
  assert.equal(salary.has('experience'),false);assert.equal(salary.has('salary'),false);assert.equal(salary.get('q'),'Machine Learning Engineer');
  assert.equal(focusedSearch({path:'/jobs/unselected/',title:'Unselected'}),'');

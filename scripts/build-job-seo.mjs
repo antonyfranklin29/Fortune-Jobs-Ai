@@ -218,7 +218,7 @@ export function focusedSearch(model) {
  if(!WEEK_FOCUS_PAGES.has(model.path) || !model.title)return '';
  const params=new URLSearchParams({mode:'quick',country:'us',q:model.title});
  if(model.stateName){params.set('location',model.stateName);params.set('location_scope','region');params.set('region',model.stateName);if(model.state)params.set('state_code',model.state);}
- if(model.kind==='entry-level')params.set('experience','entry');
+ if(model.kind==='entry-level')params.set('experience','Entry level');
  const label=model.kind==='entry-level'?'Search recent entry-level '+model.title+' jobs': 'Search recent '+model.title+' jobs';
  return '<section class="market" aria-label="Continue this job search"><p>'+link('/results.html?'+params,label+(model.stateName?' in '+model.stateName:''))+'</p><p>Search without an account or resume. Quick Match shows recent listings, so its results can differ from this dated catalogue snapshot. '+(model.kind==='salary'?'Pay is shown only when available; listings without pay remain in search.':'Check each listing’s requirements before applying.')+'</p></section>';
 }
