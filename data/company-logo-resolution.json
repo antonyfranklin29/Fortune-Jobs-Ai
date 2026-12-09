@@ -23348,7 +23348,7 @@
   "wcg clinical": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-10-30T15:09:19.057Z",
+    "checked_at": "2026-12-09T23:34:35.469Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -23361,15 +23361,15 @@
       },
       {
         "name": "WCG",
-        "domain": "wcgconsultingltd.com"
-      },
-      {
-        "name": "WCG",
         "domain": "wcg-waerme.de"
       },
       {
         "name": "WCG",
         "domain": "wcg.com"
+      },
+      {
+        "name": "WCG",
+        "domain": "wcgconsultingltd.com"
       }
     ]
   },
@@ -51309,12 +51309,20 @@
   "liberty healthcare management": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-06T16:03:52.047Z",
+    "checked_at": "2026-12-09T23:34:11.352Z",
     "resolver_version": 2,
     "candidates": [
       {
         "name": "Liberty Healthcare",
+        "domain": "liberty-healthcare.com"
+      },
+      {
+        "name": "Liberty Healthcare",
         "domain": "libertyhealthcare.com.au"
+      },
+      {
+        "name": "Liberty Healthcare",
+        "domain": "libertyhealthandrehab.com"
       },
       {
         "name": "Liberty HealthCare",
@@ -51323,14 +51331,6 @@
       {
         "name": "Liberty Healthcare Corporation",
         "domain": "libertyhealthcare.com"
-      },
-      {
-        "name": "Liberty Management",
-        "domain": "libertymgt.net"
-      },
-      {
-        "name": "Liberty Management",
-        "domain": "libertycapco.com"
       }
     ]
   },
@@ -70585,7 +70585,7 @@
   "111 sign, inc": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:00.260Z",
+    "checked_at": "2026-12-09T23:33:49.729Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -70597,16 +70597,16 @@
         "domain": "ksd111.org"
       },
       {
+        "name": "111%",
+        "domain": "111percent.net"
+      },
+      {
         "name": "111",
         "domain": "lu111.com"
       },
       {
         "name": "111",
         "domain": "111cc48.com"
-      },
-      {
-        "name": "111",
-        "domain": "111.pt"
       }
     ]
   },
@@ -70647,13 +70647,9 @@
   "administrative office of the u.s. courts": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:01.119Z",
+    "checked_at": "2026-12-09T23:33:50.933Z",
     "resolver_version": 2,
     "candidates": [
-      {
-        "name": "Administrative Office of the Courts of GA",
-        "domain": "georgiacourts.gov"
-      },
       {
         "name": "North Carolina Administrative Office of the Courts",
         "domain": "ncadcj.org"
@@ -70669,13 +70665,17 @@
       {
         "name": "Of Courts",
         "domain": "ofcourts.com"
+      },
+      {
+        "name": "Courts",
+        "domain": "njcourts.gov"
       }
     ]
   },
   "air combat command": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:01.431Z",
+    "checked_at": "2026-12-09T23:33:51.779Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -70683,27 +70683,27 @@
         "domain": "aircommandsc.net"
       },
       {
-        "name": "Combat Air Museum",
-        "domain": "combatairmuseum.org"
-      },
-      {
         "name": "Air Mobility Command",
         "domain": "ipsinnovate.com"
       },
       {
-        "name": "Air Combat Experience",
-        "domain": "air-combat-experience.fr"
+        "name": "Combat Air Museum",
+        "domain": "combatairmuseum.org"
       },
       {
         "name": "Air Command Inc",
         "domain": "aircommandinc.com"
+      },
+      {
+        "name": "Command",
+        "domain": "gocommand.com"
       }
     ]
   },
   "air force materiel command": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:01.697Z",
+    "checked_at": "2026-12-09T23:33:52.069Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -70759,7 +70759,7 @@
   "air national guard units": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:02.217Z",
+    "checked_at": "2026-12-09T23:33:52.347Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -70775,24 +70775,28 @@
         "domain": "nationalguard.mil"
       },
       {
-        "name": "Minnesota National Guard",
-        "domain": "ng.mil"
+        "name": "Iowa National Guard",
+        "domain": "iowanationalguard.com"
       },
       {
-        "name": "National Guard Products,",
-        "domain": "ngp.com"
+        "name": "Minnesota National Guard",
+        "domain": "ng.mil"
       }
     ]
   },
   "altair data": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:02.512Z",
+    "checked_at": "2026-12-09T23:33:52.915Z",
     "resolver_version": 2,
     "candidates": [
       {
         "name": "Altair",
         "domain": "altair.com"
+      },
+      {
+        "name": "Altair",
+        "domain": "altair-health.com"
       },
       {
         "name": "Altair",
@@ -70803,12 +70807,8 @@
         "domain": "altairsemi.com"
       },
       {
-        "name": "Altair,",
-        "domain": "altairusa.com"
-      },
-      {
         "name": "Altair",
-        "domain": "altair.de"
+        "domain": "altair-viz.github.io"
       }
     ]
   },
@@ -70843,7 +70843,7 @@
   "american games": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:03.096Z",
+    "checked_at": "2026-12-09T23:33:53.252Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -70859,12 +70859,12 @@
         "domain": "epicgames.com"
       },
       {
-        "name": "Latin American Games Showcase | Latin American Video Games",
-        "domain": "lagshowcase.com"
-      },
-      {
         "name": "Riot Games",
         "domain": "riotgames.com"
+      },
+      {
+        "name": "Games Games Games",
+        "domain": "gamesgamesgames.vegas"
       }
     ]
   },
@@ -70899,7 +70899,7 @@
   "aptim": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:03.626Z",
+    "checked_at": "2026-12-09T23:33:53.522Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -70919,12 +70919,12 @@
   "army national guard units": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:03.887Z",
+    "checked_at": "2026-12-09T23:33:54.373Z",
     "resolver_version": 2,
     "candidates": [
       {
-        "name": "Iowa Army National Guard",
-        "domain": "iowanationalguard.com"
+        "name": "Oregon Army National Guard",
+        "domain": "oregonarmyguard.com"
       },
       {
         "name": "Montana Army National Guard",
@@ -70939,8 +70939,8 @@
         "domain": "myguardexperience.com"
       },
       {
-        "name": "Oregon Army National Guard Recruiting",
-        "domain": "oregonarmyguard.com"
+        "name": "Rhode Island Army National Guard",
+        "domain": "riarmyguard.com"
       }
     ]
   },
@@ -70987,7 +70987,7 @@
   "aspire systems digital transformation inc": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:05.051Z",
+    "checked_at": "2026-12-09T23:33:54.946Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -70999,16 +70999,16 @@
         "domain": "aspiresys.com"
       },
       {
-        "name": "ASPIRE SYSTEMS INC",
-        "domain": "aspiresystems.com"
+        "name": "Transformation Systems",
+        "domain": "transformationsystems.com"
       },
       {
         "name": "Digital Transformation",
         "domain": "nspek.com"
       },
       {
-        "name": "Transformation Systems",
-        "domain": "transformationsystems.com"
+        "name": "Aspire Digital",
+        "domain": "aspiredigital.ai"
       }
     ]
   },
@@ -71055,7 +71055,7 @@
   "burgeon it services llc": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:06.178Z",
+    "checked_at": "2026-12-09T23:33:57.541Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -71071,19 +71071,19 @@
         "domain": "burgeonanalytics.com"
       },
       {
-        "name": "Burgeon Solutions",
-        "domain": "burgeonit.com"
+        "name": "Burgeon Consulting Services",
+        "domain": "burgeonus.com"
       },
       {
-        "name": "Burgeon Beer",
-        "domain": "burgeonbeer.com"
+        "name": "Burgeon Solutions",
+        "domain": "burgeonit.com"
       }
     ]
   },
   "cabana": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:06.465Z",
+    "checked_at": "2026-12-09T23:33:58.077Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -71111,7 +71111,7 @@
   "caresource": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:06.717Z",
+    "checked_at": "2026-12-09T23:33:58.345Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -71132,7 +71132,7 @@
       },
       {
         "name": "CareSource",
-        "domain": "caresourcenc.com"
+        "domain": "caresource.co.uk"
       }
     ]
   },
@@ -71213,7 +71213,7 @@
   "commander, navy installations command": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:08.294Z",
+    "checked_at": "2026-12-09T23:34:00.017Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -71247,16 +71247,12 @@
   "customs and border protection": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:08.835Z",
+    "checked_at": "2026-12-09T23:34:01.520Z",
     "resolver_version": 2,
     "candidates": [
       {
         "name": "U.S. Customs and Border Protection",
         "domain": "cbp.gov"
-      },
-      {
-        "name": "U.S. Customs and Border Protection",
-        "domain": "cbpgov.info"
       },
       {
         "name": "Border Customs Service",
@@ -71265,6 +71261,10 @@
       {
         "name": "Border",
         "domain": "bordercountiesadvertizer.co.uk"
+      },
+      {
+        "name": "Spectrum Customs Border Services Inc",
+        "domain": "spectrumcbs.com"
       },
       {
         "name": "BORDER",
@@ -71303,7 +71303,7 @@
   "defense logistics agency": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:09.407Z",
+    "checked_at": "2026-12-09T23:34:01.876Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -71323,8 +71323,8 @@
         "domain": "dha.mil"
       },
       {
-        "name": "Defense Intelligence Agency",
-        "domain": "dia.mil"
+        "name": "Missile Defense Agency",
+        "domain": "mda.mil"
       }
     ]
   },
@@ -71393,7 +71393,7 @@
   "department of the air force headquarters": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:10.487Z",
+    "checked_at": "2026-12-09T23:34:02.302Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -71483,7 +71483,7 @@
   "entrust": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:11.593Z",
+    "checked_at": "2026-12-09T23:34:03.422Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -71511,16 +71511,16 @@
   "everest global solutions": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:11.881Z",
+    "checked_at": "2026-12-09T23:34:04.302Z",
     "resolver_version": 2,
     "candidates": [
       {
-        "name": "Everest Global Solutions Inc",
-        "domain": "everestglobalsolutionsinc.com"
+        "name": "EVEREST SOLUTIONS",
+        "domain": "everestsolutions.com"
       },
       {
-        "name": "Everest Solutions",
-        "domain": "everestsolutionsgroup.ca"
+        "name": "Everest Global Solutions Inc",
+        "domain": "everestglobalsolutionsinc.com"
       },
       {
         "name": "Everest Global",
@@ -71532,23 +71532,19 @@
       },
       {
         "name": "Everest Solutions",
-        "domain": "everestsafety.ca"
+        "domain": "everestsolutionsgroup.ca"
       }
     ]
   },
   "forrest t jones & company": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:12.158Z",
+    "checked_at": "2026-12-09T23:34:05.447Z",
     "resolver_version": 2,
     "candidates": [
       {
         "name": "Forrest T. Jones & Company",
         "domain": "ftj.com"
-      },
-      {
-        "name": "T Forrest Trade",
-        "domain": "t-forrest-trade.co.uk"
       },
       {
         "name": "Forrest Tool Company",
@@ -71557,6 +71553,10 @@
       {
         "name": "Forrest Tire Company",
         "domain": "forresttire.com"
+      },
+      {
+        "name": "C T Jones",
+        "domain": "ctjones.co.uk"
       },
       {
         "name": "Forrest",
@@ -71573,7 +71573,7 @@
   "headquarters, air force reserve command": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:12.675Z",
+    "checked_at": "2026-12-09T23:34:07.938Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -71593,8 +71593,8 @@
         "domain": "thereserveforce.com"
       },
       {
-        "name": "Israeli Air Force",
-        "domain": "iaf.org.il"
+        "name": "HeadQuarters",
+        "domain": "tryheadquarters.com"
       }
     ]
   },
@@ -71635,7 +71635,7 @@
   "hru-tech": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:13.473Z",
+    "checked_at": "2026-12-09T23:34:08.821Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -71663,7 +71663,7 @@
   "hudson it and manpower": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:13.747Z",
+    "checked_at": "2026-12-09T23:34:09.108Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -71676,11 +71676,11 @@
       },
       {
         "name": "Manpower",
-        "domain": "manpowerirrigation.com"
+        "domain": "mawref.com"
       },
       {
-        "name": "Hudson",
-        "domain": "hudsongroup.com"
+        "name": "Manpower",
+        "domain": "manpowerirrigation.com"
       },
       {
         "name": "Manpower",
@@ -71691,7 +71691,7 @@
   "idex": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:14.003Z",
+    "checked_at": "2026-12-09T23:34:09.411Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -71699,8 +71699,12 @@
         "domain": "idex.fr"
       },
       {
-        "name": "IDEX",
+        "name": "Idex",
         "domain": "idexmedia.in"
+      },
+      {
+        "name": "IDEX",
+        "domain": "idexuae.ae"
       },
       {
         "name": "iDEX",
@@ -71709,17 +71713,13 @@
       {
         "name": "IDEX Corporation",
         "domain": "idexcorp.com"
-      },
-      {
-        "name": "IDEX",
-        "domain": "idexuae.ae"
       }
     ]
   },
   "interactive process technology llc": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:14.277Z",
+    "checked_at": "2026-12-09T23:34:10.242Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -71739,8 +71739,8 @@
         "domain": "peopletechprocess.com"
       },
       {
-        "name": "Wolf Process Technology LLC",
-        "domain": "wolfprocess.com"
+        "name": "Interactive Technology",
+        "domain": "itlweb.com"
       }
     ]
   },
@@ -71809,7 +71809,7 @@
   "jbc powered by workgenius": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:15.334Z",
+    "checked_at": "2026-12-09T23:34:10.527Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -71821,12 +71821,12 @@
         "domain": "jbc.team"
       },
       {
-        "name": "JBC",
-        "domain": "jbc.be"
-      },
-      {
         "name": "POWERED BY",
         "domain": "powered-by.dk"
+      },
+      {
+        "name": "JBC",
+        "domain": "jbc.be"
       },
       {
         "name": "JBC",
@@ -71865,7 +71865,7 @@
   "knoxville utilities board": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:15.898Z",
+    "checked_at": "2026-12-09T23:34:11.056Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -71921,7 +71921,7 @@
   "maxima technologies, llc": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:16.440Z",
+    "checked_at": "2026-12-09T23:34:12.852Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -71949,7 +71949,7 @@
   "medical priority consultants": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:16.721Z",
+    "checked_at": "2026-12-09T23:34:13.391Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -71958,19 +71958,19 @@
       },
       {
         "name": "Priority Medical",
-        "domain": "prioritymedicalrehab.com"
+        "domain": "prioritymed.biz"
       },
       {
         "name": "Priority Medical",
-        "domain": "prioritymed.biz"
+        "domain": "prioritymedicalrehab.com"
       },
       {
         "name": "Priority Medical",
         "domain": "prioritymedical.ro"
       },
       {
-        "name": "Priority",
-        "domain": "prioritycommerce.com"
+        "name": "Priority IT Consultants",
+        "domain": "priorityitllc.com"
       }
     ]
   },
@@ -72011,7 +72011,7 @@
   "military treatment facilities under dha": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:17.487Z",
+    "checked_at": "2026-12-09T23:34:14.473Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -72032,19 +72032,23 @@
       },
       {
         "name": "DHA",
-        "domain": "dhasheetmetal.com"
+        "domain": "dhaloan.com"
       }
     ]
   },
   "national air and space intelligence center": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:17.778Z",
+    "checked_at": "2026-12-09T23:34:15.049Z",
     "resolver_version": 2,
     "candidates": [
       {
         "name": "Air Space Intelligence",
         "domain": "airspace-intelligence.com"
+      },
+      {
+        "name": "Air Space Intelligence",
+        "domain": "asi.com"
       },
       {
         "name": "Space Intelligence",
@@ -72057,10 +72061,6 @@
       {
         "name": "French Air and Space Force",
         "domain": "defense.gouv.fr"
-      },
-      {
-        "name": "National Intelligence",
-        "domain": "mypinow.com"
       }
     ]
   },
@@ -72073,7 +72073,7 @@
   "naval air systems command": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:18.328Z",
+    "checked_at": "2026-12-09T23:34:15.325Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -72101,7 +72101,7 @@
   "naval sea systems command": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:18.605Z",
+    "checked_at": "2026-12-09T23:34:15.599Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -72129,7 +72129,7 @@
   "naval supply systems command": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:18.874Z",
+    "checked_at": "2026-12-09T23:34:15.883Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -72213,13 +72213,9 @@
   "office of administration": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:19.669Z",
+    "checked_at": "2026-12-09T23:34:17.854Z",
     "resolver_version": 2,
     "candidates": [
-      {
-        "name": "Office Administration",
-        "domain": "officeadmin.tools"
-      },
       {
         "name": "Kansas Office of Judicial Administration",
         "domain": "kscourts.gov"
@@ -72229,12 +72225,16 @@
         "domain": "admin.com"
       },
       {
-        "name": "Laborers Funds Administration Office",
-        "domain": "norcalaborers.org"
-      },
-      {
         "name": "Office Administration Associates LLC",
         "domain": "officeadminllc.com"
+      },
+      {
+        "name": "College of Business Administration",
+        "domain": "cba.edu.sa"
+      },
+      {
+        "name": "Institute of Business Administration",
+        "domain": "iba.edu.pk"
       }
     ]
   },
@@ -72269,7 +72269,7 @@
   "office of the inspector general": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:20.243Z",
+    "checked_at": "2026-12-09T23:34:18.159Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -72303,7 +72303,7 @@
   "pacific air forces": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:20.773Z",
+    "checked_at": "2026-12-09T23:34:18.745Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -72315,12 +72315,12 @@
         "domain": "cebupacificair.com"
       },
       {
-        "name": "Air & Space Forces Association",
-        "domain": "afa.org"
-      },
-      {
         "name": "Royal Air Forces Association",
         "domain": "rafa.org.uk"
+      },
+      {
+        "name": "Air & Space Forces Association",
+        "domain": "afa.org"
       },
       {
         "name": "Forces",
@@ -72331,7 +72331,7 @@
   "parker hannifin": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:21.023Z",
+    "checked_at": "2026-12-09T23:34:19.008Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -72371,7 +72371,7 @@
   "powergrid services external": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:21.805Z",
+    "checked_at": "2026-12-09T23:34:19.822Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -72391,8 +72391,8 @@
         "domain": "northernpowergrid.com"
       },
       {
-        "name": "POWERGRID INDIA",
-        "domain": "powergridindia.com"
+        "name": "External",
+        "domain": "wyexternalcoatings.co.uk"
       }
     ]
   },
@@ -72411,7 +72411,7 @@
   "quantum world technologies inc.": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:22.612Z",
+    "checked_at": "2026-12-09T23:34:20.925Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -72431,15 +72431,15 @@
         "domain": "qtiav.com"
       },
       {
-        "name": "Quantum Network Technologies",
-        "domain": "qunett.com"
+        "name": "QUANTUM GLOBAL TECHNOLOGIES",
+        "domain": "quantumclean.com"
       }
     ]
   },
   "quest analytics": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:22.870Z",
+    "checked_at": "2026-12-09T23:34:21.193Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -72467,12 +72467,16 @@
   "redsalsa technologies, inc.": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:23.150Z",
+    "checked_at": "2026-12-09T23:34:22.330Z",
     "resolver_version": 2,
     "candidates": [
       {
         "name": "RedSalsa Technologies",
         "domain": "redsalsa.com"
+      },
+      {
+        "name": "Dell",
+        "domain": "dell.com"
       },
       {
         "name": "inc",
@@ -72483,10 +72487,6 @@
         "domain": "technologies-group.co.jp"
       },
       {
-        "name": "Technologies US",
-        "domain": "technologies-us.com"
-      },
-      {
         "name": "Technologies Boissons",
         "domain": "technologies-boissons.fr"
       }
@@ -72495,7 +72495,7 @@
   "savage": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:23.401Z",
+    "checked_at": "2026-12-09T23:34:24.287Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -72512,11 +72512,11 @@
       },
       {
         "name": "Savage",
-        "domain": "savagemke.com"
+        "domain": "mtsavage.com"
       },
       {
         "name": "Savage",
-        "domain": "mtsavage.com"
+        "domain": "savagemke.com"
       }
     ]
   },
@@ -72557,7 +72557,7 @@
   "sky group": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:24.176Z",
+    "checked_at": "2026-12-09T23:34:25.650Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -72647,7 +72647,7 @@
   "social security administration": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:25.211Z",
+    "checked_at": "2026-12-09T23:34:26.223Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -72687,7 +72687,7 @@
   "state of utah": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:26.018Z",
+    "checked_at": "2026-12-09T23:34:28.480Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -72715,7 +72715,7 @@
   "sti": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:26.274Z",
+    "checked_at": "2026-12-09T23:34:29.029Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -72724,15 +72724,15 @@
       },
       {
         "name": "STI",
-        "domain": "sti.nu"
-      },
-      {
-        "name": "STI",
         "domain": "stiholdings.com"
       },
       {
         "name": "STI",
         "domain": "sti-consulting.com"
+      },
+      {
+        "name": "STI",
+        "domain": "stihq.com"
       },
       {
         "name": "STI",
@@ -72749,7 +72749,7 @@
   "susurrus ai": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:26.790Z",
+    "checked_at": "2026-12-09T23:34:29.302Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -72817,20 +72817,16 @@
   "the shepherd companies": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:27.865Z",
+    "checked_at": "2026-12-09T23:34:30.469Z",
     "resolver_version": 2,
     "candidates": [
       {
-        "name": "The Shepherd",
-        "domain": "theshepnj.com"
+        "name": "The Social Shepherd",
+        "domain": "thesocialshepherd.com"
       },
       {
         "name": "Shepherd",
         "domain": "askshepherd.ai"
-      },
-      {
-        "name": "The Social Shepherd",
-        "domain": "thesocialshepherd.com"
       },
       {
         "name": "Shepherd",
@@ -72839,6 +72835,10 @@
       {
         "name": "Shepherd",
         "domain": "shepherd.study"
+      },
+      {
+        "name": "Shepherd",
+        "domain": "shepchem.com"
       }
     ]
   },
@@ -72869,7 +72869,7 @@
   "u.s. coast guard": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:29.164Z",
+    "checked_at": "2026-12-09T23:34:32.430Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -72881,29 +72881,25 @@
         "domain": "cgaalumni.org"
       },
       {
+        "name": "Coast Guard Exchange",
+        "domain": "shopcgx.com"
+      },
+      {
+        "name": "U.S. Coast Guard Auxiliary University Program",
+        "domain": "cgauxedu.us"
+      },
+      {
         "name": "Indian Coast Guard",
         "domain": "indiancoastguard.gov.in"
-      },
-      {
-        "name": "Coast Guard Foundation",
-        "domain": "coastguardfoundation.org"
-      },
-      {
-        "name": "Hellenic Coast Guard",
-        "domain": "hcg.gr"
       }
     ]
   },
   "u.s. marine corps": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:29.426Z",
+    "checked_at": "2026-12-09T23:34:32.693Z",
     "resolver_version": 2,
     "candidates": [
-      {
-        "name": "Marine Corps University",
-        "domain": "usmc.mil"
-      },
       {
         "name": "Marine Corps University",
         "domain": "usmcu.edu"
@@ -72913,19 +72909,23 @@
         "domain": "mcleaguelibrary.org"
       },
       {
+        "name": "United States Marine Corps",
+        "domain": "usmc.mil"
+      },
+      {
         "name": "Marine Corps Times",
         "domain": "marinecorpstimes.com"
       },
       {
-        "name": "Marine Corps Community Services",
-        "domain": "usmc-mccs.org"
+        "name": "Marine Corps Rings",
+        "domain": "marinecorpsrings.com"
       }
     ]
   },
   "umb bank": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:29.689Z",
+    "checked_at": "2026-12-09T23:34:32.965Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -72945,43 +72945,43 @@
         "domain": "umb.digital"
       },
       {
-        "name": "UMB AG",
-        "domain": "umb.ch"
+        "name": "UMB",
+        "domain": "umb-carom.org"
       }
     ]
   },
   "united states fleet forces command": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:29.947Z",
+    "checked_at": "2026-12-09T23:34:33.236Z",
     "resolver_version": 2,
     "candidates": [
+      {
+        "name": "United States Northern Command",
+        "domain": "northcom.mil"
+      },
       {
         "name": "Fleet Command",
         "domain": "fleetcommand.io"
       },
       {
+        "name": "United States Indo-Pacific Command",
+        "domain": "pacom.mil"
+      },
+      {
+        "name": "U.S. Southern Command",
+        "domain": "southcom.mil"
+      },
+      {
         "name": "United States Armed Forces Foundation",
         "domain": "us-armedforces-foundation.army"
-      },
-      {
-        "name": "United States Army Special Operations Command",
-        "domain": "soc.mil"
-      },
-      {
-        "name": "US Joint Forces Command",
-        "domain": "jfcom.mil"
-      },
-      {
-        "name": "United States Courts",
-        "domain": "uscourts.gov"
       }
     ]
   },
   "universal data inc": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:30.227Z",
+    "checked_at": "2026-12-09T23:34:33.522Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -73002,14 +73002,14 @@
       },
       {
         "name": "Universal",
-        "domain": "universal-investment.com"
+        "domain": "universalplus.com"
       }
     ]
   },
   "university of pennsylvania": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:30.505Z",
+    "checked_at": "2026-12-09T23:34:33.806Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -73037,7 +73037,7 @@
   "university of tennessee": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:30.788Z",
+    "checked_at": "2026-12-09T23:34:34.091Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -73065,7 +73065,7 @@
   "vanderbilt university medical center": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:31.053Z",
+    "checked_at": "2026-12-09T23:34:34.370Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -73133,7 +73133,7 @@
   "workforce connections llc": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:32.105Z",
+    "checked_at": "2026-12-09T23:34:36.010Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -73161,7 +73161,7 @@
   "world wide technology": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:32.368Z",
+    "checked_at": "2026-12-09T23:34:36.283Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -73195,7 +73195,7 @@
   "ōura": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:32.908Z",
+    "checked_at": "2026-12-09T23:34:36.545Z",
     "resolver_version": 2,
     "candidates": []
   },
@@ -160641,6 +160641,2336 @@
       {
         "name": "TECH SOLUTIONS INC",
         "domain": "dry-tech-solutions.com"
+      }
+    ]
+  },
+  "7 eleven": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:33:49.998Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "7-Eleven",
+        "domain": "7-eleven.com"
+      },
+      {
+        "name": "7-Eleven",
+        "domain": "7eleven.com.au"
+      },
+      {
+        "name": "7-Eleven",
+        "domain": "7-eleven.com.mx"
+      },
+      {
+        "name": "7-Eleven",
+        "domain": "ok7-eleven.com"
+      },
+      {
+        "name": "7 Eleven",
+        "domain": "7eleven-eg.com"
+      }
+    ]
+  },
+  "a & t systems": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:33:50.330Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "A&T Systems,",
+        "domain": "ats.com"
+      },
+      {
+        "name": "T-Systems",
+        "domain": "t-systems-onsite.de"
+      },
+      {
+        "name": "T-Systems International",
+        "domain": "t-systems.com"
+      },
+      {
+        "name": "A&T",
+        "domain": "atnearshore.com"
+      },
+      {
+        "name": "A+T",
+        "domain": "at-ma.de"
+      }
+    ]
+  },
+  "abotts consulting": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:33:50.615Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "ABOTTS Consulting Inc",
+        "domain": "abotts.com"
+      },
+      {
+        "name": "Abotts inc",
+        "domain": "abottstech.com"
+      },
+      {
+        "name": "Boston Consulting",
+        "domain": "bcg.com"
+      },
+      {
+        "name": "Consulting Impact",
+        "domain": "consulting-impact.com"
+      },
+      {
+        "name": "Eagle360 Consulting Pty Ltd",
+        "domain": "eagle360.consulting"
+      }
+    ]
+  },
+  "advanced energy": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:33:51.205Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Advanced Energy",
+        "domain": "advancedenergy.com"
+      },
+      {
+        "name": "Advanced Energy",
+        "domain": "advancedenergy.org"
+      },
+      {
+        "name": "ADVANCED ENERGY",
+        "domain": "aenext.com"
+      },
+      {
+        "name": "Advanced Energy",
+        "domain": "aeg.team"
+      },
+      {
+        "name": "Advanced Energy",
+        "domain": "advancedenergy.sa"
+      }
+    ]
+  },
+  "aesse investments": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:33:51.507Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Aesse",
+        "domain": "alessandroscarpellini.it"
+      },
+      {
+        "name": "Aesse",
+        "domain": "aesseitalia.it"
+      },
+      {
+        "name": "Aesse",
+        "domain": "aessesrl.it"
+      },
+      {
+        "name": "Aesse",
+        "domain": "aesse.com"
+      },
+      {
+        "name": "Aesse Projects",
+        "domain": "aesseprojects.com"
+      }
+    ]
+  },
+  "allendale rehabilitation and healthcare center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:33:52.640Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Allendale Rehabilitation",
+        "domain": "allendalehc.com"
+      },
+      {
+        "name": "Lakehouse Healthcare and Rehabilitation Center",
+        "domain": "lakehousehc.com"
+      },
+      {
+        "name": "Ripley Healthcare and Rehabilitation Center",
+        "domain": "ripleyhc.com"
+      },
+      {
+        "name": "Versailles Rehabilitation and Healthcare Center",
+        "domain": "versaillesrehab.com"
+      },
+      {
+        "name": "Wright Rehabilitation and Healthcare Center",
+        "domain": "wrightrehabcenter.com"
+      }
+    ]
+  },
+  "aptura group": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:33:53.812Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Aptura",
+        "domain": "aptura.ai"
+      },
+      {
+        "name": "APTURA GROUP",
+        "domain": "apturagroup.com"
+      },
+      {
+        "name": "aptura",
+        "domain": "aptura.io"
+      },
+      {
+        "name": "Aptura CFO",
+        "domain": "apturacfo.com"
+      },
+      {
+        "name": "Aptura Financial LLC",
+        "domain": "apturafinancial.com"
+      }
+    ]
+  },
+  "arbor ridge rehabilitation & nursing center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:33:54.101Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Arbor Ridge Rehabilitation",
+        "domain": "arborridgerehab.com"
+      },
+      {
+        "name": "Nyack Ridge Rehabilitation and Nursing Center",
+        "domain": "nyackridge.com"
+      },
+      {
+        "name": "Arbor Lake Nursing and Rehabilitation",
+        "domain": "arborlakenursing.com"
+      },
+      {
+        "name": "Arbor View Nursing Center",
+        "domain": "arborviewnrc.com"
+      },
+      {
+        "name": "Belhaven Nursing & Rehabilitation Center",
+        "domain": "belhavennursing.com"
+      }
+    ]
+  },
+  "asi": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:33:54.638Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "ASI",
+        "domain": "asirobots.com"
+      },
+      {
+        "name": "ASI",
+        "domain": "go-asi.com"
+      },
+      {
+        "name": "ASI",
+        "domain": "asisignage.com"
+      },
+      {
+        "name": "ASI",
+        "domain": "asintl.org"
+      },
+      {
+        "name": "ASI",
+        "domain": "asionline.com"
+      }
+    ]
+  },
+  "austin1 llc": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:33:55.233Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "LLC",
+        "domain": "llc-avocats.com"
+      },
+      {
+        "name": "w00w00",
+        "domain": "w00w00.llc"
+      },
+      {
+        "name": "Taipei101 Network",
+        "domain": "taipei101.llc"
+      },
+      {
+        "name": "CF119 Capital LLC",
+        "domain": "cf119.llc"
+      },
+      {
+        "name": "LLC Insurance Agency",
+        "domain": "llc-ins.com"
+      }
+    ]
+  },
+  "avalon rehabilitation and healthcare center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:33:55.566Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Avalon Rehabilitation",
+        "domain": "avalonrehabhc.com"
+      },
+      {
+        "name": "Lakehouse Healthcare and Rehabilitation Center",
+        "domain": "lakehousehc.com"
+      },
+      {
+        "name": "Ripley Healthcare and Rehabilitation Center",
+        "domain": "ripleyhc.com"
+      },
+      {
+        "name": "Versailles Rehabilitation and Healthcare Center",
+        "domain": "versaillesrehab.com"
+      },
+      {
+        "name": "Wright Rehabilitation and Healthcare Center",
+        "domain": "wrightrehabcenter.com"
+      }
+    ]
+  },
+  "bancroft": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:33:55.837Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Bancroft",
+        "domain": "bancroft.org"
+      },
+      {
+        "name": "Bancroft",
+        "domain": "bancroftandsons.com"
+      },
+      {
+        "name": "Bancroft",
+        "domain": "bancroft.ca"
+      },
+      {
+        "name": "Bancroft",
+        "domain": "bancroftclover.com"
+      },
+      {
+        "name": "Bancroft",
+        "domain": "bancroft-clover.com"
+      }
+    ]
+  },
+  "bayview physicians group": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:33:56.123Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Bayview Physicians Group",
+        "domain": "bayviewphysicians.com"
+      },
+      {
+        "name": "Bayview Group",
+        "domain": "bayviewgroup.com"
+      },
+      {
+        "name": "BayView",
+        "domain": "bviewcap.com"
+      },
+      {
+        "name": "Bayview",
+        "domain": "bayviewyards.org"
+      },
+      {
+        "name": "The Bayview Group",
+        "domain": "thebayviewgroup.com"
+      }
+    ]
+  },
+  "benchmark human services-nj": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:33:56.406Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Benchmark Human Services",
+        "domain": "benchmarkhs.com"
+      },
+      {
+        "name": "Human Benchmark",
+        "domain": "humanbenchmark.com"
+      },
+      {
+        "name": "Benchmark Builders NJ",
+        "domain": "benchmarkbldr.com"
+      },
+      {
+        "name": "Benchmark",
+        "domain": "benchmark.com"
+      },
+      {
+        "name": "Benchmark",
+        "domain": "bench.com"
+      }
+    ]
+  },
+  "blue signal search": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:33:56.677Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Blue Signal Search",
+        "domain": "bluesignal.com"
+      },
+      {
+        "name": "Blue Signal Search",
+        "domain": "bluesignalstaffing.com"
+      },
+      {
+        "name": "SIGNAL SEARCH",
+        "domain": "signal-search.com"
+      },
+      {
+        "name": "Signal Search",
+        "domain": "signalsearch.co"
+      },
+      {
+        "name": "Blue Signal",
+        "domain": "bluesignaltech.com"
+      }
+    ]
+  },
+  "bny": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:33:56.947Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "BNY",
+        "domain": "bnyphoto.com"
+      },
+      {
+        "name": "BNY Mellon",
+        "domain": "bny.com"
+      },
+      {
+        "name": "BNY",
+        "domain": "bnyfund.com"
+      },
+      {
+        "name": "BNY",
+        "domain": "bn-y.com"
+      },
+      {
+        "name": "BNY",
+        "domain": "bnycogen.com"
+      }
+    ]
+  },
+  "brightstar care of camden and cherry hill": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:33:57.248Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "BrightStar Care",
+        "domain": "brightstarcare.com"
+      },
+      {
+        "name": "Cherry Hill Orchard and Market",
+        "domain": "cherryhillwa.com"
+      },
+      {
+        "name": "Cherry Hill",
+        "domain": "cherryhillnjmma.com"
+      },
+      {
+        "name": "Cherry Hill Programs",
+        "domain": "cherryhillprograms.com"
+      },
+      {
+        "name": "Lexus of Cherry Hill",
+        "domain": "lexusofcherryhill.com"
+      }
+    ]
+  },
+  "c3el": {
+    "status": "matched",
+    "domain": "c3el.com",
+    "checked_at": "2026-12-09T23:33:57.804Z",
+    "resolver_version": 2
+  },
+  "cedar hills center for nursing and rehabilitation": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:33:58.644Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Cedar Creek Nursing and Rehabilitation Center",
+        "domain": "cedarcreeknursing.com"
+      },
+      {
+        "name": "Westgate Hills Rehabilitation and Nursing Center",
+        "domain": "westgatehillsrehab.com"
+      },
+      {
+        "name": "Center For Nursing & Rehabilitation",
+        "domain": "cnrny.org"
+      },
+      {
+        "name": "Westwood Hills Nursing and Rehabilitation Center",
+        "domain": "westwoodhillscare.com"
+      },
+      {
+        "name": "Livingston Hills Nursing and Rehabilitation Center",
+        "domain": "livingstonhills.com"
+      }
+    ]
+  },
+  "central jersey medical center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:33:58.923Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Central Jersey Medical",
+        "domain": "cjima.com"
+      },
+      {
+        "name": "Central Medical Center",
+        "domain": "cmcglendale.com"
+      },
+      {
+        "name": "Central Ozarks Medical Center",
+        "domain": "centralozarks.org"
+      },
+      {
+        "name": "CENTRAL MISSISSIPPI MEDICAL CENTER",
+        "domain": "merithealthcentral.com"
+      },
+      {
+        "name": "CENTRAL MONTANA MEDICAL CENTER",
+        "domain": "cmmc.health"
+      }
+    ]
+  },
+  "cfd research corporation": {
+    "status": "matched",
+    "domain": "cfd-research.com",
+    "checked_at": "2026-12-09T23:33:59.197Z",
+    "resolver_version": 2
+  },
+  "city of amarillo": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:33:59.482Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Amarillo",
+        "domain": "amarillo.gov"
+      },
+      {
+        "name": "City Cafe Amarillo",
+        "domain": "citycafeamarillo.com"
+      },
+      {
+        "name": "CENTER CITY OF AMARILLO INC",
+        "domain": "centercity.org"
+      },
+      {
+        "name": "Amarillo",
+        "domain": "amarilloexpress.com"
+      },
+      {
+        "name": "Amarillo,",
+        "domain": "wbamarillo.com"
+      }
+    ]
+  },
+  "civilgrid": {
+    "status": "matched",
+    "domain": "civilgrid.com",
+    "checked_at": "2026-12-09T23:33:59.744Z",
+    "resolver_version": 2
+  },
+  "complete care at westfield": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:00.315Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Complete Care At Home",
+        "domain": "completecareatlanta.com"
+      },
+      {
+        "name": "Complete Care at Home",
+        "domain": "completecareathome.com"
+      },
+      {
+        "name": "Complete Care at Clark",
+        "domain": "completecareclark.com"
+      },
+      {
+        "name": "Westfield",
+        "domain": "westfieldinsurance.com"
+      },
+      {
+        "name": "Complete Care",
+        "domain": "complete-care.com"
+      }
+    ]
+  },
+  "cone health": {
+    "status": "matched",
+    "domain": "conehealth.com",
+    "checked_at": "2026-12-09T23:34:00.593Z",
+    "resolver_version": 2
+  },
+  "crestline hotels and resorts": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:00.892Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Crestline Hotels",
+        "domain": "crestlinehotels.com"
+      },
+      {
+        "name": "Millennium Hotels and Resorts",
+        "domain": "msocial.com"
+      },
+      {
+        "name": "Millennium Hotels and Resorts",
+        "domain": "millenniumhotels.com"
+      },
+      {
+        "name": "HOTELS & RESORTS",
+        "domain": "holidayvillahotelsubang.com"
+      },
+      {
+        "name": "COMO Hotels and Resorts",
+        "domain": "comohotels.com"
+      }
+    ]
+  },
+  "current lighting employee co": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:01.234Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Current Lighting",
+        "domain": "currentlighting.com"
+      },
+      {
+        "name": "Current Lighting - Latinoamérica",
+        "domain": "led.com"
+      },
+      {
+        "name": "Current Lighting Solutions",
+        "domain": "currentls.com"
+      },
+      {
+        "name": "Current",
+        "domain": "current.com"
+      },
+      {
+        "name": "CURRENT LIGHTING EMPLOYEECO",
+        "domain": "currentlightingemployeeco.com"
+      }
+    ]
+  },
+  "dynamo technologies": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:02.579Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Dynamo",
+        "domain": "dynamo.ai"
+      },
+      {
+        "name": "Dynamo",
+        "domain": "dynamo.works"
+      },
+      {
+        "name": "Dynamo",
+        "domain": "dynamo.com"
+      },
+      {
+        "name": "DYNAMO",
+        "domain": "dynamomedia.com"
+      },
+      {
+        "name": "Dynamo",
+        "domain": "dynamo.fyi"
+      }
+    ]
+  },
+  "ecpi university": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:02.863Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "ECPI University",
+        "domain": "ecpi.edu"
+      },
+      {
+        "name": "ECPI",
+        "domain": "ecpi01.com"
+      },
+      {
+        "name": "ECPI",
+        "domain": "ecpi-edu.com"
+      },
+      {
+        "name": "ECPI",
+        "domain": "ecp-i.com"
+      },
+      {
+        "name": "University Bank",
+        "domain": "university-bank.com"
+      }
+    ]
+  },
+  "ens solutions, llc": {
+    "status": "matched",
+    "domain": "ens-solutions.com",
+    "checked_at": "2026-12-09T23:34:03.156Z",
+    "resolver_version": 2
+  },
+  "et data solutions": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:03.715Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "ET Data",
+        "domain": "etdatasolutions.com"
+      },
+      {
+        "name": "Data Solutions",
+        "domain": "datasolutions-inc.com"
+      },
+      {
+        "name": "ET Solutions",
+        "domain": "etsolutions.cloud"
+      },
+      {
+        "name": "Wavicle Data Solutions",
+        "domain": "wavicledata.com"
+      },
+      {
+        "name": "Data Solutions",
+        "domain": "dsgstl.com"
+      }
+    ]
+  },
+  "everence services": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:04.009Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Everence Financial",
+        "domain": "everence.com"
+      },
+      {
+        "name": "Everence Internations",
+        "domain": "everenceinternations.com"
+      },
+      {
+        "name": "Everence Jewelry",
+        "domain": "everence.life"
+      },
+      {
+        "name": "SPS - Systems Products Solutions,",
+        "domain": "services-sps.com"
+      },
+      {
+        "name": "Services",
+        "domain": "services-ges.com"
+      }
+    ]
+  },
+  "fabuwood cabinetry corp": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:04.577Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Fabuwood Cabinetry Corporation",
+        "domain": "fabuwood.com"
+      },
+      {
+        "name": "Karamel Cabinetry Corp",
+        "domain": "karamelcabinetry.com"
+      },
+      {
+        "name": "ER Cabinetry Corp",
+        "domain": "ercabinetrycorp.com"
+      },
+      {
+        "name": "Cardinal Cabinetry Corp",
+        "domain": "cardinalcabinetrycorp.com"
+      },
+      {
+        "name": "Cabinetry",
+        "domain": "pwcabinetry.com"
+      }
+    ]
+  },
+  "faire": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:04.854Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Faire",
+        "domain": "faire.com"
+      },
+      {
+        "name": "Faire",
+        "domain": "ctfaire.com"
+      },
+      {
+        "name": "faire",
+        "domain": "faire.ai"
+      },
+      {
+        "name": "Faire",
+        "domain": "fairelepont.com"
+      },
+      {
+        "name": "Faire",
+        "domain": "fairehawaii.com"
+      }
+    ]
+  },
+  "florham park rehabilitation and healthcare center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:05.158Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Florham Park Rehabilitation",
+        "domain": "florhamparkrehab.com"
+      },
+      {
+        "name": "University Park Rehabilitation and Healthcare Center",
+        "domain": "universityparkhc.com"
+      },
+      {
+        "name": "Roland Park Rehabilitation and Healthcare Center",
+        "domain": "rolandparkhc.com"
+      },
+      {
+        "name": "Grove Park Healthcare and Rehabilitation Center",
+        "domain": "newgrovemanor.com"
+      },
+      {
+        "name": "Florham Park Diner",
+        "domain": "florhamparkdiner.com"
+      }
+    ]
+  },
+  "fusemachines": {
+    "status": "matched",
+    "domain": "fusemachines.com",
+    "checked_at": "2026-12-09T23:34:05.708Z",
+    "resolver_version": 2
+  },
+  "genaquarius llc": {
+    "status": "matched",
+    "domain": "genaquarius.com",
+    "checked_at": "2026-12-09T23:34:05.990Z",
+    "resolver_version": 2
+  },
+  "ginas tech jobs": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:06.269Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Ginas Pizza",
+        "domain": "ginaspizza.com"
+      },
+      {
+        "name": "Ginas Gems",
+        "domain": "ginasgems.com"
+      },
+      {
+        "name": "Jobs Jobs Jobs",
+        "domain": "jobsjobsjobsapp.com"
+      },
+      {
+        "name": "Christian Tech Jobs",
+        "domain": "christiantechjobs.io"
+      },
+      {
+        "name": "Hospitality Tech Jobs",
+        "domain": "hospitalitytechjobs.com"
+      }
+    ]
+  },
+  "gofundme": {
+    "status": "matched",
+    "domain": "gofundme.com",
+    "checked_at": "2026-12-09T23:34:06.532Z",
+    "resolver_version": 2
+  },
+  "green bay packaging careers": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:06.810Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Green Bay Packaging",
+        "domain": "gbp.com"
+      },
+      {
+        "name": "Green Careers",
+        "domain": "greenjusticeworkers.org"
+      },
+      {
+        "name": "Green Packaging",
+        "domain": "greenpackaging.eu"
+      },
+      {
+        "name": "Green Packaging",
+        "domain": "greenpackagingllc.com"
+      },
+      {
+        "name": "Careers",
+        "domain": "hhccareers.org"
+      }
+    ]
+  },
+  "greenberg traurig llp": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:07.116Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Greenberg Traurig,",
+        "domain": "gtlaw.com"
+      },
+      {
+        "name": "Greenberg Traurig,",
+        "domain": "eb5insights.com"
+      },
+      {
+        "name": "Greenberg Traurig,",
+        "domain": "gtlaw-insidebusinessimmigration.com"
+      },
+      {
+        "name": "Greenberg Traurig,",
+        "domain": "gtlaw-environmentalandenergy.com"
+      },
+      {
+        "name": "Greenberg Traurig Amsterdam",
+        "domain": "gtlaw-amsterdamlawblog.com"
+      }
+    ]
+  },
+  "hackensack meridian health": {
+    "status": "matched",
+    "domain": "hackensackmeridianhealth.org",
+    "checked_at": "2026-12-09T23:34:07.395Z",
+    "resolver_version": 2
+  },
+  "hadrian automation": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:07.664Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Hadrian",
+        "domain": "hadrian.co"
+      },
+      {
+        "name": "Hadrian",
+        "domain": "hadrian.io"
+      },
+      {
+        "name": "Hadrian",
+        "domain": "hadrian.com"
+      },
+      {
+        "name": "Hadrian",
+        "domain": "hadrian-inc.com"
+      },
+      {
+        "name": "HADRIAN",
+        "domain": "hadrian-group.co.uk"
+      }
+    ]
+  },
+  "hireteq": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:08.201Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Hireteq Solutions Inc",
+        "domain": "hireteq.com"
+      }
+    ]
+  },
+  "horizon behavioral heal": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:08.471Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Horizon Behavioral Health",
+        "domain": "horizonbh.org"
+      },
+      {
+        "name": "heal",
+        "domain": "heal.dev"
+      },
+      {
+        "name": "Heal",
+        "domain": "heal.me"
+      },
+      {
+        "name": "HORIZON BEHAVIORAL CONSULTING",
+        "domain": "horizonbehavioralconsulting.org"
+      },
+      {
+        "name": "Horizon Behavioral Health",
+        "domain": "horizonbehavioralhealth.org"
+      }
+    ]
+  },
+  "infleqtion": {
+    "status": "matched",
+    "domain": "infleqtion.com",
+    "checked_at": "2026-12-09T23:34:09.675Z",
+    "resolver_version": 2
+  },
+  "integral ad science": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:09.945Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Integral Ad Science",
+        "domain": "integralads.com"
+      },
+      {
+        "name": "Integral",
+        "domain": "integral.de"
+      },
+      {
+        "name": "Integral",
+        "domain": "useintegral.com"
+      },
+      {
+        "name": "AD-AD",
+        "domain": "ad-adstudio.com"
+      },
+      {
+        "name": "Integral",
+        "domain": "integral.xyz"
+      }
+    ]
+  },
+  "kensho": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:10.790Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Kensho",
+        "domain": "mykensho.life"
+      },
+      {
+        "name": "Kensho",
+        "domain": "getkensho.ai"
+      },
+      {
+        "name": "Kensho",
+        "domain": "kenshochicago.com"
+      },
+      {
+        "name": "Kensho Technologies",
+        "domain": "kensho.com"
+      },
+      {
+        "name": "Kensho Ventures",
+        "domain": "kensho.vc"
+      }
+    ]
+  },
+  "library of congress": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:11.636Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Library of Congress",
+        "domain": "loc.gov"
+      },
+      {
+        "name": "Home - Library Of Congress FCU",
+        "domain": "lcfcu.org"
+      },
+      {
+        "name": "Congress",
+        "domain": "congress.gov"
+      },
+      {
+        "name": "Congress",
+        "domain": "locongress.com"
+      },
+      {
+        "name": "Library",
+        "domain": "jfklibrary.org"
+      }
+    ]
+  },
+  "lumen solutions group inc.": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:11.958Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Lumen Solutions Group Inc",
+        "domain": "lumensolutions.com"
+      },
+      {
+        "name": "Lumen Solutions",
+        "domain": "lumeninc.com"
+      },
+      {
+        "name": "Lumen Group",
+        "domain": "lumengroup.nl"
+      },
+      {
+        "name": "Lumen Solutions",
+        "domain": "lumensolutions.nl"
+      },
+      {
+        "name": "Lumen",
+        "domain": "lumen.me"
+      }
+    ]
+  },
+  "m. c. dean": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:12.232Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "DEAN M",
+        "domain": "deangettis.com"
+      },
+      {
+        "name": "M&C – M&C",
+        "domain": "mc-collection.org"
+      },
+      {
+        "name": "Dean M Johnson",
+        "domain": "rimmkaufman.com"
+      },
+      {
+        "name": "M&C",
+        "domain": "merriganco.com"
+      },
+      {
+        "name": "M-C",
+        "domain": "m-c.co.kr"
+      }
+    ]
+  },
+  "matheny medical and educational center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:12.530Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Matheny Medical and Educational Center",
+        "domain": "matheny.org"
+      },
+      {
+        "name": "Matheny",
+        "domain": "mathenycpas.com"
+      },
+      {
+        "name": "Matheny",
+        "domain": "mathenyford.com"
+      },
+      {
+        "name": "Matheny",
+        "domain": "marcmathenylaw.com"
+      },
+      {
+        "name": "Matheny Motors",
+        "domain": "mathenymotors.com"
+      }
+    ]
+  },
+  "mecka": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:13.118Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Mecka",
+        "domain": "mecka.ai"
+      },
+      {
+        "name": "Mecka",
+        "domain": "mecka.help"
+      },
+      {
+        "name": "MECKA",
+        "domain": "mecka.io"
+      },
+      {
+        "name": "Mecka Inc",
+        "domain": "mecka.com"
+      },
+      {
+        "name": "Mecka Fitness",
+        "domain": "meckafitness.com"
+      }
+    ]
+  },
+  "mediko": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:13.654Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Mediko",
+        "domain": "medikoinc.com"
+      },
+      {
+        "name": "Mediko",
+        "domain": "mediko-witten.de"
+      },
+      {
+        "name": "MediKo",
+        "domain": "mediko.ch"
+      },
+      {
+        "name": "Mediko",
+        "domain": "mediko.cl"
+      },
+      {
+        "name": "Med",
+        "domain": "mediko-bc.de"
+      }
+    ]
+  },
+  "merwick post acute": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:13.928Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Merwick Post Acute",
+        "domain": "merwickrehab.com"
+      },
+      {
+        "name": "Creswell Post Acute",
+        "domain": "creswellpa.com"
+      },
+      {
+        "name": "Post Acute Medical",
+        "domain": "postacutemed.com"
+      },
+      {
+        "name": "Heritage Post Acute",
+        "domain": "heritagepostacute.com"
+      },
+      {
+        "name": "Orchard Post Acute",
+        "domain": "orchardpostacute.com"
+      }
+    ]
+  },
+  "michael baker international": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:14.204Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Michael Baker International",
+        "domain": "mbakerintl.com"
+      },
+      {
+        "name": "Michael Baker International",
+        "domain": "infinitymep.com"
+      },
+      {
+        "name": "Michael Baker",
+        "domain": "michaelbakerdds.com"
+      },
+      {
+        "name": "Baker Tilly International",
+        "domain": "bakertilly.global"
+      },
+      {
+        "name": "MICHAEL BAKER EVENTS",
+        "domain": "michaelbakerevents.com"
+      }
+    ]
+  },
+  "monmouth medical center - southern campus": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:14.753Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Southern Regional Medical Center",
+        "domain": "southernregional.org"
+      },
+      {
+        "name": "Southern Ohio Medical Center",
+        "domain": "somc.org"
+      },
+      {
+        "name": "Southern California Medical Center",
+        "domain": "scmedcenter.org"
+      },
+      {
+        "name": "Monmouth",
+        "domain": "bgcmonmouth.org"
+      },
+      {
+        "name": "Southern Regional Medical Center",
+        "domain": "srmc.com"
+      }
+    ]
+  },
+  "new jersey resources": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:16.167Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "New Jersey",
+        "domain": "newjerseywools.co.uk"
+      },
+      {
+        "name": "NEW JERSEY",
+        "domain": "ccnnewjersey.com"
+      },
+      {
+        "name": "New Brunswick, New Jersey",
+        "domain": "cityofnewbrunswick.org"
+      },
+      {
+        "name": "New Jersey",
+        "domain": "onpointnewjersey.com"
+      },
+      {
+        "name": "New Jersey Monthly",
+        "domain": "njmonthly.com"
+      }
+    ]
+  },
+  "nts": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:16.438Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "NTS",
+        "domain": "ntsbrasil.com"
+      },
+      {
+        "name": "NTS",
+        "domain": "nts.eu"
+      },
+      {
+        "name": "NTS",
+        "domain": "nts-group.com"
+      },
+      {
+        "name": "NTS",
+        "domain": "ntsys.co.jp"
+      },
+      {
+        "name": "NTS",
+        "domain": "ntsmoulding.com"
+      }
+    ]
+  },
+  "nurses and more, inc.": {
+    "status": "matched",
+    "domain": "nursesandmore.com",
+    "checked_at": "2026-12-09T23:34:17.011Z",
+    "resolver_version": 2
+  },
+  "oakland rehabilitation and healthcare center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:17.300Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Oakland Rehabilitation",
+        "domain": "oaklandrehabhc.com"
+      },
+      {
+        "name": "Oakland Rehabilitation",
+        "domain": "oakland-rehab.com"
+      },
+      {
+        "name": "Oakland Nursing and Rehabilitation Center",
+        "domain": "oaklandnursingandrehab.com"
+      },
+      {
+        "name": "Lakehouse Healthcare and Rehabilitation Center",
+        "domain": "lakehousehc.com"
+      },
+      {
+        "name": "Ripley Healthcare and Rehabilitation Center",
+        "domain": "ripleyhc.com"
+      }
+    ]
+  },
+  "object computing": {
+    "status": "matched",
+    "domain": "objectcomputing.com",
+    "checked_at": "2026-12-09T23:34:17.565Z",
+    "resolver_version": 2
+  },
+  "onestaff medical": {
+    "status": "matched",
+    "domain": "onestaffmedical.com",
+    "checked_at": "2026-12-09T23:34:18.438Z",
+    "resolver_version": 2
+  },
+  "pinnacle partners": {
+    "status": "matched",
+    "domain": "pinnaclepartners.uk",
+    "checked_at": "2026-12-09T23:34:19.277Z",
+    "resolver_version": 2
+  },
+  "pixcel": {
+    "status": "matched",
+    "domain": "pixcel.com.au",
+    "checked_at": "2026-12-09T23:34:19.538Z",
+    "resolver_version": 2
+  },
+  "ppl": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:20.081Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "PPL",
+        "domain": "pplweb.com"
+      },
+      {
+        "name": "PPL",
+        "domain": "ppluk.com"
+      },
+      {
+        "name": "PPL",
+        "domain": "pplfirst.com"
+      },
+      {
+        "name": "PPL",
+        "domain": "ppl-inc.org"
+      },
+      {
+        "name": "ppl",
+        "domain": "ppl.com"
+      }
+    ]
+  },
+  "premier global links": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:20.357Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Premier Global Links LLC",
+        "domain": "premierglinks.com"
+      },
+      {
+        "name": "Global Links",
+        "domain": "globallinks.org"
+      },
+      {
+        "name": "PREMIER LINKS LIMITED",
+        "domain": "premierlinks.co.uk"
+      },
+      {
+        "name": "Links Global USA",
+        "domain": "linksglobal.org"
+      },
+      {
+        "name": "Premier Global",
+        "domain": "pgrom.com"
+      }
+    ]
+  },
+  "prosync": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:20.630Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Prosync",
+        "domain": "prosync.cl"
+      },
+      {
+        "name": "PROSYNC",
+        "domain": "prosync.com.ph"
+      },
+      {
+        "name": "ProSync Infotech",
+        "domain": "prosync.solutions"
+      },
+      {
+        "name": "ProSync Technology Group",
+        "domain": "prosync.com"
+      },
+      {
+        "name": "ProSync FM",
+        "domain": "prosyncfm.co.uk"
+      }
+    ]
+  },
+  "raks group llc": {
+    "status": "matched",
+    "domain": "raksgroup.net",
+    "checked_at": "2026-12-09T23:34:21.486Z",
+    "resolver_version": 2
+  },
+  "randolph health": {
+    "status": "matched",
+    "domain": "randolphhealth.org",
+    "checked_at": "2026-12-09T23:34:21.760Z",
+    "resolver_version": 2
+  },
+  "raventek solution partners": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:22.033Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "RavenTek",
+        "domain": "raventek.com"
+      },
+      {
+        "name": "RavenTek",
+        "domain": "raventek.net"
+      },
+      {
+        "name": "Raventek Solutions",
+        "domain": "raventeksolutions.com"
+      },
+      {
+        "name": "Solution Partners,",
+        "domain": "solpart.com"
+      },
+      {
+        "name": "Business Solution Partners",
+        "domain": "bspny.com"
+      }
+    ]
+  },
+  "reserve health": {
+    "status": "matched",
+    "domain": "reservehealth.com",
+    "checked_at": "2026-12-09T23:34:22.608Z",
+    "resolver_version": 2
+  },
+  "resideo technologies": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:22.883Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Resideo",
+        "domain": "resideo.com"
+      },
+      {
+        "name": "Resideo",
+        "domain": "brkelectronics.com"
+      },
+      {
+        "name": "Resideo",
+        "domain": "resideo.be"
+      },
+      {
+        "name": "Resideo",
+        "domain": "resideo-zarzadzanie.pl"
+      },
+      {
+        "name": "Resideo",
+        "domain": "honeywell.hu"
+      }
+    ]
+  },
+  "resultant": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:23.148Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Resultant",
+        "domain": "resultant.com"
+      },
+      {
+        "name": "Resultant",
+        "domain": "resultant.dev"
+      },
+      {
+        "name": "Marketing Resultant",
+        "domain": "marketing-resultant.de"
+      },
+      {
+        "name": "Resultant Healthcare",
+        "domain": "resultanthealthcare.com"
+      },
+      {
+        "name": "Resultant Cap",
+        "domain": "resultantcap.com"
+      }
+    ]
+  },
+  "robotics and ai institute": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:23.439Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "AI Robotics",
+        "domain": "airobotics.fr"
+      },
+      {
+        "name": "AI and Robotics Ventures",
+        "domain": "arv.co.th"
+      },
+      {
+        "name": "RIG - Robotics Institute Germany",
+        "domain": "robotics-institute-germany.de"
+      },
+      {
+        "name": "Robotics AI",
+        "domain": "roboticsai.co.uk"
+      },
+      {
+        "name": "AI-Robotics",
+        "domain": "ai-robotics.hu"
+      }
+    ]
+  },
+  "rwjbarnabas health": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:23.710Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "RWJBarnabas Health",
+        "domain": "rwjbh.org"
+      },
+      {
+        "name": "RWJBarnabas Health",
+        "domain": "rwjbarnabashealthcareers.org"
+      },
+      {
+        "name": "RWJBarnabas Health Partners",
+        "domain": "rwjbhpartners.org"
+      },
+      {
+        "name": "RWJBarnabas Health Password Authorization",
+        "domain": "rwjbhsecure.com"
+      },
+      {
+        "name": "Health Street",
+        "domain": "health-street.net"
+      }
+    ]
+  },
+  "sagesure": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:23.975Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "SageSure",
+        "domain": "sagesure.com"
+      },
+      {
+        "name": "SageSure",
+        "domain": "sagesure.io"
+      }
+    ]
+  },
+  "sc johnson": {
+    "status": "matched",
+    "domain": "scjohnson.com",
+    "checked_at": "2026-12-09T23:34:24.551Z",
+    "resolver_version": 2
+  },
+  "scotty's contracting and stone": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:24.839Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Scotty's Contracting",
+        "domain": "scottyscontracting.com"
+      },
+      {
+        "name": "Scotty's Contracting",
+        "domain": "scottys-contracting.com"
+      },
+      {
+        "name": "Scotty's",
+        "domain": "scottyscompleteautorepair.com"
+      },
+      {
+        "name": "Scotty's",
+        "domain": "scottysdrivein.com"
+      },
+      {
+        "name": "Stone Hill Contracting",
+        "domain": "stonehillcontracting.com"
+      }
+    ]
+  },
+  "shadow strategies": {
+    "status": "matched",
+    "domain": "shadowstrategies.io",
+    "checked_at": "2026-12-09T23:34:25.101Z",
+    "resolver_version": 2
+  },
+  "sixt": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:25.369Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Sixt",
+        "domain": "sixt.com"
+      },
+      {
+        "name": "SIXT",
+        "domain": "sixt.de"
+      },
+      {
+        "name": "SIXT",
+        "domain": "sixt.co.uk"
+      },
+      {
+        "name": "SIXT",
+        "domain": "sixt.fr"
+      },
+      {
+        "name": "SIXT",
+        "domain": "sixt.es"
+      }
+    ]
+  },
+  "smart info solutions llc": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:25.958Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Smart Info Solutions LLC",
+        "domain": "smartinso.com"
+      },
+      {
+        "name": "Info Solutions LLC",
+        "domain": "infosolutionsllc.com"
+      },
+      {
+        "name": "Smart Info",
+        "domain": "smart-info.it"
+      },
+      {
+        "name": "Ace Info Solutions LLC",
+        "domain": "aceinfosolutions.com"
+      },
+      {
+        "name": "Info Solutions",
+        "domain": "info-solutions.org"
+      }
+    ]
+  },
+  "socure": {
+    "status": "matched",
+    "domain": "socure.com",
+    "checked_at": "2026-12-09T23:34:26.483Z",
+    "resolver_version": 2
+  },
+  "spa worldwide ltd.": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:26.767Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Hilton Worldwide",
+        "domain": "hilton.com"
+      },
+      {
+        "name": "Jindal Worldwide Ltd",
+        "domain": "jindaltextiles.com"
+      },
+      {
+        "name": "Bonny Worldwide Ltd",
+        "domain": "bonnyworldwide.com"
+      },
+      {
+        "name": "Worldwide",
+        "domain": "worldwide.com.au"
+      },
+      {
+        "name": "ACI Worldwide",
+        "domain": "aciworldwide.com"
+      }
+    ]
+  },
+  "spaark": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:27.026Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "SPAARK",
+        "domain": "spaark-inc.com"
+      },
+      {
+        "name": "Spaark",
+        "domain": "spaark.tech"
+      }
+    ]
+  },
+  "spring grove rehabilitation and healthcare center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:27.334Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Spring Grove Rehabilitation",
+        "domain": "springgroverehab.com"
+      },
+      {
+        "name": "Grove Park Healthcare and Rehabilitation Center",
+        "domain": "newgrovemanor.com"
+      },
+      {
+        "name": "Hamilton Grove Healthcare and Rehabilitation",
+        "domain": "hamiltongrovehealth.com"
+      },
+      {
+        "name": "Grove Park Healthcare and Rehabilitation",
+        "domain": "groveparkhc.com"
+      },
+      {
+        "name": "Spring Grove",
+        "domain": "springgrovemn.com"
+      }
+    ]
+  },
+  "ss software solutions llc": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:27.624Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "SS Software Solutions",
+        "domain": "sssoftwares.com"
+      },
+      {
+        "name": "SS Solutions",
+        "domain": "sssolutions.ai"
+      },
+      {
+        "name": "SS Solutions",
+        "domain": "sssolutionsbd.com"
+      },
+      {
+        "name": "SS Solutions",
+        "domain": "handsssolutions.com"
+      },
+      {
+        "name": "SS",
+        "domain": "sswhite.net"
+      }
+    ]
+  },
+  "st croix health": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:27.918Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "St. Croix Health",
+        "domain": "saintcroixhealth.org"
+      },
+      {
+        "name": "St. Croix County",
+        "domain": "sccwi.gov"
+      },
+      {
+        "name": "St Croix Rods",
+        "domain": "stcroixrods.com"
+      },
+      {
+        "name": "St. Croix Sensory,",
+        "domain": "fivesenses.com"
+      },
+      {
+        "name": "St Croix Cleaners",
+        "domain": "stcroixcleaners.com"
+      }
+    ]
+  },
+  "st. george tanaq corporation": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:28.189Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "St. George Tanaq",
+        "domain": "tanaq.com"
+      },
+      {
+        "name": "St. George Tanaq",
+        "domain": "tanaqenvironmental.com"
+      },
+      {
+        "name": "St George",
+        "domain": "st-george.uk"
+      },
+      {
+        "name": "St. George Spirits",
+        "domain": "stgeorgespirits.com"
+      },
+      {
+        "name": "Rockett St George",
+        "domain": "rockettstgeorge.co.uk"
+      }
+    ]
+  },
+  "state of west virginia": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:28.762Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "West Virginia State University",
+        "domain": "wvstateu.edu"
+      },
+      {
+        "name": "SECRETARY OF STATE, WEST VIRGINIA",
+        "domain": "wvsos.com"
+      },
+      {
+        "name": "State Fair of West Virginia",
+        "domain": "statefairofwv.com"
+      },
+      {
+        "name": "West Virginia State Police",
+        "domain": "wvsp.gov"
+      },
+      {
+        "name": "West Virginia University",
+        "domain": "wvu.edu"
+      }
+    ]
+  },
+  "systems solutions": {
+    "status": "matched",
+    "domain": "systemssolutions.com",
+    "checked_at": "2026-12-09T23:34:29.591Z",
+    "resolver_version": 2
+  },
+  "talent source global": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:29.898Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Talent Source",
+        "domain": "talentsource.com"
+      },
+      {
+        "name": "Source Talent",
+        "domain": "source-talent.co.uk"
+      },
+      {
+        "name": "Talent Source",
+        "domain": "talentsource-staffing.com"
+      },
+      {
+        "name": "SOURCE Global",
+        "domain": "source.co"
+      },
+      {
+        "name": "Talent Source",
+        "domain": "talentsourceindia.co.in"
+      }
+    ]
+  },
+  "tarboro health & rehabilitation": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:30.186Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Tarboro",
+        "domain": "tarboro-nc.com"
+      },
+      {
+        "name": "Tarboro",
+        "domain": "tarborohousing.com"
+      },
+      {
+        "name": "Rehabilitation Health",
+        "domain": "rehabilitationhealth.com"
+      },
+      {
+        "name": "Tarboro Eye Associates",
+        "domain": "tarboroeye.com"
+      },
+      {
+        "name": "Tarboro Savings Bank",
+        "domain": "tarborosavingsbank.com"
+      }
+    ]
+  },
+  "the terraces at lawrence": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:30.762Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "The Terraces",
+        "domain": "terraceswine.com"
+      },
+      {
+        "name": "The Terraces",
+        "domain": "theterraces.biz"
+      },
+      {
+        "name": "Terraces at Metairie",
+        "domain": "terracesatmetairie.com"
+      },
+      {
+        "name": "The Terraces",
+        "domain": "theterracesftlauderdale.com"
+      },
+      {
+        "name": "The Terraces at Bonita Springs",
+        "domain": "theterracesatbonitasprings.com"
+      }
+    ]
+  },
+  "theron partners inc.": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:31.054Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Theron",
+        "domain": "therondefense.com"
+      },
+      {
+        "name": "Theron",
+        "domain": "jtheron.co.za"
+      },
+      {
+        "name": "Theron Solutions",
+        "domain": "theronsolutions.com"
+      },
+      {
+        "name": "POTNIA THERON",
+        "domain": "potnia-theron.de"
+      },
+      {
+        "name": "Theron Pharmaceuticals",
+        "domain": "theronpharma.com"
+      }
+    ]
+  },
+  "thredup": {
+    "status": "matched",
+    "domain": "thredup.com",
+    "checked_at": "2026-12-09T23:34:31.316Z",
+    "resolver_version": 2
+  },
+  "tri-force consulting services, inc.": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:31.622Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Force Consulting Inc",
+        "domain": "gforceconsulting.com"
+      },
+      {
+        "name": "TRI-STATE CONSULTING SERVICES, INC.",
+        "domain": "tscmaps.com"
+      },
+      {
+        "name": "TRI Consulting",
+        "domain": "triconsulting.net"
+      },
+      {
+        "name": "TRI Inc",
+        "domain": "triinc.com"
+      },
+      {
+        "name": "Life Force Services Inc",
+        "domain": "lifeforceservicesinc.com"
+      }
+    ]
+  },
+  "triumph financial services": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:31.904Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Triumph Services",
+        "domain": "triumphjobs.com"
+      },
+      {
+        "name": "TRIUMPH",
+        "domain": "triumphgroup.com"
+      },
+      {
+        "name": "Triumph Services",
+        "domain": "triumphservices.com"
+      },
+      {
+        "name": "Triumph",
+        "domain": "triumpharcade.com"
+      },
+      {
+        "name": "Triumph",
+        "domain": "triumph.io"
+      }
+    ]
+  },
+  "tuckernuck": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:32.161Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Tuckernuck",
+        "domain": "tnuck.com"
+      },
+      {
+        "name": "Tuckernuck LLC",
+        "domain": "tuckernucklogistics.com"
+      },
+      {
+        "name": "Women’s Apparel, Dresses, Footwear & Home | Tuckernuck",
+        "domain": "tnuckofficial.shop"
+      }
+    ]
+  },
+  "venetian care & rehabilitation": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:34.644Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Venetian",
+        "domain": "venetianlasvegas.com"
+      },
+      {
+        "name": "venetian",
+        "domain": "venetianmacao.com"
+      },
+      {
+        "name": "Venetian",
+        "domain": "venetiantrame.it"
+      },
+      {
+        "name": "Venetian",
+        "domain": "venetian-weymouth.com"
+      },
+      {
+        "name": "Venetian Care Center",
+        "domain": "venetianhealth.net"
+      }
+    ]
+  },
+  "videa": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:34.903Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "VIDEA",
+        "domain": "videa.ca"
+      },
+      {
+        "name": "Videa",
+        "domain": "videa.hu"
+      },
+      {
+        "name": "Videa",
+        "domain": "videa.co.il"
+      },
+      {
+        "name": "Videa AB",
+        "domain": "videa.se"
+      },
+      {
+        "name": "Videa CDESpA",
+        "domain": "videa-cde.it"
+      }
+    ]
+  },
+  "wayfair": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:35.167Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Wayfair",
+        "domain": "wayfair.com"
+      },
+      {
+        "name": "Wayfair",
+        "domain": "aboutwayfair.com"
+      },
+      {
+        "name": "Wayfair",
+        "domain": "wayfair.de"
+      },
+      {
+        "name": "Wayfair",
+        "domain": "wayfair.ie"
+      },
+      {
+        "name": "wayfair",
+        "domain": "shopfactorydirect.com"
+      }
+    ]
+  },
+  "wesco": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-09T23:34:35.735Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Wesco",
+        "domain": "gowesco.com"
+      },
+      {
+        "name": "WESCO",
+        "domain": "wescoexplosives.com"
+      },
+      {
+        "name": "WESCO International",
+        "domain": "wesco.com"
+      },
+      {
+        "name": "Wesco",
+        "domain": "wescomfg.com"
+      },
+      {
+        "name": "Wesco",
+        "domain": "wescoinc.us"
       }
     ]
   }
