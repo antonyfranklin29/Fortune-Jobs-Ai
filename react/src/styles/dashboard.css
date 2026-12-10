@@ -87,6 +87,16 @@
 .dashboard .react-detail-actions { display:flex; gap:10px; margin-top:auto; padding-top:16px; }
 .dashboard .react-detail-actions > * { flex:1; }
 .dashboard .react-save { color:var(--ink); background:#f8fbff; border:1px solid #cbd7e9; }
+.dashboard .job-share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.dashboard .job-share>.react-save{width:100%;min-height:44px}
+.dashboard .react-actions-top{flex-wrap:wrap}
+.dashboard .react-actions-top>*{flex:1 1 100px}
+.job-share-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.job-share-fallback{display:block;max-width:100%;font-size:12px}
+.job-share-fallback input{width:100%;min-width:0;font:inherit}
+.dashboard .job-link-notice{margin-bottom:16px;padding:20px;border-color:#d4a843}
+.job-link-notice h2{font-size:20px;margin:0 0 8px}
+.job-link-notice a{display:inline-block;margin:8px}
 .dashboard-match { padding:18px; display:flex; flex-direction:column; gap:13px; }
 .dashboard-match h2,.dashboard-match h3 { margin:0; color:var(--ink); font-size:17px; }
 .dashboard-match h2 { font-size:20px; }

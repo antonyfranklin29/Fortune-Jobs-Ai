@@ -50,7 +50,7 @@ export function partnerJob(row, source) {
   };
 }
 
-async function askPartner({ endpoint, source }, query, signal, fetchImpl) {
+async function askPartner({ endpoint, source }, query, signal, fetchImpl, strict=false) {
   const config = typeof window === 'object' ? window.FJ_CONFIG : null;
   if (!config) return [];
   try {
@@ -58,10 +58,11 @@ async function askPartner({ endpoint, source }, query, signal, fetchImpl) {
       method: 'POST', headers: { 'Content-Type': 'application/json', apikey: config.key },
       credentials: 'omit', signal, body: JSON.stringify(query),
     });
-    if (!response.ok) return [];
+    if (!response.ok) {if(strict)throw new Error('Partner jobs unavailable');return [];}
     const data = await response.json();
+    if(strict && !Array.isArray(data?.jobs))throw new Error('Partner jobs unavailable');
     return Array.isArray(data?.jobs) ? data.jobs.filter(r => r?.title && r?.url).map(r => partnerJob(r, source)) : [];
-  } catch { return []; }
+  } catch (error) { if(strict)throw error;return []; }
 }
 
 const sameJob = job => `${String(job.job_title || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()}|${String(job.company || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()}`;
@@ -82,13 +83,13 @@ export function mergeLive(catalogue, partners) {
 // (Adzuna, USAJobs, company boards) is Quick Match.
 export const PAID_PARTNERS = LIVE_PARTNERS.filter(p => ['jobg8','whatjobs'].includes(p.source));
 
-export async function liveSearch({ q, location = '', sponsorship = '' }, _catalogueSearch, signal, fetchImpl = (...a) => fetch(...a), limit = 10) {
+export async function liveSearch({ q, location = '', sponsorship = '' }, _catalogueSearch, signal, fetchImpl = (...a) => fetch(...a), limit = 10, strict=false) {
   const query = { q: String(q || '').trim().slice(0, 120), location: String(location || '').trim().slice(0, 120), page: 1 };
   if (!query.q) return [];
   if(sponsorship==='recent_h1b')await requireHistoryReady(signal,fetchImpl);
   const lists = await Promise.all(PAID_PARTNERS.map(p => p.catalogue
     ? quickMatches(query.q, { location: query.location, country: 'us', source: 'jobg8', sponsorship }, signal, limit, fetchImpl).then(rows => rows.filter(job => job.source === 'jobg8' && job.closed_at == null)).catch(() => [])
-    : askPartner(p, query, signal, fetchImpl)));
+    : askPartner(p, query, signal, fetchImpl, strict)));
   const turns = [];
   for (let i = 0; i < Math.max(0, ...lists.map(list => list.length)); i++) for (const list of lists) if (list[i]) turns.push(list[i]);
   return blendPartners([], sponsorship==='recent_h1b'?await filterHistoryJobs(turns,signal,fetchImpl):turns, { max: limit }).slice(0, limit);
