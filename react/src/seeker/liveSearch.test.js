@@ -25,6 +25,12 @@ describe('mergeLive', () => {
 });
 
 describe('liveSearch', () => {
+  it('shared links distinguish an HTTP partner outage from an empty result without extra calls',async()=>{
+    window.FJ_CONFIG={url:'https://example.supabase.co',key:'anon'};
+    const fetchImpl=vi.fn(async url=>url.includes('/rest/')?Response.json([]):new Response('',{status:503}));
+    await expect(liveSearch({q:'analyst'},null,undefined,fetchImpl,20,true)).rejects.toThrow('Partner jobs unavailable');
+    expect(fetchImpl.mock.calls.filter(([url])=>url.includes('/functions/'))).toHaveLength(1);
+  });
   it('asks WhatJobs and our stored Jobg8 rows, never Jooble or the broad catalogue callback', async () => {
     window.FJ_CONFIG = { url: 'https://example.supabase.co', key: 'anon' };
     const fetchImpl = vi.fn(async () => Response.json({ jobs: [{ title: 'Nurse', company: 'Care', url: 'https://whatjobs.test/n', date: 'Today' }] }));

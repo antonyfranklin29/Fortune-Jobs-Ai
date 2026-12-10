@@ -7,7 +7,8 @@ import { PartnerJobs, partnerQuery } from './PartnerJobs.jsx';
 import { persistPendingMaterials } from '../shared/applicationMaterials.js';
 import { liveSearch } from './liveSearch.js';
 import { JobDetail, JobList } from './JobViews.jsx';
-import { guestMatchProfile, quickMatches, recentJobs, searchState } from './catalogue.js';
+import { catalogueJob, guestMatchProfile, quickMatches, recentJobs, searchState } from './catalogue.js';
+import { isOpenJob, jobLink, matchesJobRoute, readJobRoute } from './jobLinks.js';
 import { workAuthorizationFilter } from './workAuthorization.js';
 import { jobKey, supabase } from '../shared/supabase.js';
 
@@ -29,11 +30,8 @@ export function Pager({ page, pages, onPage }) {
   </div>;
 }
 
-const params = new URLSearchParams(window.location.search);
-const initial = Object.fromEntries(params);
 // Careerjet requires fixed outbound IPs. Keep disabled on serverless hosting.
 const CAREERJET_ENABLED = false;
-const livePartnerQuery = partnerQuery(initial);
 // Quick Match → the same search in Live Search (paying partners).
 export function liveJobsUrl({ q = '', location = '' }) {
   const params = new URLSearchParams({ mode: 'live', q: String(q).trim() });
@@ -69,8 +67,8 @@ export function historyRow(query) {
 
 let remembered = false;
 // Signed-in searches appear in Profile → Search history and update the saved filters, as on the old site.
-async function rememberSearch(userId) {
-  const row = historyRow(initial);
+async function rememberSearch(userId,query) {
+  const row = query.jobId ? null : historyRow(query);
   if (!row || remembered) return;
   remembered = true;
   // Reloading or sharing the same results page does not add a duplicate entry.
@@ -84,7 +82,15 @@ async function rememberSearch(userId) {
 }
 
 export function ResultsPage({ afterSearch, afterDashboard, heading, answer, introLinks }) {
-  useEffect(()=>{ window.FJSourceTracking?.recordSearch?.(); },[]);
+  const [initial]=useState(()=>Object.fromEntries(new URLSearchParams(window.location.search)));
+  const livePartnerQuery=partnerQuery(initial);
+  const [route,setRoute]=useState(()=>readJobRoute());
+  const [sharedJob,setSharedJob]=useState(null);
+  const [sharedStatus,setSharedStatus]=useState('');
+  const [detailRetry,setDetailRetry]=useState(0);
+  const [searchRetry,setSearchRetry]=useState(0);
+  const [sharedCandidates,setSharedCandidates]=useState([]);
+  useEffect(()=>{ if(!initial.jobId)window.FJSourceTracking?.recordSearch?.(); },[]);
   const [jobs, setJobs] = useState([]);
   const [sort, setSort] = useState('relevance');
   const [selected, setSelected] = useState(0);
@@ -100,7 +106,7 @@ export function ResultsPage({ afterSearch, afterDashboard, heading, answer, intr
     if (!side) return;
     side.scrollTop = 0;
     side.querySelectorAll('.featured-detail, .dashboard-match').forEach(panel => { panel.scrollTop = 0; });
-  }, [selected]);
+  }, [selected,route?.id,route?.source]);
   useEffect(() => {
     const setTop = () => {
       const header = document.querySelector('nav[aria-label="Main navigation"]') || document.querySelector('nav');
@@ -112,27 +118,34 @@ export function ResultsPage({ afterSearch, afterDashboard, heading, answer, intr
   }, []);
   // Phones: tapping a job opens it as a full-screen card over the list (the list never moves).
   // Back, the phone's back gesture or Esc closes it; ‹ › flips to the previous/next job.
-  const [sheet, setSheet] = useState(false);
+  const [sheet, setSheet] = useState(()=>Boolean(readJobRoute() && phone()));
   useEffect(() => {
-    const onPop = () => setSheet(false);
+    const onPop = () => {const next=readJobRoute();setRoute(next);setSheet(Boolean(next && phone()));};
     const onKey = event => { if (event.key === 'Escape') closeSheet(); };
     window.addEventListener('popstate', onPop); window.addEventListener('keydown', onKey);
     return () => { window.removeEventListener('popstate', onPop); window.removeEventListener('keydown', onKey); };
   }, []);
   useEffect(() => {
-    document.body.classList.toggle('job-sheet-open', sheet);
+    document.body.classList.toggle('job-sheet-open', sheet && sharedStatus==='ready');
     return () => document.body.classList.remove('job-sheet-open');
-  }, [sheet]);
+  }, [sheet,sharedStatus]);
   function selectJob(index) {
+    const picked=visible[index],href=jobLink(picked);
+    if(!picked || !href)return;
     setSelected(index);
-    if (phone() && !sheet) { setSheet(true); window.history.pushState({ ...(window.history.state || {}), fjSheet: true }, ''); }
+    if(window.location.href!==href)window.history.pushState({...window.history.state,fjSheet:phone()},'',href);
+    setRoute({...readJobRoute(),job:picked});
+    setSheet(phone());
   }
   function closeSheet() {
-    if (window.history.state?.fjSheet) window.history.back(); else setSheet(false);
+    if(!readJobRoute()){setSheet(false);return;}
+    const url=new URL(window.location.href);url.searchParams.delete('jobId');url.searchParams.delete('source');
+    window.history.pushState({...window.history.state,fjSheet:false},'',url);
+    setRoute(null);setSheet(false);
   }
   function stepJob(delta) {
-    const next = Math.min(Math.max(selected + delta, 0), visible.length - 1);
-    setSelected(next); setPage(Math.floor(next / PAGE_SIZE));
+    const next = Math.min(Math.max(selectedIndex + delta, 0), visible.length - 1);
+    selectJob(next); setPage(Math.floor(next / PAGE_SIZE));
   }
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -142,6 +155,31 @@ export function ResultsPage({ afterSearch, afterDashboard, heading, answer, intr
   const [savedKeys, setSavedKeys] = useState(new Set());
   const [saveMessage, setSaveMessage] = useState('');
   const [subscription, setSubscription] = useState(null);
+  useEffect(()=>{
+    const controller=new AbortController();
+    setSharedJob(null);
+    if(!route){setSharedStatus('');return;}
+    if(route.invalid){setSharedStatus('invalid');return;}
+    if(route.job){
+      setSharedJob(isOpenJob(route.job)?route.job:null);
+      setSharedStatus(isOpenJob(route.job)?'ready':'missing');
+      return;
+    }
+    setSharedStatus('loading');
+    if(route.id.startsWith('live-'))return;
+    const timeout=setTimeout(()=>{setSharedStatus('error');controller.abort();},12000);
+    catalogueJob(route,controller.signal).then(row=>{
+      if(controller.signal.aborted)return;
+      const found=isOpenJob(row) && matchesJobRoute(row,route) ? row:null;
+      setSharedJob(found);setSharedStatus(found?'ready':'missing');
+    }).catch(()=>{if(!controller.signal.aborted)setSharedStatus('error');}).finally(()=>clearTimeout(timeout));
+    return ()=>{clearTimeout(timeout);controller.abort();};
+  },[route,detailRetry]);
+  useEffect(()=>{
+    if(!route?.id?.startsWith('live-') || route.job || loading)return;
+    const found=sharedCandidates.find(row=>matchesJobRoute(row,route) && isOpenJob(row));
+    setSharedJob(found || null);setSharedStatus(found?'ready':error?'error':'missing');
+  },[route,sharedCandidates,loading,error]);
   useEffect(() => {
     let active = true;
     supabase.auth.getSession().then(async ({ data }) => {
@@ -149,7 +187,7 @@ export function ResultsPage({ afterSearch, afterDashboard, heading, answer, intr
       if (active) setAuthChecked(true);
       if (!active || !user) return;
       setAccount(user);
-      rememberSearch(user.id);
+      rememberSearch(user.id,initial);
       // Profile and saved jobs don't depend on each other, so load them together.
       const wantProfile = !profile && initial.resume !== '0' && initial.resume !== '1';
       const [personal, saved] = await Promise.all([
@@ -179,37 +217,48 @@ export function ResultsPage({ afterSearch, afterDashboard, heading, answer, intr
   }
   useEffect(() => {
     const controller = new AbortController();
+    setLoading(true);setError('');
+    const sharedTimeout=initial.mode==='live' && initial.jobId?.startsWith('live-') ? setTimeout(()=>{
+      setError('Live job lookup timed out. Please try again.');setLoading(false);controller.abort();
+    },12000):null;
     const filters = {
       country: initial.country || '', location: initial.location || '', date_posted: initial.date_posted || '', sponsorship: workAuthorizationFilter(initial.sponsorship),
       experience: initial.experience || '', job_type: initial.job_type || '', work_mode: initial.work_mode || '', company: initial.company || '', salary: initial.salary || '', salary_min: /^\d{4,7}$/.test(initial.salary_min || '') ? initial.salary_min : '', category: initial.category || '', sector: initial.sector || '', shift: initial.shift || '', license: initial.license || '', specialty: initial.specialty || ''
     };
     // Pro members see more results: check the subscription first (signed-out visitors skip this quickly).
     const searching = initial.q || initial.mode === 'quick' || Object.values(filters).some(Boolean);
+    let resultLimit=10;
     const subscriptionRequest = mySubscription().then((sub) => {
       if (!controller.signal.aborted) setSubscription(sub);
+      resultLimit=isActive(sub)?PRO.results:10;
       return sub;
     });
     // Recent jobs are the same for everyone, so fetch them alongside the subscription check instead of after it.
     const request = initial.mode === 'live'
       ? subscriptionRequest.then(sub => liveSearch({ q: initial.q, location: initial.location, sponsorship: initial.sponsorship },
-          () => quickMatches(initial.q || '', filters, controller.signal, isActive(sub) ? PRO.results : 10), controller.signal, undefined, isActive(sub) ? PRO.results : 10))
+          () => quickMatches(initial.q || '', filters, controller.signal, resultLimit), controller.signal, undefined, initial.jobId?.startsWith('live-')?Math.max(20,resultLimit):resultLimit, Boolean(initial.jobId)))
       : searching
       ? subscriptionRequest.then(sub => quickMatches(initial.q || '', filters, controller.signal, isActive(sub) ? PRO.results : 10))
       : recentJobs(controller.signal);
     request
-      .then(rows => { if (careRole(initial.q || initial.category)) rows = rows.filter(row => matchesJobTags(row, initial)); if (!controller.signal.aborted) { setJobs(rows); setLoading(false); } })
-      .catch(error => { if (!controller.signal.aborted) { setError(error?.code==='H1B_UNAVAILABLE'?error.message:'We could not load jobs right now. Please try your search again.'); setLoading(false); } });
-    return () => controller.abort();
-  }, []);
-  const visible = sort === 'newest'
+      .then(rows => { rows=rows.filter(row=>isOpenJob(row));if (careRole(initial.q || initial.category)) rows = rows.filter(row => matchesJobTags(row, initial)); if (!controller.signal.aborted) { setSharedCandidates(rows);setJobs(rows.slice(0,resultLimit)); setLoading(false); } })
+      .catch(error => { if (!controller.signal.aborted) { setError(error?.code==='H1B_UNAVAILABLE'?error.message:'We could not load jobs right now. Please try your search again.'); setLoading(false); } }).finally(()=>clearTimeout(sharedTimeout));
+    return () => {clearTimeout(sharedTimeout);controller.abort();};
+  }, [searchRetry]);
+  const ranked = sort === 'newest'
     ? [...jobs].sort((a, b) => (Date.parse(b.posted_at) || 0) - (Date.parse(a.posted_at) || 0))
     : jobs;
-  const job = visible[selected];
+  const linkedJob=sharedJob && matchesJobRoute(sharedJob,route)?sharedJob:null;
+  const visible=route && linkedJob && !ranked.some(row=>matchesJobRoute(row,route)) ? [linkedJob,...ranked]:ranked;
+  const linkedIndex=route?visible.findIndex(row=>matchesJobRoute(row,route)):-1;
+  const selectedIndex=route && linkedIndex>=0?linkedIndex:selected;
+  const job = route ? linkedJob : visible[selectedIndex];
+  useEffect(()=>{if(linkedIndex>=0)setPage(Math.floor(linkedIndex/PAGE_SIZE));},[linkedIndex]);
   const pages = Math.ceil(visible.length / PAGE_SIZE);
   const start = page * PAGE_SIZE;
   const pageJobs = visible.slice(start, start + PAGE_SIZE);
   function goToPage(next) {
-    setPage(next); setSelected(next * PAGE_SIZE);
+    setPage(next); selectJob(next * PAGE_SIZE);
     requestAnimationFrame(() => document.querySelector('.dashboard-list')?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
   }
   return <div className="dashboard"><Header />
@@ -219,33 +268,40 @@ export function ResultsPage({ afterSearch, afterDashboard, heading, answer, intr
         q: initial.q || (initial.resume === '1' ? profile?.current_title : ''),
         location: initial.location || (initial.resume === '1' ? [profile?.city, profile?.region].filter(Boolean).join(', ') : ''),
         country: initial.country || (initial.resume === '1' ? profile?.country : ''),
-      }} heading={heading} answer={answer} introLinks={introLinks} sort={sort} onSort={value => { setSort(value); setSelected(0); setPage(0); }} />
+      }} heading={heading} answer={answer} introLinks={introLinks} sort={sort} onSort={value => { setSort(value); if(!route)setSelected(0); setPage(0); }} />
       {afterSearch}
       <div className="dashboard-body">
+        {route && sharedStatus==='loading' && <p className="dashboard-status" role="status">Loading this job…</p>}
+        {route && ['missing','invalid','error'].includes(sharedStatus) && <section className="dashboard-card job-link-notice" role="status">
+          <h2>{sharedStatus==='error'?'We could not load this job right now':sharedStatus==='invalid'?'This job link is not valid':'This job posting has expired or is no longer available'}</h2>
+          <p>{sharedStatus==='error'?'Please try again. A connection problem does not mean the posting has expired.':'Choose an active listing below, or search for a similar role.'}</p>
+          {sharedStatus==='error' && <button type="button" className="react-save" onClick={()=>{setDetailRetry(value=>value+1);if(route.id?.startsWith('live-'))setSearchRetry(value=>value+1);}}>Retry job details</button>}
+          <a href={'./results.html?'+new URLSearchParams({mode:'quick',q:initial.q || '',...(initial.location && {location:initial.location}),...(initial.country && {country:initial.country})})}>{initial.q?'Search similar active jobs →':'Browse active jobs →'}</a>
+        </section>}
         {error && <p className="dashboard-status" role="alert">{error}</p>}
         {loading && <p className="dashboard-status" role="status">Loading jobs…</p>}
         {!loading && !error && !jobs.length && <p className="dashboard-status">{initial.mode === 'live' ? 'No live partner jobs for this search right now. Try Quick Match to search all our jobs.' : 'No recent listings match these filters. Try a broader role or location.'}</p>}
         {!loading && !error && <SearchAlternatives query={initial.q || initial.category || ''} state={searchState(initial)} count={jobs.length} />}
         {saveMessage && <p className="dashboard-status" role="status">{saveMessage}</p>}
-        {!!job && <div className="dashboard-grid">
+        {!!visible.length && <div className="dashboard-grid">
           <section className="dashboard-card dashboard-list" aria-label="Job results">
             <h2>{visible.length} {visible.length === 1 ? 'job' : 'jobs'} found{pages > 1 && <span className="dashboard-page-note"> · page {page + 1} of {pages}</span>}</h2>
             {Number(initial.salary_min) > 0 && <p className="dashboard-salary-note">Only jobs whose listed US-dollar pay reaches ${Number(initial.salary_min).toLocaleString('en-US')} a year. Listings without a clear salary are left out.</p>}
             {authChecked && !account && <SignupNudge href={signInToSaveUrl(window.location)} />}
-            <JobList jobs={pageJobs} selected={selected - start} onSelect={index => selectJob(start + index)} profile={profile} />
+            <JobList jobs={pageJobs} selected={job?selectedIndex - start:-1} onSelect={index => selectJob(start + index)} profile={profile} />
             <Pager page={page} pages={pages} onPage={goToPage} />
             {initial.mode !== 'live' && initial.q && <a className="dashboard-live-link" href={liveJobsUrl(initial)}>Also see live jobs from our partners →</a>}
             <ProCard subscription={subscription} />
           </section>
-          <div className={'dashboard-side' + (sheet ? ' sheet-open' : '')} ref={sideRef} {...(sheet ? { role: 'dialog', 'aria-modal': 'true', 'aria-label': job.job_title } : {})}>
+          <div className={'dashboard-side' + (sheet && job ? ' sheet-open' : '')} ref={sideRef} {...(sheet && job ? { role: 'dialog', 'aria-modal': 'true', 'aria-label': job.job_title } : {})}>
             <div className="dashboard-sheet-bar">
               <button type="button" className="dashboard-back" onClick={closeSheet}>← Back</button>
-              <span className="dashboard-sheet-count">{selected + 1} of {visible.length}</span>
-              <button type="button" className="dashboard-sheet-step" aria-label="Previous job" disabled={selected === 0} onClick={() => stepJob(-1)}>‹</button>
-              <button type="button" className="dashboard-sheet-step" aria-label="Next job" disabled={selected >= visible.length - 1} onClick={() => stepJob(1)}>›</button>
+              <span className="dashboard-sheet-count">{selectedIndex + 1} of {visible.length}</span>
+              <button type="button" className="dashboard-sheet-step" aria-label="Previous job" disabled={selectedIndex === 0} onClick={() => stepJob(-1)}>‹</button>
+              <button type="button" className="dashboard-sheet-step" aria-label="Next job" disabled={selectedIndex >= visible.length - 1} onClick={() => stepJob(1)}>›</button>
             </div>
-            <JobDetail job={job} profile={profile} saved={savedKeys.has(jobKey(job))} onSave={toggleSave} dashboard />
-            <MatchPanel job={job} profile={profile} saved={savedKeys.has(jobKey(job))} />
+            <JobDetail job={job} profile={profile} saved={job?savedKeys.has(jobKey(job)):false} onSave={toggleSave} dashboard />
+            {job && <MatchPanel job={job} profile={profile} saved={savedKeys.has(jobKey(job))} />}
           </div>
         </div>}
         {CAREERJET_ENABLED && !loading && livePartnerQuery && <PartnerJobs query={livePartnerQuery} name="Careerjet" site="https://www.careerjet.com/" endpoint="careerjet-search" />}

@@ -9,7 +9,7 @@ import * as Matching from '../resume/lib/resumeMatching.js';
 
 import { workAuthorizationFilter } from './workAuthorization.js';
 
-const fields = 'canonical_role,job_title,company,location,state_code,salary,apply_url,employment_type,work_mode,is_remote,posted_at,category,country,job_description,source,source_url,attribution,closed_at,sponsorship,last_seen_at';
+const fields = 'id,canonical_role,job_title,company,location,state_code,salary,apply_url,employment_type,work_mode,is_remote,posted_at,category,country,job_description,source,source_url,attribution,closed_at,expires_at,sponsorship,last_seen_at';
 const DAY = 86400000;
 
 async function read(params, signal, fetchImpl = (...args) => fetch(...args)) {
@@ -32,6 +32,14 @@ async function read(params, signal, fetchImpl = (...args) => fetch(...args)) {
 }
 
 export function safeApplyUrl(value) { const original = fixApplyUrl(value); return FJDataSafety.httpUrl(original) ? original : ''; }
+// Uses the same anonymous RLS visibility as search; a shared link cannot reveal
+// closed, unreleased, or private jobs or bypass catalogue visibility rules.
+export async function catalogueJob(route,signal,fetchImpl) {
+  if (!route || !/^[1-9]\d{0,19}$/.test(route.id) || !/^[a-z][a-z0-9_-]{0,49}$/.test(route.source)) return null;
+  const rows=await read(new URLSearchParams({select:fields,id:`eq.${route.id}`,...(route.source!=='catalogue' && {source:`eq.${route.source}`}),closed_at:'is.null',or:`(expires_at.is.null,expires_at.gt.${new Date().toISOString()})`,limit:'1'}),signal,fetchImpl);
+  if(!Array.isArray(rows))throw new Error('The job catalogue is temporarily unavailable. Please try again.');
+  return rows?.[0] || null;
+}
 export function logoFor(job) {
   const value = FJCompanyLogos.urlFor(job);
   return value?.startsWith('assets/') ? `./${value}` : value;

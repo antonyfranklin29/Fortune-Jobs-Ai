@@ -7,6 +7,7 @@ import { AiJobTools } from './AiTools.jsx';
 import { BeforeYouApply, InterviewReady, JobFacts, ResumeKeywords, WhyReal } from './JobInsights.jsx';
 import { markStep } from './AiTools.jsx';
 import { workAuthorizationLabel } from './workAuthorization.js';
+import { CopyJobLink } from './CopyJobLink.jsx';
 
 function ListingTags({ job }) {
   const tags = Object.values(jobTags(job)).flat();
@@ -60,7 +61,7 @@ export function JobDetail({ job, profile, compact = false, saved = false, onSave
   const url = safeApplyUrl(job.apply_url);
   const fit = dashboard ? null : fitFor(job, profile);
   const description = cleanDescription(job.job_description);
-  const actions = (where) => <div className={`react-detail-actions react-actions-${where}`}>{url && (isPartnerJob(job) ? <PartnerApply job={job} className="react-apply dashboard-gold">Apply Now ↗</PartnerApply> : <a className="react-apply dashboard-gold" href={url} target="_blank" rel={job.live_partner ? 'nofollow sponsored noopener noreferrer' : 'noopener noreferrer'}>{dashboard ? 'Apply Now' : `Apply on ${job.source === 'adzuna' ? 'Adzuna' : job.live_partner || (['remotive', 'himalayas'].includes(job.source) ? job.attribution : 'the employer site')}`} ↗</a>)}{onSave && <button type="button" className="react-save" aria-pressed={saved} onClick={() => onSave(job)}>{saved ? 'Saved' : 'Save job'}</button>}</div>;
+  const actions = (where) => <div className={`react-detail-actions react-actions-${where}`}>{url && (isPartnerJob(job) ? <PartnerApply job={job} className="react-apply dashboard-gold">Apply Now ↗</PartnerApply> : <a className="react-apply dashboard-gold" href={url} target="_blank" rel={job.live_partner ? 'nofollow sponsored noopener noreferrer' : 'noopener noreferrer'}>{dashboard ? 'Apply Now' : `Apply on ${job.source === 'adzuna' ? 'Adzuna' : job.live_partner || (['remotive', 'himalayas'].includes(job.source) ? job.attribution : 'the employer site')}`} ↗</a>)}{onSave && <button type="button" className="react-save" aria-pressed={saved} onClick={() => onSave(job)}>{saved ? 'Saved' : 'Save job'}</button>}{(where === 'top' || !dashboard) && <CopyJobLink job={job} />}</div>;
   return <article className={`featured-detail ${compact ? 'react-detail-compact' : ''}`}>
     <div className="react-detail-head"><CompanyMark job={job} /><div><p className="react-company">{job.company}</p><h3>{job.job_title}</h3><p>{job.location || 'Location not specified'}</p></div></div>
     <div className="react-badges">{job.salary && <span>{job.salary}</span>}{job.employment_type && <span>{job.employment_type}</span>}{job.work_mode && <span>{job.work_mode}</span>}{jobAge(job) && <span>{jobAge(job)}</span>}<WorkAuthorizationBadge job={job} /><ListingTags job={job} /></div>
