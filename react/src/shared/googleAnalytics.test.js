@@ -107,11 +107,22 @@ it('withdrawal still disables Google if storage becomes unavailable after opt-in
   expect(s.env['ga-disable-' + api.ID]).toBe(true); expect(s.env.document.cookie).not.toContain('_ga='); s.close();
 });
 it('keeps preferences keyboard reachable and restores focus', () => {
-  const s = setup('/', { choice: 'deny' }); const button = s.env.document.querySelector('#fj-analytics-preferences'); button.focus(); button.click();
+  const s = setup('/privacy.html', { choice: 'deny' }); const button = s.env.document.querySelector('#fj-analytics-preferences'); button.focus(); button.click();
   expect(s.env.document.activeElement.textContent).toBe('Decline');
   s.env.document.querySelector('#fj-analytics-choice').dispatchEvent(new s.env.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   expect(s.env.document.activeElement).toBe(button); s.close();
 });
 it('never measures local previews', () => {
   expect(api.context({ location: { href: 'http://127.0.0.1:8875/' } })).toBeNull();
+});
+
+it('shows the preferences button only on the Privacy page, never over job-search pages', () => {
+  for (const path of ['/', '/results.html', '/find-jobs.html', '/jobs/software-engineer/']) {
+    const s = setup(path, { choice: 'deny' });
+    expect(s.env.document.querySelector('#fj-analytics-preferences')).toBeNull(); s.close();
+  }
+  const p = setup('/privacy.html', { choice: 'deny' });
+  const button = p.env.document.querySelector('#fj-analytics-preferences');
+  expect(button).not.toBeNull();
+  expect(p.env.document.head.textContent).not.toMatch(/#fj-analytics-preferences\{position:fixed/); p.close();
 });
