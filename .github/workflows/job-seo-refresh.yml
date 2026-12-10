@@ -21,7 +21,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - name: Test and rebuild from the public catalogue
         run: |
-          node --test tests/seo-audit.mjs tests/job-seo.mjs tests/geo-job-pages.mjs tests/seo-demand.mjs tests/seo-demand-build.mjs tests/h1b-pages.mjs tests/indexnow.mjs
+          node --test tests/seo-home-freshness.mjs tests/seo-audit.mjs tests/job-seo.mjs tests/geo-job-pages.mjs tests/seo-demand.mjs tests/seo-demand-build.mjs tests/h1b-pages.mjs tests/indexnow.mjs
           node scripts/build-job-seo.mjs
       - name: Sanity-check the rebuilt pages
         run: |
