@@ -35,7 +35,9 @@ it.each(['quick','live'])('stops an eleventh %s search before querying the catal
 it('lets an exhausted user dismiss and reopen the plans without another search request',async()=>{
   f.authorize.mockResolvedValue({allowed:false,plan:'free',used:10,remaining:0,result_limit:10});
   render(<ResultsPage/>);await screen.findByRole('dialog');
-  expect(screen.getByText(/We hope Fortune Jobs AI’s features/)).toBeTruthy();
+  expect(document.getElementById('search-upgrade-message').textContent).toContain('We hope Fortune Jobs AI’s features');
+  expect(screen.getByText('unstoppable',{selector:'strong'})).toBeTruthy();
+  expect(screen.getByText('unlimited searches',{selector:'strong'})).toBeTruthy();
   fireEvent.click(screen.getByRole('button',{name:'Not now'}));
   await waitFor(()=>expect(screen.queryByRole('dialog')).toBeNull());
   expect(document.activeElement).toBe(screen.getByRole('button',{name:'Compare plans'}));
