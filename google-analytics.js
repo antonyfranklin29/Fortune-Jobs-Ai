@@ -95,6 +95,10 @@
     function ui() {
       if (env.document.getElementById('fj-analytics-choice')) return;
       const style = env.document.createElement('style'); style.textContent = '#fj-analytics-choice{position:fixed;bottom:58px;left:16px;right:16px;max-width:560px;padding:20px;background:#fff;color:#10243b;border:1px solid #d4a843;border-radius:12px;box-shadow:0 4px 24px #10243b33;z-index:9999;font:14px/1.5 Inter,Arial,sans-serif}#fj-analytics-choice[hidden]{display:none}#fj-analytics-choice h2{font-size:18px;margin:0 0 8px}#fj-analytics-choice p{margin:0 0 12px}#fj-analytics-choice button,#fj-analytics-preferences{font:inherit;padding:8px 12px;border:1px solid #10243b;border-radius:6px;background:#fff;color:#10243b;cursor:pointer}#fj-analytics-choice button{margin:0 8px 4px 0}#fj-analytics-preferences{display:block;margin:16px;font:12px Inter,Arial,sans-serif}#fj-analytics-choice button:focus-visible,#fj-analytics-preferences:focus-visible{outline:3px solid #174c78;outline-offset:3px}';
+      // Phone tab bars reach 80px above the viewport edge (68px + 12px).
+      // Keep the first-visit choice above them, including safe-area insets,
+      // and let its content scroll on short or zoomed screens.
+      style.textContent += '@media(max-width:768px){#fj-analytics-choice{bottom:calc(96px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 120px - env(safe-area-inset-bottom,0px));overflow-y:auto;box-sizing:border-box}}';
       env.document.head.appendChild(style);
       panel = env.document.createElement('section'); panel.id = 'fj-analytics-choice'; panel.hidden = true;
       panel.setAttribute('role', 'region'); panel.setAttribute('aria-labelledby', 'fj-analytics-title');
