@@ -92,7 +92,10 @@ class SearchAllowance(unittest.TestCase):
         self.assertEqual(json.loads(as_user(user, 'select public.search_allowance()'))['used'], 0)
         self.assertEqual(sql(f"select count(*) from public.search_allowance_accounts where user_id='{user}'"), '0')
         search(user)
+        sql(f"insert into public.search_history values('{user}','fixture history')")
+        self.assertEqual(as_user(user, 'select count(*) from public.search_history'), '1')
         as_user(user, f"delete from public.search_history where user_id='{user}'")
+        self.assertEqual(as_user(user, 'select count(*) from public.search_history'), '0')
         self.assertEqual(json.loads(as_user(user, 'select public.search_allowance()'))['used'], 1)
 
     def test_ledger_cannot_be_read_reset_or_forged_by_clients(self):

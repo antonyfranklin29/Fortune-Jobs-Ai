@@ -15,4 +15,6 @@ create table public.subscriptions (
 );
 -- History is independently clearable; it is not an allowance ledger.
 create table public.search_history(user_id uuid,query text);
-grant delete on public.search_history to authenticated;
+grant select,delete on public.search_history to authenticated;
+alter table public.search_history enable row level security;
+create policy history_own on public.search_history to authenticated using (user_id=auth.uid());

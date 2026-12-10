@@ -41,6 +41,11 @@ describe('Pro', () => {
     expect(screen.getByRole('button',{name:'Subscribe to Pro'}).disabled).toBe(false);
     expect(screen.getByText('Application tracker')).toBeTruthy();
   });
+  it('uses the authoritative allowance plan if the separate subscription read is unavailable', () => {
+    render(<ProCard subscription={null} allowance={{plan:'pro',remaining:null}} signedIn />);
+    expect(screen.getByText('Active ✓')).toBeTruthy();
+    expect(screen.queryByRole('button',{name:'Subscribe to Pro'})).toBeNull();
+  });
   it('tells members they have Pro and when it renews', () => {
     render(<><ProCard subscription={active} /><SubscriptionSection subscription={active} /></>);
     expect(screen.getByText('Active ✓')).toBeTruthy();

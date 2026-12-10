@@ -6,7 +6,7 @@ import '../styles/plans.css';
 export function ProCard({ subscription, allowance, signedIn = false }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const pro = isActive(subscription);
+  const pro = allowance && allowance.plan !== 'guest' ? allowance.plan === 'pro' : isActive(subscription);
   async function subscribe() { setBusy(true); setError(''); const e = await goToBilling('checkout'); if (e) { setError(e); setBusy(false); } }
   if (pro) return <section className="dashboard-upgrade dashboard-upgrade-pro" aria-label="Fortune Jobs AI Pro">
     <div className="dashboard-upgrade-top"><span>Fortune Jobs AI Pro</span><span>Active ✓</span></div>
