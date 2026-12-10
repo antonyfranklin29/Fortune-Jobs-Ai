@@ -28,3 +28,7 @@ The existing January 4, 2027 Jobg8 release and database visibility rules are unc
 - An early test command accidentally ran the repository-root suite without local root dependencies and failed, including missing PGlite. No root-suite pass is claimed; the changed code is covered by the React suites above.
 
 The open outage-handling PR #66 touches `ResultsPage.jsx` and `liveSearch.js` too. Reconcile those changes in review before release; this PR's strict live-error mode applies only to new direct-link loads, not a duplicate general outage redesign. No public switch or release approval is implied by this document.
+
+## Approved release
+
+Franklin explicitly approved deployment. Exported the validated build: nine changed root HTML files and nine new hashed assets; existing asset files are retained. No database, Edge Function, credential, cron, source-budget or Jobg8 release changes. The release uses the same application source tested by 276 hosted React tests and the 16-page build. Browser visual acceptance remains unclaimed as recorded above.
