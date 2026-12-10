@@ -16,6 +16,7 @@ import { MatchPanel } from './MatchPanel.jsx';
 import { SignupNudge } from './SignupNudge.jsx';
 import { ProCard } from '../shared/ProCard.jsx';
 import { PRO, isActive, mySubscription } from '../shared/billing.js';
+import { authorizeSearch } from './searchAllowance.js';
 
 import '../styles/dashboard.css';
 
@@ -155,6 +156,8 @@ export function ResultsPage({ afterSearch, afterDashboard, heading, answer, intr
   const [savedKeys, setSavedKeys] = useState(new Set());
   const [saveMessage, setSaveMessage] = useState('');
   const [subscription, setSubscription] = useState(null);
+  const [allowance, setAllowance] = useState(null);
+  const [limitReached, setLimitReached] = useState(false);
   useEffect(()=>{
     const controller=new AbortController();
     setSharedJob(null);
@@ -187,7 +190,6 @@ export function ResultsPage({ afterSearch, afterDashboard, heading, answer, intr
       if (active) setAuthChecked(true);
       if (!active || !user) return;
       setAccount(user);
-      rememberSearch(user.id,initial);
       // Profile and saved jobs don't depend on each other, so load them together.
       const wantProfile = !profile && initial.resume !== '0' && initial.resume !== '1';
       const [personal, saved] = await Promise.all([
@@ -217,7 +219,7 @@ export function ResultsPage({ afterSearch, afterDashboard, heading, answer, intr
   }
   useEffect(() => {
     const controller = new AbortController();
-    setLoading(true);setError('');
+    setLoading(true);setError('');setLimitReached(false);
     const sharedTimeout=initial.mode==='live' && initial.jobId?.startsWith('live-') ? setTimeout(()=>{
       setError('Live job lookup timed out. Please try again.');setLoading(false);controller.abort();
     },12000):null;
@@ -225,7 +227,7 @@ export function ResultsPage({ afterSearch, afterDashboard, heading, answer, intr
       country: initial.country || '', location: initial.location || '', date_posted: initial.date_posted || '', sponsorship: workAuthorizationFilter(initial.sponsorship),
       experience: initial.experience || '', job_type: initial.job_type || '', work_mode: initial.work_mode || '', company: initial.company || '', salary: initial.salary || '', salary_min: /^\d{4,7}$/.test(initial.salary_min || '') ? initial.salary_min : '', category: initial.category || '', sector: initial.sector || '', shift: initial.shift || '', license: initial.license || '', specialty: initial.specialty || ''
     };
-    // Pro members see more results: check the subscription first (signed-out visitors skip this quickly).
+    // UI subscription status is separate from the server's authoritative search allowance.
     const searching = initial.q || initial.mode === 'quick' || Object.values(filters).some(Boolean);
     let resultLimit=10;
     const subscriptionRequest = mySubscription().then((sub) => {
@@ -233,16 +235,25 @@ export function ResultsPage({ afterSearch, afterDashboard, heading, answer, intr
       resultLimit=isActive(sub)?PRO.results:10;
       return sub;
     });
-    // Recent jobs are the same for everyone, so fetch them alongside the subscription check instead of after it.
-    const request = initial.mode === 'live'
-      ? subscriptionRequest.then(sub => liveSearch({ q: initial.q, location: initial.location, sponsorship: initial.sponsorship },
-          () => quickMatches(initial.q || '', filters, controller.signal, resultLimit), controller.signal, undefined, initial.jobId?.startsWith('live-')?Math.max(20,resultLimit):resultLimit, Boolean(initial.jobId)))
+    // Gate each signed-in search before any catalogue/provider request. Shared job
+    // views and the home preview read the balance without consuming another search.
+    let searchAccount;
+    const request = subscriptionRequest.then(async () => {
+      const access = await authorizeSearch(initial, { charge: Boolean(searching && !initial.jobId), signal: controller.signal });
+      if (controller.signal.aborted) return [];
+      setAllowance(access);searchAccount=access.userId;
+      if (!access.allowed) { setLimitReached(true); return []; }
+      resultLimit = access.result_limit;
+      return initial.mode === 'live'
+      ? liveSearch({ q: initial.q, location: initial.location, sponsorship: initial.sponsorship },
+          () => quickMatches(initial.q || '', filters, controller.signal, resultLimit), controller.signal, undefined, initial.jobId?.startsWith('live-')?Math.max(20,resultLimit):resultLimit, Boolean(initial.jobId))
       : searching
-      ? subscriptionRequest.then(sub => quickMatches(initial.q || '', filters, controller.signal, isActive(sub) ? PRO.results : 10))
+      ? quickMatches(initial.q || '', filters, controller.signal, resultLimit)
       : recentJobs(controller.signal);
+    });
     request
-      .then(rows => { rows=rows.filter(row=>isOpenJob(row));if (careRole(initial.q || initial.category)) rows = rows.filter(row => matchesJobTags(row, initial)); if (!controller.signal.aborted) { setSharedCandidates(rows);setJobs(rows.slice(0,resultLimit)); setLoading(false); } })
-      .catch(error => { if (!controller.signal.aborted) { setError(error?.code==='H1B_UNAVAILABLE'?error.message:'We could not load jobs right now. Please try your search again.'); setLoading(false); } }).finally(()=>clearTimeout(sharedTimeout));
+      .then(rows => { rows=rows.filter(row=>isOpenJob(row));if (careRole(initial.q || initial.category)) rows = rows.filter(row => matchesJobTags(row, initial)); if (!controller.signal.aborted) { setSharedCandidates(rows);setJobs(rows.slice(0,resultLimit)); setLoading(false); if(searchAccount && rows.length)rememberSearch(searchAccount,initial); } })
+      .catch(error => { if (!controller.signal.aborted) { setError(error?.code==='H1B_UNAVAILABLE' || /search allowance/.test(error?.message || '')?error.message:'We could not load jobs right now. Please try your search again.'); setLoading(false); } }).finally(()=>clearTimeout(sharedTimeout));
     return () => {clearTimeout(sharedTimeout);controller.abort();};
   }, [searchRetry]);
   const ranked = sort === 'newest'
@@ -279,9 +290,16 @@ export function ResultsPage({ afterSearch, afterDashboard, heading, answer, intr
           <a href={'./results.html?'+new URLSearchParams({mode:'quick',q:initial.q || '',...(initial.location && {location:initial.location}),...(initial.country && {country:initial.country})})}>{initial.q?'Search similar active jobs →':'Browse active jobs →'}</a>
         </section>}
         {error && <p className="dashboard-status" role="alert">{error}</p>}
+        {error && <button type="button" className="react-save" onClick={()=>setSearchRetry(value=>value+1)}>Retry search</button>}
+        {limitReached && <section className="search-limit-notice" aria-labelledby="search-limit-title">
+          <h2 id="search-limit-title">You’ve used your 10 Free searches</h2>
+          <p>The Free allowance does not reset. Your saved jobs, application tracker and shared job links are still available. Choose Pro for unlimited searches.</p>
+          <ProCard subscription={subscription} allowance={allowance} signedIn={Boolean(account)} />
+        </section>}
         {loading && <p className="dashboard-status" role="status">Loading jobs…</p>}
-        {!loading && !error && !jobs.length && <p className="dashboard-status">{initial.mode === 'live' ? 'No live partner jobs for this search right now. Try Quick Match to search all our jobs.' : 'No recent listings match these filters. Try a broader role or location.'}</p>}
-        {!loading && !error && <SearchAlternatives query={initial.q || initial.category || ''} state={searchState(initial)} count={jobs.length} />}
+        {!loading && !error && !limitReached && !jobs.length && <p className="dashboard-status">{initial.mode === 'live' ? 'No live partner jobs for this search right now. Try Quick Match to search all our jobs.' : 'No recent listings match these filters. Try a broader role or location.'}</p>}
+        {!loading && !error && !limitReached && <SearchAlternatives query={initial.q || initial.category || ''} state={searchState(initial)} count={jobs.length} />}
+        {!loading && !error && !limitReached && !jobs.length && <ProCard subscription={subscription} allowance={allowance} signedIn={Boolean(account)} />}
         {saveMessage && <p className="dashboard-status" role="status">{saveMessage}</p>}
         {!!visible.length && <div className="dashboard-grid">
           <section className="dashboard-card dashboard-list" aria-label="Job results">
@@ -291,7 +309,7 @@ export function ResultsPage({ afterSearch, afterDashboard, heading, answer, intr
             <JobList jobs={pageJobs} selected={job?selectedIndex - start:-1} onSelect={index => selectJob(start + index)} profile={profile} />
             <Pager page={page} pages={pages} onPage={goToPage} />
             {initial.mode !== 'live' && initial.q && <a className="dashboard-live-link" href={liveJobsUrl(initial)}>Also see live jobs from our partners →</a>}
-            <ProCard subscription={subscription} />
+            <ProCard subscription={subscription} allowance={allowance} signedIn={Boolean(account)} />
           </section>
           <div className={'dashboard-side' + (sheet && job ? ' sheet-open' : '')} ref={sideRef} {...(sheet && job ? { role: 'dialog', 'aria-modal': 'true', 'aria-label': job.job_title } : {})}>
             <div className="dashboard-sheet-bar">
@@ -304,7 +322,7 @@ export function ResultsPage({ afterSearch, afterDashboard, heading, answer, intr
             {job && <MatchPanel job={job} profile={profile} saved={savedKeys.has(jobKey(job))} />}
           </div>
         </div>}
-        {CAREERJET_ENABLED && !loading && livePartnerQuery && <PartnerJobs query={livePartnerQuery} name="Careerjet" site="https://www.careerjet.com/" endpoint="careerjet-search" />}
+        {CAREERJET_ENABLED && !loading && !limitReached && !error && livePartnerQuery && <PartnerJobs query={livePartnerQuery} name="Careerjet" site="https://www.careerjet.com/" endpoint="careerjet-search" />}
       </div>
       {afterDashboard}
     </main>

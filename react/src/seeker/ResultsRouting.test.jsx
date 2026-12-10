@@ -9,7 +9,7 @@ vi.mock('./PartnerJobs.jsx',()=>({PartnerJobs:()=>null,partnerQuery:()=>null}));
 vi.mock('./MatchPanel.jsx',()=>({MatchPanel:()=>null}));
 vi.mock('./SignupNudge.jsx',()=>({SignupNudge:()=>null}));
 vi.mock('../shared/ProCard.jsx',()=>({ProCard:()=>null}));
-vi.mock('../shared/billing.js',()=>({PRO:{results:50},isActive:()=>false,mySubscription:async()=>null}));
+vi.mock('../shared/billing.js',()=>({PRO:{results:100,freeResults:10,freeSearches:10},isActive:()=>false,mySubscription:async()=>null}));
 vi.mock('../shared/applicationMaterials.js',()=>({persistPendingMaterials:async()=>{}}));
 vi.mock('../shared/supabase.js',()=>({jobKey:job=>String(job?.id),supabase:{auth:{getSession:()=>f.session()}}}));
 vi.mock('./catalogue.js',()=>({guestMatchProfile:()=>null,quickMatches:(...a)=>f.quick(...a),recentJobs:(...a)=>f.recent(...a),catalogueJob:(...a)=>f.direct(...a),searchState:()=>''}));
