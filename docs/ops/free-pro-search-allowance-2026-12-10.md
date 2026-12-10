@@ -21,7 +21,13 @@ monthly, for Free accounts. This branch prepares the change; it does not activat
   query. Sorting, pagination, job selection, Next/Previous, saved jobs and tracker
   actions do not create a search. Reloads reuse the history-entry receipt.
 - The comparison shows the server-returned remaining allowance. After ten,
-  a clear upgrade panel replaces the search request; no catalogue/provider
+  a dismissible plan-comparison popup politely invites the person to keep their
+  search moving with unlimited Pro searches. It offers Close, Not now and
+  Escape, traps keyboard focus using native modal behavior, scrolls within the
+  viewport, and restores focus to Compare plans on dismissal. The comparison
+  remains inline after dismissal and can be reopened without another search.
+  It appears only on a declined new search, never on the successful tenth search.
+  A clear upgrade panel replaces the search request; no catalogue/provider
   request runs for that blocked search. An empty match is not shown as a quota
   failure, nor is a quota failure presented as zero matching jobs.
 - Public home previews and existing signed-out ten-result previews remain

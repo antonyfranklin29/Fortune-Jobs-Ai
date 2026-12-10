@@ -17,6 +17,7 @@ import { SignupNudge } from './SignupNudge.jsx';
 import { ProCard } from '../shared/ProCard.jsx';
 import { PRO, isActive, mySubscription } from '../shared/billing.js';
 import { authorizeSearch } from './searchAllowance.js';
+import { SearchLimitDialog } from '../shared/SearchLimitDialog.jsx';
 
 import '../styles/dashboard.css';
 
@@ -158,6 +159,8 @@ export function ResultsPage({ afterSearch, afterDashboard, heading, answer, intr
   const [subscription, setSubscription] = useState(null);
   const [allowance, setAllowance] = useState(null);
   const [limitReached, setLimitReached] = useState(false);
+  const [showPlans, setShowPlans] = useState(false);
+  const comparePlansRef = useRef(null);
   useEffect(()=>{
     const controller=new AbortController();
     setSharedJob(null);
@@ -219,7 +222,7 @@ export function ResultsPage({ afterSearch, afterDashboard, heading, answer, intr
   }
   useEffect(() => {
     const controller = new AbortController();
-    setLoading(true);setError('');setLimitReached(false);
+    setLoading(true);setError('');setLimitReached(false);setShowPlans(false);
     const sharedTimeout=initial.mode==='live' && initial.jobId?.startsWith('live-') ? setTimeout(()=>{
       setError('Live job lookup timed out. Please try again.');setLoading(false);controller.abort();
     },12000):null;
@@ -242,7 +245,7 @@ export function ResultsPage({ afterSearch, afterDashboard, heading, answer, intr
       const access = await authorizeSearch(initial, { charge: Boolean(searching && !initial.jobId), signal: controller.signal });
       if (controller.signal.aborted) return [];
       setAllowance(access);searchAccount=access.userId;
-      if (!access.allowed) { setLimitReached(true); return []; }
+      if (!access.allowed) { setLimitReached(true); setShowPlans(true); return []; }
       resultLimit = access.result_limit;
       return initial.mode === 'live'
       ? liveSearch({ q: initial.q, location: initial.location, sponsorship: initial.sponsorship },
@@ -294,7 +297,8 @@ export function ResultsPage({ afterSearch, afterDashboard, heading, answer, intr
         {limitReached && <section className="search-limit-notice" aria-labelledby="search-limit-title">
           <h2 id="search-limit-title">You’ve used your 10 Free searches</h2>
           <p>The Free allowance does not reset. Your saved jobs, application tracker and shared job links are still available. Choose Pro for unlimited searches.</p>
-          <ProCard subscription={subscription} allowance={allowance} signedIn={Boolean(account)} />
+          <button type="button" className="react-save" ref={comparePlansRef} onClick={()=>setShowPlans(true)}>Compare plans</button>
+          {!showPlans && <ProCard subscription={subscription} allowance={allowance} signedIn={Boolean(account)} />}
         </section>}
         {loading && <p className="dashboard-status" role="status">Loading jobs…</p>}
         {!loading && !error && !limitReached && !jobs.length && <p className="dashboard-status">{initial.mode === 'live' ? 'No live partner jobs for this search right now. Try Quick Match to search all our jobs.' : 'No recent listings match these filters. Try a broader role or location.'}</p>}
@@ -324,6 +328,7 @@ export function ResultsPage({ afterSearch, afterDashboard, heading, answer, intr
         </div>}
         {CAREERJET_ENABLED && !loading && !limitReached && !error && livePartnerQuery && <PartnerJobs query={livePartnerQuery} name="Careerjet" site="https://www.careerjet.com/" endpoint="careerjet-search" />}
       </div>
+      {limitReached && <SearchLimitDialog open={showPlans} onDismiss={()=>setShowPlans(false)} returnFocusRef={comparePlansRef} subscription={subscription} allowance={allowance} />}
       {afterDashboard}
     </main>
     <MobileTabs /><Footer />

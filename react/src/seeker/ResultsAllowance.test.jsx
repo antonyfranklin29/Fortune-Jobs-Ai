@@ -30,12 +30,27 @@ it.each(['quick','live'])('stops an eleventh %s search before querying the catal
   render(<ResultsPage/>);await screen.findByText('You’ve used your 10 Free searches');
   expect(f.quick).not.toHaveBeenCalled();expect(f.live).not.toHaveBeenCalled();expect(f.recent).not.toHaveBeenCalled();
   expect(screen.queryByText(/No recent listings/)).toBeNull();expect(screen.getByText('Plan balance: 0')).toBeTruthy();
+  expect(await screen.findByRole('dialog',{name:'Keep your search moving'})).toBeTruthy();
+});
+it('lets an exhausted user dismiss and reopen the plans without another search request',async()=>{
+  f.authorize.mockResolvedValue({allowed:false,plan:'free',used:10,remaining:0,result_limit:10});
+  render(<ResultsPage/>);await screen.findByRole('dialog');
+  expect(screen.getByText(/We hope Fortune Jobs AI’s features/)).toBeTruthy();
+  fireEvent.click(screen.getByRole('button',{name:'Not now'}));
+  await waitFor(()=>expect(screen.queryByRole('dialog')).toBeNull());
+  expect(document.activeElement).toBe(screen.getByRole('button',{name:'Compare plans'}));
+  fireEvent.click(screen.getByRole('button',{name:'Compare plans'}));
+  await screen.findByRole('dialog');
+  fireEvent(screen.getByRole('dialog'),new Event('cancel',{cancelable:true}));
+  await waitFor(()=>expect(screen.queryByRole('dialog')).toBeNull());
+  expect(f.authorize).toHaveBeenCalledTimes(1);expect(f.quick).not.toHaveBeenCalled();expect(f.live).not.toHaveBeenCalled();
 });
 it('allows the tenth search, shows only ten results and keeps its plan offer visible',async()=>{
   f.authorize.mockResolvedValue({allowed:true,plan:'free',used:10,remaining:0,result_limit:10});
   render(<ResultsPage/>);await screen.findByText('10 jobs found');
   expect(f.quick.mock.calls[0][3]).toBe(10);expect(screen.queryByText('Role 10')).toBeNull();
   expect(screen.getByText('Plan balance: 0')).toBeTruthy();
+  expect(screen.queryByRole('dialog')).toBeNull();
 });
 it('retains the Pro result limit without imposing a search cap',async()=>{
   f.authorize.mockResolvedValue({allowed:true,plan:'pro',remaining:null,result_limit:100});

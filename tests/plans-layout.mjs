@@ -15,7 +15,7 @@ const token=Buffer.from(JSON.stringify({alg:'HS256',typ:'JWT'})).toString('base6
 const rows=Array.from({length:20},(_,i)=>({id:i+1,source:'greenhouse',canonical_role:'data-analyst',job_title:'Data Analyst '+(i+1),company:'Demo company '+(i+1),location:'New York, NY',country:'us',posted_at:new Date().toISOString(),closed_at:null,expires_at:null,apply_url:'https://employer.example/job/'+i,job_description:'Data analysis with SQL and Python. Synthetic listing for isolated UI checks only.'}));
 const report=[];
 try{
- for(const [name,width,remaining,plan] of [['phone',390,9,'free'],['desktop',1440,9,'free'],['exhausted',390,0,'free'],['pro',390,null,'pro']]){
+ for(const [name,width,remaining,plan] of [['phone',390,9,'free'],['desktop',1440,9,'free'],['exhausted',390,0,'free'],['exhausted-desktop',1440,0,'free'],['pro',390,null,'pro']]){
   const context=await browser.newContext({viewport:{width,height:844},isMobile:width===390,hasTouch:width===390,serviceWorkers:'block'});
   const page=await context.newPage(),errors=[],receipts=[],catalogue=[];
   page.on('pageerror',error=>errors.push(error.message));
@@ -56,6 +56,20 @@ try{
    assert((await page.getByRole('table').textContent()).includes('10total · no reset'));
    if(remaining===0){
     await page.getByText('You’ve used your 10 Free searches',{exact:true}).waitFor();assert.equal(catalogue.length,0);
+     const dialog=page.getByRole('dialog',{name:'Keep your search moving'});
+     await dialog.waitFor();assert(await dialog.evaluate(element=>element.matches(':modal')),'native modal focus/inert behavior');
+     const box=await dialog.boundingBox();assert(box.x>=15 && box.x+box.width<=width-15 && box.y>=15 && box.y+box.height<=829,'popup is centered with safe viewport margins');
+     assert((await dialog.textContent()).includes('When you’re ready, choose Pro for unlimited searches'));
+     await page.keyboard.press('Tab');assert(await dialog.evaluate(element=>element.contains(document.activeElement)),'keyboard focus remains inside modal');
+     await page.screenshot({path:join(output,name+'-popup.png')});
+     await dialog.getByRole('button',{name:'Subscribe to Pro',exact:true}).scrollIntoViewIfNeeded();
+     const button=await dialog.getByRole('button',{name:'Subscribe to Pro',exact:true}).boundingBox();
+     assert(button.y>=0 && button.y+button.height<=844,'upgrade action is reachable without clipping');
+     await page.keyboard.press('Escape');await dialog.waitFor({state:'hidden'});
+     assert.equal(await page.evaluate(()=>document.activeElement.textContent),'Compare plans','dismissal restores focus');
+     await page.getByRole('button',{name:'Compare plans',exact:true}).click();await dialog.waitFor();
+     await dialog.getByRole('button',{name:'Not now',exact:true}).click();await dialog.waitFor({state:'hidden'});
+     assert.equal(receipts.length,1,'reopening the offer never runs another search');
    }else{
     await page.getByRole('heading',{name:'10 jobs found',exact:true}).waitFor();
     const first=receipts[0];await page.reload({waitUntil:'networkidle'});await page.getByRole('table').waitFor();
