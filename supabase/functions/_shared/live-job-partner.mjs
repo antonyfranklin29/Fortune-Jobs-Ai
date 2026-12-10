@@ -42,7 +42,8 @@ export function createPartnerHandler({ getKey, search, fetchImpl = fetch, now = 
       const key = getKey();
       const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
       const userAgent = request.headers.get('user-agent')?.trim();
-      if (!key || !ip || !isIP(ip) || !userAgent || isObviousBot(userAgent)) return json(empty);
+      if (!key) return json(empty, 503);
+      if (!ip || !isIP(ip) || !userAgent || isObviousBot(userAgent)) return json(empty);
       const body = await request.json();
       if (!body || typeof body.q !== 'string' || body.q.length > 120 ||
           (body.location != null && (typeof body.location !== 'string' || body.location.length > 120))) return json(empty);
@@ -55,9 +56,9 @@ export function createPartnerHandler({ getKey, search, fetchImpl = fetch, now = 
       const bucket = Math.floor(now() / minute);
       if (bucket !== windowStart) { limits.clear(); windowStart = bucket; }
       const count = limits.get(ip) || 0;
-      if (count >= 30 || (!count && limits.size >= maxClients)) return json(empty);
+      if (count >= 30 || (!count && limits.size >= maxClients)) return json(empty, 429);
       limits.set(ip, count + 1);
-      if (admit && !await admit(ip)) return json(empty);
+      if (admit && !await admit(ip)) return json(empty, 429);
 
       const jobs = await search({
         key, q, location, page, ip, userAgent: userAgent.slice(0, 512),
@@ -65,8 +66,8 @@ export function createPartnerHandler({ getKey, search, fetchImpl = fetch, now = 
       });
       return json({ jobs });
     } catch {
-      // Upstream errors may include keys or visitor data. Return only an empty list.
-      return json(empty);
+      // Keep provider errors and visitor data private, but expose availability through status.
+      return json(empty, 503);
     }
   };
 }

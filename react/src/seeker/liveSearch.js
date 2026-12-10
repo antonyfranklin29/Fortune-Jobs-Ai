@@ -52,16 +52,49 @@ export function partnerJob(row, source) {
 
 async function askPartner({ endpoint, source }, query, signal, fetchImpl) {
   const config = typeof window === 'object' ? window.FJ_CONFIG : null;
-  if (!config) return [];
+  if (!config) throw new Error('Live source unavailable');
+  const response = await fetchImpl(config.url + '/functions/v1/' + endpoint, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', apikey: config.key },
+    credentials: 'omit', signal, body: JSON.stringify(query),
+  });
+  if (!response.ok) throw new Error('Live source unavailable');
+  const data = await response.json();
+  if (!Array.isArray(data?.jobs)) throw new Error('Invalid live source response');
+  return data.jobs.filter(r => r?.title && r?.url).map(r => partnerJob(r, source));
+}
+
+export const LIVE_SOURCE_TIMEOUT_MS = 12000;
+const cancelled = () => new DOMException('Search cancelled', 'AbortError');
+
+// Bound each source independently, including transports that ignore AbortSignal.
+// Caller cancellation is never reported as a provider outage. No automatic retries.
+async function sourceResult(load, signal) {
+  if (signal?.aborted) throw cancelled();
+  const controller = new AbortController();
+  let timer, abort;
+  const interrupted = new Promise((_, reject) => {
+    abort = () => { controller.abort(); reject(cancelled()); };
+    signal?.addEventListener('abort', abort, { once: true });
+    timer = setTimeout(() => {
+      controller.abort();
+      reject(new Error('Live source timed out'));
+    }, LIVE_SOURCE_TIMEOUT_MS);
+  });
   try {
-    const response = await fetchImpl(config.url + '/functions/v1/' + endpoint, {
-      method: 'POST', headers: { 'Content-Type': 'application/json', apikey: config.key },
-      credentials: 'omit', signal, body: JSON.stringify(query),
-    });
-    if (!response.ok) return [];
-    const data = await response.json();
-    return Array.isArray(data?.jobs) ? data.jobs.filter(r => r?.title && r?.url).map(r => partnerJob(r, source)) : [];
-  } catch { return []; }
+    const jobs = await Promise.race([Promise.resolve().then(() => {
+      if (signal?.aborted) throw cancelled();
+      return load(controller.signal);
+    }), interrupted]);
+    if (signal?.aborted) throw cancelled();
+    return { jobs, available: true };
+  } catch (error) {
+    if (signal?.aborted) throw cancelled();
+    if (error?.code === 'H1B_UNAVAILABLE') throw error;
+    return { jobs: [], available: false };
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', abort);
+  }
 }
 
 const sameJob = job => `${String(job.job_title || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()}|${String(job.company || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()}`;
@@ -84,14 +117,21 @@ export const PAID_PARTNERS = LIVE_PARTNERS.filter(p => ['jobg8','whatjobs'].incl
 
 export async function liveSearch({ q, location = '', sponsorship = '' }, _catalogueSearch, signal, fetchImpl = (...a) => fetch(...a), limit = 10) {
   const query = { q: String(q || '').trim().slice(0, 120), location: String(location || '').trim().slice(0, 120), page: 1 };
-  if (!query.q) return [];
-  if(sponsorship==='recent_h1b')await requireHistoryReady(signal,fetchImpl);
-  const lists = await Promise.all(PAID_PARTNERS.map(p => p.catalogue
-    ? quickMatches(query.q, { location: query.location, country: 'us', source: 'jobg8', sponsorship }, signal, limit, fetchImpl).then(rows => rows.filter(job => job.source === 'jobg8' && job.closed_at == null)).catch(() => [])
-    : askPartner(p, query, signal, fetchImpl)));
+  if (signal?.aborted) throw cancelled();
+  if (!query.q) return { jobs: [], status: 'complete' };
+  if (sponsorship === 'recent_h1b') await requireHistoryReady(signal, fetchImpl);
+  const results = await Promise.all(PAID_PARTNERS.map(p => sourceResult(sourceSignal => p.catalogue
+    ? quickMatches(query.q, { location: query.location, country: 'us', source: 'jobg8', sponsorship }, sourceSignal, limit, fetchImpl)
+        .then(rows => rows.filter(job => job.source === 'jobg8' && job.closed_at == null))
+    : askPartner(p, query, sourceSignal, fetchImpl), signal)));
+  if (signal?.aborted) throw cancelled();
+  const lists = results.map(result => result.jobs);
   const turns = [];
   for (let i = 0; i < Math.max(0, ...lists.map(list => list.length)); i++) for (const list of lists) if (list[i]) turns.push(list[i]);
-  return blendPartners([], sponsorship==='recent_h1b'?await filterHistoryJobs(turns,signal,fetchImpl):turns, { max: limit }).slice(0, limit);
+  const jobs = blendPartners([], sponsorship === 'recent_h1b' ? await filterHistoryJobs(turns, signal, fetchImpl) : turns, { max: limit }).slice(0, limit);
+  if (signal?.aborted) throw cancelled();
+  const available = results.filter(result => result.available).length;
+  return { jobs, status: available === results.length ? 'complete' : available ? 'partial' : 'unavailable' };
 }
 
 // Normal searches: a few WhatJobs results mixed into our own list as regular cards, credited
@@ -124,5 +164,6 @@ export function blendPartners(catalogue, partners, { max = BLEND_MAX, every = BL
 export async function partnerBlend({ q, location = '' }, signal, fetchImpl = (...a) => fetch(...a)) {
   const query = { q: String(q || '').trim().slice(0, 120), location: String(location || '').trim().slice(0, 120), page: 1 };
   if (!query.q || !BLEND_PARTNER) return [];
-  return askPartner(BLEND_PARTNER, query, signal, fetchImpl);
+  try { return await askPartner(BLEND_PARTNER, query, signal, fetchImpl); }
+  catch (error) { if (signal?.aborted) throw error; return []; }
 }

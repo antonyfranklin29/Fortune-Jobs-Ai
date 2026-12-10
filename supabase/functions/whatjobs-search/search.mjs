@@ -19,7 +19,7 @@ export function whatJobsListings(payload) {
 }
 
 export async function searchWhatJobs({ key, q, location, page, ip, userAgent, fetchImpl, signal }) {
-  if (!/^\d+$/.test(key)) return [];
+  if (!/^\d+$/.test(key)) throw new Error('Source unavailable');
   const url = new URL('https://api.whatjobs.com/api/v1/jobs.json');
   url.search = new URLSearchParams({
     publisher: key, user_ip: ip, user_agent: userAgent, keyword: q,
@@ -32,7 +32,9 @@ export async function searchWhatJobs({ key, q, location, page, ip, userAgent, fe
     redirect: 'follow',
     signal,
   });
-  if (!response.ok) return [];
-  try { if (response.url && new URL(response.url).host !== 'api.whatjobs.com') return []; } catch { return []; }
-  return whatJobsListings(await response.json());
+  if (!response.ok) throw new Error('Source unavailable');
+  if (response.url && new URL(response.url).host !== 'api.whatjobs.com') throw new Error('Source unavailable');
+  const payload = await response.json();
+  if (!Array.isArray(payload?.data)) throw new Error('Invalid source response');
+  return whatJobsListings(payload);
 }
