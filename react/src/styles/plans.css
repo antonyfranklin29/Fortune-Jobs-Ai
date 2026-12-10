@@ -1,0 +1,41 @@
+.plan-comparison { margin-top:16px; color:#10243b; }
+.plan-comparison h3 { margin:0 0 5px; font-size:20px; letter-spacing:-.4px; }
+.plan-intro { color:#53657b; font-size:12px; margin:0 0 14px; line-height:1.5; }
+.plan-table-wrap { border:1px solid #d5e0ec; border-radius:18px; overflow:hidden; background:#ffffffc9; box-shadow:0 7px 22px #10243b09; }
+.plan-comparison table { border-collapse:collapse; width:100%; table-layout:fixed; font-size:12px; }
+.plan-comparison col:first-child { width:44%; }
+.plan-comparison col:nth-child(2) { width:23%; }
+.plan-comparison col:last-child { width:33%; }
+.plan-pro-column { background:#faefcfb3; }
+.plan-comparison th,.plan-comparison td { border:0; padding:13px 8px; text-align:center; overflow-wrap:anywhere; line-height:1.4; }
+.plan-comparison thead td { text-align:left; color:#627084; padding-left:14px; font-size:11px; }
+.plan-comparison thead th { font-size:15px; vertical-align:top; }
+.plan-comparison thead strong { display:block; font-size:22px; letter-spacing:-.8px; margin:7px 0 2px; }
+.plan-comparison small { display:block; font-size:10px; font-weight:400; margin-top:4px; }
+.plan-comparison tbody th { font-weight:500; text-align:left; padding-left:14px; }
+.plan-comparison tbody tr { border-top:1px solid #dee6ef; }
+.plan-comparison tbody td { font-weight:750; }
+.plan-comparison tbody td [aria-label] { font-size:20px; }
+.plan-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:13px; border-top:1px solid #dee6ef; }
+.plan-free-action,.plan-coming { display:flex; align-items:center; justify-content:center; text-align:center; font:inherit; font-size:12px; font-weight:750; border-radius:10px; border:1px solid #cbd8e7; background:#fff9; color:#10243b; padding:12px 6px; text-decoration:none; cursor:pointer; }
+.plan-actions .pro-subscribe { font-size:12px; padding:12px 6px; }
+.plan-free-action:disabled { color:#637387; cursor:default; }
+.plan-comparison .plan-note,.plan-comparison .plan-balance { font-size:11.5px; line-height:1.6; margin:12px 2px; color:#53657b; }
+.plan-comparison .plan-balance { font-weight:700; color:#10243b; }
+.plan-comparison .pro-fine { margin:12px 2px; }
+.plan-comparison :is(a,button):focus-visible { outline:3px solid #174c78; outline-offset:3px; }
+.plan-sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.search-limit-notice { margin:12px 0; padding:20px; border:1px solid #d4a843; border-radius:18px; background:#fff7e6; }
+.search-limit-notice h2 { font-size:20px; }
+.search-limit-notice p { line-height:1.6; }
+.search-limit-dialog { width:calc(100% - 32px); max-width:560px; max-height:calc(100dvh - 32px); margin:auto; box-sizing:border-box; border:1px solid #d4a843; border-radius:22px; padding:0 20px 18px; color:#10243b; background:linear-gradient(145deg,#f8fbff,#eef5fc); overflow-y:auto; box-shadow:0 20px 80px #10243b40; }
+.search-limit-dialog::backdrop { background:#10243b85; backdrop-filter:blur(4px); }
+.search-limit-dialog-tools { display:flex; justify-content:flex-end; position:sticky; top:0; padding-top:10px; background:#f3f8fd; z-index:1; }
+.search-limit-dialog-tools button { width:36px; height:36px; border-radius:50%; border:1px solid #cbd8e7; background:white; color:#10243b; cursor:pointer; }
+.search-limit-dialog h2 { margin:8px 0 12px; font-size:24px; letter-spacing:-.5px; }
+.search-limit-dialog > p { line-height:1.65; font-size:14px; margin:0 0 18px; }
+.search-upgrade-brand { color:#8a6516; font-weight:750; }
+.search-limit-dialog .pro-subscribe { background:linear-gradient(135deg,#efd184,#d4a843); color:#10243b; border:1px solid #bc8c27; box-shadow:0 3px 10px #a7792026; }
+.search-limit-dialog .pro-subscribe:hover:not(:disabled) { background:linear-gradient(135deg,#f3d995,#ddb652); }
+.search-limit-not-now { display:block; margin:14px auto 0; border:0; background:none; color:#174c78; font:inherit; text-decoration:underline; cursor:pointer; padding:10px 18px; }
+.search-limit-dialog button:focus-visible { outline:3px solid #174c78; outline-offset:2px; }
