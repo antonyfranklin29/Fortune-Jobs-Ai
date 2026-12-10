@@ -41,9 +41,9 @@ it('live blends stored Jobg8 first with WhatJobs, caps both plans and never requ
   expect(url).toContain('/rest/v1/pre_scraped_jobs?');expect(new URL(url).searchParams.get('source')).toBe('eq.jobg8');
   return Response.json(Array.from({length:22},(_,i)=>make(i)));
  });
- const free=await liveSearch({q:'Software Engineer',location:'New Jersey'},null,undefined,fetchImpl,10);
- expect(free).toHaveLength(10);expect(free[0].source).toBe('jobg8');expect(free[1].apply_url).toBe(providerUrl);
- expect(await liveSearch({q:'Software Engineer'},null,undefined,fetchImpl,18)).toHaveLength(18);
+ const { jobs: free, status }=await liveSearch({q:'Software Engineer',location:'New Jersey'},null,undefined,fetchImpl,10);
+ expect(status).toBe('complete');expect(free).toHaveLength(10);expect(free[0].source).toBe('jobg8');expect(free[1].apply_url).toBe(providerUrl);
+ expect((await liveSearch({q:'Software Engineer'},null,undefined,fetchImpl,18)).jobs).toHaveLength(18);
  expect(calls.every(url=>url.startsWith(window.FJ_CONFIG.url))).toBe(true);
 });
 

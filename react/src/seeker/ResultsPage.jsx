@@ -41,6 +41,14 @@ export function liveJobsUrl({ q = '', location = '' }) {
   return './results.html?' + params;
 }
 
+// Keep only search fields when offering the catalogue as an outage fallback.
+export function quickJobsUrl({ q = '', location = '', sponsorship = '' }) {
+  const params = new URLSearchParams({ mode: 'quick', q: String(q).trim(), country: 'us' });
+  if (String(location).trim()) params.set('location', String(location).trim());
+  if (workAuthorizationFilter(sponsorship)) params.set('sponsorship', sponsorship);
+  return './results.html?' + params;
+}
+
 // Fields kept within the saved_jobs table limits.
 const SAVED_LIMITS = { job_title: 300, company: 200, location: 200, salary: 120, apply_url: 2000, match_reason: 2000 };
 export function savedJobRow(job, key) {
@@ -136,6 +144,8 @@ export function ResultsPage({ afterSearch, afterDashboard, heading, answer, intr
   }
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [liveStatus, setLiveStatus] = useState('complete');
+  const [searchAttempt, setSearchAttempt] = useState(0);
   const [profile, setProfile] = useState(guestMatchProfile);
   const [account, setAccount] = useState(null);
   const [authChecked, setAuthChecked] = useState(false);
@@ -179,6 +189,8 @@ export function ResultsPage({ afterSearch, afterDashboard, heading, answer, intr
   }
   useEffect(() => {
     const controller = new AbortController();
+    setLoading(true); setError(''); setLiveStatus('complete');
+    setJobs([]); setSelected(0); setPage(0);
     const filters = {
       country: initial.country || '', location: initial.location || '', date_posted: initial.date_posted || '', sponsorship: workAuthorizationFilter(initial.sponsorship),
       experience: initial.experience || '', job_type: initial.job_type || '', work_mode: initial.work_mode || '', company: initial.company || '', salary: initial.salary || '', salary_min: /^\d{4,7}$/.test(initial.salary_min || '') ? initial.salary_min : '', category: initial.category || '', sector: initial.sector || '', shift: initial.shift || '', license: initial.license || '', specialty: initial.specialty || ''
@@ -197,10 +209,15 @@ export function ResultsPage({ afterSearch, afterDashboard, heading, answer, intr
       ? subscriptionRequest.then(sub => quickMatches(initial.q || '', filters, controller.signal, isActive(sub) ? PRO.results : 10))
       : recentJobs(controller.signal);
     request
-      .then(rows => { if (careRole(initial.q || initial.category)) rows = rows.filter(row => matchesJobTags(row, initial)); if (!controller.signal.aborted) { setJobs(rows); setLoading(false); } })
+      .then(result => {
+        if (controller.signal.aborted) return;
+        let rows = initial.mode === 'live' ? result.jobs : result;
+        if (careRole(initial.q || initial.category)) rows = rows.filter(row => matchesJobTags(row, initial));
+        setJobs(rows); setLiveStatus(initial.mode === 'live' ? result.status : 'complete'); setLoading(false);
+      })
       .catch(error => { if (!controller.signal.aborted) { setError(error?.code==='H1B_UNAVAILABLE'?error.message:'We could not load jobs right now. Please try your search again.'); setLoading(false); } });
     return () => controller.abort();
-  }, []);
+  }, [searchAttempt]);
   const visible = sort === 'newest'
     ? [...jobs].sort((a, b) => (Date.parse(b.posted_at) || 0) - (Date.parse(a.posted_at) || 0))
     : jobs;
@@ -224,8 +241,13 @@ export function ResultsPage({ afterSearch, afterDashboard, heading, answer, intr
       <div className="dashboard-body">
         {error && <p className="dashboard-status" role="alert">{error}</p>}
         {loading && <p className="dashboard-status" role="status">Loading jobs…</p>}
-        {!loading && !error && !jobs.length && <p className="dashboard-status">{initial.mode === 'live' ? 'No live partner jobs for this search right now. Try Quick Match to search all our jobs.' : 'No recent listings match these filters. Try a broader role or location.'}</p>}
-        {!loading && !error && <SearchAlternatives query={initial.q || initial.category || ''} state={searchState(initial)} count={jobs.length} />}
+        {!loading && !error && liveStatus !== 'complete' && <div className="dashboard-status" role={liveStatus === 'unavailable' ? 'alert' : 'status'}>
+          <p>{liveStatus === 'unavailable' ? 'Live search is temporarily unavailable.' : 'Some live job sources are temporarily unavailable.'} {jobs.length ? 'Available results are shown below.' : 'We cannot confirm all matching jobs right now.'}</p>
+          <button type="button" onClick={() => setSearchAttempt(attempt => attempt + 1)}>Retry live search</button>{' '}
+          <a href={quickJobsUrl(initial)}>Try Quick Match</a>
+        </div>}
+        {!loading && !error && liveStatus === 'complete' && !jobs.length && <p className="dashboard-status">{initial.mode === 'live' ? 'No live partner jobs for this search right now. Try Quick Match to search all our jobs.' : 'No recent listings match these filters. Try a broader role or location.'}</p>}
+        {!loading && !error && liveStatus === 'complete' && <SearchAlternatives query={initial.q || initial.category || ''} state={searchState(initial)} count={jobs.length} />}
         {saveMessage && <p className="dashboard-status" role="status">{saveMessage}</p>}
         {!!job && <div className="dashboard-grid">
           <section className="dashboard-card dashboard-list" aria-label="Job results">

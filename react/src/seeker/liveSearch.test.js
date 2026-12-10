@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { liveSearch, mergeLive, partnerJob, partnerPostedAt, blendPartners, partnerBlend } from './liveSearch.js';
+import { LIVE_SOURCE_TIMEOUT_MS, liveSearch, mergeLive, partnerJob, partnerPostedAt, blendPartners, partnerBlend } from './liveSearch.js';
 
 const NOW = Date.parse('2026-11-13T12:00:00Z');
 
@@ -29,27 +29,84 @@ describe('liveSearch', () => {
     window.FJ_CONFIG = { url: 'https://example.supabase.co', key: 'anon' };
     const fetchImpl = vi.fn(async () => Response.json({ jobs: [{ title: 'Nurse', company: 'Care', url: 'https://whatjobs.test/n', date: 'Today' }] }));
     const catalogue = vi.fn(async () => [{ job_title: 'Ours', company: 'Acme' }]);
-    const jobs = await liveSearch({ q: 'nurse', location: 'Greenville, NC' }, catalogue, undefined, fetchImpl);
+    const { jobs, status } = await liveSearch({ q: 'nurse', location: 'Greenville, NC' }, catalogue, undefined, fetchImpl);
     expect(fetchImpl).toHaveBeenCalledTimes(2);
     const call = fetchImpl.mock.calls.find(([url]) => url.endsWith('whatjobs-search'));
     expect(call).toBeTruthy();
     expect(new URL(fetchImpl.mock.calls[0][0]).searchParams.get('source')).toBe('eq.jobg8');
     expect(JSON.parse(call[1].body)).toEqual({ q: 'nurse', location: 'Greenville, NC', page: 1 });
     expect(catalogue).not.toHaveBeenCalled();
+    expect(status).toBe('partial');
     expect(jobs.map(j => j.live_partner)).toEqual(['WhatJobs']);
   });
 
   it('shows at most the plan limit and survives a partner failure', async () => {
     window.FJ_CONFIG = { url: 'https://example.supabase.co', key: 'anon' };
     const many = { jobs: Array.from({ length: 20 }, (_, i) => ({ title: `RN ${i}`, company: `Co ${i}`, url: `https://w.test/${i}` })) };
-    expect(await liveSearch({ q: 'nurse' }, null, undefined, async () => Response.json(many))).toHaveLength(10);
-    expect(await liveSearch({ q: 'nurse' }, null, undefined, async () => Response.json(many), 15)).toHaveLength(15);
-    expect(await liveSearch({ q: 'nurse' }, null, undefined, async () => new Response('down', { status: 503 }))).toEqual([]);
+    expect((await liveSearch({ q: 'nurse' }, null, undefined, async () => Response.json(many))).jobs).toHaveLength(10);
+    expect((await liveSearch({ q: 'nurse' }, null, undefined, async () => Response.json(many), 15)).jobs).toHaveLength(15);
+    expect(await liveSearch({ q: 'nurse' }, null, undefined, async () => new Response('down', { status: 503 }))).toEqual({ jobs: [], status: 'unavailable' });
+  });
+
+  it('distinguishes valid empty responses from failures, without extra partner calls', async () => {
+    window.FJ_CONFIG = { url: 'https://db.test', key: 'fixture' };
+    const fetchImpl = vi.fn(async url => Response.json(url.includes('/rest/') ? [] : { jobs: [] }));
+    expect(await liveSearch({ q: 'Analyst' }, null, undefined, fetchImpl)).toEqual({ jobs: [], status: 'complete' });
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+    for (const failed of [async () => { throw Error('offline'); }, async () => Response.json({ error: 'bad response' })]) {
+      const partial = url => url.includes('/rest/') ? Response.json([]) : failed();
+      expect(await liveSearch({ q: 'Analyst' }, null, undefined, partial)).toEqual({ jobs: [], status: 'partial' });
+    }
+  });
+
+  it('keeps healthy catalogue jobs when the live endpoint is unavailable', async () => {
+    const row = { source: 'jobg8', job_title: 'Software Engineer', company: 'Example', location: 'Texas', country: 'us', closed_at: null, posted_at: new Date().toISOString(), apply_url: 'https://example.test/job' };
+    const fetchImpl = async url => url.includes('/rest/') ? Response.json([row]) : new Response('', { status: 503 });
+    const result = await liveSearch({ q: 'Software Engineer' }, null, undefined, fetchImpl);
+    expect(result.status).toBe('partial');
+    expect(result.jobs[0].apply_url).toBe(row.apply_url);
+  });
+
+  it('bounds a hung source and keeps the healthy source, without automatic retries', async () => {
+    vi.useFakeTimers();
+    try {
+      let partnerSignal;
+      const fetchImpl = vi.fn((url, init) => {
+        if (url.includes('/rest/')) return Promise.resolve(Response.json([]));
+        partnerSignal = init.signal;
+        return new Promise(() => {});
+      });
+      const pending = liveSearch({ q: 'Analyst' }, null, undefined, fetchImpl);
+      await vi.advanceTimersByTimeAsync(LIVE_SOURCE_TIMEOUT_MS);
+      expect(await pending).toEqual({ jobs: [], status: 'partial' });
+      expect(partnerSignal.aborted).toBe(true);
+      expect(fetchImpl).toHaveBeenCalledTimes(2);
+      expect(vi.getTimerCount()).toBe(0);
+    } finally { vi.useRealTimers(); }
+  });
+
+  it('propagates caller abort even if transports ignore it', async () => {
+    const controller = new AbortController();
+    const fetchImpl = vi.fn(() => new Promise(() => {}));
+    const pending = liveSearch({ q: 'Analyst' }, null, controller.signal, fetchImpl);
+    const assertion = expect(pending).rejects.toMatchObject({ name: 'AbortError' });
+    controller.abort();
+    await assertion;
+    const already = new AbortController(); already.abort();
+    await expect(liveSearch({ q: 'Analyst' }, null, already.signal, fetchImpl)).rejects.toMatchObject({ name: 'AbortError' });
+  });
+
+  it('does not label missing configuration as genuine zero matches', async () => {
+    const previous = window.FJ_CONFIG;
+    delete window.FJ_CONFIG;
+    try {
+      expect(await liveSearch({ q: 'Analyst' }, null, undefined, vi.fn())).toEqual({ jobs: [], status: 'unavailable' });
+    } finally { window.FJ_CONFIG = previous; }
   });
 
   it('does nothing without a search term', async () => {
     const fetchImpl = vi.fn();
-    expect(await liveSearch({ q: '  ' }, async () => [], undefined, fetchImpl)).toEqual([]);
+    expect(await liveSearch({ q: '  ' }, async () => [], undefined, fetchImpl)).toEqual({ jobs: [], status: 'complete' });
     expect(fetchImpl).not.toHaveBeenCalled();
   });
 });

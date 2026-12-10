@@ -37,7 +37,9 @@ test('builds a publisher request from the search and edge headers', async () => 
 test('falls back on validation errors, maintenance and timeout', async () => {
   for (const fetchImpl of [async () => new Response(null, { status: 422 }), async () => new Response(null, { status: 503 }), async () => { throw new DOMException('Timeout', 'TimeoutError'); }]) {
     const handler = createPartnerHandler({ getKey: () => '7594', search: searchWhatJobs, fetchImpl });
-    assert.deepEqual(await (await handler(request(''))).json(), { jobs: [] });
+    const response = await handler(request(''));
+    assert.equal(response.status, 503);
+    assert.deepEqual(await response.json(), { jobs: [] });
   }
 });
 
@@ -48,4 +50,21 @@ test('a salary of all zeros is hidden, a real one is kept', async () => {
   assert.equal(cleanSalary(''), '');
   assert.equal(cleanSalary('$65,000 - $80,000'), '$65,000 - $80,000');
   assert.equal(cleanSalary('20.50 - 0.000000'), '20.50 - 0.000000');
+});
+
+
+test('valid zero matches stay successful; malformed upstream data is unavailable', async () => {
+  for (const [payload, status] of [[{data: []}, 200], [{message: 'private provider error'}, 503], [{data: null}, 503]]) {
+    const handler = createPartnerHandler({ getKey: () => '7594', search: searchWhatJobs, fetchImpl: async () => Response.json(payload) });
+    const response = await handler(request('Raleigh'));
+    assert.equal(response.status, status);
+    assert.deepEqual(await response.json(), {jobs: []});
+  }
+});
+
+test('missing configuration and admission limits are not successful zero matches', async () => {
+  for (const [getKey, admit, status] of [[() => '', undefined, 503], [() => '7594', async () => false, 429]]) {
+    const handler = createPartnerHandler({getKey, admit, search: async () => assert.fail('No provider call allowed')});
+    assert.equal((await handler(request('Raleigh'))).status, status);
+  }
 });
