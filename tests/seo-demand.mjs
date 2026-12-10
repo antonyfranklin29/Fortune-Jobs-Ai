@@ -65,3 +65,37 @@ test('new page schemas mirror visible FAQs and include BreadcrumbList and visibl
  const visible=[...html.match(/<section class="faq"[\s\S]*?<\/section>/)[0].matchAll(/<h3>(.*?)<\/h3><p>(.*?)<\/p>/g)].map(([,q,a])=>({q:decode(q),a:decode(a)}));
  assert.deepEqual(schemas[1].mainEntity.map(item=>({q:item.name,a:item.acceptedAnswer.text})),visible);
 });
+
+
+test('entry FAQs label their role/count/pay scope and require eight same-unit pay samples',()=>{
+ const rows=Array.from({length:8},(_,i)=>row(i,{job_title:'Junior Software Engineer',salary:'$'+(60000+i*10000)+'/year'}));
+ for(const count of [5,7,8]){
+  const pages=planEntry(rows.slice(0,count),roles,[{code:'TX',name:'Texas'}],now,date);
+  for(const page of pages){
+   const countFaq=page.faq.find(item=>item.q.startsWith('How many'));
+   assert.match(countFaq.q,/entry-level and new-grad/);assert.match(countFaq.a,/entry-level and new-grad/);
+   const pay=page.faq.find(item=>item.q.startsWith('How much'));
+   assert.match(pay.q,/entry-level and new-grad/);
+   if(count<8){assert.match(pay.a,/not enough listed pay/);assert(!pay.a.includes('$'));}
+   else{assert.match(pay.a,/based on 8 listings/);assert.match(pay.a,/25th–75th percentile/);}
+   const html=renderDemand(page,date);
+   const schema=JSON.parse([...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].find(([,body])=>JSON.parse(body)['@type']==='FAQPage')[1]);
+   assert.deepEqual(schema.mainEntity.map(item=>({q:item.name,a:item.acceptedAnswer.text})),page.faq);
+   assert(page.faq.length>=3 && page.faq.length<=5);
+  }
+ }
+});
+
+test('entry pay never combines units or counts internships to reach its minimum',()=>{
+ const rows=Array.from({length:8},(_,i)=>row(i,{job_title:'Junior Software Engineer',salary:i<4?'$80,000/year':'$40/hour'}));
+ const intern=row(90,{job_title:'Software Engineering Intern',salary:'$80,000/year'});
+ for(const page of planEntry([...rows,intern],roles,[],now,date)){
+  assert.match(page.faq.find(item=>item.q.startsWith('How much')).a,/not enough listed pay/);
+ }
+});
+
+test('entry experience FAQ agrees with singular and plural evidence counts',()=>{
+ const rows=Array.from({length:5},(_,i)=>row(i,{job_title:'Junior Software Engineer',job_description:i===0?'0–2 years of experience.':i===1?'No experience required.':''}));
+ const page=planEntry(rows,roles,[],now,date).find(item=>item.role);
+ assert.match(page.faq.find(item=>item.q==='Do I need experience?').a,/1 listing mentions 0–2 years and 1 listing says no experience required/);
+});
