@@ -1,0 +1,16 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {freshness,staticSeoContent} from '../scripts/seo-freshness.mjs';
+const html='<html><head><title>Job portal</title><meta name="description" content="Search jobs"><link rel="canonical" href="https://fortunejobsai.com/"><link rel="stylesheet" href="/asset-old.css"><script src="/asset-old.js"></script><style>body{color:red}</style></head><body><main><h1>Find jobs</h1><p>Browse current roles.</p><details><summary>Is search free?</summary><p>Search has a free option.</p></details></main></body></html>';
+test('homepage date survives clock-only and unrelated asset builds',()=>{
+ const first=freshness(null,staticSeoContent(html),'2026-12-04');
+ const rebuilt=html.replaceAll('asset-old','asset-new').replace('color:red','color:blue');
+ assert.deepEqual(freshness(first,staticSeoContent(rebuilt),'2026-12-09'),first);
+});
+test('visible copy, FAQ, search links and SEO metadata changes advance homepage date',()=>{
+ const first=freshness(null,staticSeoContent(html),'2026-12-04');
+ for(const changed of [html.replace('Find jobs','Find relevant jobs'),html.replace('Search has a free option.','Search before creating an account.'),html.replace('Search jobs','Search current jobs'),html.replace('https://fortunejobsai.com/','https://fortunejobsai.com/new/'),html.replace('</main>','<a href="/jobs/">Browse roles</a></main>')]){
+  const next=freshness(first,staticSeoContent(changed),'2026-12-09');
+  assert.equal(next.lastmod,'2026-12-09');assert.notEqual(next.digest,first.digest);
+ }
+});
