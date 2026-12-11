@@ -1,5 +1,6 @@
-// Local build + synthetic account/catalogue/RPC only. No real login, provider,
-// payment, email, telemetry or production database call is permitted.
+// Local build + synthetic account/catalogue/RPC. QA_LIVE=1 reads live same-origin
+// static GETs after release; APIs remain fixtures in both modes. No real login,
+// provider, payment, email, telemetry or production database call is permitted.
 import assert from 'node:assert/strict';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {resolve,extname,join,sep} from 'node:path';
@@ -8,6 +9,7 @@ import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root=fileURLToPath(new URL('../',import.meta.url)),output=resolve(process.env.QA_OUTPUT || join(root,'..','plans-1210-qa'));
+const live=process.env.QA_LIVE==='1';
 await mkdir(output,{recursive:true});
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH || undefined});
 const user={id:'00000000-0000-4000-8000-000000000001',email:'fixture@example.invalid',aud:'authenticated',role:'authenticated',user_metadata:{}};
@@ -26,6 +28,7 @@ try{
   await page.route('**/*',async route=>{
    const request=route.request(),url=new URL(request.url());
    if(url.hostname==='fortunejobsai.com'){
+    if(live)return request.method()==='GET'?route.continue():route.abort();
     const relative=url.pathname==='/'?'index.html':url.pathname.slice(1);
     for(const base of [join(root,'react','dist'),root]){
      const file=resolve(base,relative);if(!file.startsWith(resolve(base)+sep))continue;
@@ -89,5 +92,5 @@ try{
   assert.deepEqual(errors,[]);report.push({name,width,remaining,plan,receiptCalls:receipts.length,catalogueCalls:catalogue.length,passed:true});
   await context.close();
  }
- await writeFile(join(output,'results.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({passed:true,report,artifacts:output},null,2));
+ await writeFile(join(output,'results.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({passed:true,mode:live?'live static GETs with API fixtures':'local build with API fixtures',report,artifacts:output},null,2));
 }finally{await browser.close();}
