@@ -20,3 +20,23 @@ test('publishes only matched domains and never includes the secret key', () => {
   assert.doesNotMatch(result, /unknown/);
   assert.doesNotMatch(result, /SECRET/);
 });
+
+test('reviewed aliases publish their domain and skip invalid entries', async () => {
+  const { cleanAliases } = await import('../scripts/sync-company-logos.mjs');
+  const aliases = cleanAliases({ _note: 'x', 'Bayada  Home Health Care': 'bayada.com', bad: 'not a domain', also: 42 });
+  assert.deepEqual({ ...aliases }, { 'bayada home health care': 'bayada.com' });
+  const result = renderMap({ 'bayada home health care': { status: 'review' }, acme: { status: 'matched', domain: 'acme.com' } }, 'pk_public123', aliases);
+  assert.match(result, /"bayada home health care": "https:\/\/img\.logo\.dev\/bayada\.com\?/);
+  assert.match(result, /img\.logo\.dev\/acme\.com/);
+  assert.doesNotMatch(result, /not a domain/);
+});
+
+test('every committed alias is a valid domain', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const raw = JSON.parse(await readFile(new URL('../data/company-logo-aliases.json', import.meta.url), 'utf8'));
+  for (const [name, domain] of Object.entries(raw)) {
+    if (name.startsWith('_')) continue;
+    assert.equal(name, name.toLowerCase().trim().replace(/\s+/g, ' '), name);
+    assert.match(domain, /^(?:[a-z0-9-]+\.)+[a-z]{2,}$/, name);
+  }
+});
