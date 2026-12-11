@@ -26,9 +26,12 @@ function entryModel(rows,role,region,date) {
  const jobs=rows.filter(job=>!entryEvidence(job).internship),internships=rows.length-jobs.length;
  const label=role?.name || 'U.S.',place=region?.name || 'the United States',facts=areaFacts(jobs,role?.id || '');
  const years=jobs.filter(job=>entryEvidence(job).years).length,noExperience=jobs.filter(job=>entryEvidence(job).noExperience).length;
- const target={role:role?.id || '',title:role?.name || 'entry-level and new-grad'};
+ // Entry-page pay uses the same eight-listing, same-unit minimum as salary pages.
+ facts.pay=salaryStats(jobs,role?.id || '');
+ const target={role:role?.id || '',title:'entry-level and new-grad'+(role?' '+role.name:'')};
  const faq=areaFaq(target,facts,date,place,jobs).filter(item=>!item.q.startsWith('Are there entry-level') && !item.q.includes('license')).slice(0,4);
- faq.push({q:'Do I need experience?',a:years || noExperience?`${fmt(years)} listings mention 0–2 years and ${fmt(noExperience)} say no experience required. Other requirements vary; review the original posting. A title match alone does not confirm eligibility.`:'These listings match explicit entry-level, junior, graduate or early-career titles. A title alone does not confirm an experience requirement; review the original posting.'});
+ if(!facts.pay)faq.splice(1,0,{q:`How much do ${target.title} jobs in ${place} pay?`,a:'There is not enough listed pay to show a range. At least 8 current listings with usable pay in the same unit are needed; hourly and yearly amounts are not mixed.'});
+ faq.push({q:'Do I need experience?',a:years || noExperience?`${fmt(years)} ${years===1?'listing mentions':'listings mention'} 0–2 years and ${fmt(noExperience)} ${noExperience===1?'listing says':'listings say'} no experience required. Other requirements vary; review the original posting. A title match alone does not confirm eligibility.`:'These listings match explicit entry-level, junior, graduate or early-career titles. A title alone does not confirm an experience requirement; review the original posting.'});
  const answer=`Fortune Jobs AI lists ${fmt(jobs.length)} open entry-level and new-grad ${role?role.name+' ':''}jobs in ${place}, updated ${dateLabel(date)}. `+
   (internships?`${fmt(internships)} internship listings are shown separately and are not included in that job count. `:'')+
   'Matches use explicit junior, graduate and early-career titles or descriptions mentioning 0–2 years or no experience required. Check each original posting for requirements. This job portal is for every job seeker; all experience levels remain available.';
