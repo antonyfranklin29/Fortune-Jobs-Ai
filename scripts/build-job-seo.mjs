@@ -1,4 +1,4 @@
-import {freshness} from './seo-freshness.mjs';
+import {freshness,staticSeoContent} from './seo-freshness.mjs';
 import {editorialSection,WEEK_FOCUS_PAGES} from '../jobs/editorial.mjs';
 import { access, mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
@@ -507,6 +507,8 @@ async function build({onlyPriority=false}={}) {
     catch(error){if(error.code!=='ENOENT')throw error;}
   }
   const sitemap = join(ROOT, 'sitemap.xml');
+  const homepage=await readFile(join(ROOT,'index.html'),'utf8');
+  newFreshness['/']=freshness(oldFreshness['/'],staticSeoContent(homepage),date);
   const paths = [
     ...(indexed.length || demand.length ? ['/jobs/'] : []),
     ...(newFreshness['/application-tracker.html']?['/application-tracker.html']:[]),
@@ -515,7 +517,8 @@ async function build({onlyPriority=false}={}) {
     ...indexed.map(({ target }) => areaPath(target)),
     ...postings.map(job => postingPath(job.id)),
   ];
-  await writeFile(sitemap, addSitemapUrls(await readFile(sitemap, 'utf8'), paths, date, newFreshness));
+  const staticXml=updateSelectedLastmods(await readFile(sitemap,'utf8'),{'/':newFreshness['/']});
+  await writeFile(sitemap, addSitemapUrls(staticXml, paths, date, newFreshness));
   await writeFile(join(ROOT,'jobs/seo-freshness.json'),JSON.stringify(newFreshness,null,2)+'\n');
   const llms=join(ROOT,'llms.txt');
   await writeFile(llms,updateLlms(await readFile(llms,'utf8'),allPaths));

@@ -11,3 +11,13 @@ export function freshness(previous, html, date, rows=[]) {
   const digest=contentDigest(html,rows);
   return {digest,lastmod:previous?.digest===digest ? previous.lastmod : date};
 }
+
+// Static app shells change asset hashes on unrelated builds. Track the
+// homepage's crawlable copy/metadata instead, including its visible FAQ.
+export function staticSeoContent(html) {
+  return html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,'')
+    .replace(/<!--[\s\S]*?-->/g,'')
+    .replace(/<link\b[^>]*>/gi,tag=>/\brel=["']canonical["']/i.test(tag)?tag:'')
+    .replace(/\s+/g,' ').trim();
+}
