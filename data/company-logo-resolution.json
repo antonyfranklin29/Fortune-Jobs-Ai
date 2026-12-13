@@ -24276,7 +24276,7 @@
   "christiana care health services": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-10-31T14:37:22.533Z",
+    "checked_at": "2026-12-13T23:56:58.543Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -75514,7 +75514,7 @@
   "university of arkansas": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-10T16:29:35.640Z",
+    "checked_at": "2026-12-13T23:58:16.467Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -79112,7 +79112,7 @@
   "arch capital group": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:25.277Z",
+    "checked_at": "2026-12-13T23:56:44.130Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -79121,11 +79121,11 @@
       },
       {
         "name": "Arch Capital",
-        "domain": "archcapital.com.br"
+        "domain": "archcapitalgrp.com"
       },
       {
         "name": "Arch Capital",
-        "domain": "archcapitalgrp.com"
+        "domain": "archcapital.com.br"
       },
       {
         "name": "Arch Capital",
@@ -79146,12 +79146,16 @@
   "auto-owners insurance company": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:25.833Z",
+    "checked_at": "2026-12-13T23:56:49.122Z",
     "resolver_version": 2,
     "candidates": [
       {
         "name": "Auto-Owners Insurance",
         "domain": "aoins.com"
+      },
+      {
+        "name": "Auto-Owners Insurance",
+        "domain": "auto-ownersinsurance.com"
       },
       {
         "name": "Auto-Owners",
@@ -79164,17 +79168,13 @@
       {
         "name": "Boat Owners Insurance",
         "domain": "everbroker.io"
-      },
-      {
-        "name": "Owners",
-        "domain": "joinowners.com"
       }
     ]
   },
   "bering straits native corporation": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:26.104Z",
+    "checked_at": "2026-12-13T23:56:51.290Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -79190,12 +79190,12 @@
         "domain": "beringalakaina.com"
       },
       {
-        "name": "Straits",
-        "domain": "straitstimes.com"
-      },
-      {
         "name": "bering",
         "domain": "bering-kopal.de"
+      },
+      {
+        "name": "Straits",
+        "domain": "straitstimes.com"
       }
     ]
   },
@@ -79208,7 +79208,7 @@
   "cascade maverik lacrosse": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:26.659Z",
+    "checked_at": "2026-12-13T23:56:55.529Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -79236,7 +79236,7 @@
   "centers for medicare & medicaid services": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:26.967Z",
+    "checked_at": "2026-12-13T23:56:56.913Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -79244,12 +79244,12 @@
         "domain": "cms.gov"
       },
       {
-        "name": "Centers for Medicare & Medicaid Services",
-        "domain": "velatura.org"
+        "name": "Medicaid",
+        "domain": "medicaiddirectors.org"
       },
       {
         "name": "Medicaid",
-        "domain": "medicaiddirectors.org"
+        "domain": "medicaidinnovations.com"
       },
       {
         "name": "MEDICAID",
@@ -79270,7 +79270,7 @@
   "crown equipment corporation": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:27.500Z",
+    "checked_at": "2026-12-13T23:57:04.419Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -79298,7 +79298,7 @@
   "dentive hq": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:27.760Z",
+    "checked_at": "2026-12-13T23:57:05.515Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -79315,11 +79315,11 @@
       },
       {
         "name": "HQ",
-        "domain": "hq.se"
+        "domain": "hiq.co.za"
       },
       {
         "name": "HQ",
-        "domain": "hqtravel.com"
+        "domain": "hq.se"
       }
     ]
   },
@@ -79378,7 +79378,7 @@
   "estaffing inc": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:29.408Z",
+    "checked_at": "2026-12-13T23:57:09.104Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -79398,15 +79398,15 @@
         "domain": "8020.inc"
       },
       {
-        "name": "Inc Management BV",
-        "domain": "inc-management.com"
+        "name": "A6",
+        "domain": "a6.inc"
       }
     ]
   },
   "federal home loan bank of des moines": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:29.703Z",
+    "checked_at": "2026-12-13T23:57:10.746Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -79434,7 +79434,7 @@
   "gulf coast bank & trust company": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:29.983Z",
+    "checked_at": "2026-12-13T23:57:15.690Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -79462,7 +79462,7 @@
   "henry ford health": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:30.265Z",
+    "checked_at": "2026-12-13T23:57:17.909Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -79474,23 +79474,23 @@
         "domain": "henryfordhealthdatasettlement.com"
       },
       {
+        "name": "Henry Ford Health",
+        "domain": "henryfordhealth.org"
+      },
+      {
         "name": "Henry Ford",
         "domain": "henryfordfairlane.org"
       },
       {
         "name": "Henry Ford College",
         "domain": "hfcc.edu"
-      },
-      {
-        "name": "Henry Ford Health System",
-        "domain": "henryfordmacomb.com"
       }
     ]
   },
   "hireitpeople": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:30.519Z",
+    "checked_at": "2026-12-13T23:57:19.161Z",
     "resolver_version": 2,
     "candidates": []
   },
@@ -79503,7 +79503,7 @@
   "innovative consulting & management services, llc": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:31.106Z",
+    "checked_at": "2026-12-13T23:57:22.414Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -79515,16 +79515,16 @@
         "domain": "icshumancapital.com"
       },
       {
+        "name": "Natural Area",
+        "domain": "naturalarea.com.au"
+      },
+      {
         "name": "Innovative Cost Management Services",
         "domain": "icmsbenefits.com"
       },
       {
-        "name": "Innovative Ag Services LLC",
-        "domain": "innovativeag.net"
-      },
-      {
-        "name": "Innovative Management",
-        "domain": "innovative-mgmt.com"
+        "name": "Innovative Consulting",
+        "domain": "innovativeaiconsult.com"
       }
     ]
   },
@@ -79543,7 +79543,7 @@
   "kentucky farm bureau mutual ins co": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:31.920Z",
+    "checked_at": "2026-12-13T23:57:26.500Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -79563,36 +79563,36 @@
         "domain": "tpfm.org"
       },
       {
-        "name": "Midwest Family Mutual Ins",
-        "domain": "midwestfamily.com"
+        "name": "Guardian Mutual Ins",
+        "domain": "guardianmutualins.net"
       }
     ]
   },
   "louisiana organ procurement agency": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:32.185Z",
+    "checked_at": "2026-12-13T23:57:30.348Z",
     "resolver_version": 2,
     "candidates": [
       {
-        "name": "Carolina Organ Procurement",
-        "domain": "carolinadonorservices.org"
-      },
-      {
         "name": "ORGAN PROCUREMENT AGENCY OF MICHIGAN",
         "domain": "giftoflifemichigan.org"
+      },
+      {
+        "name": "Carolina Organ Procurement",
+        "domain": "carolinadonorservices.org"
       },
       {
         "name": "Organ",
         "domain": "organdonor.gov"
       },
       {
-        "name": "Organ",
-        "domain": "organandsons.com"
+        "name": "organ",
+        "domain": "organ.io"
       },
       {
         "name": "Organ",
-        "domain": "organ.es"
+        "domain": "organandsons.com"
       }
     ]
   },
@@ -79605,7 +79605,7 @@
   "metropolitan community college": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:32.715Z",
+    "checked_at": "2026-12-13T23:57:35.002Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -79633,7 +79633,7 @@
   "mfinite consulting llc": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:32.999Z",
+    "checked_at": "2026-12-13T23:57:35.287Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -79649,19 +79649,19 @@
         "domain": "w00w00.llc"
       },
       {
-        "name": "VTekis Consulting LLC",
-        "domain": "vtekis.com"
-      },
-      {
         "name": "Taipei101 Network",
         "domain": "taipei101.llc"
+      },
+      {
+        "name": "CONSULTING LLC",
+        "domain": "consulting.mk"
       }
     ]
   },
   "mindful support services": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:33.275Z",
+    "checked_at": "2026-12-13T23:57:36.395Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -79689,7 +79689,7 @@
   "national indemnity company": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:33.550Z",
+    "checked_at": "2026-12-13T23:57:39.451Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -79724,7 +79724,7 @@
   "puget sound energy": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:34.073Z",
+    "checked_at": "2026-12-13T23:57:52.949Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -79752,7 +79752,7 @@
   "riverbank": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:34.337Z",
+    "checked_at": "2026-12-13T23:57:56.113Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -79780,7 +79780,7 @@
   "ruffin": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:34.599Z",
+    "checked_at": "2026-12-13T23:57:56.941Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -79792,23 +79792,23 @@
         "domain": "chadruffinmd.com"
       },
       {
+        "name": "Ruffin Companies",
+        "domain": "ruffincompanies.com"
+      },
+      {
         "name": "Ruffin Consulting",
         "domain": "ruffinpc.com"
       },
       {
         "name": "Ruffin Roofing",
         "domain": "ruffinroofing.com"
-      },
-      {
-        "name": "Ruffin Companies",
-        "domain": "ruffincompanies.com"
       }
     ]
   },
   "smadex slu": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:34.858Z",
+    "checked_at": "2026-12-13T23:58:01.063Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -79836,7 +79836,7 @@
   "southern farm bureau life insurance company": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:35.134Z",
+    "checked_at": "2026-12-13T23:58:02.263Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -79856,8 +79856,8 @@
         "domain": "kyfb.com"
       },
       {
-        "name": "American Farm Life Insurance Company",
-        "domain": "americanfarmlife.com"
+        "name": "Florida Farm Bureau Insurance",
+        "domain": "floridafarmbureau.com"
       }
     ]
   },
@@ -79870,7 +79870,7 @@
   "st. charles health system": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:35.721Z",
+    "checked_at": "2026-12-13T23:58:04.631Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -79898,9 +79898,13 @@
   "systems integration solutions": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:36.003Z",
+    "checked_at": "2026-12-13T23:58:06.801Z",
     "resolver_version": 2,
     "candidates": [
+      {
+        "name": "Grantek",
+        "domain": "grantek.com"
+      },
       {
         "name": "Systems Integration Solutions",
         "domain": "sisinc.com"
@@ -79916,17 +79920,13 @@
       {
         "name": "Systems Integration,",
         "domain": "sitexas.com"
-      },
-      {
-        "name": "Systems Integration",
-        "domain": "sys-int.com"
       }
     ]
   },
   "t. parker host": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:36.262Z",
+    "checked_at": "2026-12-13T23:58:07.062Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -79938,23 +79938,23 @@
         "domain": "twhiteparker.com"
       },
       {
+        "name": "Host",
+        "domain": "host-students.com"
+      },
+      {
         "name": "Parker",
         "domain": "getparker.com"
       },
       {
         "name": "Host",
-        "domain": "host-students.com"
-      },
-      {
-        "name": "Host",
-        "domain": "hostandstay.co.uk"
+        "domain": "hostdefense.com"
       }
     ]
   },
   "toast": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:36.526Z",
+    "checked_at": "2026-12-13T23:58:10.704Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -79967,22 +79967,22 @@
       },
       {
         "name": "TOAST",
-        "domain": "toast.net"
-      },
-      {
-        "name": "TOAST",
         "domain": "lovetoast.co.uk"
       },
       {
         "name": "Toast",
         "domain": "trytoast.ca"
+      },
+      {
+        "name": "TOAST",
+        "domain": "toast.au"
       }
     ]
   },
   "tulane university": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:36.791Z",
+    "checked_at": "2026-12-13T23:58:13.411Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -79994,12 +79994,12 @@
         "domain": "tulane-loyolafcu.net"
       },
       {
-        "name": "Tulane AKPsi",
-        "domain": "tulaneakpsi.org"
-      },
-      {
         "name": "Tulane Hillel",
         "domain": "tulanehillel.org"
+      },
+      {
+        "name": "Tulane AKPsi",
+        "domain": "tulaneakpsi.org"
       },
       {
         "name": "Tulane Ventures",
@@ -80010,7 +80010,7 @@
   "turner industries": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:37.056Z",
+    "checked_at": "2026-12-13T23:58:13.674Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -80038,7 +80038,7 @@
   "u.s. army corps of engineers": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-13T16:34:37.333Z",
+    "checked_at": "2026-12-13T23:58:13.954Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -176388,6 +176388,7564 @@
       {
         "name": "IFC WORLD BANK GROUP USA",
         "domain": "devbusiness.com"
+      }
+    ]
+  },
+  "360care llc": {
+    "status": "matched",
+    "domain": "360care.com",
+    "checked_at": "2026-12-13T23:56:37.877Z",
+    "resolver_version": 2
+  },
+  "accelevation llc": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:38.177Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Accelevation LLC",
+        "domain": "accelevationllc.com"
+      },
+      {
+        "name": "Accelevation",
+        "domain": "accelevation.com"
+      },
+      {
+        "name": "LLC",
+        "domain": "llc-avocats.com"
+      },
+      {
+        "name": "w00w00",
+        "domain": "w00w00.llc"
+      },
+      {
+        "name": "Taipei101 Network",
+        "domain": "taipei101.llc"
+      }
+    ]
+  },
+  "access health louisiana": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:38.459Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Access Health Louisiana",
+        "domain": "accesshealthla.org"
+      },
+      {
+        "name": "Health Access",
+        "domain": "health-access.org"
+      },
+      {
+        "name": "Access Health",
+        "domain": "accesshealth.org"
+      },
+      {
+        "name": "Access Health",
+        "domain": "accesshealth.com.au"
+      },
+      {
+        "name": "Access Health",
+        "domain": "access-health.org"
+      }
+    ]
+  },
+  "advanced dermatology and cosmetic surgery": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:38.757Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Advanced Dermatology and Cosmetic Surgery",
+        "domain": "advancedderm.com"
+      },
+      {
+        "name": "Advanced Dermatology & Cosmetic Surgery Center",
+        "domain": "yourgreatskin.com"
+      },
+      {
+        "name": "Advanced Cosmetic Surgery",
+        "domain": "advancedcosmeticsurgery-sc.com"
+      },
+      {
+        "name": "Greenberg Cosmetic Surgery and Dermatology",
+        "domain": "greenbergcosmeticsurgery.com"
+      },
+      {
+        "name": "Heller Dermatology and Cosmetic Surgery",
+        "domain": "hellerderm.com"
+      }
+    ]
+  },
+  "afc development": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:39.039Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "AFC",
+        "domain": "safc.com"
+      },
+      {
+        "name": "AFC",
+        "domain": "afcsushi.com"
+      },
+      {
+        "name": "AFC",
+        "domain": "afcnz.com"
+      },
+      {
+        "name": "AFC",
+        "domain": "afc-holcroft.com"
+      },
+      {
+        "name": "AFC",
+        "domain": "afcconstruction.com"
+      }
+    ]
+  },
+  "agri-mark/cabot creamery": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:39.318Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Cabot Creamery Cooperative",
+        "domain": "cabotcreamery.com"
+      },
+      {
+        "name": "Agri Mark",
+        "domain": "agrimark.coop"
+      },
+      {
+        "name": "Cabot",
+        "domain": "ecabot.com"
+      },
+      {
+        "name": "Cabot",
+        "domain": "cabot.com"
+      },
+      {
+        "name": "Cabot, Cabot & Forbes",
+        "domain": "ccfne.com"
+      }
+    ]
+  },
+  "ahf": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:39.580Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "AHF",
+        "domain": "ahfproducts.com"
+      },
+      {
+        "name": "AHF",
+        "domain": "ahfvitamins.com"
+      },
+      {
+        "name": "AHF",
+        "domain": "ahf.de"
+      },
+      {
+        "name": "ahf",
+        "domain": "ahf-verwaltung.de"
+      },
+      {
+        "name": "ahf",
+        "domain": "ahf.com"
+      }
+    ]
+  },
+  "alaska heart institute": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:39.851Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Alaska Heart & Vascular Institute",
+        "domain": "alaskaheart.com"
+      },
+      {
+        "name": "Alaska",
+        "domain": "alaska.gov"
+      },
+      {
+        "name": "Heart Mind Institute",
+        "domain": "heartmind.co"
+      },
+      {
+        "name": "ALASKA SONGBIRD INSTITUTE",
+        "domain": "aksongbird.org"
+      },
+      {
+        "name": "Apex Heart Institute",
+        "domain": "apexheart.in"
+      }
+    ]
+  },
+  "all care health center": {
+    "status": "matched",
+    "domain": "allcarehealthcenter.org",
+    "checked_at": "2026-12-13T23:56:40.143Z",
+    "resolver_version": 2
+  },
+  "allergy partners": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:40.487Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Allergy Partners",
+        "domain": "allergypartnersshop.com"
+      },
+      {
+        "name": "Allergy Partners PLLC",
+        "domain": "allergypartners.com"
+      },
+      {
+        "name": "Allergy",
+        "domain": "allergyasthmanetwork.org"
+      },
+      {
+        "name": "ALLERGY",
+        "domain": "allergyasthmaarthritisnj.com"
+      },
+      {
+        "name": "Allergy",
+        "domain": "allergyasc.com"
+      }
+    ]
+  },
+  "allina health system": {
+    "status": "matched",
+    "domain": "allinahealthsystem.com",
+    "checked_at": "2026-12-13T23:56:40.778Z",
+    "resolver_version": 2
+  },
+  "amaze health": {
+    "status": "matched",
+    "domain": "amazehealth.com",
+    "checked_at": "2026-12-13T23:56:41.072Z",
+    "resolver_version": 2
+  },
+  "ambius": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:41.330Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Ambius",
+        "domain": "ambius.com"
+      },
+      {
+        "name": "Ambius",
+        "domain": "ambius.nl"
+      },
+      {
+        "name": "Ambius Sverige",
+        "domain": "ambius.se"
+      },
+      {
+        "name": "Ambius Deutschland",
+        "domain": "ambius.de"
+      },
+      {
+        "name": "Ambius Australia",
+        "domain": "ambiusindoorplants.com.au"
+      }
+    ]
+  },
+  "america's best": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:41.600Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "America's Best",
+        "domain": "americasbestwindowsdoors.com"
+      },
+      {
+        "name": "America's Best",
+        "domain": "americasbestinc.com"
+      },
+      {
+        "name": "America's Best Contacts",
+        "domain": "americasbest.com"
+      },
+      {
+        "name": "America's Best Hearing",
+        "domain": "americasbesthearing.com"
+      },
+      {
+        "name": "America's Best Franchises",
+        "domain": "americasbestfranchises.com"
+      }
+    ]
+  },
+  "american oncology network": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:41.883Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "The US Oncology Network",
+        "domain": "usoncology.com"
+      },
+      {
+        "name": "Oncology Voice Network",
+        "domain": "oncologyvoicenetwork.com"
+      },
+      {
+        "name": "Oncology",
+        "domain": "aoncology.com"
+      },
+      {
+        "name": "Kaizen Oncology Network",
+        "domain": "kaizenoncology.com"
+      },
+      {
+        "name": "Oncology Learning Network",
+        "domain": "oncnet.com"
+      }
+    ]
+  },
+  "american vision partners": {
+    "status": "matched",
+    "domain": "americanvisionpartners.com",
+    "checked_at": "2026-12-13T23:56:42.157Z",
+    "resolver_version": 2
+  },
+  "anne arundel dermatology, p.a.": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:42.431Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Anne Arundel Gastroenterology",
+        "domain": "aagastro.com"
+      },
+      {
+        "name": "Leadership Anne Arundel",
+        "domain": "leadershipaa.org"
+      },
+      {
+        "name": "Anne Arundel Community College",
+        "domain": "aacc.edu"
+      },
+      {
+        "name": "ANNE ARUNDEL RHEUMATOLOGY",
+        "domain": "annearundelrheumatology.org"
+      },
+      {
+        "name": "Anne Arundel Roofing",
+        "domain": "annearundelroofers.com"
+      }
+    ]
+  },
+  "anne arundel urology pa": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:42.697Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Anne Arundel Gastroenterology",
+        "domain": "aagastro.com"
+      },
+      {
+        "name": "Leadership Anne Arundel",
+        "domain": "leadershipaa.org"
+      },
+      {
+        "name": "Anne Arundel Community College",
+        "domain": "aacc.edu"
+      },
+      {
+        "name": "ANNE ARUNDEL RHEUMATOLOGY",
+        "domain": "annearundelrheumatology.org"
+      },
+      {
+        "name": "Anne Arundel Roofing",
+        "domain": "annearundelroofers.com"
+      }
+    ]
+  },
+  "apderm management, llc": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:42.990Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "APDerm",
+        "domain": "apderm.com"
+      },
+      {
+        "name": "LLC",
+        "domain": "llc-avocats.com"
+      },
+      {
+        "name": "w00w00",
+        "domain": "w00w00.llc"
+      },
+      {
+        "name": "Taipei101 Network",
+        "domain": "taipei101.llc"
+      },
+      {
+        "name": "CF119 Capital LLC",
+        "domain": "cf119.llc"
+      }
+    ]
+  },
+  "apex staffing": {
+    "status": "matched",
+    "domain": "apexstaffing.net",
+    "checked_at": "2026-12-13T23:56:43.256Z",
+    "resolver_version": 2
+  },
+  "apico pain management": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:43.574Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "APICO Pain Management",
+        "domain": "apicopain.com"
+      },
+      {
+        "name": "APICO",
+        "domain": "apico.com.sa"
+      },
+      {
+        "name": "APICO",
+        "domain": "apico.eu"
+      },
+      {
+        "name": "Pain Management",
+        "domain": "paintreatmentmd.com"
+      },
+      {
+        "name": "Apico International",
+        "domain": "apico.co.uk"
+      }
+    ]
+  },
+  "aps": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:43.842Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "APS",
+        "domain": "aps.com"
+      },
+      {
+        "name": "APS",
+        "domain": "aphysci.com"
+      },
+      {
+        "name": "APS",
+        "domain": "apsc.ca"
+      },
+      {
+        "name": "APS",
+        "domain": "apsremoterx.com"
+      },
+      {
+        "name": "APS",
+        "domain": "adaptiveprocessing.com"
+      }
+    ]
+  },
+  "ardán, a community of companies": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:44.417Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Ardán",
+        "domain": "ardan.ie"
+      },
+      {
+        "name": "Ardán Collective",
+        "domain": "ardancollective.com"
+      },
+      {
+        "name": "Acceleration Community of Companies",
+        "domain": "accelerationcc.com"
+      },
+      {
+        "name": "A Companies",
+        "domain": "dacompanies.com"
+      },
+      {
+        "name": "A Companies",
+        "domain": "ea-companies.com"
+      }
+    ]
+  },
+  "arguindegui management": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:44.690Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Arguindegui Oil Companies",
+        "domain": "argpetro.com"
+      },
+      {
+        "name": "MANAGEMENT COLLEG",
+        "domain": "management-colleg.com"
+      },
+      {
+        "name": "Management One",
+        "domain": "management-one.com"
+      },
+      {
+        "name": "Management Dynamics",
+        "domain": "management-dynamics.com"
+      },
+      {
+        "name": "Management Forum Starnberg",
+        "domain": "management-forum.de"
+      }
+    ]
+  },
+  "arise carestaff": {
+    "status": "matched",
+    "domain": "arisecarestaff.com",
+    "checked_at": "2026-12-13T23:56:44.951Z",
+    "resolver_version": 2
+  },
+  "arizona center for cancer care": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:45.235Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Arizona Center for Cancer Care",
+        "domain": "arizonaccc.com"
+      },
+      {
+        "name": "Arizona Cancer Center",
+        "domain": "arizonacancercenter.org"
+      },
+      {
+        "name": "Cancer Care Center",
+        "domain": "cancercarecenter.nl"
+      },
+      {
+        "name": "Eastchester Center for Cancer Care",
+        "domain": "eastchestercenter.com"
+      },
+      {
+        "name": "The START Center for Cancer Care",
+        "domain": "thestartcenter.com"
+      }
+    ]
+  },
+  "arizona pain": {
+    "status": "matched",
+    "domain": "arizonapain.com",
+    "checked_at": "2026-12-13T23:56:45.504Z",
+    "resolver_version": 2
+  },
+  "arkansas children's": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:45.769Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Arkansas Children's",
+        "domain": "archildrens.org"
+      },
+      {
+        "name": "Arkansas",
+        "domain": "arkansas.gov"
+      },
+      {
+        "name": "Northwest Arkansas Children's Shelter",
+        "domain": "nwacs.org"
+      },
+      {
+        "name": "Arkansas",
+        "domain": "arkmfa.org"
+      },
+      {
+        "name": "Arkansas",
+        "domain": "arkbar.com"
+      }
+    ]
+  },
+  "arkansas children's hospital northwest": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:46.041Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Arkansas Children's",
+        "domain": "archildrens.org"
+      },
+      {
+        "name": "Northwest Arkansas Children's Shelter",
+        "domain": "nwacs.org"
+      },
+      {
+        "name": "Northwest Arkansas",
+        "domain": "findingnwa.com"
+      },
+      {
+        "name": "Children's Hospital",
+        "domain": "childrenshospitalvanderbilt.org"
+      },
+      {
+        "name": "Boston Children's Hospital",
+        "domain": "childrenshospital.org"
+      }
+    ]
+  },
+  "arkansas dermatology": {
+    "status": "matched",
+    "domain": "arkansasdermatology.com",
+    "checked_at": "2026-12-13T23:56:46.322Z",
+    "resolver_version": 2
+  },
+  "armada": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:46.596Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Armada",
+        "domain": "armada.ai"
+      },
+      {
+        "name": "ARMADA",
+        "domain": "armadausa.com"
+      },
+      {
+        "name": "Armada",
+        "domain": "armadafinancial.com"
+      },
+      {
+        "name": "Armada",
+        "domain": "armadarecovery.com"
+      },
+      {
+        "name": "ARMADA",
+        "domain": "agencearmada.com"
+      }
+    ]
+  },
+  "arsiem": {
+    "status": "matched",
+    "domain": "arsiem.com",
+    "checked_at": "2026-12-13T23:56:46.859Z",
+    "resolver_version": 2
+  },
+  "arthritis & rheumatism associates pc": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:47.146Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "ARTHRITIS & RHEUMATISM ASSOCIATES PL",
+        "domain": "araclearwater.com"
+      },
+      {
+        "name": "Rheumatism",
+        "domain": "reumatiker.se"
+      },
+      {
+        "name": "ARTHRITIS ASSOCIATES",
+        "domain": "arthritisassociatesofkingsport.com"
+      },
+      {
+        "name": "Arthritis Associates",
+        "domain": "arthritistexas.com"
+      },
+      {
+        "name": "Arthritis Associates",
+        "domain": "arthritisassociateschatt.com"
+      }
+    ]
+  },
+  "ascension depaul services": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:47.424Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Home - Ascension DePaul Services",
+        "domain": "adssa.org"
+      },
+      {
+        "name": "DePaul",
+        "domain": "depaul.org"
+      },
+      {
+        "name": "Ascension",
+        "domain": "ascension.org"
+      },
+      {
+        "name": "DePaul University",
+        "domain": "depaul.edu"
+      },
+      {
+        "name": "DePaul",
+        "domain": "depaularkansas.org"
+      }
+    ]
+  },
+  "aspen infusion": {
+    "status": "matched",
+    "domain": "aspeninfusion.com",
+    "checked_at": "2026-12-13T23:56:47.705Z",
+    "resolver_version": 2
+  },
+  "associates in dermatology": {
+    "status": "matched",
+    "domain": "associatesindermatology.com",
+    "checked_at": "2026-12-13T23:56:47.983Z",
+    "resolver_version": 2
+  },
+  "atlantic health strategies": {
+    "status": "matched",
+    "domain": "atlantichealthstrategies.com",
+    "checked_at": "2026-12-13T23:56:48.256Z",
+    "resolver_version": 2
+  },
+  "augusta pain consultants pc": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:48.528Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Augusta Pain Ctr",
+        "domain": "augustapaincenter.com"
+      },
+      {
+        "name": "AUGUSTA SMILECARE PC",
+        "domain": "augustasmilecare.com"
+      },
+      {
+        "name": "PC Consultants",
+        "domain": "pcconsultants.co.uk"
+      },
+      {
+        "name": "AUGUSTA RETINA CONSULTANTS",
+        "domain": "augustaretina.com"
+      },
+      {
+        "name": "California Pain Consultants",
+        "domain": "californiapain.com"
+      }
+    ]
+  },
+  "austin careers": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:48.793Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Careers",
+        "domain": "hhccareers.org"
+      },
+      {
+        "name": "Careers",
+        "domain": "e-careers.com"
+      },
+      {
+        "name": "Careers",
+        "domain": "careers.coop"
+      },
+      {
+        "name": "Meta Careers",
+        "domain": "metacareers.com"
+      },
+      {
+        "name": "Austin",
+        "domain": "austintexas.gov"
+      }
+    ]
+  },
+  "avenues recovery": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:49.383Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "AVENUES RECOVERY CENTER",
+        "domain": "avenuesrecovery.com"
+      },
+      {
+        "name": "Avenues",
+        "domain": "ccavenue.com"
+      },
+      {
+        "name": "Avenues",
+        "domain": "avenues.life"
+      },
+      {
+        "name": "Avenues",
+        "domain": "avenuesofpa.org"
+      },
+      {
+        "name": "AVENUES",
+        "domain": "avenues.studio"
+      }
+    ]
+  },
+  "baptist health": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:49.658Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Baptist Health",
+        "domain": "baptisthealth.net"
+      },
+      {
+        "name": "Baptist Health",
+        "domain": "baptistjax.com"
+      },
+      {
+        "name": "Baptist Health",
+        "domain": "baptistfirst.org"
+      },
+      {
+        "name": "Baptist Health",
+        "domain": "baptist-health.org"
+      },
+      {
+        "name": "Baptist Health",
+        "domain": "baptisthealthal.com"
+      }
+    ]
+  },
+  "baptist health urgent care": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:49.936Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Baptist Health Care",
+        "domain": "ebaptisthealthcare.org"
+      },
+      {
+        "name": "Baptist Memorial Health Care",
+        "domain": "baptistonline.org"
+      },
+      {
+        "name": "Baptist Health",
+        "domain": "baptisthealth.net"
+      },
+      {
+        "name": "Prisma Health Urgent Care",
+        "domain": "prismahealthurgentcare.org"
+      },
+      {
+        "name": "Baptist Health Care",
+        "domain": "baptisthealthcarefoundation.org"
+      }
+    ]
+  },
+  "beacon clinic": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:50.200Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Beacon Clinic",
+        "domain": "yourbeaconclinic.com"
+      },
+      {
+        "name": "Beacon Clinic",
+        "domain": "beaconclinic.org"
+      },
+      {
+        "name": "Beacon",
+        "domain": "beaconsoftware.com"
+      },
+      {
+        "name": "Beacon",
+        "domain": "beaconholdings.com"
+      },
+      {
+        "name": "Beacon",
+        "domain": "gobeacon.com"
+      }
+    ]
+  },
+  "bemis manufacturing company": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:50.477Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Bemis Manufacturing Company",
+        "domain": "bemismfg.com"
+      },
+      {
+        "name": "Bemis",
+        "domain": "bemislawoffices.com"
+      },
+      {
+        "name": "Bemis",
+        "domain": "bemis-latinamerica.com.br"
+      },
+      {
+        "name": "Bemis",
+        "domain": "bemisperformancepackaging.com"
+      },
+      {
+        "name": "Bemis Associates",
+        "domain": "bemisworldwide.com"
+      }
+    ]
+  },
+  "ben e. keith": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:50.748Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Ben E",
+        "domain": "benekeith.com"
+      },
+      {
+        "name": "Keith E",
+        "domain": "keithedwards.com"
+      },
+      {
+        "name": "Ben",
+        "domain": "thanksben.com"
+      },
+      {
+        "name": "KEITH",
+        "domain": "keithteam.com"
+      },
+      {
+        "name": "Ben",
+        "domain": "benandjerrys.com.mx"
+      }
+    ]
+  },
+  "benefis hospitals": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:51.018Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "BENEFIS",
+        "domain": "benefis.com.mx"
+      },
+      {
+        "name": "Benefis Health System",
+        "domain": "benefis.org"
+      },
+      {
+        "name": "Benefis Foundation",
+        "domain": "benefisfoundation.org"
+      },
+      {
+        "name": "Benefis Medical",
+        "domain": "benefis-medical.it"
+      },
+      {
+        "name": "HOSPITALS",
+        "domain": "hospitalmanagement.net"
+      }
+    ]
+  },
+  "bestmed": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:51.549Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "BestMed",
+        "domain": "bestmedclinics.com"
+      },
+      {
+        "name": "BESTMED",
+        "domain": "bestmed.au"
+      },
+      {
+        "name": "Bestmed",
+        "domain": "bestmed.co.za"
+      },
+      {
+        "name": "Bestmed 360",
+        "domain": "bestmed360.com"
+      }
+    ]
+  },
+  "better health group services, inc.": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:51.868Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Better Health Group",
+        "domain": "betterhealthgroup.com"
+      },
+      {
+        "name": "Better Health",
+        "domain": "joinbetter.com"
+      },
+      {
+        "name": "Better Health",
+        "domain": "betterhealth.dk"
+      },
+      {
+        "name": "Better Health",
+        "domain": "betterhealthhq.com"
+      },
+      {
+        "name": "Better Mental Health Services",
+        "domain": "bmhstherapy.com"
+      }
+    ]
+  },
+  "beusa energy group": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:52.153Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Beusa Energy",
+        "domain": "beusaenergy.com"
+      },
+      {
+        "name": "WEC Energy Group",
+        "domain": "wecenergygroup.com"
+      },
+      {
+        "name": "Pattern Energy Group",
+        "domain": "patternenergy.com"
+      },
+      {
+        "name": "Clearway Energy Group",
+        "domain": "clearwayenergygroup.com"
+      },
+      {
+        "name": "DP Energy Group",
+        "domain": "dpenergy.com"
+      }
+    ]
+  },
+  "bhg careers": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:52.416Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "BHG",
+        "domain": "bhgrecovery.com"
+      },
+      {
+        "name": "BHG",
+        "domain": "wearebhg.com"
+      },
+      {
+        "name": "Bhg",
+        "domain": "bhgnews.com"
+      },
+      {
+        "name": "BHG",
+        "domain": "bhg-gruppe.eu"
+      },
+      {
+        "name": "BHG",
+        "domain": "berlin-hospitality.com"
+      }
+    ]
+  },
+  "bibb county hospital & nursing home": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:52.698Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "BIBB COUNTY",
+        "domain": "bibbal.com"
+      },
+      {
+        "name": "GARDEN COUNTY HOSPITAL & NURSING HOME",
+        "domain": "gchealth.org"
+      },
+      {
+        "name": "BIBB",
+        "domain": "bibb.de"
+      },
+      {
+        "name": "Bibb",
+        "domain": "bibbed.org"
+      },
+      {
+        "name": "Bibb County School District",
+        "domain": "bcsdk12.net"
+      }
+    ]
+  },
+  "boston health care for the homeless program": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:52.994Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Boston Health Care for the Homeless Program",
+        "domain": "bhchp.org"
+      },
+      {
+        "name": "Health Care for the Homeless",
+        "domain": "hchmd.org"
+      },
+      {
+        "name": "Care For the Homeless",
+        "domain": "careforthehomeless.org"
+      },
+      {
+        "name": "Albuquerque Health Care for the Homeless",
+        "domain": "abqhch.org"
+      },
+      {
+        "name": "Health Care Center for the Homeless",
+        "domain": "hcch.org"
+      }
+    ]
+  },
+  "boundary community hospital": {
+    "status": "matched",
+    "domain": "boundarycommunityhospital.org",
+    "checked_at": "2026-12-13T23:56:53.266Z",
+    "resolver_version": 2
+  },
+  "brandywine counseling & community services": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:53.549Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Brandywine Counseling",
+        "domain": "brandywinecounseling.com"
+      },
+      {
+        "name": "Community Counseling Services,",
+        "domain": "ccsms.org"
+      },
+      {
+        "name": "Brandywine Community Church",
+        "domain": "brandywinechurch.org"
+      },
+      {
+        "name": "Brandywine Services",
+        "domain": "brandywineservices.com"
+      },
+      {
+        "name": "Brandywine",
+        "domain": "fvbrandywine.com"
+      }
+    ]
+  },
+  "brett": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:53.815Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Brett",
+        "domain": "brett-robinson.com"
+      },
+      {
+        "name": "Brett",
+        "domain": "brettandwatson.com.au"
+      },
+      {
+        "name": "Brett",
+        "domain": "brettyoung.ca"
+      },
+      {
+        "name": "Brett",
+        "domain": "brettpritchardlaw.com"
+      },
+      {
+        "name": "Brett",
+        "domain": "brettcolbygroup.com"
+      }
+    ]
+  },
+  "buckman international": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:54.084Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Buckman Buckman",
+        "domain": "buckmanbuckman.com"
+      },
+      {
+        "name": "Buckman",
+        "domain": "buckman.com"
+      },
+      {
+        "name": "Buckman",
+        "domain": "buckmanartscenter.com"
+      },
+      {
+        "name": "Buckman Iron",
+        "domain": "buckmanmetal.com"
+      },
+      {
+        "name": "BUCKMAN GROUP",
+        "domain": "buckman-group.com"
+      }
+    ]
+  },
+  "bucks county estate traders inc": {
+    "status": "matched",
+    "domain": "buckscountyestatetraders.com",
+    "checked_at": "2026-12-13T23:56:54.373Z",
+    "resolver_version": 2
+  },
+  "cahaba medical care foundation": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:54.688Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Cahaba Medical Care",
+        "domain": "cahabamedicalcare.com"
+      },
+      {
+        "name": "CAHABA",
+        "domain": "cahaba-al.com"
+      },
+      {
+        "name": "CAHABA",
+        "domain": "cahabalaw.net"
+      },
+      {
+        "name": "Cahaba Valley Health Care",
+        "domain": "cahabavalleyhealthcare.org"
+      },
+      {
+        "name": "Arkansas Foundation for Medical Care",
+        "domain": "afmc.org"
+      }
+    ]
+  },
+  "calais community hospital": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:54.962Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Calais Community Hospital",
+        "domain": "calaishospital.org"
+      },
+      {
+        "name": "Calais Regional Hospital",
+        "domain": "calaishospital.com"
+      },
+      {
+        "name": "Calais",
+        "domain": "ch-calais.fr"
+      },
+      {
+        "name": "Calais",
+        "domain": "calaisvermont.gov"
+      },
+      {
+        "name": "Calais",
+        "domain": "calaismaine.org"
+      }
+    ]
+  },
+  "cardiovascular institute of the south": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:55.262Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Cardiovascular Institute of the South",
+        "domain": "cardio.com"
+      },
+      {
+        "name": "CARDIOVASCULAR INSTITUTE OF ORLANDO",
+        "domain": "cio.care"
+      },
+      {
+        "name": "Cardiovascular Institute of Philadelphia",
+        "domain": "cviphiladelphia.org"
+      },
+      {
+        "name": "Institute of Cardiovascular Regeneration",
+        "domain": "cardiovascular-regeneration.com"
+      },
+      {
+        "name": "National Institute of Cardiovascular Diseases",
+        "domain": "nicvd.org"
+      }
+    ]
+  },
+  "cbsl transportation services": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:55.808Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "CBSL Transportation Services",
+        "domain": "cbsltrans.com"
+      },
+      {
+        "name": "CBSL",
+        "domain": "cbsl-india.com"
+      },
+      {
+        "name": "CBSL Group",
+        "domain": "cbslgroup.in"
+      },
+      {
+        "name": "CBSL Accountants",
+        "domain": "cbslgroup.com"
+      },
+      {
+        "name": "Transportation Services",
+        "domain": "transportationservices.ca"
+      }
+    ]
+  },
+  "ceco environmental": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:56.077Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "CECO Environmental",
+        "domain": "compasswater.com"
+      },
+      {
+        "name": "CECO Environmental",
+        "domain": "efmequipment.com"
+      },
+      {
+        "name": "CECO Environmental",
+        "domain": "ds21.kr"
+      },
+      {
+        "name": "CECO Environmental",
+        "domain": "cecovent.com"
+      },
+      {
+        "name": "CECO Environmental Corporation",
+        "domain": "cecoenviro.com"
+      }
+    ]
+  },
+  "cedar county memorial hospital": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:56.350Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Cedar County Memorial Hospital",
+        "domain": "cedarcomem.com"
+      },
+      {
+        "name": "Cedar Memorial",
+        "domain": "cedarmemorial.com"
+      },
+      {
+        "name": "Jackson County Memorial Hospital",
+        "domain": "jcmh.com"
+      },
+      {
+        "name": "Decatur County Memorial Hospital",
+        "domain": "dcmh.net"
+      },
+      {
+        "name": "Crawford County Memorial Hospital",
+        "domain": "ccmhia.com"
+      }
+    ]
+  },
+  "cedar point health": {
+    "status": "matched",
+    "domain": "cedarpointhealth.com",
+    "checked_at": "2026-12-13T23:56:56.625Z",
+    "resolver_version": 2
+  },
+  "chart industries": {
+    "status": "matched",
+    "domain": "chartindustries.com",
+    "checked_at": "2026-12-13T23:56:57.180Z",
+    "resolver_version": 2
+  },
+  "chcc": {
+    "status": "matched",
+    "domain": "chcc.pt",
+    "checked_at": "2026-12-13T23:56:57.440Z",
+    "resolver_version": 2
+  },
+  "cherry health": {
+    "status": "matched",
+    "domain": "cherryhealth.org",
+    "checked_at": "2026-12-13T23:56:57.710Z",
+    "resolver_version": 2
+  },
+  "ches chesapeake urology associates": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:57.980Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Chesapeake Urology Associates",
+        "domain": "chesuro.com"
+      },
+      {
+        "name": "CHES",
+        "domain": "chesinc.org"
+      },
+      {
+        "name": "CHES",
+        "domain": "flraches.com"
+      },
+      {
+        "name": "UROLOGY ASSOCIATES",
+        "domain": "uampa.com"
+      },
+      {
+        "name": "ChES",
+        "domain": "ches-svnit.com"
+      }
+    ]
+  },
+  "christ health center": {
+    "status": "matched",
+    "domain": "christhealthcenter.org",
+    "checked_at": "2026-12-13T23:56:58.259Z",
+    "resolver_version": 2
+  },
+  "chromalox": {
+    "status": "matched",
+    "domain": "chromalox.com",
+    "checked_at": "2026-12-13T23:56:58.805Z",
+    "resolver_version": 2
+  },
+  "closeknit": {
+    "status": "matched",
+    "domain": "closeknit.team",
+    "checked_at": "2026-12-13T23:56:59.067Z",
+    "resolver_version": 2
+  },
+  "cloud destinations llc": {
+    "status": "matched",
+    "domain": "clouddestinations.com",
+    "checked_at": "2026-12-13T23:56:59.345Z",
+    "resolver_version": 2
+  },
+  "columbus regional healthcare system": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:59.613Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Spartanburg Regional Healthcare System",
+        "domain": "spartanburgregional.com"
+      },
+      {
+        "name": "Appalachian Regional Healthcare System",
+        "domain": "apprhs.org"
+      },
+      {
+        "name": "Hutchinson Regional Healthcare System",
+        "domain": "hutchregional.com"
+      },
+      {
+        "name": "Physicians Regional Healthcare System",
+        "domain": "physiciansregional.com"
+      },
+      {
+        "name": "KALISPELL REGIONAL HEALTHCARE SYSTEM",
+        "domain": "krh.org"
+      }
+    ]
+  },
+  "community health and wellness of greater torrington": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:56:59.919Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Community Health and Wellness",
+        "domain": "communityhealthandwellnesstx.com"
+      },
+      {
+        "name": "Health and Wellness Community",
+        "domain": "retailhealth.global"
+      },
+      {
+        "name": "Torrington",
+        "domain": "torringtonct.gov"
+      },
+      {
+        "name": "Greater Seacoast Community Health",
+        "domain": "greaterseacoasthealth.org"
+      },
+      {
+        "name": "Torrington",
+        "domain": "torringtonwy.gov"
+      }
+    ]
+  },
+  "community health center of southeast kansas": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:00.259Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Community Health Center of Southeast Kansas",
+        "domain": "chcsek.org"
+      },
+      {
+        "name": "Southeast Kansas Mental Health Center",
+        "domain": "sekmhc.org"
+      },
+      {
+        "name": "SOUTHEAST KANSAS COMMUNITY ACTION PROGRAM",
+        "domain": "sek-cap.com"
+      },
+      {
+        "name": "Southeast Community Health Systems",
+        "domain": "shchc.org"
+      },
+      {
+        "name": "Community Health Center",
+        "domain": "chc1.com"
+      }
+    ]
+  },
+  "compu-vision consulting inc.": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:00.554Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Compu",
+        "domain": "compunet365.com"
+      },
+      {
+        "name": "COMPU",
+        "domain": "compu-trade.ch"
+      },
+      {
+        "name": "COMPU",
+        "domain": "compu-101.com"
+      },
+      {
+        "name": "Compu",
+        "domain": "compu-mail.com"
+      },
+      {
+        "name": "Compu",
+        "domain": "compuvis.com"
+      }
+    ]
+  },
+  "conifer health solutions": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:00.836Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Conifer",
+        "domain": "conifer.io"
+      },
+      {
+        "name": "Conifer",
+        "domain": "conifer.build"
+      },
+      {
+        "name": "CONIFER",
+        "domain": "conifer-lechase.com"
+      },
+      {
+        "name": "Conifer",
+        "domain": "joinconifer.com"
+      },
+      {
+        "name": "Conifer",
+        "domain": "coniferwealth.com"
+      }
+    ]
+  },
+  "connecticut skinhealth llp": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:01.108Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "SkinHealth",
+        "domain": "skinhealthcenters.com"
+      },
+      {
+        "name": "skinhealth",
+        "domain": "skin-health.at"
+      },
+      {
+        "name": "SkinHealth Systems",
+        "domain": "skinhealthsystems.com"
+      },
+      {
+        "name": "SkinHealth Technology",
+        "domain": "skinhealthtech.com"
+      },
+      {
+        "name": "Connecticut",
+        "domain": "conncf.org"
+      }
+    ]
+  },
+  "conservative care management company": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:01.388Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Conservative Care OHC",
+        "domain": "conservativecareocchealth.com"
+      },
+      {
+        "name": "CONSERVATIVE WEALTH MANAGEMENT",
+        "domain": "phildemuth.com"
+      },
+      {
+        "name": "CHICAGO CONSERVATIVE CARE",
+        "domain": "chicagoconservativecare.com"
+      },
+      {
+        "name": "Conservative Party",
+        "domain": "conservatives.com"
+      },
+      {
+        "name": "Reliant Care Management Company",
+        "domain": "reliantcaremgmt.com"
+      }
+    ]
+  },
+  "constella care": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:01.663Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Constella Care",
+        "domain": "constella.care"
+      },
+      {
+        "name": "Constella",
+        "domain": "constella.app"
+      },
+      {
+        "name": "Constella",
+        "domain": "constella.ca"
+      },
+      {
+        "name": "Constella",
+        "domain": "constella.capital"
+      },
+      {
+        "name": "Constella",
+        "domain": "constella-capital.com"
+      }
+    ]
+  },
+  "construction specialties, inc.": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:01.972Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Construction Specialties",
+        "domain": "c-sgroup.com"
+      },
+      {
+        "name": "Construction Specialties",
+        "domain": "teconstructionspecialties.com"
+      },
+      {
+        "name": "Carolina Specialties Construction",
+        "domain": "cscwnc.com"
+      },
+      {
+        "name": "Anchor Construction Specialties inc",
+        "domain": "anchorspecialties.com"
+      },
+      {
+        "name": "Edge Construction Specialties",
+        "domain": "edgeconstructionspecialties.com"
+      }
+    ]
+  },
+  "conway regional health system": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:02.247Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Conway Regional Health System",
+        "domain": "conwayregional.org"
+      },
+      {
+        "name": "Norman Regional Health System",
+        "domain": "normanregional.com"
+      },
+      {
+        "name": "Lake Regional Health System",
+        "domain": "lakeregional.com"
+      },
+      {
+        "name": "Thibodaux Regional Health System",
+        "domain": "thibodaux.com"
+      },
+      {
+        "name": "Altoona Regional Health System",
+        "domain": "altoonaregional.org"
+      }
+    ]
+  },
+  "cortex tbi": {
+    "status": "matched",
+    "domain": "cortextbi.com",
+    "checked_at": "2026-12-13T23:57:02.513Z",
+    "resolver_version": 2
+  },
+  "cosmetic physician partners": {
+    "status": "matched",
+    "domain": "cosmeticphysicianpartners.com",
+    "checked_at": "2026-12-13T23:57:02.782Z",
+    "resolver_version": 2
+  },
+  "covington county hospital": {
+    "status": "matched",
+    "domain": "covingtoncountyhospital.com",
+    "checked_at": "2026-12-13T23:57:03.054Z",
+    "resolver_version": 2
+  },
+  "cpp careers": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:03.324Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "CPP",
+        "domain": "cppclinics.eu"
+      },
+      {
+        "name": "CPP",
+        "domain": "cpp.com.ec"
+      },
+      {
+        "name": "CPP",
+        "domain": "cpplrl.com"
+      },
+      {
+        "name": "CPP",
+        "domain": "cppp.it"
+      },
+      {
+        "name": "CPP Investments",
+        "domain": "cppinvestments.com"
+      }
+    ]
+  },
+  "credence consulting llc": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:03.610Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "CREDENCE",
+        "domain": "cashionseatplace.com"
+      },
+      {
+        "name": "Credence",
+        "domain": "credenceblue.com"
+      },
+      {
+        "name": "Credence Consulting (M)",
+        "domain": "the-credence.com"
+      },
+      {
+        "name": "Credence",
+        "domain": "credence.live"
+      },
+      {
+        "name": "Credence",
+        "domain": "credence.tech"
+      }
+    ]
+  },
+  "crisis24": {
+    "status": "matched",
+    "domain": "crisis24.com",
+    "checked_at": "2026-12-13T23:57:03.871Z",
+    "resolver_version": 2
+  },
+  "cross road health ministries": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:04.146Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Cross Road Health Ministries",
+        "domain": "crossroadmc.org"
+      },
+      {
+        "name": "Cross Ministries",
+        "domain": "crossministries.net"
+      },
+      {
+        "name": "Cross Road",
+        "domain": "cross-road.info"
+      },
+      {
+        "name": "Cross Road Biotech",
+        "domain": "crossroadbiotech.com"
+      },
+      {
+        "name": "Holy Cross Ministries",
+        "domain": "hcmutah.org"
+      }
+    ]
+  },
+  "deaconess health system": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:04.696Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Deaconess Health System",
+        "domain": "deaconess.com"
+      },
+      {
+        "name": "Deaconess",
+        "domain": "nedeaconess.org"
+      },
+      {
+        "name": "Deaconess",
+        "domain": "deaconesshome.org"
+      },
+      {
+        "name": "Deaconess",
+        "domain": "nedeaconess.com"
+      },
+      {
+        "name": "Deaconess",
+        "domain": "deaconess-spokane.org"
+      }
+    ]
+  },
+  "deerfield management companies": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:04.970Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Deerfield Management",
+        "domain": "deerfield.com"
+      },
+      {
+        "name": "Deerfield Property Management",
+        "domain": "deerfield-pm.com"
+      },
+      {
+        "name": "Deerfield Management Group",
+        "domain": "deerfieldmg.com"
+      },
+      {
+        "name": "Deerfield",
+        "domain": "deerfield.il.us"
+      },
+      {
+        "name": "Deerfield",
+        "domain": "deerfieldfa.com"
+      }
+    ]
+  },
+  "delaware medical care pa": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:05.247Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Delaware County PA",
+        "domain": "delawarecountypa.com"
+      },
+      {
+        "name": "Harmony Medical Care PA",
+        "domain": "harmonymedicalcare.com"
+      },
+      {
+        "name": "DELAWARE DERMATOLOGY, PA",
+        "domain": "dederm.com"
+      },
+      {
+        "name": "Delaware",
+        "domain": "delaware.gov"
+      },
+      {
+        "name": "Delaware Medical Group",
+        "domain": "delawaremedicalgroup.com"
+      }
+    ]
+  },
+  "dermatology": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:05.832Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Dermatology",
+        "domain": "aadermatology.com"
+      },
+      {
+        "name": "Dermatology",
+        "domain": "nedermatology.com"
+      },
+      {
+        "name": "Dermatology",
+        "domain": "dermatologyphilosophy.com"
+      },
+      {
+        "name": "Dermatology",
+        "domain": "dermva.com"
+      },
+      {
+        "name": "Dermatology",
+        "domain": "dermjournal.org"
+      }
+    ]
+  },
+  "derstines": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:06.091Z",
+    "resolver_version": 2,
+    "candidates": []
+  },
+  "desert spine & sports physicians": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:06.365Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "DESERT SPINE AND SPORTS PHYSICIANS",
+        "domain": "desertspineandsports.com"
+      },
+      {
+        "name": "Peachtree Spine and Sports Physicians",
+        "domain": "peachtreespine.com"
+      },
+      {
+        "name": "The Physicians Spine",
+        "domain": "thephysicians.com"
+      },
+      {
+        "name": "Spine Physicians Institute",
+        "domain": "spinephysiciansinstitute.com"
+      },
+      {
+        "name": "Desert Heart Physicians",
+        "domain": "desertheartphysicians.com"
+      }
+    ]
+  },
+  "dimock": {
+    "status": "matched",
+    "domain": "dimock.org",
+    "checked_at": "2026-12-13T23:57:06.626Z",
+    "resolver_version": 2
+  },
+  "dmc engineering": {
+    "status": "matched",
+    "domain": "dmcengineering.ca",
+    "checked_at": "2026-12-13T23:57:06.895Z",
+    "resolver_version": 2
+  },
+  "ehe health": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:07.164Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "EHE Health",
+        "domain": "ehe.health"
+      },
+      {
+        "name": "EHE",
+        "domain": "ehe.com.au"
+      },
+      {
+        "name": "EHE",
+        "domain": "ehe.com.br"
+      },
+      {
+        "name": "EHE Ventures",
+        "domain": "ehe.ai"
+      },
+      {
+        "name": "The EHE Foundation",
+        "domain": "fightehe.org"
+      }
+    ]
+  },
+  "eisenhower center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:07.440Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Eisenhower Center",
+        "domain": "eisenhowercenter.com"
+      },
+      {
+        "name": "Eisenhower Center",
+        "domain": "eisenhowercenter.org"
+      },
+      {
+        "name": "EISENHOWER IMAGING CENTER",
+        "domain": "eisenhowerimaging.com"
+      },
+      {
+        "name": "Eisenhower",
+        "domain": "eisenhower.com"
+      },
+      {
+        "name": "Eisenhower",
+        "domain": "eisenhower.me"
+      }
+    ]
+  },
+  "emergency physicians professional association": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:07.711Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Emergency Physicians Professional Association",
+        "domain": "eppahealth.com"
+      },
+      {
+        "name": "Professional Emergency Physicians PC",
+        "domain": "professionalemergencyphysicians.com"
+      },
+      {
+        "name": "Abington Emergency Physicians",
+        "domain": "amh.org"
+      },
+      {
+        "name": "Emergency Medicine Physicians",
+        "domain": "emp.com"
+      },
+      {
+        "name": "Progressive Emergency Physicians",
+        "domain": "pephealth.net"
+      }
+    ]
+  },
+  "empower professionals inc.": {
+    "status": "matched",
+    "domain": "empowerprofessionals.com",
+    "checked_at": "2026-12-13T23:57:07.994Z",
+    "resolver_version": 2
+  },
+  "epiphany business services": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:08.287Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Epiphany",
+        "domain": "epiphanymgmt.com"
+      },
+      {
+        "name": "Epiphany",
+        "domain": "epiphany.education"
+      },
+      {
+        "name": "VertexOne",
+        "domain": "vertexone.ai"
+      },
+      {
+        "name": "Epiphany",
+        "domain": "epiphanymn.org"
+      },
+      {
+        "name": "Epiphany",
+        "domain": "epiphany.eu"
+      }
+    ]
+  },
+  "esatto": {
+    "status": "matched",
+    "domain": "esatto.se",
+    "checked_at": "2026-12-13T23:57:08.547Z",
+    "resolver_version": 2
+  },
+  "esse health": {
+    "status": "matched",
+    "domain": "essehealth.com",
+    "checked_at": "2026-12-13T23:57:08.822Z",
+    "resolver_version": 2
+  },
+  "expercare urgent care & occupational medicine": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:09.375Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "ExperCARE Urgent Care",
+        "domain": "expercarehealth.com"
+      },
+      {
+        "name": "Choice Care Occupational Medicine",
+        "domain": "choicecare.net"
+      },
+      {
+        "name": "Novant Health Urgent Care and Occupational Medicine",
+        "domain": "nhurgentcareandoccupationalmedicine.org"
+      },
+      {
+        "name": "Monarch Medicine Urgent Care",
+        "domain": "monarchmedicine.org"
+      },
+      {
+        "name": "Corporate Care Occupational Medicine",
+        "domain": "corporatecareclinic.com"
+      }
+    ]
+  },
+  "experthiring": {
+    "status": "matched",
+    "domain": "experthiring.com",
+    "checked_at": "2026-12-13T23:57:09.637Z",
+    "resolver_version": 2
+  },
+  "express care urgent care centers": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:09.909Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Centers Urgent Care",
+        "domain": "centersurgentcare.net"
+      },
+      {
+        "name": "Express Care Urgent Care",
+        "domain": "expresscareurgentcare.com"
+      },
+      {
+        "name": "Urgent Care Centers",
+        "domain": "urgentcarecenters.com"
+      },
+      {
+        "name": "Express Urgent Care",
+        "domain": "expressurgentcare.com"
+      },
+      {
+        "name": "Clineva Urgent Care Centers",
+        "domain": "clineva.com"
+      }
+    ]
+  },
+  "express healthcare staffing": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:10.185Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Express Healthcare Staffing",
+        "domain": "expresshealthcare.com"
+      },
+      {
+        "name": "EXPRESS HEALTHCARE STAFFING LLC",
+        "domain": "ehealthcarestaffing.org"
+      },
+      {
+        "name": "Express Staffing",
+        "domain": "expressstaffing.co.uk"
+      },
+      {
+        "name": "Healthcare Express",
+        "domain": "gohce.com"
+      },
+      {
+        "name": "Express Healthcare Staffing of Oregon",
+        "domain": "expresshealthcarenw.com"
+      }
+    ]
+  },
+  "fairview": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:10.450Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Fairview",
+        "domain": "fv.com.au"
+      },
+      {
+        "name": "Fairview,",
+        "domain": "fairview-tn.org"
+      },
+      {
+        "name": "Fairview",
+        "domain": "fairviewtexas.org"
+      },
+      {
+        "name": "Fairview",
+        "domain": "fairviewborough.com"
+      },
+      {
+        "name": "Fairview",
+        "domain": "fairvu.com"
+      }
+    ]
+  },
+  "felix storch": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:11.007Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Felix Storch,",
+        "domain": "summitappliance.com"
+      },
+      {
+        "name": "Felix Storch",
+        "domain": "felixstorchinc.com"
+      },
+      {
+        "name": "Storch",
+        "domain": "mleostorch.com"
+      },
+      {
+        "name": "Storch",
+        "domain": "storch-apotheke.com"
+      },
+      {
+        "name": "Felix",
+        "domain": "felixforyou.ca"
+      }
+    ]
+  },
+  "firefly aerospace": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:11.304Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Firefly Aerospace",
+        "domain": "fireflyspace.com"
+      },
+      {
+        "name": "Firefly",
+        "domain": "firefly.ai"
+      },
+      {
+        "name": "Firefly",
+        "domain": "firefly.co"
+      },
+      {
+        "name": "Firefly",
+        "domain": "fireflyon.com"
+      },
+      {
+        "name": "Firefly",
+        "domain": "firefly.com"
+      }
+    ]
+  },
+  "fortis": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:11.569Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Fortis",
+        "domain": "fortispay.com"
+      },
+      {
+        "name": "Fortis",
+        "domain": "fortisinc.com"
+      },
+      {
+        "name": "Fortis",
+        "domain": "fortis.co"
+      },
+      {
+        "name": "Fortis",
+        "domain": "fortis.com.au"
+      },
+      {
+        "name": "FORTIS",
+        "domain": "wefortis.com"
+      }
+    ]
+  },
+  "foster fuels": {
+    "status": "matched",
+    "domain": "fosterfuels.com",
+    "checked_at": "2026-12-13T23:57:11.838Z",
+    "resolver_version": 2
+  },
+  "franciscan alliance": {
+    "status": "matched",
+    "domain": "franciscanalliance.org",
+    "checked_at": "2026-12-13T23:57:12.107Z",
+    "resolver_version": 2
+  },
+  "franklin medical center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:12.381Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Franklin Medical Center",
+        "domain": "fmc-cares.com"
+      },
+      {
+        "name": "Franklin County Medical Center",
+        "domain": "fcmc.org"
+      },
+      {
+        "name": "Franklin Center",
+        "domain": "franklinmn.org"
+      },
+      {
+        "name": "UCSF Health",
+        "domain": "ucsfhealth.org"
+      },
+      {
+        "name": "FRANKLIN COUNTY ANIMAL MEDICAL CENTER",
+        "domain": "fcamcvet.com"
+      }
+    ]
+  },
+  "frederick health": {
+    "status": "matched",
+    "domain": "frederickhealth.org",
+    "checked_at": "2026-12-13T23:57:12.651Z",
+    "resolver_version": 2
+  },
+  "freeman health system": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:12.943Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Freeman Health System",
+        "domain": "freemanhealth.com"
+      },
+      {
+        "name": "Freeman Health System",
+        "domain": "freemanhealthnw.com"
+      },
+      {
+        "name": "BayCare",
+        "domain": "baycare.org"
+      },
+      {
+        "name": "Freeman & Freeman",
+        "domain": "fandflaw.com"
+      },
+      {
+        "name": "Freeman",
+        "domain": "freemanlovell.com"
+      }
+    ]
+  },
+  "fry's food stores": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:13.211Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Fry's Food and Drug",
+        "domain": "frysfood.com"
+      },
+      {
+        "name": "Fry's Electronics",
+        "domain": "frys.com"
+      },
+      {
+        "name": "Jacksons Food Stores",
+        "domain": "jacksons.com"
+      },
+      {
+        "name": "Harps Food Stores",
+        "domain": "harpsfood.com"
+      },
+      {
+        "name": "Cosentino's Food Stores",
+        "domain": "cosentinos.com"
+      }
+    ]
+  },
+  "fulcrum technologies, inc.": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:13.498Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Fulcrum Technologies Inc",
+        "domain": "fulcrum-tech.net"
+      },
+      {
+        "name": "Fulcrum Technologies",
+        "domain": "fulcrum.net"
+      },
+      {
+        "name": "Fulcrum Technologies",
+        "domain": "fulcrum-inc.com"
+      },
+      {
+        "name": "Fulcrum",
+        "domain": "withfulcrum.com"
+      },
+      {
+        "name": "Fulcrum",
+        "domain": "fulcrumapp.com"
+      }
+    ]
+  },
+  "ganger dermatology": {
+    "status": "matched",
+    "domain": "gangerdermatology.com",
+    "checked_at": "2026-12-13T23:57:13.762Z",
+    "resolver_version": 2
+  },
+  "georgia urology pa": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:14.032Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "North Georgia Urology",
+        "domain": "northgeorgiaurologycenter.com"
+      },
+      {
+        "name": "GULFSTREAM UROLOGY, PA",
+        "domain": "floridagulfstreamurology.com"
+      },
+      {
+        "name": "Florida Urology PA",
+        "domain": "flaurology.com"
+      },
+      {
+        "name": "Urology Specialists of Georgia",
+        "domain": "usofga.com"
+      },
+      {
+        "name": "Urology",
+        "domain": "gaurology.com"
+      }
+    ]
+  },
+  "glenwood medical associates, pc": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:14.307Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Glenwood Medical Associates",
+        "domain": "glenwoodmedical.com"
+      },
+      {
+        "name": "Glenwood",
+        "domain": "glenwoodnyc.com"
+      },
+      {
+        "name": "Lapeer Medical Associates PC",
+        "domain": "lapeermedicalassociates.net"
+      },
+      {
+        "name": "Glenwood",
+        "domain": "glenwood.org"
+      },
+      {
+        "name": "Premier Medical Associates PC",
+        "domain": "premiermedicalassociatespc.com"
+      }
+    ]
+  },
+  "grady health system": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:14.579Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Grady Health System",
+        "domain": "gradyhealth.org"
+      },
+      {
+        "name": "Grady",
+        "domain": "gradyassoc.com"
+      },
+      {
+        "name": "Grady",
+        "domain": "gradywhite.com"
+      },
+      {
+        "name": "Grady",
+        "domain": "gradyai.com"
+      },
+      {
+        "name": "Grady Health Foundation",
+        "domain": "gradyhealthfoundation.org"
+      }
+    ]
+  },
+  "greater good health": {
+    "status": "matched",
+    "domain": "greatergoodhealth.com",
+    "checked_at": "2026-12-13T23:57:14.855Z",
+    "resolver_version": 2
+  },
+  "green dermatology llc": {
+    "status": "matched",
+    "domain": "greendermatology.net",
+    "checked_at": "2026-12-13T23:57:15.135Z",
+    "resolver_version": 2
+  },
+  "gritman medical center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:15.410Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Gritman Medical Center",
+        "domain": "gritman.org"
+      },
+      {
+        "name": "UCSF Health",
+        "domain": "ucsfhealth.org"
+      },
+      {
+        "name": "Detroit Medical Center",
+        "domain": "dmc.org"
+      },
+      {
+        "name": "Albany Medical Center",
+        "domain": "amc.edu"
+      },
+      {
+        "name": "Maimonides Medical Center",
+        "domain": "maimo.org"
+      }
+    ]
+  },
+  "harrington": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:15.956Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Harrington Harrington",
+        "domain": "harringtonlawyers.com"
+      },
+      {
+        "name": "Harrington",
+        "domain": "harringtonhoists.com"
+      },
+      {
+        "name": "Harrington",
+        "domain": "harrington.com"
+      },
+      {
+        "name": "Harrington",
+        "domain": "harrington.com.au"
+      },
+      {
+        "name": "HARRINGTON",
+        "domain": "harringtonandbyrne.co.uk"
+      }
+    ]
+  },
+  "harrison county hospital": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:16.224Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Harrison County Hospital",
+        "domain": "hchin.org"
+      },
+      {
+        "name": "Harrison County",
+        "domain": "harrisoncountyms.gov"
+      },
+      {
+        "name": "Harrison County",
+        "domain": "harrisoncountytexas.gov"
+      },
+      {
+        "name": "Harrison Memorial Hospital",
+        "domain": "harrisonmemhosp.com"
+      },
+      {
+        "name": "Harrison County Courthouse",
+        "domain": "harrisoncountywv.com"
+      }
+    ]
+  },
+  "hawthorne health": {
+    "status": "matched",
+    "domain": "hawthornehealth.com.au",
+    "checked_at": "2026-12-13T23:57:16.494Z",
+    "resolver_version": 2
+  },
+  "healthcare outcomes performance company": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:16.804Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Outcomes Based Healthcare",
+        "domain": "outcomesbasedhealthcare.com"
+      },
+      {
+        "name": "Outcomes®",
+        "domain": "outcomes.com"
+      },
+      {
+        "name": "Outcomes",
+        "domain": "outcomes.co"
+      },
+      {
+        "name": "Healthcare Company",
+        "domain": "healthcarecompany.com"
+      },
+      {
+        "name": "Outcomes",
+        "domain": "outcomesnm.org"
+      }
+    ]
+  },
+  "healthier mississippi people": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:17.070Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Healthier Mississippi Collaborative",
+        "domain": "healthier.ms"
+      },
+      {
+        "name": "Healthier",
+        "domain": "healthiergeneration.org"
+      },
+      {
+        "name": "Healthier",
+        "domain": "health49.org"
+      },
+      {
+        "name": "Healthier",
+        "domain": "ahealthieramerica.org"
+      },
+      {
+        "name": "Healthier",
+        "domain": "healthiersc.org"
+      }
+    ]
+  },
+  "heart and vascular care": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:17.361Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Heart and Vascular Care",
+        "domain": "hvcmd.com"
+      },
+      {
+        "name": "Heart and Vascular Care",
+        "domain": "heartandvascular.ai"
+      },
+      {
+        "name": "HEART AND VASCULAR",
+        "domain": "usheartandvascular.org"
+      },
+      {
+        "name": "US Heart and Vascular",
+        "domain": "usheartandvascular.com"
+      },
+      {
+        "name": "Vascular Heart",
+        "domain": "vascularheartandlung.com"
+      }
+    ]
+  },
+  "hendricks regional health": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:17.635Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Hendricks Regional Health",
+        "domain": "hendricks.org"
+      },
+      {
+        "name": "Hendricks",
+        "domain": "hendricks-immobilien.de"
+      },
+      {
+        "name": "Hendricks",
+        "domain": "hendricksand.co"
+      },
+      {
+        "name": "Hendricks",
+        "domain": "fsbhendricks.com"
+      },
+      {
+        "name": "Hendricks",
+        "domain": "hendricks-metallbau.de"
+      }
+    ]
+  },
+  "heritage health": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:18.185Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Heritage Health",
+        "domain": "myheritagehealth.org"
+      },
+      {
+        "name": "heritage health",
+        "domain": "heritagehealth.net"
+      },
+      {
+        "name": "Heritage Health Network",
+        "domain": "heritagehealthnetwork.com"
+      },
+      {
+        "name": "Heritage Home Health",
+        "domain": "heritagehealthservices.net"
+      },
+      {
+        "name": "Heritage Health Solutions",
+        "domain": "heritagehealthsolutions.com"
+      }
+    ]
+  },
+  "hh health system": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:18.457Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "BayCare",
+        "domain": "baycare.org"
+      },
+      {
+        "name": "HH",
+        "domain": "hhe.vc"
+      },
+      {
+        "name": "HH",
+        "domain": "honghock.com.sg"
+      },
+      {
+        "name": "HH",
+        "domain": "hhbf.uk"
+      },
+      {
+        "name": "Memorial Health",
+        "domain": "memorialhealth.com"
+      }
+    ]
+  },
+  "hillsdale hospital": {
+    "status": "matched",
+    "domain": "hillsdalehospital.com",
+    "checked_at": "2026-12-13T23:57:18.903Z",
+    "resolver_version": 2
+  },
+  "honeycomb management group": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:19.449Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Honeycomb Management Group",
+        "domain": "honeycombmgmt.com"
+      },
+      {
+        "name": "honeycomb",
+        "domain": "honeycomb.io"
+      },
+      {
+        "name": "Honeycomb Group",
+        "domain": "honeycombgroup.org.uk"
+      },
+      {
+        "name": "Honeycomb",
+        "domain": "hthoneycomb.com"
+      },
+      {
+        "name": "Honeycomb",
+        "domain": "honeycombluxury.com"
+      }
+    ]
+  },
+  "honorhealth": {
+    "status": "matched",
+    "domain": "honorhealth.com",
+    "checked_at": "2026-12-13T23:57:19.711Z",
+    "resolver_version": 2
+  },
+  "hord personnel services": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:20.005Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Hord",
+        "domain": "hordlivestock.com"
+      },
+      {
+        "name": "Hord",
+        "domain": "hordrt.com"
+      },
+      {
+        "name": "HORD",
+        "domain": "hord.fi"
+      },
+      {
+        "name": "Personnel Services,",
+        "domain": "psijobs.com"
+      },
+      {
+        "name": "Personnel Services",
+        "domain": "psstaffing.com"
+      }
+    ]
+  },
+  "huntsville hospital urgent care": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:20.280Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "HUNTSVILLE URGENT CARE,",
+        "domain": "texpressurgentcare.com"
+      },
+      {
+        "name": "Huntsville Hospital",
+        "domain": "huntsvillehospital.org"
+      },
+      {
+        "name": "Huntsville Memorial Hospital",
+        "domain": "huntsvillememorial.com"
+      },
+      {
+        "name": "Urgent Care",
+        "domain": "urgentcareandmore.com"
+      },
+      {
+        "name": "Huntsville Hospital Foundation",
+        "domain": "huntsvillehospitalfoundation.org"
+      }
+    ]
+  },
+  "iconma": {
+    "status": "matched",
+    "domain": "iconma.com",
+    "checked_at": "2026-12-13T23:57:20.541Z",
+    "resolver_version": 2
+  },
+  "idaho skin surgery center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:20.824Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Idaho Skin Center",
+        "domain": "idskincenter.com"
+      },
+      {
+        "name": "IDAHO SKIN SURGERY CENTERPC",
+        "domain": "idahoskinsurgerycenter.com"
+      },
+      {
+        "name": "Skin Surgery Center",
+        "domain": "skinsurgerycenter.com"
+      },
+      {
+        "name": "Surgery Center of Idaho",
+        "domain": "surgerycenterofidaho.com"
+      },
+      {
+        "name": "Skin & Laser Surgery Center",
+        "domain": "bderm.com"
+      }
+    ]
+  },
+  "ideal option": {
+    "status": "matched",
+    "domain": "idealoption.com",
+    "checked_at": "2026-12-13T23:57:21.091Z",
+    "resolver_version": 2
+  },
+  "imaging": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:21.397Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "DEXIS",
+        "domain": "dexis.com"
+      },
+      {
+        "name": "Imaging",
+        "domain": "risimaging.com"
+      },
+      {
+        "name": "Imaging",
+        "domain": "imagingcoe.org"
+      },
+      {
+        "name": "IMAGING",
+        "domain": "rad-imaging.com"
+      },
+      {
+        "name": "Imaging",
+        "domain": "amimaging.com"
+      }
+    ]
+  },
+  "imperial health": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:21.668Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Imperial Health",
+        "domain": "imperialhealth.com"
+      },
+      {
+        "name": "Imperial Health",
+        "domain": "imperial-health.co.uk"
+      },
+      {
+        "name": "Imperial Health",
+        "domain": "imperialhealthcc.com"
+      },
+      {
+        "name": "Imperial",
+        "domain": "imperial1916.com"
+      },
+      {
+        "name": "Imperial Home Health",
+        "domain": "imperialhh.com"
+      }
+    ]
+  },
+  "inland label and marketing services": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:22.116Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "INLAND MARKETING SERVICES",
+        "domain": "inlandservices.net"
+      },
+      {
+        "name": "Inland",
+        "domain": "inlandgroup.com"
+      },
+      {
+        "name": "Inland Realty Services and Inland REO Services",
+        "domain": "inlandreservices.com"
+      },
+      {
+        "name": "Inland",
+        "domain": "inlandgroup.aero"
+      },
+      {
+        "name": "Inland",
+        "domain": "inlandpackaging.com"
+      }
+    ]
+  },
+  "insight": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:22.713Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Insight InSight » Insight InSight",
+        "domain": "insightinsight.pl"
+      },
+      {
+        "name": "Insight",
+        "domain": "insightfellows.com"
+      },
+      {
+        "name": "Insight Partners",
+        "domain": "insightpartners.com"
+      },
+      {
+        "name": "Insight",
+        "domain": "iinn.com"
+      },
+      {
+        "name": "Insight",
+        "domain": "insightchicago.com"
+      }
+    ]
+  },
+  "insituform technologies": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:22.986Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Insituform Technologies",
+        "domain": "insituform.com"
+      },
+      {
+        "name": "Insituform Technologies Ibérica SA",
+        "domain": "insituform.es"
+      },
+      {
+        "name": "TE Insituform AG",
+        "domain": "ka-te-insituform.ch"
+      },
+      {
+        "name": "Insituform Linings Limited",
+        "domain": "insituform.co.uk"
+      },
+      {
+        "name": "株式会社テクノロジーズ",
+        "domain": "technologies-group.co.jp"
+      }
+    ]
+  },
+  "instrata technologies": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:23.260Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Instrata Ltd",
+        "domain": "instrata.co.uk"
+      },
+      {
+        "name": "Instrata Capital BSC c",
+        "domain": "instrata.com"
+      },
+      {
+        "name": "株式会社テクノロジーズ",
+        "domain": "technologies-group.co.jp"
+      },
+      {
+        "name": "Instrata at Legacy West",
+        "domain": "instratalegacywest.com"
+      },
+      {
+        "name": "Technologies Boissons",
+        "domain": "technologies-boissons.fr"
+      }
+    ]
+  },
+  "integrity express logistics": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:23.531Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Integrity Express",
+        "domain": "integrityexpress.com"
+      },
+      {
+        "name": "Integrity Express",
+        "domain": "integrityjax.com"
+      },
+      {
+        "name": "Integrity Logistics",
+        "domain": "integritylogistics.com"
+      },
+      {
+        "name": "Express Logistics",
+        "domain": "exp-logistics.com"
+      },
+      {
+        "name": "Express Logistics",
+        "domain": "elgpww.com"
+      }
+    ]
+  },
+  "iowa digestive disease center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:23.804Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "IOWA DIGESTIVE DISEASE CENTER",
+        "domain": "iddc.com"
+      },
+      {
+        "name": "Digestive Disease Center",
+        "domain": "digestivediseaseny.com"
+      },
+      {
+        "name": "Spokane Digestive Disease Center",
+        "domain": "spokanedigestive.com"
+      },
+      {
+        "name": "Center For Digestive Disease",
+        "domain": "woodlandsgastroenterology.com"
+      },
+      {
+        "name": "Digestive Disease Consultants",
+        "domain": "ddcorlando.com"
+      }
+    ]
+  },
+  "ironwood physicians": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:24.071Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Ironwood",
+        "domain": "ironwoodins.com"
+      },
+      {
+        "name": "Ironwood",
+        "domain": "teamironwood.com"
+      },
+      {
+        "name": "Ironwood",
+        "domain": "ironwoodlagunahills.com"
+      },
+      {
+        "name": "Ironwood",
+        "domain": "ironwoodmi.gov"
+      },
+      {
+        "name": "IRONWOOD",
+        "domain": "ironwood.be"
+      }
+    ]
+  },
+  "isaiah house": {
+    "status": "matched",
+    "domain": "isaiahhouse.org",
+    "checked_at": "2026-12-13T23:57:24.344Z",
+    "resolver_version": 2
+  },
+  "jane pauley community health center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:24.626Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Jane Pauley Community Health Center",
+        "domain": "janepauleychc.org"
+      },
+      {
+        "name": "Community Health Center",
+        "domain": "chc1.com"
+      },
+      {
+        "name": "PAULEY",
+        "domain": "pauley.co.uk"
+      },
+      {
+        "name": "Pauley",
+        "domain": "drpauley.com"
+      },
+      {
+        "name": "PAULEY",
+        "domain": "pauleycurry.com"
+      }
+    ]
+  },
+  "jchcc dbalusivcare": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:24.887Z",
+    "resolver_version": 2,
+    "candidates": []
+  },
+  "jefferson regional med ctr": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:25.155Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Jefferson Regional MED Cntr",
+        "domain": "jeffersonmemorial.org"
+      },
+      {
+        "name": "South Texas Regional Med Ctr",
+        "domain": "strmc.com"
+      },
+      {
+        "name": "Jefferson Rehab Ctr",
+        "domain": "jeffrehabcenter.org"
+      },
+      {
+        "name": "Jefferson Regional Foundation",
+        "domain": "jeffersonrf.org"
+      },
+      {
+        "name": "Jefferson Regional, Pine Bluff",
+        "domain": "jrmc.org"
+      }
+    ]
+  },
+  "jeffrey p haggquist do pllc": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:25.425Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Jeffrey P",
+        "domain": "jeffreycario.com"
+      },
+      {
+        "name": "JEFFREY P NORMAN",
+        "domain": "ch13columbus.com"
+      },
+      {
+        "name": "Jeffrey Rothstein DO PA",
+        "domain": "jeffreyrothsteindo.com"
+      },
+      {
+        "name": "JEFFREY BANG, DDS, PLLC",
+        "domain": "mapletreedentistry.com"
+      },
+      {
+        "name": "Jeffrey",
+        "domain": "jefffisherinsurance.com"
+      }
+    ]
+  },
+  "johns manville": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:25.691Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Johns Manville",
+        "domain": "jm.com"
+      },
+      {
+        "name": "Johns Manville",
+        "domain": "johnsmanvilleus.com"
+      },
+      {
+        "name": "Manville",
+        "domain": "manvillenj.org"
+      },
+      {
+        "name": "Manville",
+        "domain": "mmanvillesolutions.com"
+      },
+      {
+        "name": "orale manville",
+        "domain": "oralemanville.com"
+      }
+    ]
+  },
+  "jri": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:25.956Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "JRI",
+        "domain": "jri.com"
+      },
+      {
+        "name": "JRI",
+        "domain": "jri-mms.com"
+      },
+      {
+        "name": "JRI",
+        "domain": "jri-ltd.com"
+      },
+      {
+        "name": "JRI",
+        "domain": "jri-ltd.co.uk"
+      },
+      {
+        "name": "JRI",
+        "domain": "jrimarketing.com"
+      }
+    ]
+  },
+  "keel": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:26.221Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Keel",
+        "domain": "keelinfra.com"
+      },
+      {
+        "name": "KEEL",
+        "domain": "keelusa.com"
+      },
+      {
+        "name": "Keel",
+        "domain": "keel.so"
+      },
+      {
+        "name": "Keel",
+        "domain": "keel.club"
+      },
+      {
+        "name": "Keel",
+        "domain": "keelfarms.com"
+      }
+    ]
+  },
+  "keurig dr pepper": {
+    "status": "matched",
+    "domain": "keurigdrpepper.com",
+    "checked_at": "2026-12-13T23:57:26.768Z",
+    "resolver_version": 2
+  },
+  "kirsch transportation": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:27.031Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Kirsch Transportation Services",
+        "domain": "kirschtrans.com"
+      },
+      {
+        "name": "Kirsch",
+        "domain": "kirschwhisky.de"
+      },
+      {
+        "name": "Kirsch",
+        "domain": "kirsch-medical.de"
+      },
+      {
+        "name": "Kirsch",
+        "domain": "kirsch.com"
+      },
+      {
+        "name": "Kirsch",
+        "domain": "kirschandkirsch.com"
+      }
+    ]
+  },
+  "kit carson county health service district": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:27.311Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "KIT CARSON COUNTY HEALTH SERVICES DISTRICT",
+        "domain": "kcchsd.org"
+      },
+      {
+        "name": "Kit Carson",
+        "domain": "kitcarsonnr.com"
+      },
+      {
+        "name": "Kit Carson County Airport",
+        "domain": "burlingtoncolo.com"
+      },
+      {
+        "name": "Kit Carson School",
+        "domain": "kitcarsonschool.com"
+      },
+      {
+        "name": "Kit Carson Lodge",
+        "domain": "kitcarsonlodge.com"
+      }
+    ]
+  },
+  "konza prairie community health center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:27.590Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Konza Prairie Community Health Center",
+        "domain": "kpchc.org"
+      },
+      {
+        "name": "konza",
+        "domain": "konza.io"
+      },
+      {
+        "name": "Community Health Center",
+        "domain": "chc1.com"
+      },
+      {
+        "name": "Community Health Center",
+        "domain": "chcofcapecod.org"
+      },
+      {
+        "name": "Neumann Jane L MD",
+        "domain": "phci.org"
+      }
+    ]
+  },
+  "kuakini health system": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:27.864Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "KUAKINI",
+        "domain": "kuakinifcu.com"
+      },
+      {
+        "name": "BayCare",
+        "domain": "baycare.org"
+      },
+      {
+        "name": "Kuakini Medical Center",
+        "domain": "kuakini.org"
+      },
+      {
+        "name": "Memorial Health",
+        "domain": "memorialhealth.com"
+      },
+      {
+        "name": "Sinai Health",
+        "domain": "sinaihealth.ca"
+      }
+    ]
+  },
+  "kuakini medical center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:28.177Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Kuakini Medical Center",
+        "domain": "kuakini.org"
+      },
+      {
+        "name": "KUAKINI",
+        "domain": "kuakinifcu.com"
+      },
+      {
+        "name": "UCSF Health",
+        "domain": "ucsfhealth.org"
+      },
+      {
+        "name": "Detroit Medical Center",
+        "domain": "dmc.org"
+      },
+      {
+        "name": "Albany Medical Center",
+        "domain": "amc.edu"
+      }
+    ]
+  },
+  "lancesoft inc.": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:28.457Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "LanceSoft",
+        "domain": "lancesoft.com"
+      },
+      {
+        "name": "LanceSoft",
+        "domain": "lancesoftinc.com"
+      },
+      {
+        "name": "LanceSoft",
+        "domain": "lancesoft.uk"
+      },
+      {
+        "name": "LanceSoft",
+        "domain": "lancesoftindia.com"
+      },
+      {
+        "name": "LanceSoft India",
+        "domain": "lancesoft.in"
+      }
+    ]
+  },
+  "lawrence memorial hospital": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:28.722Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Memorial Hospital",
+        "domain": "krmemorialhospital.com"
+      },
+      {
+        "name": "Lawrence Memorial Hospital School of Nursing",
+        "domain": "lmregisnurse.org"
+      },
+      {
+        "name": "Northwestern Memorial Hospital",
+        "domain": "nmh.org"
+      },
+      {
+        "name": "Midland Memorial Hospital",
+        "domain": "midlandhealth.org"
+      },
+      {
+        "name": "Beaufort Memorial Hospital",
+        "domain": "bmhsc.org"
+      }
+    ]
+  },
+  "lcmc health": {
+    "status": "matched",
+    "domain": "lcmchealth.org",
+    "checked_at": "2026-12-13T23:57:28.994Z",
+    "resolver_version": 2
+  },
+  "leisure pools usa trading": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:29.264Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Leisure Pools",
+        "domain": "leisurepoolsusa.com"
+      },
+      {
+        "name": "Leisure Pools",
+        "domain": "leisurepoolandspas.com"
+      },
+      {
+        "name": "Leisure Pools Online",
+        "domain": "leisurepoolsonline.com"
+      },
+      {
+        "name": "Leisure Living Pools",
+        "domain": "leisurelivingpools.com"
+      },
+      {
+        "name": "USA Pools",
+        "domain": "usapoolsinc.com"
+      }
+    ]
+  },
+  "lion energy": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:29.529Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Lion Energy",
+        "domain": "lionenergy.com"
+      },
+      {
+        "name": "Lion Energy",
+        "domain": "lionenergy.com.br"
+      },
+      {
+        "name": "Lion Energy Limited",
+        "domain": "lionenergy.com.au"
+      },
+      {
+        "name": "Lion & Lion",
+        "domain": "lionandlion.com"
+      },
+      {
+        "name": "Lion",
+        "domain": "lionco.com"
+      }
+    ]
+  },
+  "live nation entertainment": {
+    "status": "matched",
+    "domain": "livenationentertainment.com",
+    "checked_at": "2026-12-13T23:57:29.798Z",
+    "resolver_version": 2
+  },
+  "louis dreyfus company": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:30.076Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Louis Dreyfus Company",
+        "domain": "ldc.com"
+      },
+      {
+        "name": "Louis Dreyfus Commodities",
+        "domain": "louisdreyfus.com.cn"
+      },
+      {
+        "name": "Louis Dreyfus Holding Company Inc",
+        "domain": "louisdreyfus.com"
+      },
+      {
+        "name": "Louis Dreyfus Foundation",
+        "domain": "louisdreyfusfoundation.org"
+      },
+      {
+        "name": "Dreyfus",
+        "domain": "dreyfusashby.com"
+      }
+    ]
+  },
+  "mahec": {
+    "status": "matched",
+    "domain": "mahec.net",
+    "checked_at": "2026-12-13T23:57:30.608Z",
+    "resolver_version": 2
+  },
+  "mainstreet family care": {
+    "status": "matched",
+    "domain": "mainstreetfamilycare.com",
+    "checked_at": "2026-12-13T23:57:30.886Z",
+    "resolver_version": 2
+  },
+  "marana health": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:31.157Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Marana",
+        "domain": "marana.io"
+      },
+      {
+        "name": "Marana",
+        "domain": "gbmarana.com"
+      },
+      {
+        "name": "Marana Group",
+        "domain": "maranagroup.com"
+      },
+      {
+        "name": "Town of Marana",
+        "domain": "maranaaz.gov"
+      },
+      {
+        "name": "Marana Dental Care",
+        "domain": "maranadentalcare.com"
+      }
+    ]
+  },
+  "marathon health": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:31.428Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Marathon Health",
+        "domain": "marathon.health"
+      },
+      {
+        "name": "Marathon Health",
+        "domain": "marathonhealthandwellness.com"
+      },
+      {
+        "name": "Marathon Health Australia",
+        "domain": "marathonhealth.com.au"
+      },
+      {
+        "name": "Marathon - Marathon",
+        "domain": "grenaamarathon.dk"
+      },
+      {
+        "name": "Marathon",
+        "domain": "marathonmp.com"
+      }
+    ]
+  },
+  "mary bird perkins cancer center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:31.704Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Mary Bird Perkins Cancer Center",
+        "domain": "marybird.org"
+      },
+      {
+        "name": "Mary Bird Perkins - Our Lady of the Lake Cancer Center",
+        "domain": "mbpolol.org"
+      },
+      {
+        "name": "Perkins",
+        "domain": "perkinswill.com"
+      },
+      {
+        "name": "Perkins",
+        "domain": "aeperkins.co"
+      },
+      {
+        "name": "Moffitt Cancer Center",
+        "domain": "moffitt.org"
+      }
+    ]
+  },
+  "maxor national pharmacy services, llc": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:31.993Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "National Pharmacy",
+        "domain": "nationalpharmacy.in"
+      },
+      {
+        "name": "National Water Services LLC",
+        "domain": "national-water.com"
+      },
+      {
+        "name": "National Pharmacy Agency",
+        "domain": "nationalagency.co.za"
+      },
+      {
+        "name": "Polaris Pharmacy Services",
+        "domain": "polarisrx.com"
+      },
+      {
+        "name": "National Pharmacy Ontario",
+        "domain": "nationalpharmacy.ca"
+      }
+    ]
+  },
+  "mckinney medical center": {
+    "status": "matched",
+    "domain": "mckinneymedicalcenter.com",
+    "checked_at": "2026-12-13T23:57:32.270Z",
+    "resolver_version": 2
+  },
+  "mclaren": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:32.535Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "McLaren",
+        "domain": "mgmclaren.com"
+      },
+      {
+        "name": "McLaren Racing",
+        "domain": "mclaren.com"
+      },
+      {
+        "name": "McLaren",
+        "domain": "pdmclaren.com"
+      },
+      {
+        "name": "McLaren,",
+        "domain": "mclarenltd.com"
+      },
+      {
+        "name": "McLaren",
+        "domain": "mclarenhill.com"
+      }
+    ]
+  },
+  "medford nursery": {
+    "status": "matched",
+    "domain": "medfordnursery.com",
+    "checked_at": "2026-12-13T23:57:32.800Z",
+    "resolver_version": 2
+  },
+  "medical associates": {
+    "status": "matched",
+    "domain": "medical-associates.co.uk",
+    "checked_at": "2026-12-13T23:57:33.073Z",
+    "resolver_version": 2
+  },
+  "medical associates of nwa": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:33.357Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "NWA",
+        "domain": "nwasmg.com"
+      },
+      {
+        "name": "NWA",
+        "domain": "cd-nwa.com"
+      },
+      {
+        "name": "NWA",
+        "domain": "fnbnwa.com"
+      },
+      {
+        "name": "NWA",
+        "domain": "nwagency.fr"
+      },
+      {
+        "name": "NWA",
+        "domain": "phnwa.com"
+      }
+    ]
+  },
+  "medlinkhealth anesthesia": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:33.650Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "MedlinkHealth",
+        "domain": "medlinkanesthesia.com"
+      },
+      {
+        "name": "Anesthesia",
+        "domain": "amsanesthesia.com"
+      },
+      {
+        "name": "Anesthesia",
+        "domain": "a4anesthesia.com"
+      },
+      {
+        "name": "Anesthesia",
+        "domain": "anestpartners.com"
+      },
+      {
+        "name": "Anesthesia",
+        "domain": "rranesthesia.com"
+      }
+    ]
+  },
+  "mednow clinics": {
+    "status": "matched",
+    "domain": "mednowclinics.com",
+    "checked_at": "2026-12-13T23:57:33.916Z",
+    "resolver_version": 2
+  },
+  "melissa memorial hospital": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:34.180Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Melissa Memorial Hospital",
+        "domain": "melissamemorial.org"
+      },
+      {
+        "name": "Memorial Hospital",
+        "domain": "krmemorialhospital.com"
+      },
+      {
+        "name": "Northwestern Memorial Hospital",
+        "domain": "nmh.org"
+      },
+      {
+        "name": "Midland Memorial Hospital",
+        "domain": "midlandhealth.org"
+      },
+      {
+        "name": "Beaufort Memorial Hospital",
+        "domain": "bmhsc.org"
+      }
+    ]
+  },
+  "memorial healthcare": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:34.446Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Memorial Healthcare",
+        "domain": "memorialhealthcare.org"
+      },
+      {
+        "name": "Memorial Healthcare System",
+        "domain": "mhs.net"
+      },
+      {
+        "name": "Tallahassee Memorial HealthCare",
+        "domain": "tmh.org"
+      },
+      {
+        "name": "Memorial Healthcare",
+        "domain": "memorialhealthcare.net"
+      },
+      {
+        "name": "Community Memorial Healthcare",
+        "domain": "mycmh.org"
+      }
+    ]
+  },
+  "meridian health services": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:34.731Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Meridian Health Services",
+        "domain": "meridian-hs.org"
+      },
+      {
+        "name": "Meridian Health Services Corp",
+        "domain": "meridianhs.org"
+      },
+      {
+        "name": "Hackensack Meridian Health",
+        "domain": "hackensackmeridianhealth.org"
+      },
+      {
+        "name": "Meridian Services",
+        "domain": "meridiansvs.com"
+      },
+      {
+        "name": "Meridian Health",
+        "domain": "meridianhsc.co.uk"
+      }
+    ]
+  },
+  "mia aesthetics services": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:35.566Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Mia Aesthetics",
+        "domain": "miaaesthetics.com"
+      },
+      {
+        "name": "MIA AESTHETICS",
+        "domain": "mia-aesthetics.de"
+      },
+      {
+        "name": "Mia",
+        "domain": "mia.inc"
+      },
+      {
+        "name": "MIA",
+        "domain": "mialab.com"
+      },
+      {
+        "name": "MIA",
+        "domain": "mia.com.au"
+      }
+    ]
+  },
+  "michigan institute of urology": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:35.849Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Michigan Institute of Urology",
+        "domain": "michiganurology.com"
+      },
+      {
+        "name": "Wisconsin Institute of Urology",
+        "domain": "wisurology.com"
+      },
+      {
+        "name": "Advanced Urology Institute",
+        "domain": "advancedurologyinstitute.com"
+      },
+      {
+        "name": "MPHI",
+        "domain": "mphi.org"
+      },
+      {
+        "name": "Oregon Urology Institute",
+        "domain": "oregonurology.com"
+      }
+    ]
+  },
+  "mid atlantic retina": {
+    "status": "matched",
+    "domain": "midatlanticretina.com",
+    "checked_at": "2026-12-13T23:57:36.118Z",
+    "resolver_version": 2
+  },
+  "miratech corporation": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:36.666Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Miratech",
+        "domain": "miratechgroup.com"
+      },
+      {
+        "name": "MIRATECH",
+        "domain": "miratechcorp.com"
+      },
+      {
+        "name": "Miratech",
+        "domain": "miratech.com"
+      },
+      {
+        "name": "Miratech",
+        "domain": "miratechfire.com"
+      },
+      {
+        "name": "MIRATECH",
+        "domain": "miratech.fr"
+      }
+    ]
+  },
+  "missouri ozarks community health": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:36.941Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Missouri Ozarks Community Action",
+        "domain": "mocaonline.org"
+      },
+      {
+        "name": "OZARKS COMMUNITY HEALTH CENTER",
+        "domain": "ozarkschc.com"
+      },
+      {
+        "name": "Ozarks",
+        "domain": "cbozarks.com"
+      },
+      {
+        "name": "Ozarks",
+        "domain": "cfozarks.org"
+      },
+      {
+        "name": "Ozarks",
+        "domain": "mo-ozarks.org"
+      }
+    ]
+  },
+  "mnr industries": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:37.207Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "MNR",
+        "domain": "mnrindia.org"
+      },
+      {
+        "name": "MNR",
+        "domain": "mnrltd.com"
+      },
+      {
+        "name": "MNR",
+        "domain": "m-n-r.fr"
+      },
+      {
+        "name": "MNR",
+        "domain": "mnr-scs.co.za"
+      },
+      {
+        "name": "MNR Technologies",
+        "domain": "mnrtechnologies.com"
+      }
+    ]
+  },
+  "moses/weitzman health system": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:37.481Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Moses/Weitzman Health System",
+        "domain": "mwhs1.com"
+      },
+      {
+        "name": "Weitzman",
+        "domain": "weitzmangroup.com"
+      },
+      {
+        "name": "Weitzman",
+        "domain": "theweitzman.org"
+      },
+      {
+        "name": "weitzman",
+        "domain": "weitzman.com"
+      },
+      {
+        "name": "Stuart Weitzman",
+        "domain": "stuartweitzman.com"
+      }
+    ]
+  },
+  "motive companies": {
+    "status": "matched",
+    "domain": "motivecompanies.com",
+    "checked_at": "2026-12-13T23:57:37.748Z",
+    "resolver_version": 2
+  },
+  "mountain community health partnership": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:38.020Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Mountain Health Community Partnership",
+        "domain": "mchp.care"
+      },
+      {
+        "name": "Community Health Partnership",
+        "domain": "chpscc.org"
+      },
+      {
+        "name": "Mountain Community Health",
+        "domain": "mchvt.org"
+      },
+      {
+        "name": "Community Health Partnership",
+        "domain": "communityhealthpartnership.com"
+      },
+      {
+        "name": "PARTNERSHIP COMMUNITY HEALTH CENTER",
+        "domain": "partnershipchc.org"
+      }
+    ]
+  },
+  "mp nexlevel": {
+    "status": "matched",
+    "domain": "mpnexlevel.com",
+    "checked_at": "2026-12-13T23:57:38.285Z",
+    "resolver_version": 2
+  },
+  "mp nexlevel llc": {
+    "status": "matched",
+    "domain": "mpnexlevel.com",
+    "checked_at": "2026-12-13T23:57:38.566Z",
+    "resolver_version": 2
+  },
+  "multi-chem group": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:38.852Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "CHEM Group",
+        "domain": "chem.com.tw"
+      },
+      {
+        "name": "CHEM Group",
+        "domain": "chemgroupus.com"
+      },
+      {
+        "name": "Chem",
+        "domain": "chemtrend.com"
+      },
+      {
+        "name": "Chem",
+        "domain": "chemaqua.com"
+      },
+      {
+        "name": "Chem",
+        "domain": "x-chemrx.com"
+      }
+    ]
+  },
+  "multi-chem group llc": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:39.173Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "CHEM Group",
+        "domain": "chem.com.tw"
+      },
+      {
+        "name": "CHEM Group",
+        "domain": "chemgroupus.com"
+      },
+      {
+        "name": "CHEM LLC",
+        "domain": "dechemllc.com"
+      },
+      {
+        "name": "Chem",
+        "domain": "chemtrend.com"
+      },
+      {
+        "name": "Chem",
+        "domain": "chemaqua.com"
+      }
+    ]
+  },
+  "native health": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:39.719Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "NATIVE HEALTH",
+        "domain": "nativehealthphoenix.org"
+      },
+      {
+        "name": "Native",
+        "domain": "nativecos.com"
+      },
+      {
+        "name": "Texas Native Health",
+        "domain": "texasnativehealth.org"
+      },
+      {
+        "name": "native",
+        "domain": "native.fm"
+      },
+      {
+        "name": "Native Health Matters",
+        "domain": "nativehealthmatters.com"
+      }
+    ]
+  },
+  "nest health": {
+    "status": "matched",
+    "domain": "nesthealth.com",
+    "checked_at": "2026-12-13T23:57:39.995Z",
+    "resolver_version": 2
+  },
+  "new england life care": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:40.273Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "New England Life Care",
+        "domain": "nelifecare.org"
+      },
+      {
+        "name": "Care New England",
+        "domain": "carenewengland.org"
+      },
+      {
+        "name": "Care New England",
+        "domain": "carene.org"
+      },
+      {
+        "name": "Nebex",
+        "domain": "nebex.com"
+      },
+      {
+        "name": "Good Life New England",
+        "domain": "goodlifenewengland.com"
+      }
+    ]
+  },
+  "newton & associates spine & pain": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:40.542Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Spine Pain",
+        "domain": "spinepainpc.com"
+      },
+      {
+        "name": "Newton Associates",
+        "domain": "newtonassociates.com"
+      },
+      {
+        "name": "Premier Pain & Spine",
+        "domain": "ppschicago.com"
+      },
+      {
+        "name": "Southeast Spine and Pain Associates",
+        "domain": "sspamd.com"
+      },
+      {
+        "name": "Spine Associates",
+        "domain": "myspineassociates.com"
+      }
+    ]
+  },
+  "nexgen team": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:40.810Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "NexGen",
+        "domain": "nex-gen.eu"
+      },
+      {
+        "name": "NEXGEN",
+        "domain": "nexgenairandplumbing.com"
+      },
+      {
+        "name": "Nexgen",
+        "domain": "getnexgen.com"
+      },
+      {
+        "name": "Nexgen",
+        "domain": "nexgenus.com"
+      },
+      {
+        "name": "nexGEN",
+        "domain": "nexgenerator.com"
+      }
+    ]
+  },
+  "nextcare az": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:41.075Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "NextCare",
+        "domain": "nextcare.com"
+      },
+      {
+        "name": "Nextcare",
+        "domain": "nextcarehealth.com"
+      },
+      {
+        "name": "AZ",
+        "domain": "az.nl"
+      },
+      {
+        "name": "Az",
+        "domain": "aznoula.com"
+      },
+      {
+        "name": "NextCareUrgentCare",
+        "domain": "nextcare-urgentcare.com"
+      }
+    ]
+  },
+  "north american medical associates": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:41.353Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "AMERICAN MEDICAL ASSOCIATES",
+        "domain": "americanmedicalassociatesaz.com"
+      },
+      {
+        "name": "North American Medical Imaging",
+        "domain": "namedicalimaging.com"
+      },
+      {
+        "name": "North American Medical Partners",
+        "domain": "nampinc.com"
+      },
+      {
+        "name": "North American",
+        "domain": "northamericanvanlines.ca"
+      },
+      {
+        "name": "American Medical Association",
+        "domain": "ama-assn.org"
+      }
+    ]
+  },
+  "northern montana hospital": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:41.624Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "NORTHERN MONTANA HOSPITAL",
+        "domain": "nmhcare.org"
+      },
+      {
+        "name": "MONTANA HOSPITAL ASSOCIATION",
+        "domain": "mtha.org"
+      },
+      {
+        "name": "Montana State University-Northern",
+        "domain": "msun.edu"
+      },
+      {
+        "name": "Northern Regional Hospital",
+        "domain": "choosenorthern.org"
+      },
+      {
+        "name": "Montana",
+        "domain": "montana-dakota.com"
+      }
+    ]
+  },
+  "o'neal industries, inc.": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:42.059Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "O'Neal Industries",
+        "domain": "onealind.com"
+      },
+      {
+        "name": "O'NEAL",
+        "domain": "oneal.eu"
+      },
+      {
+        "name": "O'Neal",
+        "domain": "kroneal.com"
+      },
+      {
+        "name": "O'NEAL",
+        "domain": "ajoneal.com"
+      },
+      {
+        "name": "O'Neal Steel",
+        "domain": "onealsteel.com"
+      }
+    ]
+  },
+  "oak street health": {
+    "status": "matched",
+    "domain": "oakstreethealth.com",
+    "checked_at": "2026-12-13T23:57:42.332Z",
+    "resolver_version": 2
+  },
+  "ochsner lsu health system": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:42.609Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Ochsner LSU Health",
+        "domain": "ochsnerlsuhs.org"
+      },
+      {
+        "name": "Ochsner Health",
+        "domain": "ochsner.org"
+      },
+      {
+        "name": "Ochsner Health",
+        "domain": "ochsnerstore.org"
+      },
+      {
+        "name": "Ochsner Health",
+        "domain": "ochsnerhealthnetwork.org"
+      },
+      {
+        "name": "LSU Health Shreveport",
+        "domain": "lsuhs.edu"
+      }
+    ]
+  },
+  "omega pediatrics": {
+    "status": "matched",
+    "domain": "omegapediatrics.com",
+    "checked_at": "2026-12-13T23:57:42.876Z",
+    "resolver_version": 2
+  },
+  "onco360": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:43.137Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Onco360 Oncology Pharmacy",
+        "domain": "onco360.com"
+      }
+    ]
+  },
+  "one health": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:43.412Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "One to One Health",
+        "domain": "onetoonehealth.com"
+      },
+      {
+        "name": "Regional One Health",
+        "domain": "regionalonehealth.org"
+      },
+      {
+        "name": "One Health",
+        "domain": "onehealth.ae"
+      },
+      {
+        "name": "Health One",
+        "domain": "healthonelabs.com"
+      },
+      {
+        "name": "One Brooklyn Health",
+        "domain": "onebrooklynhealth.org"
+      }
+    ]
+  },
+  "one sky health north valley hospital": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:43.688Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "North Valley Hospital",
+        "domain": "nvhosp.org"
+      },
+      {
+        "name": "North Valley Hospital",
+        "domain": "northvalleyhospitaltz.com"
+      },
+      {
+        "name": "North Valley Health Center",
+        "domain": "northvalleyhealth.org"
+      },
+      {
+        "name": "SKY ONE",
+        "domain": "skyone.aero"
+      },
+      {
+        "name": "One North",
+        "domain": "onenorth.com"
+      }
+    ]
+  },
+  "one to one health": {
+    "status": "matched",
+    "domain": "onetoonehealth.com",
+    "checked_at": "2026-12-13T23:57:43.973Z",
+    "resolver_version": 2
+  },
+  "onesource building technologies": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:44.244Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "OneSource Building Technologies",
+        "domain": "osbt.com"
+      },
+      {
+        "name": "OneSource",
+        "domain": "onesourcecdmo.com"
+      },
+      {
+        "name": "OneSource",
+        "domain": "onesourcecorp.com"
+      },
+      {
+        "name": "ONESOURCE",
+        "domain": "onesourcetax.com"
+      },
+      {
+        "name": "OneSource",
+        "domain": "onesource.io"
+      }
+    ]
+  },
+  "onpoint medical group": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:44.536Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "OnPoint Medical",
+        "domain": "opmedgroup.com"
+      },
+      {
+        "name": "OnPoint Group",
+        "domain": "onpointgroup.com"
+      },
+      {
+        "name": "Onpoint Group",
+        "domain": "onpointlogisticsltd.co.uk"
+      },
+      {
+        "name": "OnPoint",
+        "domain": "onpointglobal.com"
+      },
+      {
+        "name": "Onpoint Medical Solutions",
+        "domain": "onpointmedicalsolutions.com"
+      }
+    ]
+  },
+  "opelousas general health system": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:44.854Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Opelousas General Health System",
+        "domain": "opelousasgeneral.com"
+      },
+      {
+        "name": "Opelousas,",
+        "domain": "opelousasvet.com"
+      },
+      {
+        "name": "Terrebonne General Health System",
+        "domain": "tghealthsystem.com"
+      },
+      {
+        "name": "General System",
+        "domain": "generalsystem.com"
+      },
+      {
+        "name": "BayCare",
+        "domain": "baycare.org"
+      }
+    ]
+  },
+  "optimus health care": {
+    "status": "matched",
+    "domain": "optimushealthcare.org",
+    "checked_at": "2026-12-13T23:57:45.219Z",
+    "resolver_version": 2
+  },
+  "orange barrel media, llc": {
+    "status": "matched",
+    "domain": "orangebarrelmedia.com",
+    "checked_at": "2026-12-13T23:57:45.500Z",
+    "resolver_version": 2
+  },
+  "orlando health": {
+    "status": "matched",
+    "domain": "orlandohealth.com",
+    "checked_at": "2026-12-13T23:57:45.773Z",
+    "resolver_version": 2
+  },
+  "orthopaedic solutions management staff": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:46.055Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Orthopaedic Solutions Management",
+        "domain": "ortho-solutions.com"
+      },
+      {
+        "name": "Staff Management",
+        "domain": "staffmanagement.com"
+      },
+      {
+        "name": "Staff Management",
+        "domain": "staffmgmt.com"
+      },
+      {
+        "name": "Orthopaedic Solutions",
+        "domain": "orthopaedicsolutionsmd.com"
+      },
+      {
+        "name": "Staff Solutions",
+        "domain": "staffsolutions.agency"
+      }
+    ]
+  },
+  "pain management resources,p.s.c.": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:46.329Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Pain Resources",
+        "domain": "painresources.com"
+      },
+      {
+        "name": "Pain Management",
+        "domain": "paintreatmentmd.com"
+      },
+      {
+        "name": "Pain Management",
+        "domain": "gsorejuvenation.com"
+      },
+      {
+        "name": "EPIC PAIN MANAGEMENT",
+        "domain": "epic-pain.com"
+      },
+      {
+        "name": "Pain Management",
+        "domain": "painmanagementchicago.com"
+      }
+    ]
+  },
+  "painpoint health": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:46.603Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "PainPoint",
+        "domain": "painpointhealth.com"
+      },
+      {
+        "name": "Health Street",
+        "domain": "health-street.net"
+      },
+      {
+        "name": "Hinge Health",
+        "domain": "hingehealth.com"
+      },
+      {
+        "name": "Spring Health",
+        "domain": "springhealth.com"
+      },
+      {
+        "name": "Included Health",
+        "domain": "includedhealth.com"
+      }
+    ]
+  },
+  "panoramic health": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:46.876Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Panoramic Health",
+        "domain": "panoramichealth.com"
+      },
+      {
+        "name": "Panoramic",
+        "domain": "panoramicrv.com"
+      },
+      {
+        "name": "Panoramic",
+        "domain": "panoramichq.com"
+      },
+      {
+        "name": "Panoramic",
+        "domain": "panollc.com"
+      },
+      {
+        "name": "Panoramic",
+        "domain": "panoramic-bs.de"
+      }
+    ]
+  },
+  "parallel ent & allergy": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:47.146Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Parallel ENT",
+        "domain": "parallelenta.com"
+      },
+      {
+        "name": "ENT & Allergy,",
+        "domain": "oceanstateent.com"
+      },
+      {
+        "name": "ENT & Allergy Specialists",
+        "domain": "entandallergyspecialists.org"
+      },
+      {
+        "name": "ENT and Allergy Associates",
+        "domain": "entandallergy.com"
+      },
+      {
+        "name": "ENT Allergy Ctr",
+        "domain": "entallergycenter.com"
+      }
+    ]
+  },
+  "pelvic rehabilitation medicine": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:47.413Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Pelvic Rehabilitation Medicine",
+        "domain": "pelvicrehabilitation.com"
+      },
+      {
+        "name": "Rehabilitation Medicine Associates",
+        "domain": "drterrybraden.com"
+      },
+      {
+        "name": "Natural Medicine & Rehabilitation",
+        "domain": "nmrnj.com"
+      },
+      {
+        "name": "PELVIC",
+        "domain": "pelvicpainnewyork.com"
+      },
+      {
+        "name": "Pelvic",
+        "domain": "pelvichealthwellness.com"
+      }
+    ]
+  },
+  "penobscot valley hospital": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:47.684Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Penobscot Valley Hospital",
+        "domain": "pvhme.org"
+      },
+      {
+        "name": "Penobscot",
+        "domain": "penobscot-county.net"
+      },
+      {
+        "name": "Penobscot",
+        "domain": "penobscotbuilding.com"
+      },
+      {
+        "name": "Penobscot Valley High School",
+        "domain": "sau31.org"
+      },
+      {
+        "name": "Valley Hospital",
+        "domain": "valleyhospital-phoenix.com"
+      }
+    ]
+  },
+  "perfect freight source llc": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:47.967Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "The Perfect Freight Source",
+        "domain": "theperfectfreightsource.com"
+      },
+      {
+        "name": "Perfect Source Staffing",
+        "domain": "perfectsourcestaffing.com"
+      },
+      {
+        "name": "The Perfect Source",
+        "domain": "prod-cat.com"
+      },
+      {
+        "name": "Freight Source Logistics",
+        "domain": "freightsourcelogistics.com"
+      },
+      {
+        "name": "One Source Freight Solutions",
+        "domain": "onesrc.com"
+      }
+    ]
+  },
+  "physician's clinic of iowa": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:48.254Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Physicians' Clinic of Iowa",
+        "domain": "pcofiowa.com"
+      },
+      {
+        "name": "PHYSICIAN'S",
+        "domain": "physicianschoicehomecare.com"
+      },
+      {
+        "name": "Physician's",
+        "domain": "physicianspavilion.com"
+      },
+      {
+        "name": "The Iowa Clinic",
+        "domain": "iowaclinic.com"
+      },
+      {
+        "name": "Chiropractic Clinic of Iowa",
+        "domain": "chiropracticclinicofiowa.com"
+      }
+    ]
+  },
+  "piedmont cancer institute": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:48.523Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "PIEDMONT CANCER INSTITUTE PC",
+        "domain": "piedmontcancerinstitute.com"
+      },
+      {
+        "name": "National Cancer Institute",
+        "domain": "cancer.gov"
+      },
+      {
+        "name": "Piedmont",
+        "domain": "piedmont.org"
+      },
+      {
+        "name": "Karmanos Cancer Institute",
+        "domain": "karmanos.org"
+      },
+      {
+        "name": "Cancer Institute Adyar",
+        "domain": "cancerinstitutewia.in"
+      }
+    ]
+  },
+  "piedmont healthcare inc.": {
+    "status": "matched",
+    "domain": "piedmonthealthcare.com",
+    "checked_at": "2026-12-13T23:57:48.811Z",
+    "resolver_version": 2
+  },
+  "planned parenthood": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:49.076Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Planned Parenthood",
+        "domain": "plannedparenthoodlegacy.org"
+      },
+      {
+        "name": "Planned Parenthood Direct",
+        "domain": "plannedparenthooddirect.org"
+      },
+      {
+        "name": "Planned Parenthood Toronto",
+        "domain": "ppt.on.ca"
+      },
+      {
+        "name": "Planned Parenthood Southeast",
+        "domain": "ppse.org"
+      },
+      {
+        "name": "Planned Parenthood Mar Monte",
+        "domain": "ppmmcareers.org"
+      }
+    ]
+  },
+  "pls logistics services": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:49.357Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "PLS Logistics Services",
+        "domain": "plslogistics.com"
+      },
+      {
+        "name": "PLS",
+        "domain": "pls247.com"
+      },
+      {
+        "name": "PLS",
+        "domain": "plswa.com"
+      },
+      {
+        "name": "PLS",
+        "domain": "plsclaims.us"
+      },
+      {
+        "name": "PLS",
+        "domain": "pls-mc.com"
+      }
+    ]
+  },
+  "pm pediatrics": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:49.620Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "PM Pediatric Care",
+        "domain": "pmpediatriccare.com"
+      },
+      {
+        "name": "PM PEDIATRICS",
+        "domain": "pm-pediatrics.com"
+      },
+      {
+        "name": "Pediatrics PM",
+        "domain": "pediatrics-pm.org"
+      },
+      {
+        "name": "PM Pediatrics – Pediatric Doctor in Florida",
+        "domain": "mypmpeds.com"
+      },
+      {
+        "name": "PM",
+        "domain": "pmam.com"
+      }
+    ]
+  },
+  "pmr healthcare": {
+    "status": "matched",
+    "domain": "pmrhealthcare.com",
+    "checked_at": "2026-12-13T23:57:49.887Z",
+    "resolver_version": 2
+  },
+  "powell industries": {
+    "status": "matched",
+    "domain": "powellindustries.com",
+    "checked_at": "2026-12-13T23:57:50.152Z",
+    "resolver_version": 2
+  },
+  "powell industries, inc.": {
+    "status": "matched",
+    "domain": "powellindustries.com",
+    "checked_at": "2026-12-13T23:57:50.473Z",
+    "resolver_version": 2
+  },
+  "precision orthopedics and sports medicine": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:50.759Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Total Orthopedics and Sports Medicine",
+        "domain": "totalorthosportsmed.com"
+      },
+      {
+        "name": "Genesis Orthopedics & Sports Medicine",
+        "domain": "genesisortho.com"
+      },
+      {
+        "name": "Star Orthopedics and Sports Medicine",
+        "domain": "starorthopedics.com"
+      },
+      {
+        "name": "Randolph Orthopedics and Sports Medicine",
+        "domain": "randolphorthopedics.com"
+      },
+      {
+        "name": "Sigma Orthopedics and Sports Medicine",
+        "domain": "sigmaorthopedics.com"
+      }
+    ]
+  },
+  "premier cardiovascular consultants": {
+    "status": "matched",
+    "domain": "premier-cardiovascular-consultants.com",
+    "checked_at": "2026-12-13T23:57:51.024Z",
+    "resolver_version": 2
+  },
+  "pridestaff": {
+    "status": "matched",
+    "domain": "pridestaff.com",
+    "checked_at": "2026-12-13T23:57:51.287Z",
+    "resolver_version": 2
+  },
+  "primary care partners": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:51.559Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Primary Care Partners",
+        "domain": "pcpgj.com"
+      },
+      {
+        "name": "Primary Care Partners",
+        "domain": "primarycarepartnersne.com"
+      },
+      {
+        "name": "Southeast Primary Care Partners",
+        "domain": "southeastpcp.com"
+      },
+      {
+        "name": "PRIMARY CARE HEALTH PARTNERS",
+        "domain": "pchpmd.com"
+      },
+      {
+        "name": "Michigan Primary Care Partners",
+        "domain": "michiganprimarycarepartners.com"
+      }
+    ]
+  },
+  "primary health care": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:51.835Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Primary Health Care",
+        "domain": "phcc.gov.qa"
+      },
+      {
+        "name": "Primary Health Care",
+        "domain": "phcl.health.nz"
+      },
+      {
+        "name": "PRIMARY CARE HEALTH PARTNERS",
+        "domain": "pchpmd.com"
+      },
+      {
+        "name": "Primary Care Health Services,",
+        "domain": "pchspitt.org"
+      },
+      {
+        "name": "Passion Health Primary Care",
+        "domain": "passionhealthphysicians.com"
+      }
+    ]
+  },
+  "pro-tech staffing services": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:52.118Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Elwood Staffing",
+        "domain": "elwoodstaffing.com"
+      },
+      {
+        "name": "Pro Tech Services",
+        "domain": "protechservicesga.com"
+      },
+      {
+        "name": "Pro Resources Staffing Services",
+        "domain": "proresources.com"
+      },
+      {
+        "name": "Pro Tech Services",
+        "domain": "protechsvcs.com"
+      },
+      {
+        "name": "Pro Tech Services",
+        "domain": "ptsdfw.com"
+      }
+    ]
+  },
+  "prosidian consulting, llc": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:52.401Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "ProSidian Consulting",
+        "domain": "prosidian.com"
+      },
+      {
+        "name": "LLC",
+        "domain": "llc-avocats.com"
+      },
+      {
+        "name": "w00w00",
+        "domain": "w00w00.llc"
+      },
+      {
+        "name": "Taipei101 Network",
+        "domain": "taipei101.llc"
+      },
+      {
+        "name": "CONSULTING LLC",
+        "domain": "consulting.mk"
+      }
+    ]
+  },
+  "pueblo community health center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:52.680Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Pueblo Community Health Center",
+        "domain": "pueblochc.org"
+      },
+      {
+        "name": "Community Health Center",
+        "domain": "chc1.com"
+      },
+      {
+        "name": "Pueblo Community College",
+        "domain": "pueblocc.edu"
+      },
+      {
+        "name": "Community Health Center",
+        "domain": "chcofcapecod.org"
+      },
+      {
+        "name": "Neumann Jane L MD",
+        "domain": "phci.org"
+      }
+    ]
+  },
+  "quality technology services": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:53.233Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Quality Technology",
+        "domain": "qualitytechnology.com.br"
+      },
+      {
+        "name": "Quality Services",
+        "domain": "quality.de"
+      },
+      {
+        "name": "Quality Services",
+        "domain": "qservices.com.co"
+      },
+      {
+        "name": "Quality Services",
+        "domain": "qualityservices.us.com"
+      },
+      {
+        "name": "Quality Services",
+        "domain": "qscorp.net"
+      }
+    ]
+  },
+  "r e garrison trucking": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:53.507Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "R.E. Garrison Trucking",
+        "domain": "regarrison.com"
+      },
+      {
+        "name": "R Trucking",
+        "domain": "rrtruckinginc.com"
+      },
+      {
+        "name": "Sheehi R E Trucking",
+        "domain": "sheehipaving.com"
+      },
+      {
+        "name": "R Trucking",
+        "domain": "srtrucking.ca"
+      },
+      {
+        "name": "E Trucking",
+        "domain": "eetruckinginc.com"
+      }
+    ]
+  },
+  "rainfall health": {
+    "status": "matched",
+    "domain": "rainfallhealth.com",
+    "checked_at": "2026-12-13T23:57:53.774Z",
+    "resolver_version": 2
+  },
+  "red rock pharmacy": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:54.040Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Red Rock Pharmacy",
+        "domain": "redrockrx.com"
+      },
+      {
+        "name": "Red Rock Home Pharmacy",
+        "domain": "redrockhomepharmacy.com"
+      },
+      {
+        "name": "Red Rock Resort",
+        "domain": "redrockresort.com"
+      },
+      {
+        "name": "Red Rock",
+        "domain": "redrockbranding.com"
+      },
+      {
+        "name": "Red Rock",
+        "domain": "redrock.it"
+      }
+    ]
+  },
+  "regional one health": {
+    "status": "matched",
+    "domain": "regionalonehealth.org",
+    "checked_at": "2026-12-13T23:57:54.471Z",
+    "resolver_version": 2
+  },
+  "remx": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:54.733Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "RemX",
+        "domain": "remx.com"
+      },
+      {
+        "name": "remx",
+        "domain": "remx.xyz"
+      },
+      {
+        "name": "RemX",
+        "domain": "remxofficestaff.com"
+      },
+      {
+        "name": "RemX",
+        "domain": "remxfinancial.com"
+      },
+      {
+        "name": "RemX",
+        "domain": "remxit.com"
+      }
+    ]
+  },
+  "resurgens orthopaedics": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:54.994Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Resurgens Orthopaedics",
+        "domain": "resurgens.com"
+      },
+      {
+        "name": "Resurgens Risk",
+        "domain": "rrmgt.com"
+      },
+      {
+        "name": "CrossFit Resurgens",
+        "domain": "crossfitresurgens.com"
+      },
+      {
+        "name": "Resurgens Technology Partners",
+        "domain": "resurgenstech.com"
+      },
+      {
+        "name": "Resurgens Residential",
+        "domain": "resurgensresidential.com"
+      }
+    ]
+  },
+  "retail partner site": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:55.262Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Retail Partner Nordic",
+        "domain": "retail-partner.dk"
+      },
+      {
+        "name": "Retail Partner Solutions",
+        "domain": "retailpartnersolutions.com"
+      },
+      {
+        "name": "Retail Partner Polska",
+        "domain": "retailpartner.pl"
+      },
+      {
+        "name": "TruX Retail Partner",
+        "domain": "truxretailpartner.com"
+      },
+      {
+        "name": "Sapphire Retail – Site",
+        "domain": "srl.com.pk"
+      }
+    ]
+  },
+  "revo health": {
+    "status": "matched",
+    "domain": "revohealth.com",
+    "checked_at": "2026-12-13T23:57:55.532Z",
+    "resolver_version": 2
+  },
+  "rhc group management": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:55.819Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "RHC Group",
+        "domain": "rhcgroup.it"
+      },
+      {
+        "name": "RHC",
+        "domain": "rhcteam.com"
+      },
+      {
+        "name": "RHC Construction & Management",
+        "domain": "rodheisler.com"
+      },
+      {
+        "name": "RHC",
+        "domain": "rhcbuilds.ca"
+      },
+      {
+        "name": "RHC",
+        "domain": "rhc.de"
+      }
+    ]
+  },
+  "rocky boy health center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:56.401Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Rocky Boy Health Center",
+        "domain": "rbclinic.org"
+      },
+      {
+        "name": "Rocky Boy High School",
+        "domain": "rockyboy.k12.mt.us"
+      },
+      {
+        "name": "Rocky Knoll Health Care Center",
+        "domain": "myrockyknoll.com"
+      },
+      {
+        "name": "ROCKY VISTA HEALTH CENTER LLC",
+        "domain": "rockyvistahc.com"
+      },
+      {
+        "name": "BOY",
+        "domain": "boyscouts-marin.org"
+      }
+    ]
+  },
+  "ross education holdings": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:56.669Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Ross Education",
+        "domain": "rosseducation.edu"
+      },
+      {
+        "name": "Alexander Ross Holdings",
+        "domain": "alexanderross.co.uk"
+      },
+      {
+        "name": "Ross",
+        "domain": "ross-simons.com"
+      },
+      {
+        "name": "Ross",
+        "domain": "rossprogram.org"
+      },
+      {
+        "name": "Ross",
+        "domain": "rossandyerger.com"
+      }
+    ]
+  },
+  "saad enterprises": {
+    "status": "matched",
+    "domain": "saad-enterprises.com",
+    "checked_at": "2026-12-13T23:57:57.204Z",
+    "resolver_version": 2
+  },
+  "saint luke's": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:57.469Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Saint Luke's Health System",
+        "domain": "saintlukeskc.org"
+      },
+      {
+        "name": "Saint Luke's Hospitals",
+        "domain": "saintlukeshospitals.com"
+      },
+      {
+        "name": "Saint Luke's Episcopal",
+        "domain": "saint-lukes.com"
+      },
+      {
+        "name": "Saint Luke's Place Long",
+        "domain": "saintlukesplace.ca"
+      },
+      {
+        "name": "Luke's",
+        "domain": "stlukes.education"
+      }
+    ]
+  },
+  "saint luke's physician group": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:57.752Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Saint Luke's Health System",
+        "domain": "saintlukeskc.org"
+      },
+      {
+        "name": "Saint Luke's Hospitals",
+        "domain": "saintlukeshospitals.com"
+      },
+      {
+        "name": "Saint Luke's Episcopal",
+        "domain": "saint-lukes.com"
+      },
+      {
+        "name": "Saint Luke's Place Long",
+        "domain": "saintlukesplace.ca"
+      },
+      {
+        "name": "Millennium Physician Group",
+        "domain": "millenniumphysician.com"
+      }
+    ]
+  },
+  "sandia national laboratories": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:58.015Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Sandia National Laboratories",
+        "domain": "sandia.gov"
+      },
+      {
+        "name": "Sandia National Laboratories",
+        "domain": "sandia.jobs"
+      },
+      {
+        "name": "National Laboratories",
+        "domain": "national-labs.com"
+      },
+      {
+        "name": "National Acoustic Laboratories",
+        "domain": "nal.gov.au"
+      },
+      {
+        "name": "National Chemical Laboratories",
+        "domain": "nclonline.com"
+      }
+    ]
+  },
+  "scf": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:58.278Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "SCF",
+        "domain": "scfitalia.it"
+      },
+      {
+        "name": "SCF",
+        "domain": "scf-inc.com"
+      },
+      {
+        "name": "SCF",
+        "domain": "scf-france.fr"
+      },
+      {
+        "name": "SCF",
+        "domain": "scffab.com"
+      },
+      {
+        "name": "SCF",
+        "domain": "scftunisie.net"
+      }
+    ]
+  },
+  "scott county hospital careers": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:58.551Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Scott County Hospital",
+        "domain": "scotthospital.net"
+      },
+      {
+        "name": "Hospital Careers",
+        "domain": "hospitalcareers.com"
+      },
+      {
+        "name": "Scott County",
+        "domain": "scottcountymn.gov"
+      },
+      {
+        "name": "Scott County",
+        "domain": "scottcountyiowa.gov"
+      },
+      {
+        "name": "Scott County Animal Hospital",
+        "domain": "scottcountyanimalhospital.com"
+      }
+    ]
+  },
+  "seh saint elizabeth medical center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:58.828Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Saint Elizabeth Regional Medical Center",
+        "domain": "chihealthstelizabeth.com"
+      },
+      {
+        "name": "SEH",
+        "domain": "sehinc.com"
+      },
+      {
+        "name": "Saint Elizabeth University",
+        "domain": "steu.edu"
+      },
+      {
+        "name": "SEH",
+        "domain": "sehmy.com"
+      },
+      {
+        "name": "Saint Joseph Medical Center",
+        "domain": "saintjosephmedicalcenter.com"
+      }
+    ]
+  },
+  "senior care partners c.e.": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:59.104Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Senior Care Partners",
+        "domain": "myseniorcarepartners.com"
+      },
+      {
+        "name": "C.E",
+        "domain": "cavempt.com"
+      },
+      {
+        "name": "Home Instead",
+        "domain": "homeinstead.com"
+      },
+      {
+        "name": "Senior Care Partners PACE",
+        "domain": "seniorcarepartnersmi.org"
+      },
+      {
+        "name": "Senior Care Growth Partners",
+        "domain": "sagehavendigital.com"
+      }
+    ]
+  },
+  "sep summit medical group": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:59.393Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Summit Medical Group",
+        "domain": "summitmedical.com"
+      },
+      {
+        "name": "SEP",
+        "domain": "sep.gob.mx"
+      },
+      {
+        "name": "SEP",
+        "domain": "sep.com"
+      },
+      {
+        "name": "SEP",
+        "domain": "sep.co.uk"
+      },
+      {
+        "name": "Summit Medical Group",
+        "domain": "summitmedicalgroupmd.com"
+      }
+    ]
+  },
+  "seven counties services": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:57:59.685Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Seven Counties Services",
+        "domain": "sevencounties.org"
+      },
+      {
+        "name": "Seven Seven",
+        "domain": "sevenseven.com"
+      },
+      {
+        "name": "Counties",
+        "domain": "county.org"
+      },
+      {
+        "name": "Central Counties Services",
+        "domain": "centralcountiesservices.org"
+      },
+      {
+        "name": "Counties",
+        "domain": "mtcounties.org"
+      }
+    ]
+  },
+  "seven healthcare": {
+    "status": "matched",
+    "domain": "seven-healthcare.com",
+    "checked_at": "2026-12-13T23:57:59.951Z",
+    "resolver_version": 2
+  },
+  "seward community health center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:00.237Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Seward Community Health Center",
+        "domain": "sewardhealthcenter.org"
+      },
+      {
+        "name": "Community Health Center",
+        "domain": "chc1.com"
+      },
+      {
+        "name": "Community Health Center",
+        "domain": "chcofcapecod.org"
+      },
+      {
+        "name": "Seward",
+        "domain": "sewardmonde.com"
+      },
+      {
+        "name": "Neumann Jane L MD",
+        "domain": "phci.org"
+      }
+    ]
+  },
+  "shields health solutions": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:00.520Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Shields Health",
+        "domain": "shields.com"
+      },
+      {
+        "name": "Shields",
+        "domain": "shields.io"
+      },
+      {
+        "name": "Shields Health Innovations",
+        "domain": "shieldshealthinnovations.com"
+      },
+      {
+        "name": "Shields",
+        "domain": "shields-e.com"
+      },
+      {
+        "name": "Shields",
+        "domain": "shieldsharper.com"
+      }
+    ]
+  },
+  "siouxland community health careers": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:00.797Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Siouxland Community Health Center",
+        "domain": "slandchc.com"
+      },
+      {
+        "name": "Siouxland Community Foundation",
+        "domain": "siouxlandcommunityfoundation.org"
+      },
+      {
+        "name": "Health Careers",
+        "domain": "betterhealthcareers.com"
+      },
+      {
+        "name": "Siouxland",
+        "domain": "caasiouxland.org"
+      },
+      {
+        "name": "Siouxland",
+        "domain": "bgcsiouxland.org"
+      }
+    ]
+  },
+  "soleo health": {
+    "status": "matched",
+    "domain": "soleohealth.com",
+    "checked_at": "2026-12-13T23:58:01.335Z",
+    "resolver_version": 2
+  },
+  "soleo health inc": {
+    "status": "matched",
+    "domain": "soleohealth.com",
+    "checked_at": "2026-12-13T23:58:01.663Z",
+    "resolver_version": 2
+  },
+  "southeast iowa regional medical center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:01.980Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Southeast Regional Center,",
+        "domain": "srceb-5.com"
+      },
+      {
+        "name": "Regional Medical Center",
+        "domain": "trmchealth.org"
+      },
+      {
+        "name": "Southeast Iowa Regional Planning Commission",
+        "domain": "seirpc.com"
+      },
+      {
+        "name": "Southeast Medical Center",
+        "domain": "southeastmedicalcenter.com"
+      },
+      {
+        "name": "Southeast Regional Pain Center",
+        "domain": "thepaincenter.info"
+      }
+    ]
+  },
+  "southern illinois hospital services": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:02.539Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Southern Illinois Healthcare",
+        "domain": "sih.net"
+      },
+      {
+        "name": "Southern Illinois Healthcare",
+        "domain": "oprtherapy.com"
+      },
+      {
+        "name": "Southern Illinois University, Carbondale",
+        "domain": "siu.edu"
+      },
+      {
+        "name": "Southern Illinois University Edwardsville",
+        "domain": "siue.edu"
+      },
+      {
+        "name": "Southern Illinois Bank",
+        "domain": "southernillinoisbank.com"
+      }
+    ]
+  },
+  "southwest community health center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:02.817Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "SOUTHWEST COMMUNITY HEALTH CENTER INC",
+        "domain": "swchc.org"
+      },
+      {
+        "name": "Community Health Center",
+        "domain": "chc1.com"
+      },
+      {
+        "name": "Community Health Center",
+        "domain": "chcofcapecod.org"
+      },
+      {
+        "name": "Southwest Health",
+        "domain": "southwesthealth.org"
+      },
+      {
+        "name": "Neumann Jane L MD",
+        "domain": "phci.org"
+      }
+    ]
+  },
+  "spartan logistics": {
+    "status": "matched",
+    "domain": "spartanlogistics.com",
+    "checked_at": "2026-12-13T23:58:03.090Z",
+    "resolver_version": 2
+  },
+  "specialty orthopedic group": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:03.377Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Specialty Orthopedic",
+        "domain": "sogms.com"
+      },
+      {
+        "name": "Orthopedic",
+        "domain": "orthopedicsc.com"
+      },
+      {
+        "name": "Orthopedic Group,",
+        "domain": "ogi-docs.com"
+      },
+      {
+        "name": "Midwest Orthopedic Specialty Hospital",
+        "domain": "mymosh.com"
+      },
+      {
+        "name": "The Orthopedic Specialty Clinic",
+        "domain": "toshmd.com"
+      }
+    ]
+  },
+  "spero health": {
+    "status": "matched",
+    "domain": "sperohealth.com",
+    "checked_at": "2026-12-13T23:58:03.794Z",
+    "resolver_version": 2
+  },
+  "ssm health care st. louis": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:04.081Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "SSM Health Foundation - St. Louis",
+        "domain": "givetossmhealth.org"
+      },
+      {
+        "name": "ssmhc.com",
+        "domain": "ssmhc.com"
+      },
+      {
+        "name": "SSM Health",
+        "domain": "ssmhealth.com"
+      },
+      {
+        "name": "St Louis Care",
+        "domain": "stlouiscare.com.au"
+      },
+      {
+        "name": "SSM Health",
+        "domain": "joinssmhealth.com"
+      }
+    ]
+  },
+  "st francis house nwa": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:04.348Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "St. Francis House",
+        "domain": "stfrancishouse.org"
+      },
+      {
+        "name": "St. Francis House",
+        "domain": "stfrancishouse.com"
+      },
+      {
+        "name": "St. Francis House",
+        "domain": "stfrancishouseseattle.org"
+      },
+      {
+        "name": "St Francis",
+        "domain": "stfrancismn.gov"
+      },
+      {
+        "name": "Francis House",
+        "domain": "francishouseny.org"
+      }
+    ]
+  },
+  "st. paul": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:04.892Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "St. Paul Linoleum",
+        "domain": "splino.com"
+      },
+      {
+        "name": "ST PAUL COLLEGE",
+        "domain": "stpaulcollege.co.in"
+      },
+      {
+        "name": "Concordia University, St. Paul",
+        "domain": "csp.edu"
+      },
+      {
+        "name": "St. Paul School",
+        "domain": "weirtonstpauls.org"
+      },
+      {
+        "name": "St. Paul Peoria",
+        "domain": "spbaptist.org"
+      }
+    ]
+  },
+  "standard safety & supply": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:05.160Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Standard Safety and Supply",
+        "domain": "standardtx.com"
+      },
+      {
+        "name": "Standard Supply",
+        "domain": "standard-supply.com"
+      },
+      {
+        "name": "Standard Plumbing Supply",
+        "domain": "standardplumbing.com"
+      },
+      {
+        "name": "SAFETY SUPPLY",
+        "domain": "safetysupplyandsign.com"
+      },
+      {
+        "name": "Standard Fire Safety",
+        "domain": "standardfs.com"
+      }
+    ]
+  },
+  "sterling medical": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:05.439Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "STERLING MEDICAL",
+        "domain": "sterlingurgentcare.com"
+      },
+      {
+        "name": "Sterling Medical",
+        "domain": "sterlingmedcorp.com"
+      },
+      {
+        "name": "Sterling Medical",
+        "domain": "sterling-med.com"
+      },
+      {
+        "name": "Sterling Medical Devices",
+        "domain": "vantagemedtech.com"
+      },
+      {
+        "name": "Sterling Medical Group",
+        "domain": "sterlingmedgroup.com"
+      }
+    ]
+  },
+  "stormont-vail healthcare": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:05.708Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Stormont Vail Health",
+        "domain": "stormontvail.org"
+      },
+      {
+        "name": "Stormont Vail Events Center",
+        "domain": "stormontvaileventscenter.com"
+      },
+      {
+        "name": "Stormont",
+        "domain": "stormontbasics.ca"
+      },
+      {
+        "name": "Stormont Partners",
+        "domain": "stormontpartners.com"
+      },
+      {
+        "name": "Vail",
+        "domain": "vail.gov"
+      }
+    ]
+  },
+  "strive recovery": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:05.968Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Strive",
+        "domain": "strive.com"
+      },
+      {
+        "name": "Strive",
+        "domain": "scalewithstrive.com"
+      },
+      {
+        "name": "STRIVE",
+        "domain": "strive.org"
+      },
+      {
+        "name": "STRIVE",
+        "domain": "strive2022.com"
+      },
+      {
+        "name": "STRIVE",
+        "domain": "strive.vc"
+      }
+    ]
+  },
+  "summit health citymd": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:06.241Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "CITYMD",
+        "domain": "citymd.com"
+      },
+      {
+        "name": "citymd",
+        "domain": "citymd.co.uk"
+      },
+      {
+        "name": "Summit Health",
+        "domain": "summithealth.com"
+      },
+      {
+        "name": "CityMD Surgicenter",
+        "domain": "citymd.ph"
+      },
+      {
+        "name": "Summit Health",
+        "domain": "summithealth.org.au"
+      }
+    ]
+  },
+  "sunrise community health center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:06.517Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Sunrise Community Health",
+        "domain": "sunrisecommunityhealth.org"
+      },
+      {
+        "name": "Sunrise Community",
+        "domain": "sunrisegroup.org"
+      },
+      {
+        "name": "Community Health Center",
+        "domain": "chc1.com"
+      },
+      {
+        "name": "Community Health Center",
+        "domain": "chcofcapecod.org"
+      },
+      {
+        "name": "Neumann Jane L MD",
+        "domain": "phci.org"
+      }
+    ]
+  },
+  "tas": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:07.365Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "TAS",
+        "domain": "taslp.com"
+      },
+      {
+        "name": "TAS",
+        "domain": "experteq.com"
+      },
+      {
+        "name": "TAS",
+        "domain": "tasgroup.eu"
+      },
+      {
+        "name": "TAS",
+        "domain": "txautosys.com"
+      },
+      {
+        "name": "TAS",
+        "domain": "tasimpact.ca"
+      }
+    ]
+  },
+  "taskus": {
+    "status": "matched",
+    "domain": "taskus.com",
+    "checked_at": "2026-12-13T23:58:07.617Z",
+    "resolver_version": 2
+  },
+  "teche action board": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:07.884Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Teche Action Clinic",
+        "domain": "techehealth.org"
+      },
+      {
+        "name": "Teche",
+        "domain": "techetoday.com"
+      },
+      {
+        "name": "teche",
+        "domain": "tech-e.com.au"
+      },
+      {
+        "name": "TECHE",
+        "domain": "techecompanies.com"
+      },
+      {
+        "name": "TECHE",
+        "domain": "techechina.com"
+      }
+    ]
+  },
+  "terry reilly health services": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:08.159Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Terry Reilly Health Services",
+        "domain": "trhs.org"
+      },
+      {
+        "name": "Reilly",
+        "domain": "gtreilly.com"
+      },
+      {
+        "name": "Reilly",
+        "domain": "reillyengineering.com"
+      },
+      {
+        "name": "Reilly",
+        "domain": "reillyinsurance.com"
+      },
+      {
+        "name": "Terry",
+        "domain": "reei.ca"
+      }
+    ]
+  },
+  "the chatham group": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:08.461Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Chatham Financial",
+        "domain": "chathamfinancial.com"
+      },
+      {
+        "name": "Chatham",
+        "domain": "chatham-ma.gov"
+      },
+      {
+        "name": "Chatham",
+        "domain": "chathambay.com"
+      },
+      {
+        "name": "Chatham",
+        "domain": "drchatham.com"
+      },
+      {
+        "name": "Chatham",
+        "domain": "chathamborough.org"
+      }
+    ]
+  },
+  "the country vintner": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:08.735Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Vintner",
+        "domain": "vintner.london"
+      },
+      {
+        "name": "Vintner",
+        "domain": "evintner.com"
+      },
+      {
+        "name": "Vintner CFO",
+        "domain": "vintnercfo.com"
+      },
+      {
+        "name": "Vienna Vintner",
+        "domain": "viennavintner.com"
+      },
+      {
+        "name": "Vintner Select",
+        "domain": "vintnerselect.com"
+      }
+    ]
+  },
+  "the hospital authority of miller county": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:09.038Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Miller County Hospital",
+        "domain": "millercountyhospital.com"
+      },
+      {
+        "name": "Hospital Authority",
+        "domain": "ha.org.hk"
+      },
+      {
+        "name": "SUMTER COUNTY HOSPITAL AUTHORITY",
+        "domain": "sumtercountyga.us"
+      },
+      {
+        "name": "KIOWA COUNTY HOSPITAL AUTHORITY",
+        "domain": "elkviewhospital.com"
+      },
+      {
+        "name": "Miller County",
+        "domain": "millercountyga.gov"
+      }
+    ]
+  },
+  "the josef group": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:09.327Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Josef",
+        "domain": "joseflegal.com"
+      },
+      {
+        "name": "The Josef Group Inc",
+        "domain": "thejosefgroup.com"
+      },
+      {
+        "name": "Josef",
+        "domain": "josef-drathen.de"
+      },
+      {
+        "name": "Josef",
+        "domain": "josef-stiftung.ch"
+      },
+      {
+        "name": "Josef",
+        "domain": "josef-premium.de"
+      }
+    ]
+  },
+  "the university of alabama": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:09.624Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "The University of Alabama",
+        "domain": "ua.edu"
+      },
+      {
+        "name": "The University of Alabama System",
+        "domain": "uasystem.edu"
+      },
+      {
+        "name": "University of South Alabama",
+        "domain": "southalabama.edu"
+      },
+      {
+        "name": "University of North Alabama",
+        "domain": "una.edu"
+      },
+      {
+        "name": "University of West Alabama",
+        "domain": "uwa.edu"
+      }
+    ]
+  },
+  "the urgent care": {
+    "status": "matched",
+    "domain": "theurgentcare.com",
+    "checked_at": "2026-12-13T23:58:09.908Z",
+    "resolver_version": 2
+  },
+  "thermon": {
+    "status": "matched",
+    "domain": "thermon.com",
+    "checked_at": "2026-12-13T23:58:10.168Z",
+    "resolver_version": 2
+  },
+  "tiger fuel company": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:10.437Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Tiger Fuel Company",
+        "domain": "workwithtiger.com"
+      },
+      {
+        "name": "Tiger Fuel Inc",
+        "domain": "tigerfuel.net"
+      },
+      {
+        "name": "Tiger Fuel Oil Inc",
+        "domain": "tigerfuel.com"
+      },
+      {
+        "name": "TIGER & COMPANY",
+        "domain": "tigr-consulting.tech"
+      },
+      {
+        "name": "Tiger Tiger",
+        "domain": "tigertiger-cardiff.co.uk"
+      }
+    ]
+  },
+  "together women's health": {
+    "status": "matched",
+    "domain": "togetherwomenshealth.com",
+    "checked_at": "2026-12-13T23:58:10.966Z",
+    "resolver_version": 2
+  },
+  "top notch freight systems": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:11.242Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Top Notch",
+        "domain": "top-notchprepacademyllc.com"
+      },
+      {
+        "name": "Top Notch",
+        "domain": "top-notch.nl"
+      },
+      {
+        "name": "Top Notch",
+        "domain": "topnotchcommercialservice.com"
+      },
+      {
+        "name": "Top notch",
+        "domain": "shoptopnotch.ca"
+      },
+      {
+        "name": "Top Notch Distributors",
+        "domain": "topnotchinc.com"
+      }
+    ]
+  },
+  "tri-city cardiology consultants pc": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:11.506Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "ATLANTA CARDIOLOGY CONSULTANTS PC",
+        "domain": "atlantacardiologyconsultants.com"
+      },
+      {
+        "name": "City Cardiology",
+        "domain": "tricitycardiology.com"
+      },
+      {
+        "name": "CARDIOLOGY CONSULTANTS",
+        "domain": "cardiologyconsultantsorlando.com"
+      },
+      {
+        "name": "Tri City Radiology Pc",
+        "domain": "tricityradiology.com"
+      },
+      {
+        "name": "Apex Cardiology Pc",
+        "domain": "apexcardio.com"
+      }
+    ]
+  },
+  "triad adult and pediatric medicine": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:11.789Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Triad Adult and Pediatric Medicine",
+        "domain": "tapmedicine.com"
+      },
+      {
+        "name": "Elkin Pediatric and Adult Medicine",
+        "domain": "epamnc.com"
+      },
+      {
+        "name": "AUBURN PEDIATRIC AND ADULT MEDICINE LLC",
+        "domain": "auburndoc.com"
+      },
+      {
+        "name": "Adult Medicine",
+        "domain": "phaadultmedicine.com"
+      },
+      {
+        "name": "Adult and Pediatric Institute",
+        "domain": "pedsinstitute.com"
+      }
+    ]
+  },
+  "trinidad benham": {
+    "status": "matched",
+    "domain": "trinidadbenham.com",
+    "checked_at": "2026-12-13T23:58:12.044Z",
+    "resolver_version": 2
+  },
+  "triumvirate environmental": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:12.312Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Triumvirate Environmental",
+        "domain": "triumvirate.com"
+      },
+      {
+        "name": "GEC, A Triumvirate Environmental Company",
+        "domain": "grueneenviro.com"
+      },
+      {
+        "name": "Triumvirate Hospitality",
+        "domain": "triumviratehospitality.com"
+      },
+      {
+        "name": "Triumvirate Cybersecurity",
+        "domain": "triumviratecyber.org"
+      },
+      {
+        "name": "Triumvirate Financial Services",
+        "domain": "triumfs.com"
+      }
+    ]
+  },
+  "trove brands": {
+    "status": "matched",
+    "domain": "trovebrands.com",
+    "checked_at": "2026-12-13T23:58:12.570Z",
+    "resolver_version": 2
+  },
+  "troy regional": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:12.875Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Troy Regional Medical Center",
+        "domain": "troymedicalcenter.com"
+      },
+      {
+        "name": "Troy",
+        "domain": "troymi.gov"
+      },
+      {
+        "name": "troy",
+        "domain": "troy-bleiben.de"
+      },
+      {
+        "name": "Troy",
+        "domain": "troybilt.com"
+      },
+      {
+        "name": "Troy",
+        "domain": "troytrojans.com"
+      }
+    ]
+  },
+  "tucson unified school district": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:13.145Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Tucson Unified School District (TUSD1.org)",
+        "domain": "tusd1.org"
+      },
+      {
+        "name": "Oakland Unified School District",
+        "domain": "ousd.org"
+      },
+      {
+        "name": "Pleasanton Unified School District",
+        "domain": "pleasantonusd.net"
+      },
+      {
+        "name": "Fresno Unified School District",
+        "domain": "fresnounified.org"
+      },
+      {
+        "name": "Chandler Unified School District",
+        "domain": "cusd80.com"
+      }
+    ]
+  },
+  "u.s. dermatology partners": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:14.221Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "U.S. Dermatology Partners - YouTube",
+        "domain": "dermskincare.com"
+      },
+      {
+        "name": "Dermatology Partners",
+        "domain": "usdermatologypartners.com"
+      },
+      {
+        "name": "Dermatology Partners",
+        "domain": "dermpartners.com"
+      },
+      {
+        "name": "U.S. Orthopaedic Partners",
+        "domain": "us-orthopartners.com"
+      },
+      {
+        "name": "DERMATOLOGY PARTNERS",
+        "domain": "dermatologypartners.com"
+      }
+    ]
+  },
+  "u.s. urology partners": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:14.600Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "UROLOGY PARTNERS",
+        "domain": "urologypartners.net"
+      },
+      {
+        "name": "Urology Partners",
+        "domain": "urology-partners.com"
+      },
+      {
+        "name": "Florida Urology Partners",
+        "domain": "floridaurologypartners.com"
+      },
+      {
+        "name": "U.S. Orthopaedic Partners",
+        "domain": "us-orthopartners.com"
+      },
+      {
+        "name": "Carolina Urology Partners",
+        "domain": "carolinaurology.com"
+      }
+    ]
+  },
+  "ucs healthcare": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:14.859Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "UCS",
+        "domain": "ucsonline.org"
+      },
+      {
+        "name": "UCS",
+        "domain": "ucsspirit.com"
+      },
+      {
+        "name": "UCS",
+        "domain": "ucs-inc.com"
+      },
+      {
+        "name": "UCS",
+        "domain": "ucscorp.com"
+      },
+      {
+        "name": "UCS",
+        "domain": "ucs.com"
+      }
+    ]
+  },
+  "uhc": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:15.123Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "UHC",
+        "domain": "uhccorp.com"
+      },
+      {
+        "name": "UHC",
+        "domain": "uhc.ca"
+      },
+      {
+        "name": "UHC",
+        "domain": "uhc-global.com"
+      },
+      {
+        "name": "UHC",
+        "domain": "uhc.org.ua"
+      },
+      {
+        "name": "UHC",
+        "domain": "uhcglasses.com"
+      }
+    ]
+  },
+  "umass memorial health": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:15.384Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "UMass Memorial EMS",
+        "domain": "umassmemorialems.com"
+      },
+      {
+        "name": "UMass Memorial Specialty Pharmacy",
+        "domain": "umsrx.com"
+      },
+      {
+        "name": "Memorial Health",
+        "domain": "memorialhealth.com"
+      },
+      {
+        "name": "Memorial Health",
+        "domain": "memorial.health"
+      },
+      {
+        "name": "UMass Amherst",
+        "domain": "umass.edu"
+      }
+    ]
+  },
+  "united bags inc.": {
+    "status": "matched",
+    "domain": "unitedbags.com",
+    "checked_at": "2026-12-13T23:58:15.669Z",
+    "resolver_version": 2
+  },
+  "united digestive": {
+    "status": "matched",
+    "domain": "uniteddigestive.com",
+    "checked_at": "2026-12-13T23:58:15.925Z",
+    "resolver_version": 2
+  },
+  "united vein & vascular centers": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:16.194Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Vascular Vein Centers",
+        "domain": "bestveintreatment.com"
+      },
+      {
+        "name": "VEIN AND VASCULAR CENTERS",
+        "domain": "veinandvascularcenters.com"
+      },
+      {
+        "name": "United Vein",
+        "domain": "unitedveincenters.com"
+      },
+      {
+        "name": "Metro Vein Centers",
+        "domain": "metroveincenters.com"
+      },
+      {
+        "name": "Vein & Vascular Institute",
+        "domain": "veinvascular.com"
+      }
+    ]
+  },
+  "university of wisconsin madison": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:16.749Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "University of Wisconsin–Madison",
+        "domain": "wisc.edu"
+      },
+      {
+        "name": "University of Wisconsin-Madison Arboretum",
+        "domain": "uwarboretum.org"
+      },
+      {
+        "name": "University of Wisconsin–Milwaukee",
+        "domain": "uwm.edu"
+      },
+      {
+        "name": "University of Wisconsin-Whitewater",
+        "domain": "uww.edu"
+      },
+      {
+        "name": "University of Wisconsin–Oshkosh",
+        "domain": "uwosh.edu"
+      }
+    ]
+  },
+  "uofl health": {
+    "status": "matched",
+    "domain": "uoflhealth.org",
+    "checked_at": "2026-12-13T23:58:17.012Z",
+    "resolver_version": 2
+  },
+  "urgent care for children": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:17.286Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Care for Children",
+        "domain": "careforchildren.com"
+      },
+      {
+        "name": "CARE for Children",
+        "domain": "careforchildren.info"
+      },
+      {
+        "name": "Urgent Care for Kids",
+        "domain": "urgentcarekids.com"
+      },
+      {
+        "name": "Urgent Care",
+        "domain": "urgentcareandmore.com"
+      },
+      {
+        "name": "Health Care for Children",
+        "domain": "healthcareforchildrenkc.com"
+      }
+    ]
+  },
+  "urologic specialists of northwest indiana": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:17.560Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Urologic Specialists",
+        "domain": "urologic-specialists.com"
+      },
+      {
+        "name": "Urologic Specialists",
+        "domain": "urologic.net"
+      },
+      {
+        "name": "ORTHOPAEDIC SPECIALISTS OF NORTHWEST INDIANA",
+        "domain": "osni.org"
+      },
+      {
+        "name": "UROLOGIC SPECIALISTS OF OKLAHOMA",
+        "domain": "urologicspecialists.com"
+      },
+      {
+        "name": "Pulmonary Specialists of Northwest Indiana",
+        "domain": "pulmonaryspecialistsofnwindiana.com"
+      }
+    ]
+  },
+  "us foot and ankle specialists careers": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:17.841Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Foot And Ankle Specialists",
+        "domain": "footanklemdqc.com"
+      },
+      {
+        "name": "Ankle and Foot Specialists",
+        "domain": "ankleandfootdocs.com"
+      },
+      {
+        "name": "Denis Foot and Ankle Specialists",
+        "domain": "denisfootandankle.com"
+      },
+      {
+        "name": "Prime Foot & Ankle Specialists",
+        "domain": "michiganfootdoctors.com"
+      },
+      {
+        "name": "Ohio Foot and Ankle Specialists",
+        "domain": "ohiofootspecialists.com"
+      }
+    ]
+  },
+  "us heart & vascular": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:18.097Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "US Heart and Vascular",
+        "domain": "usheartandvascular.com"
+      },
+      {
+        "name": "US Heart and Vascular",
+        "domain": "usheartvascular.com"
+      },
+      {
+        "name": "Vascular Heart",
+        "domain": "vascularheartandlung.com"
+      },
+      {
+        "name": "HEART AND VASCULAR",
+        "domain": "usheartandvascular.org"
+      },
+      {
+        "name": "Heart & Vascular Center",
+        "domain": "drhaddad-hvc.com"
+      }
+    ]
+  },
+  "us lbm": {
+    "status": "matched",
+    "domain": "uslbm.com",
+    "checked_at": "2026-12-13T23:58:18.397Z",
+    "resolver_version": 2
+  },
+  "uscs external positions": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:18.652Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "USCS",
+        "domain": "uscs.edu.br"
+      },
+      {
+        "name": "USCS",
+        "domain": "uscs.net"
+      },
+      {
+        "name": "Positions",
+        "domain": "positions-revue.fr"
+      },
+      {
+        "name": "External",
+        "domain": "wyexternalcoatings.co.uk"
+      },
+      {
+        "name": "EXTERNAL",
+        "domain": "acvexternal.com"
+      }
+    ]
+  },
+  "vera whole health": {
+    "status": "matched",
+    "domain": "verawholehealth.com",
+    "checked_at": "2026-12-13T23:58:19.103Z",
+    "resolver_version": 2
+  },
+  "voltagrid": {
+    "status": "matched",
+    "domain": "voltagrid.com",
+    "checked_at": "2026-12-13T23:58:19.359Z",
+    "resolver_version": 2
+  },
+  "volunteers of america national services": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:19.654Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Volunteers of America",
+        "domain": "voa.org"
+      },
+      {
+        "name": "Volunteers of America",
+        "domain": "voascla.org"
+      },
+      {
+        "name": "Volunteers of America National Services (VOANS)",
+        "domain": "seniorcommunitycarejc.org"
+      },
+      {
+        "name": "Volunteers of America",
+        "domain": "seniorcommunitycare.org"
+      },
+      {
+        "name": "Volunteers of America",
+        "domain": "seniorcommunitycareky.org"
+      }
+    ]
+  },
+  "washington regional medical center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:19.923Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Washington Regional Medical Center",
+        "domain": "washingtonregionalmedical.org"
+      },
+      {
+        "name": "Washington County Regional Medical Center",
+        "domain": "wcrmc.com"
+      },
+      {
+        "name": "Regional Medical Center",
+        "domain": "trmchealth.org"
+      },
+      {
+        "name": "WASHINGTON MEDICAL CENTER",
+        "domain": "poliambulatoriowmc.com"
+      },
+      {
+        "name": "Colquitt Regional Medical Center",
+        "domain": "colquittregional.com"
+      }
+    ]
+  },
+  "washington regional urgent care": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:20.199Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Washington Urgent Care",
+        "domain": "washington-urgentcare.com"
+      },
+      {
+        "name": "Simi Regional Urgent Care",
+        "domain": "simiregionaluc.com"
+      },
+      {
+        "name": "Urgent Care",
+        "domain": "urgentcareandmore.com"
+      },
+      {
+        "name": "Regional Care",
+        "domain": "regionalcare.com"
+      },
+      {
+        "name": "GoHealth Urgent Care",
+        "domain": "gohealthuc.com"
+      }
+    ]
+  },
+  "washington university in st louis": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:20.474Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Hillel at Washington University in St. Louis",
+        "domain": "washuhillel.org"
+      },
+      {
+        "name": "IIT Bombay-Washington University in St Louis",
+        "domain": "iitb-wustl.org"
+      },
+      {
+        "name": "St. Louis University High",
+        "domain": "sluh.org"
+      },
+      {
+        "name": "St. Louis",
+        "domain": "thestlouisgroup.com"
+      },
+      {
+        "name": "University of Missouri–St. Louis",
+        "domain": "umsl.edu"
+      }
+    ]
+  },
+  "weiser memorial hospital": {
+    "status": "matched",
+    "domain": "weisermemorialhospital.org",
+    "checked_at": "2026-12-13T23:58:20.741Z",
+    "resolver_version": 2
+  },
+  "westcor": {
+    "status": "matched",
+    "domain": "westcor.com",
+    "checked_at": "2026-12-13T23:58:20.993Z",
+    "resolver_version": 2
+  },
+  "westside family healthcare": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:21.265Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Westside Family Healthcare",
+        "domain": "westsidehealth.org"
+      },
+      {
+        "name": "Westside Healthcare",
+        "domain": "wha-milw.org"
+      },
+      {
+        "name": "Westside Terrace Healthcare",
+        "domain": "westsidecares.com"
+      },
+      {
+        "name": "Westside Family Medicine",
+        "domain": "wfmnyc.com"
+      },
+      {
+        "name": "Westside Family Church",
+        "domain": "westsidefamily.church"
+      }
+    ]
+  },
+  "wickenburg community hospital": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:21.530Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Wickenburg Community Hospital",
+        "domain": "wickhosp.com"
+      },
+      {
+        "name": "Wickenburg",
+        "domain": "wickenburgsun.com"
+      },
+      {
+        "name": "Wickenburg",
+        "domain": "wickenburghumane.com"
+      },
+      {
+        "name": "Community Hospital",
+        "domain": "yourcommunityhospital.com"
+      },
+      {
+        "name": "Community Hospital",
+        "domain": "chc.com"
+      }
+    ]
+  },
+  "wildwood pediatrics": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:21.796Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Wildwood",
+        "domain": "wildwoodfoods.com"
+      },
+      {
+        "name": "Wildwood",
+        "domain": "wildwoodhome.com"
+      },
+      {
+        "name": "Wildwood",
+        "domain": "wildwood-fl.gov"
+      },
+      {
+        "name": "Wildwood",
+        "domain": "wildwoodtx.com"
+      },
+      {
+        "name": "PM Pediatric Care",
+        "domain": "pmpediatriccare.com"
+      }
+    ]
+  },
+  "windrose health network": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:22.063Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Windrose Health Network",
+        "domain": "windrosehealth.net"
+      },
+      {
+        "name": "WindRose Health Investors",
+        "domain": "windrose.com"
+      },
+      {
+        "name": "Windrose",
+        "domain": "windrose.com.br"
+      },
+      {
+        "name": "Windrose",
+        "domain": "windroselife.com"
+      },
+      {
+        "name": "Windrose",
+        "domain": "rxwindrose.com"
+      }
+    ]
+  },
+  "yale new haven health urgent care": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:22.342Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Yale New Haven Health",
+        "domain": "ynhhs.org"
+      },
+      {
+        "name": "Yale New Haven Hospital",
+        "domain": "ynhh.org"
+      },
+      {
+        "name": "HAVEN ELITE URGENT CARE",
+        "domain": "havenelite.com"
+      },
+      {
+        "name": "Yale Club of New Haven",
+        "domain": "ycnh.org"
+      },
+      {
+        "name": "Prisma Health Urgent Care",
+        "domain": "prismahealthurgentcare.org"
+      }
+    ]
+  },
+  "yearout mechanical": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:22.603Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "YEAROUT MECHANICAL",
+        "domain": "yearout.com"
+      },
+      {
+        "name": "YEAROUT",
+        "domain": "yearout.net"
+      },
+      {
+        "name": "Yearout Energy",
+        "domain": "yearoutenergy.com"
+      },
+      {
+        "name": "Nancy Yearout",
+        "domain": "realestate-breckenridge.net"
+      },
+      {
+        "name": "YearOut APS ETS",
+        "domain": "yearout.it"
+      }
+    ]
+  },
+  "yearout mechanical llc": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:22.883Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "YEAROUT MECHANICAL",
+        "domain": "yearout.com"
+      },
+      {
+        "name": "YEAROUT",
+        "domain": "yearout.net"
+      },
+      {
+        "name": "Yearout Energy",
+        "domain": "yearoutenergy.com"
+      },
+      {
+        "name": "Mullins Mechanical",
+        "domain": "mullins-mechanical.com"
+      },
+      {
+        "name": "Nancy Yearout",
+        "domain": "realestate-breckenridge.net"
+      }
+    ]
+  },
+  "zack group healthcare": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:23.161Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Zack Group",
+        "domain": "zackgroup.net"
+      },
+      {
+        "name": "Zack Group",
+        "domain": "zackgroup.com"
+      },
+      {
+        "name": "ZACK",
+        "domain": "zack.eco"
+      },
+      {
+        "name": "Zack",
+        "domain": "zackdevito.com"
+      },
+      {
+        "name": "ZACK",
+        "domain": "itzack.com"
+      }
+    ]
+  },
+  "zurn elkay water solutions": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-13T23:58:23.437Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Zurn Elkay Water Solutions",
+        "domain": "zurnelkay.com"
+      },
+      {
+        "name": "Zurn",
+        "domain": "zurn.com"
+      },
+      {
+        "name": "Zurn",
+        "domain": "zurn.com.au"
+      },
+      {
+        "name": "Zurn",
+        "domain": "zurn.ca"
+      },
+      {
+        "name": "Elkay",
+        "domain": "elkay.co.uk"
       }
     ]
   }
