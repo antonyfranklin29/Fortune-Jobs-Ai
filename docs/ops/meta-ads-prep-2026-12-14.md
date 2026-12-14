@@ -19,7 +19,7 @@ Build on a branch, following the existing consent pattern in `google-analytics.j
   on local previews, or with blocked storage. No query strings, search text, resume text, email,
   user IDs or payment identifiers in any event (no advanced matching).
 - Events: `PageView` on allow-listed public pages; `CompleteRegistration` once after a new account
-  is created; `Subscribe` (value 9.99 USD) once when a live Pro subscription activates. Never on
+  is created; `Subscribe` once when a live Pro subscription activates (value = the plan actually bought: 9.99 monthly or 99 yearly, USD; a no-card trial is NOT a Subscribe). Never on
   test-mode payments. Dedupe so a reload does not fire again.
 - The Conversions API is optional and **not** in the first version: it needs a server token, which
   is a secret change requiring approval.
