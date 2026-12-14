@@ -77,6 +77,11 @@ describe('Pro', () => {
     expect(isActive({status:'local_trial',source:'trial'})).toBe(false);
     expect(isActive({status:'local_trial',source:'trial',current_period_end:'2000-01-01'})).toBe(false);
   });
+  it('waits for paid confirmation when checkout returns during an active trial', () => {
+    render(<SubscriptionSection welcome subscription={{status:'local_trial',source:'trial',plan:'trial',current_period_end:active.current_period_end}} />);
+    expect(screen.getByText(/Your payment is being confirmed/)).toBeTruthy();
+    expect(screen.queryByText(/Welcome to Pro!/)).toBeNull();
+  });
   it('shows the yearly renewal or paid-through cancellation date for annual members', () => {
     render(<SubscriptionSection subscription={{...active,billing_interval:'year',cancel_at_period_end:true}} />);
     expect(screen.getByText(/\$99\/year/).textContent).toContain('Ends on');
