@@ -31,6 +31,7 @@ declare
   fingerprint bytea;
   paid boolean;
   used boolean;
+  trial_active boolean;
 begin
   select * into u from auth.users where id=p_user;
   if not found then return jsonb_build_object('plan','free','status',null,'trial_eligible',false); end if;
@@ -41,12 +42,14 @@ begin
   used := exists(select 1 from billing_private.trial_claims where email_hash=fingerprint or user_id=p_user)
     or s.stripe_subscription_id is not null;
   paid := s.status in ('active','trialing') and (s.current_period_end is null or s.current_period_end > statement_timestamp());
+  -- Buying Pro ends local trial access permanently, including after cancellation/refund.
+  trial_active := t.ends_at > statement_timestamp() and s.stripe_subscription_id is null;
   return jsonb_build_object(
-    'plan',case when paid then 'pro' when t.ends_at > statement_timestamp() then 'trial' else 'free' end,
-    'source',case when paid then 'stripe' when t.ends_at > statement_timestamp() then 'trial' else null end,
-    'status',case when paid then s.status when t.ends_at > statement_timestamp() then 'local_trial' else s.status end,
+    'plan',case when paid then 'pro' when trial_active then 'trial' else 'free' end,
+    'source',case when paid then 'stripe' when trial_active then 'trial' else null end,
+    'status',case when paid then s.status when trial_active then 'local_trial' else s.status end,
     'billing_interval',s.billing_interval,
-    'current_period_end',case when paid then s.current_period_end when t.ends_at > statement_timestamp() then t.ends_at else s.current_period_end end,
+    'current_period_end',case when paid then s.current_period_end when trial_active then t.ends_at else s.current_period_end end,
     'cancel_at_period_end',coalesce(s.cancel_at_period_end,false),
     'trial_ends_at',t.ends_at,'trial_used',coalesce(used,false),
     'trial_eligible',u.email_confirmed_at is not null and u.email is not null and not coalesce(used,false) and not coalesce(paid,false));

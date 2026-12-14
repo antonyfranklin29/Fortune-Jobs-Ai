@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { PRO, PRO_PLANS, goToBilling, isActive, proVisible, startProTrial } from './billing.js';
 import '../styles/plans.css';
 
@@ -7,6 +7,7 @@ export function ProCard({ subscription, allowance, signedIn = false }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [interval, setInterval] = useState('monthly');
+  const cycleId = useId();
   const selected = PRO_PLANS[interval];
   const trial = subscription?.source === 'trial' && isActive(subscription);
   const pro = allowance && allowance.plan !== 'guest' ? allowance.plan === 'pro' : isActive(subscription);
@@ -23,7 +24,7 @@ export function ProCard({ subscription, allowance, signedIn = false }) {
     <h3 id="dashboard-upgrade-title">Choose your plan</h3>
     {trial && <p className="plan-trial-status" role="status"><strong>Your 15-day Pro trial is active.</strong> Ends {new Date(subscription.current_period_end).toLocaleString('en-US')}. No automatic charge. Buying a plan starts paid billing today.</p>}
     <p className="plan-intro">Start free. Choose Pro for more room to explore.</p>
-    <fieldset className="plan-cycle"><legend>Pro billing</legend>{Object.entries(PRO_PLANS).map(([key, plan]) => <label key={key}><input type="radio" name="pro-billing-cycle" value={key} checked={interval === key} onChange={() => setInterval(key)} />{key === 'monthly' ? 'Monthly' : 'Yearly · Save 17%'}</label>)}</fieldset>
+    <fieldset className="plan-cycle"><legend>Pro billing</legend>{Object.keys(PRO_PLANS).map(key => <label key={key}><input type="radio" name={`pro-billing-cycle-${cycleId}`} value={key} checked={interval === key} onChange={() => setInterval(key)} />{key === 'monthly' ? 'Monthly' : 'Yearly · Save 17%'}</label>)}</fieldset>
     <p className="plan-note">{selected.detail}. Same Pro features on either plan.</p>
     <div className="plan-table-wrap"><table>
       <caption className="plan-sr-only">Compare Fortune Jobs AI Free and Pro plans</caption>
@@ -61,8 +62,8 @@ export function SubscriptionSection({ subscription, welcome = false }) {
   const until = subscription?.current_period_end ? new Date(subscription.current_period_end).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '';
   return <section className="profile-subscription" id="subscription" aria-labelledby="subscription-title">
     <h2 id="subscription-title">Subscription</h2>
-    {welcome && pro && <p className="pro-welcome" role="status">Welcome to Pro! Your extra results and AI actions are on.</p>}
-    {welcome && !pro && <p className="pro-welcome" role="status">Thanks! Your payment is being confirmed. This page will show Pro within a minute; refresh if it doesn’t.</p>}
+    {welcome && pro && !trial && <p className="pro-welcome" role="status">Welcome to Pro! Your extra results and AI actions are on.</p>}
+    {welcome && (!pro || trial) && <p className="pro-welcome" role="status">Thanks! Your payment is being confirmed. This page will show Pro within a minute; refresh if it doesn’t.</p>}
     {trial ? <ProCard subscription={subscription} signedIn /> : pro ? <>
       <p><strong>Fortune Jobs AI Pro</strong> · {selected.price}/{selected.period} · {subscription.cancel_at_period_end ? `Ends on ${until}` : `Renews on ${until}`}</p>
       <p>Unlimited searches, {PRO.resultsLabel} results per search and {PRO.aiPerDay} AI Coach actions a day.</p>

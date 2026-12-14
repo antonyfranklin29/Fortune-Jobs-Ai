@@ -69,8 +69,8 @@ describe('Pro', () => {
   });
   it('shows a trial end date and upgrade charge timing, without a Stripe cancel button', () => {
     render(<SubscriptionSection subscription={{status:'local_trial',source:'trial',plan:'trial',current_period_end:active.current_period_end}} />);
-    expect(screen.getByText(/Your 15-day Pro trial is active/).textContent).toContain('No automatic charge');
-    expect(screen.getByText(/Your 15-day Pro trial is active/).textContent).toContain('billing today');
+    expect(screen.getByRole('status').textContent).toContain('No automatic charge');
+    expect(screen.getByRole('status').textContent).toContain('billing today');
     expect(screen.queryByRole('button',{name:'Manage or cancel'})).toBeNull();
   });
   it('never treats a trial with a missing or expired deadline as Pro', () => {

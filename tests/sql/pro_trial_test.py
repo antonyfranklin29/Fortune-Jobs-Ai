@@ -86,6 +86,8 @@ class ProTrial(unittest.TestCase):
         sql(f"insert into public.subscriptions(user_id,status,current_period_end,stripe_subscription_id,billing_interval) values('{uid}','active',now()+interval '1 year','sub_test','year')")
         self.assertEqual((access(uid)['plan'], access(uid)['billing_interval']), ('pro','year'))
         as_user(uid, 'select public.start_pro_trial()', fails=True)
+        sql(f"update public.subscriptions set status='canceled' where user_id='{uid}'")
+        self.assertEqual(access(uid)['plan'],'free')  # no trial revival after refund/cancellation
         former = user()
         sql(f"insert into public.subscriptions(user_id,status,stripe_subscription_id) values('{former}','canceled','sub_old')")
         self.assertFalse(access(former)['trial_eligible'])

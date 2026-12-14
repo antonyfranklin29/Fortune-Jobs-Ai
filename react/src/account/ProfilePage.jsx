@@ -263,7 +263,7 @@ function ProSubscription({ fj, user }) {
       const data = await readProAccess(fj.sb, user);
       if (!active) return;
       setRow(data || null);
-      if (welcome && !isActive(data) && ++tries < 12) timer = setTimeout(load, 5000);
+      if (welcome && (!isActive(data) || data?.source === 'trial') && ++tries < 12) timer = setTimeout(load, 5000);
     };
     load();
     return () => { active = false; clearTimeout(timer); };
