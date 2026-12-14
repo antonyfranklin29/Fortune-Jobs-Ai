@@ -146,7 +146,7 @@ Deno.test('signed webhook separates trial start, cancellation, paid invoice and 
     sub.status='active';
     await event('customer.subscription.updated',{object:'subscription',id:'sub_trial'});
     assertEquals(mails.length,0); // no paid-start email until a real paid invoice
-    await event('invoice.paid',{subscription:'sub_trial',paid:true,amount_paid:999});
+    await event('invoice.paid',{parent:{subscription_details:{subscription:'sub_trial'}},paid:true,amount_paid:999});
     assertEquals(mails[0].kind,'pro_started');
     assert(mails[0].key!==trialKey);mails.length=0;
     sub.status='past_due';sub.trial_end=Math.floor(Date.now()/1000)-1;

@@ -24,7 +24,7 @@ Deno.serve(async (req: Request) => {
   if (seen.status === 409) return json({ duplicate: true });
   try {
     const o = event.data?.object || {};
-    const subId = o.object === "subscription" ? o.id : o.subscription;
+    const subId = o.object === "subscription" ? o.id : o.subscription || o.parent?.subscription_details?.subscription;
     if (!subId || typeof subId !== "string") return json({ ok: true, note: "no subscription" });
     const sub = await stripe(secret, "GET", `subscriptions/${subId}`);
     if (sub.metadata?.site && sub.metadata.site !== "fortunejobsai") return json({ ignored: "other site" }); // the account also bills another business
