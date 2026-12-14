@@ -17,6 +17,8 @@ Status: branch only. No migration, secret, Stripe object, deployment, email or p
 
 `pro_access_for(uuid)` is service-role only. `my_pro_access()` and `start_pro_trial()` are caller-bound. AI and the existing atomic search ledger use `is_pro`, backed by that shared decision. Stripe checkout checks the paid source so a local trial does not prevent buying Pro. No grants are added to private tables.
 
+A private trigger marks an existing trial converted only when a stored Stripe subscription becomes active/trialing. Incomplete or failed checkout preserves the trial. After paid activation, cancellation/refund or a later incomplete checkout never revives it.
+
 The migration patches only the deployed search allowance entitlement predicate and aborts if its expected definition changed. Existing receipt/usage rows remain untouched. No public-job RLS, ingestion, provider budgets, Jobg8 timing or employer billing changes.
 
 ## Release gates — not executed

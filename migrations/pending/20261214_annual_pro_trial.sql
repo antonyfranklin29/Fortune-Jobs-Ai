@@ -13,12 +13,28 @@ create table billing_private.trial_claims (
   user_id uuid unique references auth.users(id) on delete set null,
   started_at timestamptz not null default statement_timestamp(),
   ends_at timestamptz not null,
+  converted_at timestamptz,
   check (ends_at = started_at + interval '360 hours')
 );
 alter table billing_private.trial_key enable row level security;
 alter table billing_private.trial_claims enable row level security;
 revoke all on all tables in schema billing_private from public, anon, authenticated;
 alter table public.subscriptions add column billing_interval text check (billing_interval in ('month','year'));
+
+-- A failed/incomplete checkout must not take away the trial. Only confirmed Stripe access
+-- converts it, permanently, so a later cancellation/refund cannot revive the original trial.
+create function billing_private.end_trial_on_paid_access() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if new.status in ('active','trialing') and new.stripe_subscription_id is not null then
+    update billing_private.trial_claims set converted_at=statement_timestamp()
+      where user_id=new.user_id and converted_at is null;
+  end if;
+  return new;
+end $$;
+revoke all on function billing_private.end_trial_on_paid_access() from public, anon, authenticated;
+create trigger end_local_trial_on_paid_access after insert or update of status on public.subscriptions
+  for each row execute function billing_private.end_trial_on_paid_access();
 
 -- One server decision for AI, search allowance and the caller-bound browser read.
 -- Stripe entitlement wins. A local no-card trial never masquerades as a Stripe subscription.
@@ -43,7 +59,7 @@ begin
     or s.stripe_subscription_id is not null;
   paid := s.status in ('active','trialing') and (s.current_period_end is null or s.current_period_end > statement_timestamp());
   -- Buying Pro ends local trial access permanently, including after cancellation/refund.
-  trial_active := t.ends_at > statement_timestamp() and s.stripe_subscription_id is null;
+  trial_active := t.ends_at > statement_timestamp() and t.converted_at is null;
   return jsonb_build_object(
     'plan',case when paid then 'pro' when trial_active then 'trial' else 'free' end,
     'source',case when paid then 'stripe' when trial_active then 'trial' else null end,

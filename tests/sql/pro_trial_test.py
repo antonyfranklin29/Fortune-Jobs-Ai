@@ -98,5 +98,19 @@ class ProTrial(unittest.TestCase):
         self.assertEqual(access(b)['plan'], 'free')
         self.assertNotIn('email_hash', access(a))
 
+    def test_incomplete_payment_keeps_trial_but_paid_conversion_is_permanent(self):
+        uid = user()
+        trial(uid)
+        sql(f"insert into public.subscriptions(user_id,status,stripe_subscription_id) values('{uid}','incomplete','sub_not_paid')")
+        self.assertEqual(access(uid)['plan'],'trial')
+        sql(f"update public.subscriptions set status='incomplete_expired' where user_id='{uid}'")
+        self.assertEqual(access(uid)['plan'],'trial')
+        sql(f"update public.subscriptions set status='active',current_period_end=now()+interval '1 month' where user_id='{uid}'")
+        self.assertEqual(access(uid)['plan'],'pro')
+        sql(f"update public.subscriptions set status='canceled' where user_id='{uid}'")
+        self.assertEqual(access(uid)['plan'],'free')
+        sql(f"update public.subscriptions set status='incomplete',stripe_subscription_id='sub_second' where user_id='{uid}'")
+        self.assertEqual(access(uid)['plan'],'free')
+
 
 if __name__ == '__main__': unittest.main()
