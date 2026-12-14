@@ -1,4 +1,4 @@
-name: Annual billing and no-card trial checks
+name: Annual billing and card trial checks
 on:
   pull_request:
     paths:
@@ -7,6 +7,7 @@ on:
       - 'supabase/functions/account-email/templates.mjs'
       - 'migrations/pending/20261214_annual_pro_trial.sql'
       - 'tests/billing*'
+      - 'tests/delete-account.ts'
       - 'tests/sql/pro*'
       - '.github/workflows/annual-trial-check.yml'
   workflow_dispatch:
@@ -22,7 +23,7 @@ jobs:
         with:
           deno-version: v2.x
       # No network permission: all Stripe, auth, database and email fetches are mocked.
-      - run: deno test --no-check --allow-env --allow-read=supabase/functions,tests tests/billing.ts tests/billing-plans.ts
+      - run: deno test --no-check --allow-env --allow-read=supabase/functions,tests tests/billing.ts tests/billing-plans.ts tests/delete-account.ts tests/account-email.ts
   disposable-trials:
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -21,6 +21,7 @@ export function render(kind, { name, data = {}, address = '' } = {}) {
   const hi = `Hi ${first(name)},`;
   const price = data.interval === 'year' ? '$99 a year' : '$9.99 a month';
   const renewal = data.interval === 'year' ? 'yearly' : 'monthly';
+  const failedLead = data.after_trial ? `Your trial ended and the first ${data.interval === 'year' ? '$99' : '$9.99'} subscription payment did not go through.` : `Your latest ${data.interval === 'year' ? '$99' : '$9.99'} payment for Fortune Jobs AI Pro did not go through.`;
   switch (kind) {
     case 'welcome': return {
       subject: 'Welcome to Fortune Jobs AI',
@@ -43,11 +44,15 @@ export function render(kind, { name, data = {}, address = '' } = {}) {
     };
     case 'pro_payment_failed': return {
       subject: 'Action needed: your Pro payment didn’t go through',
-      html: layout({ address, kicker: 'PAYMENT PROBLEM', title: 'We couldn’t take your Pro payment.', cta: { href: `${SITE}/profile.html#subscription`, label: 'Update your card' }, body: p(hi) + p(`Your latest ${data.interval === 'year' ? '$99' : '$9.99'} payment for Fortune Jobs AI Pro didn’t go through. This often happens when a card expires or a bank declines the charge.`) + p('Update your card from your profile under Subscription to keep Pro. Stripe will retry the payment automatically.') }),
-      text: `${hi}\n\nYour latest ${data.interval === 'year' ? '$99' : '$9.99'} payment for Fortune Jobs AI Pro didn't go through. Update your card to keep Pro: ${SITE}/profile.html#subscription\n\nFortune Jobs AI is operated by YOU DO LMS INC.${address ? '\n' + address : ''}`,
+      html: layout({ address, kicker: 'PAYMENT PROBLEM', title: 'We couldn’t take your Pro payment.', cta: { href: `${SITE}/profile.html#subscription`, label: 'Update your card' }, body: p(hi) + p(esc(failedLead)) + p('Pro access is paused while payment is overdue. Update your card from your profile under Subscription. Stripe may retry the payment automatically.') }),
+      text: `${hi}\n\n${failedLead} Pro access is paused while payment is overdue. Stripe may retry automatically. Update your card: ${SITE}/profile.html#subscription\n\nFortune Jobs AI is operated by YOU DO LMS INC.${address ? '\n' + address : ''}`,
     };
     case 'pro_cancelled': {
       const ends = day(data.ends);
+      if (data.trial) {
+        const notice = ends ? `Your trial subscription is cancelled. You will not be charged. You keep Pro access until ${ends}; then your account returns to Free. Your saved jobs and tracker remain available.` : 'Your trial subscription is cancelled and access has ended. You will not be charged. Your saved jobs and tracker remain available on Free.';
+        return {subject:'Your Pro trial subscription is cancelled',html:layout({address,kicker:'TRIAL CANCELLED',title:'You will not be charged.',body:p(hi)+p(esc(notice)),cta:{href:`${SITE}/profile.html#subscription`,label:'View subscription'}}),text:`${hi}\n\n${notice}\n${SITE}/profile.html#subscription`};
+      }
       return {
         subject: ends ? `Your Pro subscription ends on ${ends}` : 'Your Pro subscription has ended',
         html: layout({ address, kicker: 'PRO CANCELLED', title: ends ? `Pro stays on until ${ends}.` : 'Your Pro subscription has ended.', cta: { href: `${SITE}/profile.html#subscription`, label: ends ? 'Changed your mind? Keep Pro' : 'Get Pro again' }, body: p(hi) + p(ends ? `We’ve cancelled your Pro subscription as you asked. You won’t be charged again, and you keep Pro until <strong>${esc(ends)}</strong>. After that your account moves to the free plan (10 results per search, 25 AI Coach actions a day).` : 'Your Pro subscription has ended and you won’t be charged again. Your account is on the free plan (10 results per search, 25 AI Coach actions a day).') + p('Your saved jobs, résumé and alerts stay as they are.') }),

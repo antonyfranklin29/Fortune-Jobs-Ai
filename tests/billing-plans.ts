@@ -39,6 +39,12 @@ Deno.env.set('STRIPE_SECRET_KEY','sk_live_mock_not_a_key');
 await import('../supabase/functions/billing/index.ts');
 Deno.serve=originalServe;
 
+let webhook: (r:Request)=>Promise<Response>;
+Deno.serve=((fn: typeof webhook)=>{webhook=fn;return {};}) as typeof Deno.serve;
+Deno.env.set('STRIPE_WEBHOOK_SECRET','whsec_fixture_only');
+await import('../supabase/functions/billing-webhook/index.ts');
+Deno.serve=originalServe;
+
 Deno.test('checkout fixes price, collects a card for trials, reserves idempotently and rejects unsafe requests', async () => {
   const original=globalThis.fetch;
   let plan='free', pricePresent=true, amount=9900, eligible=true;
@@ -106,4 +112,48 @@ Deno.test('trial confirmation discloses auto-renewal without claiming a paid sub
   assert(message.text.includes('Cancel before'));
   assert(!message.text.includes('Thank you for subscribing'));
   assert(message.html.includes('No subscription payment has been collected'));
+  assert(render('pro_cancelled',{data:{trial:true,ends:'2026-12-29T15:00:00Z'}}).text.includes('You will not be charged'));
+  assert(render('pro_payment_failed',{data:{after_trial:true,interval:'year'}}).text.includes('trial ended and the first $99'));
+});
+
+Deno.test('signed webhook separates trial start, cancellation, paid invoice and failed first charge',async()=>{
+  const original=globalThis.fetch;
+  const mails:Record<string,any>[]=[], rows:Record<string,any>[]=[];
+  const user='11111111-1111-4111-8111-111111111111';
+  const sub:Record<string,any>={id:'sub_trial',customer:'cus_fixture',status:'trialing',trial_end:Math.floor(Date.now()/1000)+15*86400,current_period_end:Math.floor(Date.now()/1000)+15*86400,livemode:true,metadata:{user_id:user,site:'fortunejobsai'},items:{data:[{price:{recurring:{interval:'month'}}}]}};
+  globalThis.fetch=(async(input:RequestInfo|URL,init:RequestInit={})=>{
+    const url=String(input), method=init.method||'GET';
+    if(url==='https://api.stripe.com/v1/subscriptions/sub_trial') return Response.json(sub);
+    if(url.includes('/subscriptions?')) return Response.json([]);
+    if(url.endsWith('/rest/v1/stripe_events') && method==='POST') return Response.json({});
+    if(url.endsWith('/rest/v1/subscriptions') && method==='POST') {rows.push(JSON.parse(String(init.body)));return Response.json({});}
+    if(url.endsWith('/functions/v1/account-email')) {mails.push(JSON.parse(String(init.body)));return Response.json({status:'mocked'});}
+    throw new Error('Unexpected call: '+url);
+  }) as typeof fetch;
+  async function event(type:string,object:Record<string,any>) {
+    const payload=JSON.stringify({id:crypto.randomUUID(),type,data:{object}}),t=Math.floor(Date.now()/1000);
+    const key=await crypto.subtle.importKey('raw',new TextEncoder().encode('whsec_fixture_only'),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+    const mac=new Uint8Array(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(`${t}.${payload}`)));
+    const sig=[...mac].map(b=>b.toString(16).padStart(2,'0')).join('');
+    const r=await webhook(new Request('https://edge.example.test',{method:'POST',headers:{'Stripe-Signature':`t=${t},v1=${sig}`},body:payload}));
+    assertEquals(r.status,200);
+  }
+  try {
+    await event('checkout.session.completed',{subscription:'sub_trial'});
+    assertEquals(mails[0].kind,'pro_trial_started');
+    assertEquals(rows[0].trial_end,new Date(sub.trial_end*1000).toISOString());
+    const trialKey=mails[0].key;mails.length=0;
+    sub.status='active';
+    await event('customer.subscription.updated',{object:'subscription',id:'sub_trial'});
+    assertEquals(mails.length,0); // no paid-start email until a real paid invoice
+    await event('invoice.paid',{subscription:'sub_trial',paid:true,amount_paid:999});
+    assertEquals(mails[0].kind,'pro_started');
+    assert(mails[0].key!==trialKey);mails.length=0;
+    sub.status='past_due';sub.trial_end=Math.floor(Date.now()/1000)-1;
+    await event('invoice.payment_failed',{id:'in_failed',subscription:'sub_trial'});
+    assertEquals(mails[0].kind,'pro_payment_failed');assertEquals(mails[0].data.after_trial,true);mails.length=0;
+    sub.status='trialing';sub.trial_end=Math.floor(Date.now()/1000)+86400;sub.cancel_at_period_end=true;
+    await event('customer.subscription.updated',{object:'subscription',id:'sub_trial'});
+    assertEquals(mails[0].kind,'pro_cancelled');assertEquals(mails[0].data.trial,true);
+  } finally {globalThis.fetch=original;}
 });

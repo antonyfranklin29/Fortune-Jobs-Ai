@@ -65,11 +65,12 @@ Deno.serve(async (req: Request) => {
       body: JSON.stringify({ kind, user_id: userId, key, data }), signal: AbortSignal.timeout(8000),
     }).catch(() => null);
     const mails: Promise<unknown>[] = [];
-    if (event.type === "invoice.payment_failed" && o.id) mails.push(mail("pro_payment_failed", String(o.id), { interval: row.billing_interval }));
+    if (event.type === "invoice.payment_failed" && o.id) mails.push(mail("pro_payment_failed", String(o.id), { interval: row.billing_interval, after_trial: !!row.trial_end && Date.parse(row.trial_end) <= Date.now() }));
     else if (row.status === "canceled" || (live(row.status) && row.cancel_at_period_end))
-      mails.push(mail("pro_cancelled", `cancel:${sub.id}`, { ends: row.status === "canceled" ? null : (Number.isFinite(sub.cancel_at) ? new Date(sub.cancel_at * 1000).toISOString() : row.current_period_end) }));
+      mails.push(mail("pro_cancelled", `cancel:${sub.id}`, { trial: !!row.trial_end && Date.parse(row.trial_end)>Date.now(), ends: row.status === "canceled" ? null : (Number.isFinite(sub.cancel_at) ? new Date(sub.cancel_at * 1000).toISOString() : row.status === 'trialing' ? row.trial_end : row.current_period_end) }));
     else if (row.status === 'trialing') mails.push(mail('pro_trial_started', `trial:${sub.id}`, { ends: row.trial_end, interval: row.billing_interval }));
-    else if (row.status === 'active') mails.push(mail("pro_started", `start:${sub.id}`, { renews: row.current_period_end, interval: row.billing_interval }));
+    else if (row.status === 'active' && event.type === 'invoice.paid' && o.paid === true && o.amount_paid > 0)
+      mails.push(mail("pro_started", `start:${sub.id}`, { renews: row.current_period_end, interval: row.billing_interval }));
     await Promise.all(mails);
     return json({ ok: true, status: sub.status });
   } catch {
