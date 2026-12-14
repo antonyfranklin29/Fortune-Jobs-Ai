@@ -1,5 +1,16 @@
 // Small Stripe helpers shared by billing and billing-webhook. No SDK: form-encoded REST calls.
 export const PRO = { lookupKey: "fortune_pro_monthly", name: "Fortune Jobs AI Pro", amount: 999, currency: "usd", interval: "month" };
+export const PRO_YEARLY = { ...PRO, lookupKey: "fortune_pro_yearly", amount: 9900, interval: "year" };
+export function proPlan(interval: unknown = "monthly") {
+  if (interval === "monthly") return PRO;
+  if (interval === "yearly") return PRO_YEARLY;
+  throw new Error("Choose monthly or yearly billing.");
+}
+export function matchesProPrice(price: Record<string, any>, plan: typeof PRO) {
+  return !!price?.id && price.active === true && price.unit_amount === plan.amount &&
+    price.currency === plan.currency && price.recurring?.interval === plan.interval &&
+    price.recurring?.interval_count === 1 && price.type === "recurring";
+}
 export const EMPLOYER_PLUS = { lookupKey: "fortune_employer_plus_monthly", name: "Fortune Jobs AI Employer Plus", amount: 1499, currency: "usd", interval: "month" };
 
 /** Stripe subscription status -> employer_entitlements.status (active, canceled, past_due, expired). */

@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, beforeEach } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach } from 'vitest';
 import { ProCard, SubscriptionSection } from './ProCard.jsx';
 import { isActive } from './billing.js';
@@ -51,5 +51,34 @@ describe('Pro', () => {
     expect(screen.getByText('Active ✓')).toBeTruthy();
     expect(screen.getByText(/Renews on/)).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Manage or cancel' })).toBeTruthy();
+  });
+  it('defaults to monthly and explains the upfront yearly payment after selecting yearly', () => {
+    render(<ProCard subscription={null} />);
+    expect(screen.getByRole('radio', {name:'Monthly'}).checked).toBe(true);
+    fireEvent.click(screen.getByRole('radio', {name:'Yearly · Save 17%'}));
+    expect(screen.getByRole('table').textContent).toContain('$99');
+    expect(screen.getByText(/Billed \$99 upfront/).textContent).toContain('$8.25/month');
+    expect(screen.getByText(/Renews yearly at \$99/).textContent).toContain('Charged $99 upfront each year');
+  });
+  it('offers a trial only when the server explicitly says eligible', () => {
+    const {rerender}=render(<ProCard subscription={{plan:'free',trial_eligible:true}} signedIn />);
+    expect(screen.getByRole('button',{name:'Start 15-day free trial'})).toBeTruthy();
+    expect(screen.getByText(/No card needed/)).toBeTruthy();
+    rerender(<ProCard subscription={null} signedIn />);
+    expect(screen.queryByRole('button',{name:'Start 15-day free trial'})).toBeNull();
+  });
+  it('shows a trial end date and upgrade charge timing, without a Stripe cancel button', () => {
+    render(<SubscriptionSection subscription={{status:'local_trial',source:'trial',plan:'trial',current_period_end:active.current_period_end}} />);
+    expect(screen.getByText(/Your 15-day Pro trial is active/).textContent).toContain('No automatic charge');
+    expect(screen.getByText(/Your 15-day Pro trial is active/).textContent).toContain('billing today');
+    expect(screen.queryByRole('button',{name:'Manage or cancel'})).toBeNull();
+  });
+  it('never treats a trial with a missing or expired deadline as Pro', () => {
+    expect(isActive({status:'local_trial',source:'trial'})).toBe(false);
+    expect(isActive({status:'local_trial',source:'trial',current_period_end:'2000-01-01'})).toBe(false);
+  });
+  it('shows the yearly renewal or paid-through cancellation date for annual members', () => {
+    render(<SubscriptionSection subscription={{...active,billing_interval:'year',cancel_at_period_end:true}} />);
+    expect(screen.getByText(/\$99\/year/).textContent).toContain('Ends on');
   });
 });

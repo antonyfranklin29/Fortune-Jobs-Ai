@@ -19,6 +19,8 @@ const list = (items) => `<ul style="padding-left:20px">${items.map((i) => `<li s
  */
 export function render(kind, { name, data = {}, address = '' } = {}) {
   const hi = `Hi ${first(name)},`;
+  const price = data.interval === 'year' ? '$99 a year' : '$9.99 a month';
+  const renewal = data.interval === 'year' ? 'yearly' : 'monthly';
   switch (kind) {
     case 'welcome': return {
       subject: 'Welcome to Fortune Jobs AI',
@@ -27,13 +29,13 @@ export function render(kind, { name, data = {}, address = '' } = {}) {
     };
     case 'pro_started': return {
       subject: "Thank you for subscribing to Fortune Jobs AI Pro",
-      html: layout({ address, kicker: 'PRO IS ON', title: 'Thank you for subscribing!', cta: { href: `${SITE}/find-jobs.html`, label: 'Search with Pro' }, body: p(hi) + p('Thank you for subscribing to Fortune Jobs AI Pro. Your subscription is active, and you now get:') + list(['<strong>50+ results</strong> per search', '<strong>50 Fortune AI Coach actions</strong> a day']) + p(`<strong>$9.99 a month</strong>, renewing ${day(data.renews) ? `on <strong>${esc(day(data.renews))}</strong>` : 'monthly'} until you cancel. You can cancel any time in your profile under <a href="${SITE}/profile.html#subscription">Subscription</a>; Pro stays on until the end of the month you paid for. Your payment receipt comes separately from Stripe.`) }),
-      text: `${hi}\n\nThank you for subscribing to Fortune Jobs AI Pro. Your subscription is active: 50+ results per search and 50 Fortune AI Coach actions a day.\n$9.99 a month${day(data.renews) ? `, renewing on ${day(data.renews)}` : ''}, until you cancel. Cancel any time: ${SITE}/profile.html#subscription\n\nFortune Jobs AI is operated by YOU DO LMS INC.${address ? '\n' + address : ''}`,
+      html: layout({ address, kicker: 'PRO IS ON', title: 'Thank you for subscribing!', cta: { href: `${SITE}/find-jobs.html`, label: 'Search with Pro' }, body: p(hi) + p('Thank you for subscribing to Fortune Jobs AI Pro. Your subscription is active, and you now get:') + list(['<strong>50+ results</strong> per search', '<strong>50 Fortune AI Coach actions</strong> a day']) + p(`<strong>${price}</strong>, renewing ${day(data.renews) ? `on <strong>${esc(day(data.renews))}</strong>` : renewal} until you cancel. You can cancel any time in your profile under <a href="${SITE}/profile.html#subscription">Subscription</a>; Pro stays on until the end of the billing period you paid for. Your payment receipt comes separately from Stripe.`) }),
+      text: `${hi}\n\nThank you for subscribing to Fortune Jobs AI Pro. Your subscription is active: 50+ results per search and 50 Fortune AI Coach actions a day.\n${price}${day(data.renews) ? `, renewing on ${day(data.renews)}` : ''}, until you cancel. Cancel any time: ${SITE}/profile.html#subscription\n\nFortune Jobs AI is operated by YOU DO LMS INC.${address ? '\n' + address : ''}`,
     };
     case 'pro_payment_failed': return {
       subject: 'Action needed: your Pro payment didn’t go through',
-      html: layout({ address, kicker: 'PAYMENT PROBLEM', title: 'We couldn’t take your Pro payment.', cta: { href: `${SITE}/profile.html#subscription`, label: 'Update your card' }, body: p(hi) + p('Your latest $9.99 payment for Fortune Jobs AI Pro didn’t go through. This often happens when a card expires or a bank declines the charge.') + p('Update your card from your profile under Subscription to keep Pro. Stripe will retry the payment automatically.') }),
-      text: `${hi}\n\nYour latest $9.99 payment for Fortune Jobs AI Pro didn't go through. Update your card to keep Pro: ${SITE}/profile.html#subscription\n\nFortune Jobs AI is operated by YOU DO LMS INC.${address ? '\n' + address : ''}`,
+      html: layout({ address, kicker: 'PAYMENT PROBLEM', title: 'We couldn’t take your Pro payment.', cta: { href: `${SITE}/profile.html#subscription`, label: 'Update your card' }, body: p(hi) + p(`Your latest ${data.interval === 'year' ? '$99' : '$9.99'} payment for Fortune Jobs AI Pro didn’t go through. This often happens when a card expires or a bank declines the charge.`) + p('Update your card from your profile under Subscription to keep Pro. Stripe will retry the payment automatically.') }),
+      text: `${hi}\n\nYour latest ${data.interval === 'year' ? '$99' : '$9.99'} payment for Fortune Jobs AI Pro didn't go through. Update your card to keep Pro: ${SITE}/profile.html#subscription\n\nFortune Jobs AI is operated by YOU DO LMS INC.${address ? '\n' + address : ''}`,
     };
     case 'pro_cancelled': {
       const ends = day(data.ends);

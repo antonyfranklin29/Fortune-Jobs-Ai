@@ -39,3 +39,12 @@
 .search-limit-dialog .pro-subscribe:hover:not(:disabled) { background:linear-gradient(135deg,#f3d995,#ddb652); }
 .search-limit-not-now { display:block; margin:14px auto 0; border:0; background:none; color:#174c78; font:inherit; text-decoration:underline; cursor:pointer; padding:10px 18px; }
 .search-limit-dialog button:focus-visible { outline:3px solid #174c78; outline-offset:2px; }
+
+/* Same two plans; billing cadence and no-card trial are explicit choices. */
+.plan-cycle{display:flex;flex-wrap:wrap;gap:10px;border:0;padding:0;margin:16px 0 8px}
+.plan-cycle legend{font-size:.85rem;font-weight:600;margin-bottom:8px}
+.plan-cycle label{display:flex;align-items:center;gap:8px;border:1px solid #d4a843;border-radius:999px;padding:9px 14px;background:#fff7e6;color:#10243b;cursor:pointer}
+.plan-cycle input{accent-color:#9a6c0e}
+.plan-cycle label:focus-within{outline:2px solid #10243b;outline-offset:3px}
+.plan-trial-offer{margin-top:16px;padding:14px;border-radius:12px;background:#fff7e6;color:#10243b}
+.plan-trial-offer p,.plan-trial-status{font-size:.9rem;line-height:1.5}
