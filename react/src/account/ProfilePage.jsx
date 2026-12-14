@@ -263,7 +263,7 @@ function ProSubscription({ fj, user }) {
       const data = await readProAccess(fj.sb, user);
       if (!active) return;
       setRow(data || null);
-      if (welcome && (!isActive(data) || data?.source === 'trial') && ++tries < 12) timer = setTimeout(load, 5000);
+      if (welcome && !isActive(data) && ++tries < 12) timer = setTimeout(load, 5000);
     };
     load();
     return () => { active = false; clearTimeout(timer); };
@@ -793,7 +793,7 @@ export function DeleteAccount({ user, leaving, onDeleted }) {
     <section className="card" id="delete-account" style={{ padding: 24, margin: '24px 0', borderColor: 'var(--red)' }} aria-labelledby="delTitle">
       <h2 id="delTitle">Delete your account</h2>
       <p style={{ margin: '12px 0' }}>This permanently deletes your profile, extracted resume text, uploaded resume and photo files, saved jobs, search history and email preferences, then closes your account. It cannot be undone, and deleted data cannot be restored. Download your data first if you want a copy.</p>
-      {pro && <p className="pro-delete-note" role="note" style={{ margin: '12px 0', padding: '10px 12px', borderRadius: 10, background: 'var(--red-bg)', border: '1px solid var(--red)' }}><strong>You have Fortune Jobs AI Pro.</strong> Deleting your account cancels Pro immediately, so you won’t be charged again. The rest of your paid Pro time ends right away. To keep Pro until {new Date(pro.current_period_end).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}, cancel it under Subscription instead and delete your account later.</p>}
+      {pro && <p className="pro-delete-note" role="note" style={{ margin: '12px 0', padding: '10px 12px', borderRadius: 10, background: 'var(--red-bg)', border: '1px solid var(--red)' }}><strong>You have Fortune Jobs AI Pro.</strong> Deleting your account cancels Pro immediately, so you won’t be charged again. The rest of your Pro access, including any trial, ends right away. To keep Pro until {new Date(pro.current_period_end).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}, cancel it under Subscription instead and delete your account later.</p>}
       <p style={{ margin: '12px 0' }} className="sub">If you are the last owner of a company on Fortune Jobs AI, its live job listings are closed. Search usage records are kept without your account attached. If you started a trial, we retain a keyed hash of your normalized email and the trial dates to prevent repeat trials after deletion; no raw email or account ID is kept in that record. For your security you may be asked to sign in again first.</p>
       <div className="field">
         <label htmlFor="delPhrase">Type DELETE MY ACCOUNT</label>

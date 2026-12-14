@@ -39,19 +39,20 @@ Deno.env.set('STRIPE_SECRET_KEY','sk_live_mock_not_a_key');
 await import('../supabase/functions/billing/index.ts');
 Deno.serve=originalServe;
 
-Deno.test('checkout uses the yearly price, allows local trial upgrades, refuses bad/missing prices', async () => {
+Deno.test('checkout fixes price, collects a card for trials, reserves idempotently and rejects unsafe requests', async () => {
   const original=globalThis.fetch;
-  let plan='trial', pricePresent=true, amount=9900;
-  const writes: {url:string,body:URLSearchParams}[]=[];
+  let plan='free', pricePresent=true, amount=9900, eligible=true;
+  const writes: {url:string,body:URLSearchParams,key:string|null}[]=[];
   globalThis.fetch=(async (input:RequestInfo|URL, init:RequestInit={})=>{
     const url=String(input), method=init.method||'GET';
     const response=(v:unknown)=>new Response(JSON.stringify(v),{headers:{'Content-Type':'application/json'}});
     if(url.endsWith('/auth/v1/user')) return response({id:'fixture-user',email:'test@example.test',email_confirmed_at:'2026-12-14'});
     if(url.includes('/subscriptions?')) return response([]);
-    if(url.endsWith('/rpc/pro_access_for')) return response({plan,source:plan==='pro'?'stripe':'trial'});
+    if(url.endsWith('/rpc/pro_access_for')) return response({plan,source:plan==='free'?null:'stripe',trial_eligible:eligible});
+    if(url.endsWith('/rpc/reserve_pro_trial')) return response({reservation_id:'fixture-reservation',expires_at:Math.floor(Date.now()/1000)+2700});
     if(url.includes('api.stripe.com/v1/prices?')) return response({data:pricePresent?[{id:'price_annual',active:true,type:'recurring',currency:'usd',unit_amount:amount,recurring:{interval:'year',interval_count:1}}]:[]});
     if(method==='POST' && url.includes('api.stripe.com/')) {
-      writes.push({url,body:new URLSearchParams(String(init.body))});
+      writes.push({url,body:new URLSearchParams(String(init.body)),key:new Headers(init.headers).get('Idempotency-Key')});
       if(url.endsWith('/customers'))return response({id:'cus_test',livemode:true});
       if(url.endsWith('/checkout/sessions'))return response({url:'https://checkout.stripe.com/test'});
       throw new Error('Forbidden Stripe write: '+url);
@@ -66,6 +67,19 @@ Deno.test('checkout uses the yearly price, allows local trial upgrades, refuses 
     assertEquals(checkout.body.get('line_items[0][price]'),'price_annual');
     assert(![...checkout.body.keys()].some(k=>k.includes('trial')));
     writes.length=0;
+    assertEquals((await post({action:'trial_checkout',interval:'yearly',trial_period_days:1000})).status,200);
+    const trial=writes.find(x=>x.url.endsWith('/checkout/sessions'))!;
+    assertEquals(trial.body.get('subscription_data[trial_period_days]'),'15');
+    assertEquals(trial.body.get('payment_method_collection'),'always');
+    assertEquals(trial.body.get('payment_method_types[0]'),'card');
+    assertEquals(trial.body.get('subscription_data[trial_settings][end_behavior][missing_payment_method]'),'cancel');
+    assertEquals(trial.key,'pro-trial-fixture-reservation');
+    assert(trial.body.get('custom_text[submit][message]')!.includes('$99/year, billed annually'));
+    assertEquals(trial.body.get('allow_promotion_codes'),'false');
+    writes.length=0;eligible=false;
+    assertEquals((await post({action:'trial_checkout',interval:'yearly'})).status,409);
+    assertEquals(writes.length,0);eligible=true;
+    writes.length=0;
     assertEquals((await post({action:'checkout',interval:'price_evil'})).status,400);
     assertEquals(writes.length,0);
     pricePresent=false;
@@ -79,6 +93,17 @@ Deno.test('checkout uses the yearly price, allows local trial upgrades, refuses 
     amount=9900;plan='pro';
     assertEquals((await post({action:'checkout',interval:'yearly'})).status,409);
     assertEquals(writes.length,0);
+    plan='trial';
+    assertEquals((await post({action:'trial_checkout',interval:'yearly'})).status,409);
     assertEquals((await handler(new Request('https://edge.example.test',{method:'POST'}))).status,401);
   } finally { globalThis.fetch=original; }
+});
+
+Deno.test('trial confirmation discloses auto-renewal without claiming a paid subscription',()=>{
+  const message=render('pro_trial_started',{data:{interval:'year',ends:'2026-12-29T15:00:00Z'}});
+  assert(message.text.includes('$99 a year'));
+  assert(message.text.includes('29 Dec 2026 15:00:00 GMT'));
+  assert(message.text.includes('Cancel before'));
+  assert(!message.text.includes('Thank you for subscribing'));
+  assert(message.html.includes('No subscription payment has been collected'));
 });

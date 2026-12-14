@@ -1,5 +1,4 @@
--- REVIEW ONLY. Apply only after release approval. Requires the existing search allowance migration.
--- pgcrypto is installed in Supabase's extensions schema; never expose the private schema via PostgREST.
+-- REVIEW ONLY, unapplied. Card-required Stripe trial; no browser RPC can grant Pro.
 begin;
 create schema billing_private;
 revoke all on schema billing_private from public, anon, authenticated;
@@ -11,75 +10,75 @@ insert into billing_private.trial_key default values;
 create table billing_private.trial_claims (
   email_hash bytea primary key,
   user_id uuid unique references auth.users(id) on delete set null,
-  started_at timestamptz not null default statement_timestamp(),
-  ends_at timestamptz not null,
-  converted_at timestamptz,
-  check (ends_at = started_at + interval '360 hours')
+  reservation_id uuid not null default gen_random_uuid(),
+  reserved_until timestamptz not null,
+  billing_interval text not null check (billing_interval in ('monthly','yearly')),
+  used_at timestamptz
 );
 alter table billing_private.trial_key enable row level security;
 alter table billing_private.trial_claims enable row level security;
 revoke all on all tables in schema billing_private from public, anon, authenticated;
 alter table public.subscriptions add column billing_interval text check (billing_interval in ('month','year'));
+alter table public.subscriptions add column trial_end timestamptz;
+-- Extend, rather than replace, the existing transactional email kind allowlist.
+do $email$
+declare existing text;
+begin
+  select pg_get_expr(conbin,conrelid) into existing from pg_constraint
+    where conrelid='public.account_emails'::regclass and conname='account_emails_kind_check';
+  if existing is null then raise exception 'Expected account email constraint missing; review migration'; end if;
+  alter table public.account_emails drop constraint account_emails_kind_check;
+  execute format('alter table public.account_emails add constraint account_emails_kind_check check ((%s) or kind = %L)',existing,'pro_trial_started');
+end $email$;
 
--- A failed/incomplete checkout must not take away the trial. Only confirmed Stripe access
--- converts it, permanently, so a later cancellation/refund cannot revive the original trial.
-create function billing_private.end_trial_on_paid_access() returns trigger
+create function billing_private.record_trial_use() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
   if new.status in ('active','trialing') and new.stripe_subscription_id is not null then
-    update billing_private.trial_claims set converted_at=statement_timestamp()
-      where user_id=new.user_id and converted_at is null;
+    update billing_private.trial_claims set used_at=coalesce(used_at,statement_timestamp()) where user_id=new.user_id;
   end if;
   return new;
 end $$;
-revoke all on function billing_private.end_trial_on_paid_access() from public, anon, authenticated;
-create trigger end_local_trial_on_paid_access after insert or update of status on public.subscriptions
-  for each row execute function billing_private.end_trial_on_paid_access();
+revoke all on function billing_private.record_trial_use() from public, anon, authenticated;
+create trigger record_stripe_trial_use after insert or update of status on public.subscriptions
+  for each row execute function billing_private.record_trial_use();
 
--- One server decision for AI, search allowance and the caller-bound browser read.
--- Stripe entitlement wins. A local no-card trial never masquerades as a Stripe subscription.
 create function public.pro_access_for(p_user uuid) returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
 declare
   s public.subscriptions%rowtype;
-  t billing_private.trial_claims%rowtype;
   u auth.users%rowtype;
   fingerprint bytea;
-  paid boolean;
+  deadline timestamptz;
+  entitled boolean;
   used boolean;
-  trial_active boolean;
 begin
   select * into u from auth.users where id=p_user;
   if not found then return jsonb_build_object('plan','free','status',null,'trial_eligible',false); end if;
   select * into s from public.subscriptions where user_id=p_user;
   select extensions.hmac(pg_catalog.convert_to(lower(btrim(u.email)), 'UTF8'), k.key, 'sha256')
     into fingerprint from billing_private.trial_key k where singleton;
-  select * into t from billing_private.trial_claims where user_id=p_user;
-  used := exists(select 1 from billing_private.trial_claims where email_hash=fingerprint or user_id=p_user)
+  used := exists(select 1 from billing_private.trial_claims where (email_hash=fingerprint or user_id=p_user) and used_at is not null)
     or s.stripe_subscription_id is not null;
-  paid := s.status in ('active','trialing') and (s.current_period_end is null or s.current_period_end > statement_timestamp());
-  -- Buying Pro ends local trial access permanently, including after cancellation/refund.
-  trial_active := t.ends_at > statement_timestamp() and t.converted_at is null;
+  deadline := case when s.status='trialing' then s.trial_end else s.current_period_end end;
+  entitled := (s.status='active' and (deadline is null or deadline>statement_timestamp()))
+    or (s.status='trialing' and deadline>statement_timestamp());
   return jsonb_build_object(
-    'plan',case when paid then 'pro' when trial_active then 'trial' else 'free' end,
-    'source',case when paid then 'stripe' when trial_active then 'trial' else null end,
-    'status',case when paid then s.status when trial_active then 'local_trial' else s.status end,
-    'billing_interval',s.billing_interval,
-    'current_period_end',case when paid then s.current_period_end when trial_active then t.ends_at else s.current_period_end end,
-    'cancel_at_period_end',coalesce(s.cancel_at_period_end,false),
-    'trial_ends_at',t.ends_at,'trial_used',coalesce(used,false),
-    'trial_eligible',u.email_confirmed_at is not null and u.email is not null and not coalesce(used,false) and not coalesce(paid,false));
+    'plan',case when entitled and s.status='trialing' then 'trial' when entitled then 'pro' else 'free' end,
+    'source',case when entitled then 'stripe' else null end,'status',s.status,
+    'billing_interval',s.billing_interval,'current_period_end',deadline,
+    'trial_ends_at',s.trial_end,'cancel_at_period_end',coalesce(s.cancel_at_period_end,false),
+    'trial_used',coalesce(used,false),
+    'trial_eligible',u.email_confirmed_at is not null and u.email is not null and not coalesce(used,false) and not coalesce(entitled,false));
 end $$;
 revoke all on function public.pro_access_for(uuid) from public, anon, authenticated;
 grant execute on function public.pro_access_for(uuid) to service_role;
-
 create or replace function public.is_pro(p_user uuid) returns boolean
 language sql stable security definer set search_path = '' as $$
   select public.pro_access_for(p_user)->>'plan' in ('pro','trial');
 $$;
 revoke all on function public.is_pro(uuid) from public, anon, authenticated;
 grant execute on function public.is_pro(uuid) to service_role;
-
 create function public.my_pro_access() returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
 begin
@@ -89,41 +88,42 @@ end $$;
 revoke all on function public.my_pro_access() from public, anon;
 grant execute on function public.my_pro_access() to authenticated;
 
-create function public.start_pro_trial() returns jsonb
+-- A reservation grants no access. Concurrent retries reuse one Stripe idempotency token.
+-- The Checkout session expires before the reservation, so unused reservations can safely retry.
+create function public.reserve_pro_trial(p_user uuid,p_interval text) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare
-  actor uuid := auth.uid();
   u auth.users%rowtype;
   fingerprint bytea;
-  stamp timestamptz := statement_timestamp();
+  claim billing_private.trial_claims%rowtype;
   access jsonb;
 begin
-  if actor is null then raise exception 'Sign in to start your trial.' using errcode='42501'; end if;
-  select * into u from auth.users where id=actor;
-  if u.email_confirmed_at is null or u.email is null then
-    raise exception 'Confirm your email address first.' using errcode='42501';
-  end if;
-  -- Locks and unique constraints protect double clicks, parallel tabs and recreated accounts.
-  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(actor::text,61214));
-  access := public.pro_access_for(actor);
-  if access->>'plan'='trial' then return access; end if;
-  if not (access->>'trial_eligible')::boolean then
+  if p_interval not in ('monthly','yearly') or p_interval is null then raise exception 'Invalid billing interval'; end if;
+  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(p_user::text,61214));
+  access := public.pro_access_for(p_user);
+  if not coalesce((access->>'trial_eligible')::boolean,false) then
     raise exception 'A trial is not available for this email or account.' using errcode='42501';
   end if;
+  select * into u from auth.users where id=p_user;
   select extensions.hmac(pg_catalog.convert_to(lower(btrim(u.email)), 'UTF8'), k.key, 'sha256')
     into fingerprint from billing_private.trial_key k where singleton;
-  insert into billing_private.trial_claims(email_hash,user_id,started_at,ends_at)
-    values(fingerprint,actor,stamp,stamp + interval '360 hours') on conflict do nothing;
-  access := public.pro_access_for(actor);
-  if access->>'plan' <> 'trial' then
-    raise exception 'A trial has already been used for this email.' using errcode='42501';
+  insert into billing_private.trial_claims(email_hash,user_id,reserved_until,billing_interval)
+    values(fingerprint,p_user,statement_timestamp()+interval '46 minutes',p_interval) on conflict do nothing;
+  select * into claim from billing_private.trial_claims where email_hash=fingerprint for update;
+  if claim.email_hash is null or claim.used_at is not null then raise exception 'Trial unavailable.' using errcode='42501'; end if;
+  if claim.reserved_until <= statement_timestamp() then
+    update billing_private.trial_claims set user_id=p_user,reservation_id=gen_random_uuid(),
+      reserved_until=statement_timestamp()+interval '46 minutes',billing_interval=p_interval
+      where email_hash=fingerprint returning * into claim;
   end if;
-  return access;
+  if claim.user_id is distinct from p_user or claim.billing_interval<>p_interval then
+    raise exception 'A trial checkout is already open. Complete it or wait until it expires before changing plans.' using errcode='42501';
+  end if;
+  return jsonb_build_object('reservation_id',claim.reservation_id,'expires_at',floor(extract(epoch from claim.reserved_until))-60);
 end $$;
-revoke all on function public.start_pro_trial() from public, anon;
-grant execute on function public.start_pro_trial() to authenticated;
+revoke all on function public.reserve_pro_trial(uuid,text) from public, anon, authenticated;
+grant execute on function public.reserve_pro_trial(uuid,text) to service_role;
 
--- Preserve the deployed atomic receipt ledger; replace only its duplicated entitlement predicate.
 do $patch$
 declare definition text;
 begin
@@ -140,4 +140,3 @@ begin
   execute definition;
 end $patch$;
 commit;
--- Release verification and rollback order are documented in docs/ops/annual-trial-2026-12-14.md.

@@ -33,11 +33,11 @@ export function form(obj: Record<string, unknown>, prefix = "", out = new URLSea
   return out;
 }
 
-export async function stripe(secret: string, method: "GET" | "POST", path: string, body?: Record<string, unknown>) {
+export async function stripe(secret: string, method: "GET" | "POST", path: string, body?: Record<string, unknown>, idempotencyKey?: string) {
   const url = `https://api.stripe.com/v1/${path}`;
   const r = await fetch(method === "GET" && body ? `${url}?${form(body)}` : url, {
     method,
-    headers: { Authorization: `Bearer ${secret}`, "Content-Type": "application/x-www-form-urlencoded" },
+    headers: { Authorization: `Bearer ${secret}`, "Content-Type": "application/x-www-form-urlencoded", ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}) },
     body: method === "POST" && body ? form(body) : undefined,
     signal: AbortSignal.timeout(15000),
   });

@@ -63,23 +63,23 @@ describe('Pro', () => {
   it('offers a trial only when the server explicitly says eligible', () => {
     const {rerender}=render(<ProCard subscription={{plan:'free',trial_eligible:true}} signedIn />);
     expect(screen.getByRole('button',{name:'Start 15-day free trial'})).toBeTruthy();
-    expect(screen.getByText(/No card needed/)).toBeTruthy();
+    expect(screen.getByText(/Card required through Stripe/)).toBeTruthy();
     rerender(<ProCard subscription={null} signedIn />);
     expect(screen.queryByRole('button',{name:'Start 15-day free trial'})).toBeNull();
   });
-  it('shows a trial end date and upgrade charge timing, without a Stripe cancel button', () => {
-    render(<SubscriptionSection subscription={{status:'local_trial',source:'trial',plan:'trial',current_period_end:active.current_period_end}} />);
-    expect(screen.getByRole('status').textContent).toContain('No automatic charge');
-    expect(screen.getByRole('status').textContent).toContain('billing today');
-    expect(screen.queryByRole('button',{name:'Manage or cancel'})).toBeNull();
+  it('shows a trial deadline, automatic first charge and a Stripe cancellation button', () => {
+    render(<SubscriptionSection subscription={{status:'trialing',source:'stripe',plan:'trial',current_period_end:active.current_period_end}} />);
+    expect(screen.getByRole('status').textContent).toContain('Cancel before then');
+    expect(screen.getByRole('status').textContent).toContain('$9.99 will be charged monthly');
+    expect(screen.getByRole('button',{name:'Manage or cancel'})).toBeTruthy();
   });
   it('never treats a trial with a missing or expired deadline as Pro', () => {
-    expect(isActive({status:'local_trial',source:'trial'})).toBe(false);
-    expect(isActive({status:'local_trial',source:'trial',current_period_end:'2000-01-01'})).toBe(false);
+    expect(isActive({status:'trialing',source:'stripe'})).toBe(false);
+    expect(isActive({status:'trialing',source:'stripe',current_period_end:'2000-01-01'})).toBe(false);
   });
-  it('waits for paid confirmation when checkout returns during an active trial', () => {
-    render(<SubscriptionSection welcome subscription={{status:'local_trial',source:'trial',plan:'trial',current_period_end:active.current_period_end}} />);
-    expect(screen.getByText(/Your payment is being confirmed/)).toBeTruthy();
+  it('confirms a Stripe trial without claiming a paid payment was received', () => {
+    render(<SubscriptionSection welcome subscription={{status:'trialing',source:'stripe',plan:'trial',current_period_end:active.current_period_end}} />);
+    expect(screen.getByText(/Your 15-day Pro trial is ready/)).toBeTruthy();
     expect(screen.queryByText(/Welcome to Pro!/)).toBeNull();
   });
   it('shows the yearly renewal or paid-through cancellation date for annual members', () => {

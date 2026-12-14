@@ -1,41 +1,41 @@
-# Annual Pro and no-card trial — December 14, 2026
+# Annual Pro and card-required Stripe trial — December 14, 2026
 
-Status: branch only. No migration, secret, Stripe object, deployment, email or production trial created.
+Status: branch only. Franklin changed the requirement after the original no-card review. This document and the current PR supersede that proposal. No migration, Stripe object, deployment, email or production trial created.
 
 ## Product contract
 
-- Free stays at 10 lifetime account searches, up to 10 results/search and 25 AI actions/day.
-- Monthly is the default: $9.99/month. Yearly: $99 upfront, renewing yearly, $8.25/month equivalent; $20.88 (about 17%) below twelve monthly payments. Same Pro features.
-- A verified account explicitly starts a 360-hour trial. No card, automatic charge, reminder email, cron, or Stripe trial subscription. Server time decides expiry. Trial searches preserve the Free ledger; saved jobs/tracker stay available.
-- Paid Stripe access takes priority. Buying Pro during a trial charges today, without credit for remaining trial days. An account with a previous Stripe subscription is not trial eligible.
-- One claim per lowercase/trimmed verified email and account. The private HMAC eligibility record survives deletion with user_id set null. Different email addresses are not universally identifiable as one person; no fingerprinting/IP tracking. Do not promise one trial per human.
-- Draft refund wording retains the existing 7-day full first-payment and 2-day unused-renewal rules for either cadence. Otherwise no partial-period refund, subject to applicable rights. Franklin must approve this annual policy before release.
+- Free: 10 lifetime account searches, up to 10 results/search, 25 AI actions/day. Pro: unlimited account searches, 50+ results/search, 50 AI actions/day.
+- Monthly default: $9.99/month. Annual: $99/year in one payment ($8.25/month equivalent, saving $20.88/about 17% against twelve monthly payments).
+- The eligible verified user explicitly selects a plan and starts a 15-day trial through Stripe Checkout. A card is required and collected only by Stripe. No subscription charge today; after 15 days Stripe automatically charges the selected $9.99/month or $99/year plus applicable checkout tax, until cancelled.
+- Show the recurring price, full annual charge and cancellation requirement next to the trial button and in Checkout. Profile and trial confirmation show the server-supplied exact trial deadline/first charge. Cancel via the Stripe portal before that time to avoid the first charge. Trial cancellation preserves access through the trial deadline when Stripe's cancellation is scheduled at period end; account deletion ends access immediately.
+- Trial searches preserve the Free ledger. Saved jobs/tracker remain available after downgrade. Card details never enter Fortune Jobs AI forms/database.
+- One trial per normalized verified email/account. Private keyed email hash and use timestamp survive account deletion, with user_id set null. This is not a universal identity check: aliases/email changes/different addresses are not equivalent to one person. No device/IP tracking.
+- Existing/former Stripe-subscription accounts are not trial eligible. This conservatively includes incomplete historical subscriptions. Do not advertise eligibility as guaranteed.
+- Draft refund terms retain existing 7-day full first-payment and 2-day unused-renewal rules for either cadence. Otherwise no partial-period refund, subject to applicable rights. Trial signup is not the first payment; the refund window starts with the actual first charge.
 
-## Implementation / privacy review
+## Implementation
 
-`billing_private` must never be exposed through PostgREST. Both tables have RLS and no client privileges. Its random HMAC key is generated inside the migration; no plaintext email/key/hash is returned to clients. Retain the key and eligibility ledger together while the trial program operates. The Privacy page and deletion notice explicitly disclose this retention; release approval must include it.
+Stripe is the only entitlement authority. There is no local trial grant and no `start_pro_trial` RPC. `my_pro_access()` is caller-bound. `pro_access_for(uuid)` and `is_pro(uuid)` are service-only. Trialing requires a future stored Stripe `trial_end`; an expired/null deadline fails closed. AI and search use the same server decision. The deployed atomic search ledger is preserved, changing only its duplicated entitlement predicate.
 
-`pro_access_for(uuid)` is service-role only. `my_pro_access()` and `start_pro_trial()` are caller-bound. AI and the existing atomic search ledger use `is_pro`, backed by that shared decision. Stripe checkout checks the paid source so a local trial does not prevent buying Pro. No grants are added to private tables.
+Server-only `reserve_pro_trial` grants no access. A verified eligible user's private reservation UUID is the Stripe Checkout idempotency key. Concurrent same-plan retries reuse it. A reservation lasts 46 minutes and its Checkout expires at 45 minutes, preventing overlapping trial sessions. An unused expired reservation can be rotated/retried; a completed trial is marked used by a private trigger on the authoritative subscription write. A different plan cannot open during the reserved checkout window: the error explicitly asks the user to finish that checkout or wait until it expires. Network failures can require retrying/waiting for reservation expiry. No raw email/key/hash is returned to the browser.
 
-A private trigger marks an existing trial converted only when a stored Stripe subscription becomes active/trialing. Incomplete or failed checkout preserves the trial. After paid activation, cancellation/refund or a later incomplete checkout never revives it.
+Checkout fixes `trial_period_days=15`, `payment_method_collection=always`, card payment methods, and missing-payment-method cancellation. Browser-supplied amounts/trial durations are ignored. Promotion codes are disabled. Annual price lookup validates amount/currency/interval/count; missing/mismatched annual configuration fails without auto-creating a Stripe price. Customer creation and trial Checkout use server-owned idempotency keys.
 
-The migration patches only the deployed search allowance entitlement predicate and aborts if its expected definition changed. Existing receipt/usage rows remain untouched. No public-job RLS, ingestion, provider budgets, Jobg8 timing or employer billing changes.
+Webhook stores `trial_end`/billing interval. Trial starts send `pro_trial_started`, not a paid-subscription receipt; first active subscription sends `pro_started`. The pending migration extends the email kind constraint without dropping existing allowed kinds. No reminders are sent by this PR; configure Stripe's trial-ending reminders before activation.
+
+`billing_private` must never be exposed through PostgREST. Tables have RLS and no client grants; the random HMAC key is generated in the migration. Retention while the trial program operates is disclosed in Privacy/account deletion and requires final release approval. No changes to jobs, source budgets, ingestion, employer billing or Jobg8 January 4 release.
 
 ## Release gates — not executed
 
-1. Pass secret-free hosted React tests/build, mocked Stripe/email tests and disposable PostgreSQL tests. Claude independently reviews the PR.
-2. Franklin approves annual refund wording and retained trial eligibility hash/key.
-3. With explicit approval, provision a recurring USD price `fortune_pro_yearly`, unit_amount 9900, interval year/count 1, active. The checkout refuses a missing/mismatched annual price and never auto-creates it. Review Stripe renewal reminder configuration before annual release; do not enable portal plan switching as part of this change.
-4. Apply the reviewed migration once (pgcrypto must already exist in `extensions`). **Hard gate:** verify the new `billing_interval` column and `pro_access_for`/`my_pro_access`/`start_pro_trial` RPCs exist before deploying any changed function. Deploy billing-webhook, billing and account-email only after that verification, then export/release React and informational pages. Earlier function deployment would break webhook writes/checkout. Set the Terms effective date to the actual approved release date. Existing active subscribers need their `billing_interval` backfilled from Stripe by an approved process; null remains monthly for legacy monthly subscriptions.
-5. Verify auth-only plan reads, trial claim idempotence, exact deadline and Free balance preservation in an approved test account. Verify monthly/yearly checkout and webhook/receipt using approved Stripe test fixtures before allowing a real payment. No real checkout or email has been tested by this PR.
-
-## Rollback
-
-Revert the website and billing/email deployments first. Restore the previous `is_pro` and search_allowance predicates from the existing migrations, and remove public trial RPC grants to stop new claims. Retain the private key/ledger and the nullable interval column; dropping them would erase eligibility history and cannot be called a safe rollback. Honor already granted trial deadlines or explicitly communicate any early termination.
+1. Pass secret-free hosted React tests/build, mocked Stripe/email tests with no Deno network permission, and disposable PostgreSQL tests. Get Claude's renewed review: the earlier no-card approval does not cover this design.
+2. Franklin approves annual refund wording, retained eligibility hash/private key and card-required automatic subscription release.
+3. With approval, provision active USD recurring `fortune_pro_yearly`, amount 9900, yearly/count 1. Configure/test Stripe's trial-ending reminder emails and customer portal cancellation during trials, and verify Checkout's automatic-charge disclosure. Do not activate automatic charging before those tests pass. Review renewal reminder settings for annual subscriptions; do not enable portal plan switching.
+4. Database FIRST: apply the reviewed migration once; pgcrypto must already exist in `extensions`. Verify `billing_interval`, `trial_end`, `reserve_pro_trial`, `pro_access_for`, `my_pro_access`, the trial-use trigger and updated email-kind constraint. Then deploy account-email, billing-webhook and billing, then export/release React + informational pages. Set real policy effective dates at release. Backfill existing subscriber intervals from Stripe through an approved process; legacy null means monthly in the UI.
+5. In approved Stripe TEST mode, complete trial checkout with a test card, assert no initial subscription charge, webhook activation and confirmation, cancellation before first charge, and simulated conversion/payment failure. Verify Free balance preservation and deadlines. Also verify expired checkout retry/idempotency and annual full-charge wording. No real customer card, payment or email has been tested here.
 
 ## Validation commands
 
-Hosted only (Franklin explicitly approved the secret-free GitHub Actions exception December 14):
+Franklin approved secret-free hosted GitHub Actions validation for this billing change December 14. No production secrets, live providers or emails:
 
 ```
 cd react && npm ci && npm test && npm run build
@@ -48,4 +48,13 @@ psql -X -v ON_ERROR_STOP=1 -f migrations/pending/20261214_annual_pro_trial.sql
 python3 tests/sql/pro_trial_test.py
 ```
 
-Results are recorded in the PR after the runs finish; this document does not assert they passed.
+Results are recorded on the PR after completion; prior no-card results do not validate this revision.
+
+## Rollback
+
+Revert website and billing/email deployments first. Disable new trial checkout before rollback, but preserve the webhook/portal support needed to cancel or honor any already-started trial and its upcoming charge. Do not leave customers with an inaccessible auto-renewing trial. Restore entitlement/search predicates only after honoring or explicitly cancelling affected trials. Retain private eligibility records/key and nullable subscription columns; deleting them erases repeat-trial history. No production rollback has been executed.
+
+## References
+
+- https://docs.stripe.com/payments/checkout/free-trials
+- https://docs.stripe.com/api/checkout/sessions/create

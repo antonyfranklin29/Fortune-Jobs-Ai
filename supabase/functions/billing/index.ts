@@ -59,7 +59,8 @@ Deno.serve(async (req: Request) => {
       const portal = await stripe(secret, "POST", "billing_portal/sessions", { customer, return_url: `${SITE}/profile.html#subscription` });
       return json({ url: portal.url });
     }
-    if (body.action !== "checkout") return json({ error: "Unknown action" }, 400);
+    if (body.action !== "checkout" && body.action !== "trial_checkout") return json({ error: "Unknown action" }, 400);
+    const trial = body.action === "trial_checkout";
     let plan: typeof PRO;
     try { plan = proPlan(body.interval); } catch { return json({ error: "Choose monthly or yearly billing." }, 400); }
     // With a test key only named testers may start a checkout, so nobody gets Pro with a test card.
@@ -68,8 +69,9 @@ Deno.serve(async (req: Request) => {
     const accessResponse = await db("rpc/pro_access_for", { method: "POST", body: JSON.stringify({ p_user: user.id }) });
     if (!accessResponse.ok) throw new Error("Plan could not be verified");
     const access = await accessResponse.json();
-    if (access.source === "stripe" && access.plan === "pro")
+    if (access.source === "stripe" && ["pro","trial"].includes(access.plan))
       return json({ error: "You already have Pro. Manage it from your profile.", already: true }, 409);
+    if (trial && !access.trial_eligible) return json({ error: "A trial is not available for this email or account. You can subscribe without a trial." }, 409);
     // Validate the fixed server-owned price before creating a customer or starting a payment.
     let priceId: string;
     try { priceId = await proPrice(secret, plan); }
@@ -81,22 +83,33 @@ Deno.serve(async (req: Request) => {
       const subs = await stripe(secret, "GET", "subscriptions", { customer, status: "all", limit: 10 });
       const open = (subs.data || []).find((x: Record<string, any>) => ["active", "trialing", "past_due"].includes(x.status));
       if (open) {
-        await db("subscriptions", { method: "POST", headers: { Prefer: "resolution=merge-duplicates" }, body: JSON.stringify({ user_id: user.id, stripe_customer_id: customer, stripe_subscription_id: open.id, status: open.status, current_period_end: periodEnd(open), cancel_at_period_end: !!open.cancel_at_period_end || Number.isFinite(open.cancel_at), livemode: !!open.livemode, updated_at: new Date().toISOString() }) });
+        await db("subscriptions", { method: "POST", headers: { Prefer: "resolution=merge-duplicates" }, body: JSON.stringify({ user_id: user.id, stripe_customer_id: customer, stripe_subscription_id: open.id, status: open.status, trial_end: Number.isFinite(open.trial_end) ? new Date(open.trial_end*1000).toISOString() : null, billing_interval: open.items?.data?.[0]?.price?.recurring?.interval || null, current_period_end: periodEnd(open), cancel_at_period_end: !!open.cancel_at_period_end || Number.isFinite(open.cancel_at), livemode: !!open.livemode, updated_at: new Date().toISOString() }) });
         return json({ error: "You already have Pro. Manage it from your profile.", already: true }, 409);
       }
     }
     if (!customer) {
-      const c = await stripe(secret, "POST", "customers", { email: user.email, metadata: { user_id: user.id, site: "fortunejobsai" } });
+      const c = await stripe(secret, "POST", "customers", { email: user.email, metadata: { user_id: user.id, site: "fortunejobsai" } }, `pro-customer-${user.id}`);
       customer = c.id;
-      await db("subscriptions", { method: "POST", headers: { Prefer: "resolution=merge-duplicates" }, body: JSON.stringify({ user_id: user.id, stripe_customer_id: customer, livemode: !!c.livemode, updated_at: new Date().toISOString() }) });
+      const saved = await db("subscriptions", { method: "POST", headers: { Prefer: "resolution=merge-duplicates" }, body: JSON.stringify({ user_id: user.id, stripe_customer_id: customer, livemode: !!c.livemode, updated_at: new Date().toISOString() }) });
+      if (!saved.ok) throw new Error("Could not record customer");
+    }
+    let reservation: {reservation_id?: string;expires_at?: number} = {};
+    if (trial) {
+      const r = await db("rpc/reserve_pro_trial", { method: "POST", body: JSON.stringify({p_user:user.id,p_interval:body.interval || 'monthly'}) });
+      if (!r.ok) return json({error:"Trial checkout could not be reserved. A checkout may already be open; finish it or wait until it expires before changing plans."},409);
+      reservation = await r.json();
+      if (!reservation.reservation_id || !Number.isFinite(reservation.expires_at)) throw new Error("Invalid trial reservation");
     }
     const session = await stripe(secret, "POST", "checkout/sessions", {
       mode: "subscription", customer, client_reference_id: user.id,
       line_items: [{ price: priceId, quantity: 1 }],
-      subscription_data: { metadata: { user_id: user.id, site: "fortunejobsai" }, description: "Fortune Jobs AI Pro" },
+      payment_method_collection: "always", payment_method_types: ["card"],
+      subscription_data: { metadata: { user_id: user.id, site: "fortunejobsai" }, description: "Fortune Jobs AI Pro",
+        ...(trial ? {trial_period_days:15,trial_settings:{end_behavior:{missing_payment_method:"cancel"}}} : {}) },
+      ...(trial ? {expires_at:reservation.expires_at,custom_text:{submit:{message:`15 days free, then ${plan.interval === 'year' ? '$99/year, billed annually' : '$9.99/month'}. Renews automatically until cancelled. Cancel before the trial ends in your profile under Subscription to avoid the first charge.`}}} : {}),
       success_url: `${SITE}/profile.html?pro=welcome#subscription`, cancel_url: `${SITE}/results.html?pro=cancelled`,
-      allow_promotion_codes: true,
-    });
+      allow_promotion_codes: false,
+    }, trial ? `pro-trial-${reservation.reservation_id}` : undefined);
     return json({ url: session.url });
   } catch {
     return json({ error: "Payments are unavailable right now. Please try again in a minute." }, 503);

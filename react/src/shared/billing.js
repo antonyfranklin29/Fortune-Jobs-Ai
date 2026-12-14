@@ -20,7 +20,7 @@ export const PRO_PLANS = {
 
 /** True while Stripe says the subscription is active (or trialing) and the paid period hasn't ended. */
 export function isActive(row, now = Date.now()) {
-  if (row?.source === 'trial') return row.status === 'local_trial' && Number.isFinite(Date.parse(row.current_period_end)) && Date.parse(row.current_period_end) > now;
+  if (row?.status === 'trialing') return Number.isFinite(Date.parse(row.current_period_end)) && Date.parse(row.current_period_end) > now;
   return !!row && ['active', 'trialing'].includes(row.status) && (!row.current_period_end || Date.parse(row.current_period_end) > now);
 }
 
@@ -32,21 +32,6 @@ export async function readProAccess(sb, user) {
     const old = await sb.from('subscriptions').select('status,current_period_end,cancel_at_period_end').eq('user_id', user.id).maybeSingle();
     return old.error ? null : old.data;
   } catch { return null; }
-}
-
-export async function startProTrial() {
-  const { supabase } = await import('./supabase.js');
-  const { data: session } = await supabase.auth.getSession();
-  if (!session?.session?.user) {
-    window.location.href = './login.html?next=profile.html%23subscription';
-    return null;
-  }
-  const { data, error } = await supabase.rpc('start_pro_trial');
-  if (error) throw new Error(error.message || 'Could not start your trial. Please try again.');
-  if (data?.plan !== 'trial') throw new Error('Your trial could not be confirmed. Please refresh your profile.');
-  // Reload from the server: results, allowance and AI must agree; never set a client-only Pro flag.
-  window.location.href = './profile.html#subscription';
-  return data;
 }
 
 /** The signed-in person's subscription row, or null (signed out, never subscribed, or unavailable). */
