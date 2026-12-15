@@ -12,7 +12,7 @@
 .hero-banner-slide .hero-banner-label{font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#e8c772;margin:0 0 13px;line-height:1.3}
 .hero-banner-resume-slide .hero-banner-label{color:#88621e}
 .hero-banner-slide h2{font-size:clamp(25px,2.1vw,31px);font-weight:800;line-height:1.1;letter-spacing:-.8px;max-width:75%;margin:0 0 12px;color:inherit}
-.hero-banner-slide h2 em{font-style:normal;color:#e8c772}
+.hero-banner-slide h2 em{font-style:normal;color:#e8c772;white-space:nowrap}
 .hero-banner-resume-slide h2 em{color:#88621e}
 .hero-banner-slide .hero-banner-description{font-size:13px;line-height:1.5;max-width:64%;margin:0;color:#dce9f6}
 .hero-banner-resume-slide .hero-banner-description{color:#526375}
@@ -41,14 +41,14 @@
  .home-banner-intro .dashboard-title-keyword{font-size:24px;max-width:360px;margin-bottom:16px}
  .hero-banner-window{height:216px}
  .hero-banner-slide{padding:23px 20px}
- .hero-banner-slide h2{font-size:27px;max-width:235px}
+ .hero-banner-slide h2{font-size:clamp(20px,6.15vw,25px);max-width:235px}
  .hero-banner-slide .hero-banner-description{font-size:12px;max-width:195px}
  .hero-banner-art{width:94px;right:14px;bottom:17px}
  .hero-banner-slide .hero-banner-link{font-size:11px}
 }
 @media(max-width:370px){
  .hero-banner-slide{padding:21px 16px}
- .hero-banner-slide h2{font-size:24px;max-width:185px}
+ .hero-banner-slide h2{font-size:clamp(20px,6.15vw,22px);max-width:185px}
  .hero-banner-slide .hero-banner-description{max-width:145px;font-size:11px}
  .hero-banner-art{width:70px;right:10px;bottom:12px}
  .hero-banner-search,.hero-banner-paper{padding:8px}

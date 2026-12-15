@@ -45,10 +45,15 @@ try {
           }
           return false;
         });
-        return { overlap, width: innerWidth, scrollWidth: document.documentElement.scrollWidth };
+        const heading = element.querySelector('h2'), link = element.querySelector('.hero-banner-link');
+        return { overlap, width: innerWidth, scrollWidth: document.documentElement.scrollWidth,
+          headlineLines: heading.getBoundingClientRect().height / parseFloat(getComputedStyle(heading).lineHeight),
+          linkBottomSpace: element.getBoundingClientRect().bottom - link.getBoundingClientRect().bottom };
       });
       assert.equal(geometry.overlap, false, `Banner ${i} at ${width}px: text overlaps illustration`);
       assert(geometry.scrollWidth <= width, `Document overflows ${width}px`);
+      assert(geometry.headlineLines < 2.2, `Banner ${i} at ${width}px: headline wraps beyond two lines`);
+      assert(geometry.linkBottomSpace >= 8, `Banner ${i} at ${width}px: link is too close to the clipped edge`);
       await page.locator('.home-banner-intro').screenshot({ path: join(output, `${width}-banner-${i + 1}.png`), animations: 'disabled' });
     }
     if (width < 700) {
