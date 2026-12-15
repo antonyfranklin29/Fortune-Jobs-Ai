@@ -15,26 +15,28 @@ function Illustration({ kind }) {
 
 export function HeroBanners() {
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const root = useRef(null);
   const start = useRef(null);
   const restart = useRef(() => {});
+  const keyboard = useRef(true);
 
   useEffect(() => {
     const element = root.current;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-    let timer, touching = false, visible = true, keyboard = true;
+    let timer, touching = false, visible = true;
     function schedule() {
       clearTimeout(timer);
-      if (document.hidden || reduced?.matches || !visible) return;
+      if (paused || document.hidden || reduced?.matches || !visible) return;
       timer = setTimeout(() => {
         // Pointer clicks resume after five idle seconds; keyboard readers keep their place.
-        if (!touching && !(keyboard && element.contains(document.activeElement))) setIndex(current => (current + 1) % slides.length);
+        if (!touching && !(keyboard.current && element.contains(document.activeElement))) setIndex(current => (current + 1) % slides.length);
         schedule();
       }, 5000);
     }
-    function down() { keyboard = false; touching = true; clearTimeout(timer); }
+    function down() { keyboard.current = false; touching = true; clearTimeout(timer); }
     function up() { touching = false; schedule(); }
-    function key() { keyboard = true; schedule(); }
+    function key() { keyboard.current = true; schedule(); }
     restart.current = schedule;
     document.addEventListener('pointerdown', down, { passive: true });
     document.addEventListener('pointerup', up, { passive: true });
@@ -60,7 +62,7 @@ export function HeroBanners() {
       reduced?.removeEventListener('change', schedule);
       restart.current = () => {};
     };
-  }, []);
+  }, [paused]);
 
   function select(next) { setIndex(current => ((typeof next === 'function' ? next(current) : next) + slides.length) % slides.length); restart.current(); }
   function swipe(event) {
@@ -87,6 +89,7 @@ export function HeroBanners() {
       <div className="hero-banner-controls" onKeyDown={event => { if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); select(current => current + (event.key === 'ArrowRight' ? 1 : -1)); } }}>
         <button type="button" className="hero-banner-arrow" aria-label="Previous banner" onClick={() => select(current => current - 1)}>‹</button>
         <div className="hero-banner-dots">{slides.map((slide, i) => <button type="button" className="hero-banner-dot" aria-label={`Show ${slide.label.toLowerCase()} banner`} aria-pressed={index === i} onClick={() => select(i)} key={slide.style} />)}</div>
+        <button type="button" className="hero-banner-motion" aria-label={paused ? 'Resume automatic banners' : 'Pause automatic banners'} aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? 'Resume' : 'Pause'}</button>
         <button type="button" className="hero-banner-arrow" aria-label="Next banner" onClick={() => select(current => current + 1)}>›</button>
       </div>
     </section>

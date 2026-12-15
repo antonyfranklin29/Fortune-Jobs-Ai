@@ -32,7 +32,8 @@
 .hero-stage:nth-child(3){margin-left:14px;background:#e2f4ed}
 .hero-banner-controls{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:44px}
 .hero-banner-dots{display:flex;align-items:center}
-.hero-banner-controls .hero-banner-dot,.hero-banner-controls .hero-banner-arrow{appearance:none;border:0;background:transparent;color:#10243b;min-width:44px;min-height:44px;padding:0 8px;display:inline-grid;place-items:center;font:inherit;cursor:pointer;box-shadow:none}
+.hero-banner-controls .hero-banner-dot,.hero-banner-controls .hero-banner-arrow,.hero-banner-controls .hero-banner-motion{appearance:none;border:0;background:transparent;color:#10243b;min-width:44px;min-height:44px;padding:0 8px;display:inline-grid;place-items:center;font:inherit;cursor:pointer;box-shadow:none}
+.hero-banner-controls .hero-banner-motion{font-size:11px;font-weight:650}
 .hero-banner-controls .hero-banner-arrow{font-size:23px}
 .hero-banner-dot::before{content:"";width:6px;height:6px;border-radius:6px;background:#aabccb}
 .hero-banner-dot[aria-pressed="true"]::before{width:21px;background:#9e7224}

@@ -21,7 +21,7 @@ it('keeps a keyword H1 and three real destinations without Play, form submission
   const fetch = vi.fn(); vi.stubGlobal('fetch', fetch);
   render(<form onSubmit={submit}><HeroBanners /></form>);
   expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Free AI job search and ATS resume score');
-  expect(screen.queryByRole('button', { name: /play|pause/i })).toBeNull();
+  expect(screen.queryByRole('button', { name: /play/i })).toBeNull();
   expect(screen.getByRole('link', { name: 'Find your next role →' }).getAttribute('href')).toBe('/jobs/');
   fireEvent.click(screen.getByRole('button', { name: 'Next banner' }));
   expect(screen.getByRole('link', { name: 'Explore resume tools →' }).getAttribute('href')).toBe('./resume-search.html');
@@ -74,6 +74,17 @@ it('does not hide a banner link while a keyboard user is focused on it', () => {
   expect(current()).toContain('1 of 3'); expect(document.activeElement).toBe(link);
   link.blur(); tick(5000);
   expect(current()).toContain('2 of 3');
+});
+
+it('can pause persistently, navigate manually while paused, and resume the idle timer', () => {
+  render(<HeroBanners />);
+  fireEvent.click(screen.getByRole('button', { name: 'Pause automatic banners' })); tick(15000);
+  expect(current()).toContain('1 of 3');
+  fireEvent.click(screen.getByRole('button', { name: 'Next banner' })); tick(15000);
+  expect(current()).toContain('2 of 3');
+  fireEvent.click(screen.getByRole('button', { name: 'Resume automatic banners' })); tick(4999);
+  expect(current()).toContain('2 of 3'); tick(1);
+  expect(current()).toContain('3 of 3');
 });
 
 it('stops when offscreen and cleans up its timer on unmount', () => {

@@ -30,7 +30,8 @@ try {
     await page.goto('https://fortunejobsai.com/find-jobs.html');
     await page.getByRole('group', { name: '1 of 3: Find your next role', exact: true }).waitFor();
     assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1);
-    assert.equal(await page.getByRole('button', { name: /play|pause/i }).count(), 0);
+    assert.equal(await page.getByRole('button', { name: /play/i }).count(), 0);
+    assert(await page.getByRole('button', { name: 'Pause automatic banners', exact: true }).isVisible());
     if (width === 390) await page.getByRole('group', { name: '2 of 3: Resume tools', exact: true }).waitFor({ timeout: 6500 });
     for (const [i, label] of ['find your next role', 'resume tools', 'application tracker'].entries()) {
       await page.getByRole('button', { name: `Show ${label} banner`, exact: true }).click();
