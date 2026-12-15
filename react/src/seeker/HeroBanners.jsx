@@ -78,7 +78,7 @@ export function HeroBanners() {
           <h2 className="hero-banner-sr"><GoldAI text={slide.first} /> <GoldAI text={slide.second} /></h2>
           <p className="hero-banner-sr">{slide.description}</p>
           <a className="hero-banner-link" href={slide.href} aria-label={slide.action}>
-            <span className="hero-approved-frame"><img className="hero-approved-art" src={slide.image} alt="" width={slide.width} height={slide.height} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" /></span>
+            <span className="hero-approved-frame"><img className="hero-approved-art" src={slide.image} srcSet={slide.srcSet} sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1200px) 42vw, 527px" alt="" width={slide.width} height={slide.height} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" /></span>
             <span className="hero-banner-action">{slide.action}</span>
           </a>
         </article>)}

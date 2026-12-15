@@ -98,6 +98,18 @@ it('provides ten distinct slides, gold AI text and accurate prefiltered destinat
   expect([...container.querySelectorAll('.hero-approved-art')].slice(1).every(i => i.getAttribute('loading') === 'lazy')).toBe(true);
 });
 
+it('supplies responsive high-density artwork instead of preview-sized crops', () => {
+  const { container } = render(<HeroBanners />);
+  for (let i=0; i<10; i++) {
+    const data=HERO_SLIDES[i], image=container.querySelectorAll('.hero-approved-art')[i];
+    expect(data.width).toBeGreaterThanOrEqual(1581);
+    expect(image.getAttribute('srcset')).toContain('640w');
+    expect(image.getAttribute('srcset')).toContain('1280w');
+    expect(image.getAttribute('srcset')).toContain(`${data.width}w`);
+    expect(image.getAttribute('sizes')).toContain('527px');
+  }
+});
+
 it('holds an open native picker even after a touch interaction', () => {
   render(<HeroBanners />);
   const picker = screen.getByRole('combobox', { name: 'Choose a banner' });

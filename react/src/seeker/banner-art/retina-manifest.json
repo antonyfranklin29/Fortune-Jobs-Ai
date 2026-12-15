@@ -1,0 +1,306 @@
+{
+  "created": "2026-12-15",
+  "method": "Individual high-resolution restorations using built-in image generation, following the approved resume sample; high-quality responsive WebP derivatives. Not pixel-identical to preview crops.",
+  "slides": [
+    {
+      "slide": 1,
+      "master_sha256": "12a0afcce077c817e0a723112c3ea725357ed22d94c7935b0420170a601fd20c",
+      "original_reference": "approved-01.webp",
+      "width": 1900,
+      "height": 828,
+      "variants": [
+        {
+          "file": "retina-01-640.webp",
+          "width": 640,
+          "height": 279,
+          "bytes": 36060,
+          "sha256": "44a2f835d2ae2b9ff6a0eaa4d6cbb63d6544f43ecdab103d842f05dfb20750a9"
+        },
+        {
+          "file": "retina-01-1280.webp",
+          "width": 1280,
+          "height": 558,
+          "bytes": 90808,
+          "sha256": "0bb5611ae1431977705609c479945bbad28ecfa564b71ea52d13b4f61ba3e453"
+        },
+        {
+          "file": "retina-01-1900.webp",
+          "width": 1900,
+          "height": 828,
+          "bytes": 147144,
+          "sha256": "c64b236ff3c9d978cb3ea84a8090bd28355cbf94c4aa86908ed09196693a40c1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "master_sha256": "f07a5be5323ed94983e0eb8be8b3db805f4fbf620712064379ec300ee28e1aec",
+      "original_reference": "approved-02.webp",
+      "width": 1933,
+      "height": 814,
+      "variants": [
+        {
+          "file": "retina-02-640.webp",
+          "width": 640,
+          "height": 270,
+          "bytes": 31062,
+          "sha256": "1f9d3192267cad478ba34fb8ba14692dcdfa7232ecd838da416abcfc5cdfbe58"
+        },
+        {
+          "file": "retina-02-1280.webp",
+          "width": 1280,
+          "height": 539,
+          "bytes": 79618,
+          "sha256": "321664760a836545fd6f1c47f841bb753cac907e424499eb87e59b875351468f"
+        },
+        {
+          "file": "retina-02-1933.webp",
+          "width": 1933,
+          "height": 814,
+          "bytes": 158828,
+          "sha256": "68d26c3145ad3187221d4085b38c1a509574f13c8bd13efef1cc2e495c588ff5"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "master_sha256": "6d71ae9506669f9f0a3a3eaf08a32091090ef6236ae86ccc3124e23637e08da4",
+      "original_reference": "approved-03.webp",
+      "width": 1905,
+      "height": 826,
+      "variants": [
+        {
+          "file": "retina-03-640.webp",
+          "width": 640,
+          "height": 278,
+          "bytes": 27590,
+          "sha256": "19ad7d77add88f5e97b38f53e4c929866b08425af90804204641c410432562f4"
+        },
+        {
+          "file": "retina-03-1280.webp",
+          "width": 1280,
+          "height": 555,
+          "bytes": 63472,
+          "sha256": "64ff2168593c631c0dc04a566d214f2fbdf2f76a3e5b99d912462ae183e56b06"
+        },
+        {
+          "file": "retina-03-1905.webp",
+          "width": 1905,
+          "height": 826,
+          "bytes": 102760,
+          "sha256": "1cf086307df1b244fe5d492ce828977e47689713cd1c0c818f64c6e41cc4140a"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "master_sha256": "0079caa53f717a7e4cd29d43cb98245b06b75169425a9a95ba7f6e4e3e3f3e1b",
+      "original_reference": "approved-04.webp",
+      "width": 1933,
+      "height": 814,
+      "variants": [
+        {
+          "file": "retina-04-640.webp",
+          "width": 640,
+          "height": 270,
+          "bytes": 30136,
+          "sha256": "cd3ef740624ec947159fb286542fcfd2403530da4e3418367e4770f538d6e519"
+        },
+        {
+          "file": "retina-04-1280.webp",
+          "width": 1280,
+          "height": 539,
+          "bytes": 69898,
+          "sha256": "4d68ab388762e7dd81475e9cf8dd30c138a1a9b74ca65670da8c6dcdadd9fd0e"
+        },
+        {
+          "file": "retina-04-1933.webp",
+          "width": 1933,
+          "height": 814,
+          "bytes": 118246,
+          "sha256": "fffa71ea16903899df1264265ef46b042023db926e460570d703c855ea3a6637"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "master_sha256": "adc93d823f24d2a4c7f434b7b3c988ca2e27be6aee98da81ec1724600907b63d",
+      "original_reference": "approved-05.webp",
+      "width": 1918,
+      "height": 820,
+      "variants": [
+        {
+          "file": "retina-05-640.webp",
+          "width": 640,
+          "height": 274,
+          "bytes": 31248,
+          "sha256": "23e7ec3d96e8fd04d6671b536e45a6a99666db4d41c2f91827383f0fe1841660"
+        },
+        {
+          "file": "retina-05-1280.webp",
+          "width": 1280,
+          "height": 547,
+          "bytes": 104414,
+          "sha256": "f731205e7a855485b69a32e8bba928db86b6ca9a139c5ee6ad06fdd21c533d07"
+        },
+        {
+          "file": "retina-05-1918.webp",
+          "width": 1918,
+          "height": 820,
+          "bytes": 218770,
+          "sha256": "c1703db7b910c40d8c0f71718c75edfa37a677f7b92d145bae7e90a8f36765cb"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "master_sha256": "b24a4071d5107f0aa05bc50485daa0064857875ae0b50eb5062ce1acac629ab9",
+      "original_reference": "approved-06.webp",
+      "width": 1946,
+      "height": 808,
+      "variants": [
+        {
+          "file": "retina-06-640.webp",
+          "width": 640,
+          "height": 266,
+          "bytes": 51482,
+          "sha256": "207d042f40da71f46be30eecaf04c85eb43c508d66e91380071e91a3cfa5d7a7"
+        },
+        {
+          "file": "retina-06-1280.webp",
+          "width": 1280,
+          "height": 531,
+          "bytes": 139380,
+          "sha256": "a6662b540cdeac1dba2ecebf3bf36c5c97ed9eb36418079a45f10f5aaaa1fce5"
+        },
+        {
+          "file": "retina-06-1946.webp",
+          "width": 1946,
+          "height": 808,
+          "bytes": 250330,
+          "sha256": "7aa041a10ba97f474d10f17abedcc5d44185dc2700562b9e314ea5cf3a1e4526"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "master_sha256": "93a212ed2e06e43603d8f8e0147c79c044de3d1f3b80791ccfb653bcabca2d89",
+      "original_reference": "approved-07.webp",
+      "width": 1951,
+      "height": 806,
+      "variants": [
+        {
+          "file": "retina-07-640.webp",
+          "width": 640,
+          "height": 264,
+          "bytes": 33156,
+          "sha256": "6e3139d6bb45fdeb98750c0ab63762ce749cd58c69e07b49f1ad0adc538d3586"
+        },
+        {
+          "file": "retina-07-1280.webp",
+          "width": 1280,
+          "height": 529,
+          "bytes": 88634,
+          "sha256": "d3e3f3d5a05f27022ae9e2b9bbdbc8d6553654cf6e02b36c6957a2c6d8f9979e"
+        },
+        {
+          "file": "retina-07-1951.webp",
+          "width": 1951,
+          "height": 806,
+          "bytes": 167044,
+          "sha256": "0740e97bb879a3af2f6185f9f1d5658b2cb574494aef70f2e5c9aea17f82f918"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "master_sha256": "d125ff76626232557f105287b96447992d2e3f9f9a9a9524173a7c99e56e5281",
+      "original_reference": "approved-08.webp",
+      "width": 1976,
+      "height": 796,
+      "variants": [
+        {
+          "file": "retina-08-640.webp",
+          "width": 640,
+          "height": 258,
+          "bytes": 29642,
+          "sha256": "bbe0b45dcac73abdadba2de39116568b054365badc3cdcb621848e2820b0edab"
+        },
+        {
+          "file": "retina-08-1280.webp",
+          "width": 1280,
+          "height": 516,
+          "bytes": 78784,
+          "sha256": "47842fcc4d8b2c75dfbaacab66a0f7b3745b1acac38e081ea86cf98543de8e64"
+        },
+        {
+          "file": "retina-08-1976.webp",
+          "width": 1976,
+          "height": 796,
+          "bytes": 148554,
+          "sha256": "31948add9f2e3abde853fca0b314628874e09e94910f8b05b79db8caf6887ccb"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "master_sha256": "5c3c13977cc825538b447f324978bc31b475f39fbf46c6834b57e70d7ef2f569",
+      "original_reference": "approved-09.webp",
+      "width": 1967,
+      "height": 799,
+      "variants": [
+        {
+          "file": "retina-09-640.webp",
+          "width": 640,
+          "height": 260,
+          "bytes": 32590,
+          "sha256": "532fc6ef224d474d18cec10e2e3a5ff0dbca0bdb43ab34f6ac3f8a733795e26e"
+        },
+        {
+          "file": "retina-09-1280.webp",
+          "width": 1280,
+          "height": 520,
+          "bytes": 83322,
+          "sha256": "2373410182049cb9eabbd3a01063a1b2b151a29f4a6e5dbf08a3c602d617dd55"
+        },
+        {
+          "file": "retina-09-1967.webp",
+          "width": 1967,
+          "height": 799,
+          "bytes": 149998,
+          "sha256": "f5ace367bcb2207642d6b56638569585600c506edb8a479a71b0f69d5700e3b5"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "master_sha256": "6ca357178f8f9787fff3e42316fdc14902fab95995bc70aed46265c631cc1409",
+      "original_reference": "approved-10.webp",
+      "width": 1989,
+      "height": 791,
+      "variants": [
+        {
+          "file": "retina-10-640.webp",
+          "width": 640,
+          "height": 255,
+          "bytes": 32076,
+          "sha256": "a183d5ddc03572bc1d2a85b9f146dda555f56de1b38f8588ae4bdea0dc8580af"
+        },
+        {
+          "file": "retina-10-1280.webp",
+          "width": 1280,
+          "height": 509,
+          "bytes": 81598,
+          "sha256": "fcde264c0997baca6f3d5b67f3b36ba2a81c60d2853dbc1215d99d639ea817f1"
+        },
+        {
+          "file": "retina-10-1989.webp",
+          "width": 1989,
+          "height": 791,
+          "bytes": 159290,
+          "sha256": "abd61d15cc9eecd04ed715d67350150945c303fac069cdf66795e0d34bd5af6c"
+        }
+      ]
+    }
+  ]
+}
