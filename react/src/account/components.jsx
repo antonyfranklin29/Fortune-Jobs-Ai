@@ -1,5 +1,6 @@
 // Small shared pieces for the account and employer pages.
 import { useCallback, useEffect, useRef, useState } from 'react';
+import '../shared/brand.css';
 import { useAccountServices } from './services.jsx';
 import { avatarPath } from './lib/dataSafety.js';
 import logo from '../../../newsletter-logo.png';
@@ -12,7 +13,7 @@ export function LogoMark({ size = 38 }) {
 export function AccountNav({ children }) {
   return (
     <nav className="top-nav">
-      <a href="index.html" className="logo"><LogoMark /><span className="logo-text">Fortune Jobs AI</span></a>
+      <a href="index.html" className="logo"><LogoMark /><span className="logo-text">Fortune Jobs <span className="brand-ai">AI</span></span></a>
       {children}
     </nav>
   );

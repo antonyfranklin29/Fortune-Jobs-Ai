@@ -5,6 +5,7 @@
 // reads plan or payment state from the URL. The reviewer panel appears only when
 // the server answers operator_queue for this account.
 import { useCallback, useEffect, useRef, useState } from 'react';
+import '../shared/brand.css';
 import { AiPostWriter } from './EmployerAi.jsx';
 import { useAccountServices } from '../account/services.jsx';
 import { goToBilling } from '../shared/billing.js';
@@ -137,7 +138,7 @@ export function EmployerWorkspacePage({ prompt: askPrompt }) {
   return (
     <div className="fja-acct fja-employer">
       <nav className="top-nav">
-        <a className="logo" href="index.html" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}><img className="brand-mark" src={logo} width="34" height="34" alt="" style={{ borderRadius: 9 }} /><span className="logo-text">Fortune Jobs AI</span></a>
+        <a className="logo" href="index.html" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}><img className="brand-mark" src={logo} width="34" height="34" alt="" style={{ borderRadius: 9 }} /><span className="logo-text">Fortune Jobs <span className="brand-ai">AI</span></span></a>
         <div className="employer-nav-actions">
           <a className="nav-link" href="find-jobs.html">Find jobs</a>
           <a className="nav-link" href="profile.html">Job seeker profile</a>
