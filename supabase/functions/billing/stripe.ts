@@ -1,4 +1,7 @@
 // Small Stripe helpers shared by billing and billing-webhook. No SDK: form-encoded REST calls.
+// Keep the tested Checkout contract stable when the account's default API version changes.
+// 2026-09-30.endive removes payment_method_types from Checkout creation.
+export const STRIPE_API_VERSION = "2026-08-26.dahlia";
 export const PRO = { lookupKey: "fortune_pro_monthly", name: "Fortune Jobs AI Pro", amount: 999, currency: "usd", interval: "month" };
 export const PRO_YEARLY = { ...PRO, lookupKey: "fortune_pro_yearly", amount: 9900, interval: "year" };
 export function proPlan(interval: unknown = "monthly") {
@@ -37,7 +40,7 @@ export async function stripe(secret: string, method: "GET" | "POST", path: strin
   const url = `https://api.stripe.com/v1/${path}`;
   const r = await fetch(method === "GET" && body ? `${url}?${form(body)}` : url, {
     method,
-    headers: { Authorization: `Bearer ${secret}`, "Content-Type": "application/x-www-form-urlencoded", ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}) },
+    headers: { Authorization: `Bearer ${secret}`, "Content-Type": "application/x-www-form-urlencoded", "Stripe-Version": STRIPE_API_VERSION, ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}) },
     body: method === "POST" && body ? form(body) : undefined,
     signal: AbortSignal.timeout(15000),
   });

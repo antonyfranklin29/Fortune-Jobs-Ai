@@ -1,6 +1,25 @@
 import { assert, assertEquals } from './deno/assert.ts';
-import { proPlan, matchesProPrice } from '../supabase/functions/billing/stripe.ts';
+import { proPlan, matchesProPrice, stripe, STRIPE_API_VERSION } from '../supabase/functions/billing/stripe.ts';
 import { render } from '../supabase/functions/account-email/templates.mjs';
+
+Deno.test('Stripe requests pin the sandbox-verified Checkout API contract for reads and writes', async () => {
+  const original=globalThis.fetch;
+  const calls: {url:string,version:string|null,key:string|null,body:string}[]=[];
+  globalThis.fetch=(async (input:RequestInfo|URL, init:RequestInit={})=>{
+    const headers=new Headers(init.headers);
+    calls.push({url:String(input),version:headers.get('Stripe-Version'),key:headers.get('Idempotency-Key'),body:String(init.body||'')});
+    return new Response(JSON.stringify({id:'fixture'}));
+  }) as typeof fetch;
+  try {
+    await stripe('sk_test_fixture','GET','prices',{limit:1});
+    await stripe('sk_test_fixture','POST','checkout/sessions',{payment_method_types:['card'],payment_method_collection:'always'},'fixture-key');
+    assertEquals(STRIPE_API_VERSION,'2026-08-26.dahlia');
+    assertEquals(calls.map(x=>x.version),[STRIPE_API_VERSION,STRIPE_API_VERSION]);
+    assert(calls[0].url.endsWith('/prices?limit=1'));
+    assertEquals(calls[1].key,'fixture-key');
+    assertEquals(new URLSearchParams(calls[1].body).get('payment_method_types[0]'),'card');
+  } finally {globalThis.fetch=original;}
+});
 
 Deno.test('fixed monthly/yearly amounts and strict plan allowlist', () => {
   assertEquals(proPlan().amount, 999);
