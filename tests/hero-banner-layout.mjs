@@ -9,6 +9,8 @@ const root = resolve('react/dist'), output = resolve(process.env.QA_OUTPUT || '.
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const results = [];
+const approved = JSON.parse(await readFile('tests/fixtures/approved-hero-crops.json', 'utf8'));
+const reference = 'data:image/png;base64,' + (await readFile('tests/fixtures/approved-hero-board.png')).toString('base64');
 try {
   for (const width of [320, 390, 1440]) {
     const context = await browser.newContext({ viewport: { width, height: 844 }, serviceWorkers: 'block', reducedMotion: 'no-preference' });
@@ -37,29 +39,33 @@ try {
       const slide = page.locator('.hero-banner-slide:not([hidden])');
       await page.waitForFunction(() => Array.from(document.querySelectorAll('.hero-banner-slide:not([hidden]) img')).every(image => image.complete && image.naturalWidth > 0));
       const geometry = await slide.evaluate(element => {
-        const bounds = element.getBoundingClientRect();
-        const textClipped = Array.from(element.querySelectorAll('h2,.hero-banner-description,.hero-banner-link,.hero-banner-brand')).some(text => {
-          const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT); let node;
-          while ((node = walker.nextNode())) {
-            const range = document.createRange(); range.selectNodeContents(node);
-            if (Array.from(range.getClientRects()).some(r => r.right > bounds.right - 3 || r.left < bounds.left + 3 || r.bottom > bounds.bottom - 3)) return true;
-          }
-          return false;
-        });
-        const description = element.querySelector('.hero-banner-description').getBoundingClientRect();
-        const cta = element.querySelector('.hero-banner-link').getBoundingClientRect();
-        const image = element.querySelector('img');
-        const heading = element.querySelector('h2'), link = element.querySelector('.hero-banner-link');
-        return { textClipped, textOverlap: description.bottom > cta.top + 1, imageLoaded: !image || (image.complete && image.naturalWidth > 0), width: innerWidth, scrollWidth: document.documentElement.scrollWidth,
-          headlineLines: heading.getBoundingClientRect().height / parseFloat(getComputedStyle(heading).lineHeight),
-          linkBottomSpace: element.getBoundingClientRect().bottom - link.getBoundingClientRect().bottom };
+        const frame = element.querySelector('.hero-approved-frame').getBoundingClientRect();
+        const image = element.querySelector('img'), rect = image.getBoundingClientRect();
+        const link = element.querySelector('a'), action = element.querySelector('.hero-banner-action').getBoundingClientRect();
+        return { width: innerWidth, scrollWidth: document.documentElement.scrollWidth,
+          complete: image.complete && image.naturalWidth > 0, fit: getComputedStyle(image).objectFit,
+          imageInsideFrame: rect.left >= frame.left - 1 && rect.right <= frame.right + 1 && rect.top >= frame.top - 1 && rect.bottom <= frame.bottom + 1,
+          wholeBannerClickable: link.contains(image), linkHeight: link.getBoundingClientRect().height,
+          ctaVisible: action.height >= 30 && action.bottom <= element.getBoundingClientRect().bottom + 1 };
       });
-      assert.equal(geometry.textClipped, false, `Banner ${i} at ${width}px: text is clipped`);
-      assert.equal(geometry.textOverlap, false, `Banner ${i} at ${width}px: copy overlaps link`);
-      assert(geometry.imageLoaded, `Banner ${i}: artwork did not load`);
+      assert(geometry.complete && geometry.imageInsideFrame && geometry.fit === 'contain', `Banner ${i} at ${width}: artwork clipped or missing`);
+      assert(geometry.wholeBannerClickable && geometry.linkHeight >= 44 && geometry.ctaVisible, `Banner ${i}: inaccessible link`);
       assert(geometry.scrollWidth <= width, `Document overflows ${width}px`);
-      assert(geometry.headlineLines < 4.2, `Banner ${i} at ${width}px: headline wraps beyond four lines`);
-      assert(geometry.linkBottomSpace >= 8, `Banner ${i} at ${width}px: link is too close to the clipped edge`);
+      // Compare decoded pixels, not a recreated illustration or an approximate screenshot.
+      const fidelity = await slide.locator('img').evaluate(async (image, { reference, crop }) => {
+        const source = new Image(); source.src = reference; await source.decode();
+        const [left,top,right,bottom] = crop, width = right-left, height = bottom-top;
+        const canvas = document.createElement('canvas'); canvas.width=width; canvas.height=height;
+        const ctx = canvas.getContext('2d', {willReadFrequently:true});
+        ctx.drawImage(source,left,top,width,height,0,0,width,height);
+        const expected=ctx.getImageData(0,0,width,height).data;
+        ctx.clearRect(0,0,width,height);ctx.drawImage(image,0,0);
+        const actual=ctx.getImageData(0,0,width,height).data;let differences=0;
+        for(let j=0;j<actual.length;j++)if(actual[j]!==expected[j])differences++;
+        return { differences, sizeMatches:image.naturalWidth===width && image.naturalHeight===height };
+      }, {reference,crop:approved.slides[i].crop});
+      assert.equal(fidelity.differences,0,`Banner ${i}: does not match approved artwork`);
+      assert(fidelity.sizeMatches);
       await page.locator('.home-banner-intro').screenshot({ path: join(output, `${width}-banner-${i + 1}.png`), animations: 'disabled' });
     }
     if (width < 700) {
@@ -67,7 +73,7 @@ try {
       assert(await saved.evaluate(element => { const r = element.getBoundingClientRect(); return element.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }), 'Mobile Saved tab is covered');
     }
     assert.deepEqual(errors, []); assert.deepEqual(writes, []);
-    results.push({ width, slides: 10, passed: true, automaticAdvanceVerified: width === 390 });
+    results.push({ width, slides: 10, passed: true, exactArtworkVerified: true, automaticAdvanceVerified: width === 390 });
     await context.close();
   }
   await writeFile(join(output, 'results.json'), JSON.stringify(results, null, 2));

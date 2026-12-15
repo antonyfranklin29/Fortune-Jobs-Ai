@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import './hero-banners.css';
 
 import { HERO_SLIDES as slides } from './heroSlides.js';
-import { GoldAI, Illustration } from './HeroBannerArt.jsx';
+import { GoldAI } from './HeroBannerArt.jsx';
 
 export function HeroBanners() {
   const [index, setIndex] = useState(0);
@@ -75,12 +75,12 @@ export function HeroBanners() {
     <section className="hero-banner-carousel" aria-label="Explore Fortune Jobs AI" aria-roledescription="carousel">
       <div className="hero-banner-window" onPointerDown={event => { start.current = { x: event.clientX, y: event.clientY }; }} onPointerUp={swipe} onPointerCancel={() => { start.current = null; }}>
         {slides.map((slide, i) => <article className={`hero-banner-slide hero-banner-${slide.style}-slide`} key={slide.style} hidden={index !== i} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}: ${slide.label}`}>
-          {slide.image && <img className="hero-banner-background" src={slide.image} alt="" width="1942" height="809" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />}
-          <div className="hero-banner-brand">Fortune Jobs <span className="hero-gold-ai">AI</span></div>
-          <div className="hero-banner-copy"><h2><GoldAI text={slide.first} /><br /><em><GoldAI text={slide.second} /></em></h2>
-          <p className="hero-banner-description">{slide.description}</p>
-          <a className="hero-banner-link" href={slide.href}>{slide.action}</a></div>
-          <Illustration kind={slide.style} />
+          <h2 className="hero-banner-sr"><GoldAI text={slide.first} /> <GoldAI text={slide.second} /></h2>
+          <p className="hero-banner-sr">{slide.description}</p>
+          <a className="hero-banner-link" href={slide.href} aria-label={slide.action}>
+            <span className="hero-approved-frame"><img className="hero-approved-art" src={slide.image} alt="" width={slide.width} height={slide.height} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" /></span>
+            <span className="hero-banner-action">{slide.action}</span>
+          </a>
         </article>)}
       </div>
       <div className="hero-banner-controls" onKeyDown={event => { if (event.target.tagName !== 'SELECT' && (event.key === 'ArrowRight' || event.key === 'ArrowLeft')) { event.preventDefault(); select(current => current + (event.key === 'ArrowRight' ? 1 : -1)); } }}>

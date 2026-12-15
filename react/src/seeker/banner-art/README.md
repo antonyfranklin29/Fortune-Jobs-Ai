@@ -1,12 +1,9 @@
-# Homepage banner artwork
+# Exact approved homepage banners
 
-Created December 15, 2026 with OpenAI's built-in image generation, for Franklin's approved navy/gold/cream banner preview. These are original illustrative backgrounds, not screenshots, salary data, testimonials or employer affiliations. No people, faces or brand logos are included.
+These ten WebP files are lossless rectangular extractions from Franklin's approved December 15 design board (the text-only brand variant with AI gold, no human faces or people). They are NOT regenerated images or approximate HTML/SVG illustrations.
 
-- map.webp: navy US map and gold location pins, blank left area.
-- resume.webp: cream resume still life, blank right area.
-- workspace.webp: empty desk by a window, navy left gradient.
-- graduate.webp: graduation cap, diploma and notebooks, blank right area.
+The source board is preserved as tests/fixtures/approved-hero-board.png. Its SHA256 and every extraction rectangle are recorded in tests/fixtures/approved-hero-crops.json. The hosted browser test decodes both the approved source and each delivered banner and requires every pixel to match. Each delivered image is below150KB; the first is123KB and the others load lazily.
 
-All real headings, brand text, caveats and links are DOM text; AI is rendered in accessible gold appropriate to its background. The other six illustrations are native SVG/CSS in HeroBannerArt.jsx. Decorative images use empty alt text; only the first loads eagerly, the remaining three are lazy-loaded.
+The image is shown uncropped with object-fit:contain. Adjacent accessible headings/descriptions describe the same content; the whole image and its visible action link lead to the corresponding existing site feature. Only brand typography already present in the approved artwork is used; no added brand logos.
 
-WebP encoding preserves the approved compositions while reducing the four delivered backgrounds from 6.5 MB to under 300 KB total. Original generated PNGs remain in the private generation directory.
+Original artwork generated with OpenAI image generation during the approved design process. Mechanical extraction and lossless encoding do not alter its wording, composition or pixels. No new generation was used for this correction.

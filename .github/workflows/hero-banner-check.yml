@@ -7,6 +7,7 @@ on:
       - 'react/src/seeker/banner-art/**'
       - 'react/src/seeker/hero-banners.css'
       - 'tests/hero-banner-layout.mjs'
+      - 'tests/fixtures/approved-hero-*'
       - '.github/workflows/hero-banner-check.yml'
   workflow_dispatch:
 permissions:
