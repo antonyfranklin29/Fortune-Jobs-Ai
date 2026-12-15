@@ -43,11 +43,12 @@ try {
         const image = element.querySelector('img'), rect = image.getBoundingClientRect();
         const link = element.querySelector('a'), action = element.querySelector('.hero-banner-action').getBoundingClientRect();
         return { width: innerWidth, scrollWidth: document.documentElement.scrollWidth,
-          complete: image.complete && image.naturalWidth > 0, fit: getComputedStyle(image).objectFit,
+          notUpscaled: rect.width <= image.naturalWidth + 1, complete: image.complete && image.naturalWidth > 0, fit: getComputedStyle(image).objectFit,
           imageInsideFrame: rect.left >= frame.left - 1 && rect.right <= frame.right + 1 && rect.top >= frame.top - 1 && rect.bottom <= frame.bottom + 1,
           wholeBannerClickable: link.contains(image), linkHeight: link.getBoundingClientRect().height,
           ctaVisible: action.height >= 30 && action.bottom <= element.getBoundingClientRect().bottom + 1 };
       });
+      assert(geometry.notUpscaled, `Banner ${i}: artwork enlarged beyond original width`);
       assert(geometry.complete && geometry.imageInsideFrame && geometry.fit === 'contain', `Banner ${i} at ${width}: artwork clipped or missing`);
       assert(geometry.wholeBannerClickable && geometry.linkHeight >= 44 && geometry.ctaVisible, `Banner ${i}: inaccessible link`);
       assert(geometry.scrollWidth <= width, `Document overflows ${width}px`);
