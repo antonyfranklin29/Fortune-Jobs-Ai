@@ -21,7 +21,7 @@ try {
         if (request.method() !== 'GET') { writes.push(url.pathname); return route.abort(); }
         const file = resolve(root, url.pathname === '/' ? 'index.html' : '.' + url.pathname);
         if (!file.startsWith(root + sep)) return route.abort();
-        try { return route.fulfill({ status: 200, contentType: { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png' }[extname(file)] || 'application/octet-stream', body: await readFile(file) }); }
+        try { return route.fulfill({ status: 200, contentType: { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp' }[extname(file)] || 'application/octet-stream', body: await readFile(file) }); }
         catch { return route.fulfill({ status: 404, body: 'Not found' }); }
       }
       if (url.hostname.endsWith('.supabase.co')) return route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '[]' });

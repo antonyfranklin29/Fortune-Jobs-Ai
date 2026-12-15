@@ -88,12 +88,20 @@ it('provides ten distinct slides, gold AI text and accurate prefiltered destinat
     expect(slide.querySelector('.hero-banner-brand .hero-gold-ai').textContent).toBe('AI');
     expect(slide.querySelector('a').getAttribute('href')).toBe(HERO_SLIDES[i].href);
   }
-  expect(new URL(HERO_SLIDES[5].href, 'https://fortunejobsai.com').searchParams.get('work_mode')).toBe('Remote');
-  expect(new URL(HERO_SLIDES[6].href, 'https://fortunejobsai.com').searchParams.get('experience')).toBe('Entry level');
+  expect(HERO_SLIDES[5].href).toBe('/jobs/remote/');
+  expect(HERO_SLIDES[6].href).toBe('/jobs/entry-level/');
   expect(new URL(HERO_SLIDES[7].href, 'https://fortunejobsai.com').searchParams.get('sponsorship')).toBe('opt_friendly');
   expect(container.querySelectorAll('.hero-banner-background')).toHaveLength(4);
   expect(container.querySelector('.hero-banner-background').getAttribute('loading')).toBe('eager');
   expect([...container.querySelectorAll('.hero-banner-background')].slice(1).every(i => i.getAttribute('loading') === 'lazy')).toBe(true);
+});
+
+it('holds an open native picker even after a touch interaction', () => {
+  render(<HeroBanners />);
+  const picker = screen.getByRole('combobox', { name: 'Choose a banner' });
+  fireEvent.pointerDown(picker); fireEvent.pointerUp(picker); picker.focus(); tick(12000);
+  expect(current()).toContain('1 of 10'); picker.blur(); tick(3000);
+  expect(current()).toContain('2 of 10');
 });
 
 it('holds the slide while a mouse reader hovers, then restarts the three-second window', () => {

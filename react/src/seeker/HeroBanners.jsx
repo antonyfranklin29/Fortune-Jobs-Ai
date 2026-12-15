@@ -20,7 +20,7 @@ export function HeroBanners() {
       if (hovering || document.hidden || reduced?.matches || !visible) return;
       timer = setTimeout(() => {
         // Pointer clicks resume after three idle seconds; keyboard readers keep their place.
-        if (!touching && !(keyboard.current && element.contains(document.activeElement))) setIndex(current => (current + 1) % slides.length);
+        if (!touching && document.activeElement !== element.querySelector('select') && !(keyboard.current && element.contains(document.activeElement))) setIndex(current => (current + 1) % slides.length);
         schedule();
       }, 3000);
     }
