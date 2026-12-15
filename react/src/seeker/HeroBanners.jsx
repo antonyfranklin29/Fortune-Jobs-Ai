@@ -22,23 +22,24 @@ export function HeroBanners() {
   useEffect(() => {
     const element = root.current;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-    let timer, touching = false, visible = true;
+    let timer, touching = false, visible = true, keyboard = true;
     function schedule() {
       clearTimeout(timer);
       if (document.hidden || reduced?.matches || !visible) return;
       timer = setTimeout(() => {
         // Pointer clicks resume after five idle seconds; keyboard readers keep their place.
-        if (!touching && !element.querySelector(':focus-visible')) setIndex(current => (current + 1) % slides.length);
+        if (!touching && !(keyboard && element.contains(document.activeElement))) setIndex(current => (current + 1) % slides.length);
         schedule();
       }, 5000);
     }
-    function down() { touching = true; clearTimeout(timer); }
+    function down() { keyboard = false; touching = true; clearTimeout(timer); }
     function up() { touching = false; schedule(); }
+    function key() { keyboard = true; schedule(); }
     restart.current = schedule;
     document.addEventListener('pointerdown', down, { passive: true });
     document.addEventListener('pointerup', up, { passive: true });
     document.addEventListener('pointercancel', up, { passive: true });
-    document.addEventListener('keydown', schedule);
+    document.addEventListener('keydown', key);
     document.addEventListener('input', schedule);
     document.addEventListener('focusout', schedule);
     document.addEventListener('visibilitychange', schedule);
@@ -52,7 +53,7 @@ export function HeroBanners() {
       document.removeEventListener('pointerdown', down);
       document.removeEventListener('pointerup', up);
       document.removeEventListener('pointercancel', up);
-      document.removeEventListener('keydown', schedule);
+      document.removeEventListener('keydown', key);
       document.removeEventListener('input', schedule);
       document.removeEventListener('focusout', schedule);
       document.removeEventListener('visibilitychange', schedule);
