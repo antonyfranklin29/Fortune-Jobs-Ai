@@ -3,6 +3,7 @@
 // or a PDF/DOCX read in this browser) only fill fields that are still empty, and
 // always uncheck the accuracy confirmation so the person reviews again.
 import { useEffect, useRef, useState } from 'react';
+import '../shared/brand.css';
 import { readErrorText, readResumeFile, useResumeServices } from './services.jsx';
 import { FIELDS, advice, contactLine, draft, profileSuggestions } from './lib/resumeBuilder.js';
 import { suggest } from './lib/resumeMatching.js';
@@ -123,7 +124,7 @@ export function ResumeBuilderPage() {
 
   return (
     <div className="fja-res fja-resume-builder">
-      <nav className="builder-nav" aria-label="Main"><a href="index.html">Fortune Jobs AI</a><a href="find-jobs.html">Find jobs</a><a href="profile.html">My profile</a></nav>
+      <nav className="builder-nav" aria-label="Main"><a href="index.html">Fortune Jobs <span className="brand-ai">AI</span></a><a href="find-jobs.html">Find jobs</a><a href="profile.html">My profile</a></nav>
       <main>
         <h1>Build your resume</h1>
         <p className="lead">Turn your own facts into a clean, editable resume. Your draft stays in this browser tab; you can optionally read details from your saved Fortune Jobs AI profile. This version does not send your resume to an AI provider or save the draft to your account. Review every statement before sharing it.</p>

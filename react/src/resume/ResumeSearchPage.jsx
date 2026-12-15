@@ -1,4 +1,5 @@
 import scoreContent from './score-content.json';
+import '../shared/brand.css';
 // resume-search.html: start job matching from a resume, from manually entered
 // experience, or with nothing at all. The file is read in this browser and never
 // uploaded; reviewed details stay in sessionStorage for up to two hours
@@ -129,7 +130,7 @@ export function ResumeSearchPage() {
   const ats = resumeText ? atsCheckText(resumeText, jobText, { target: form ? form.current_title : '' }) : null;
   return (
     <div className="fja-res fja-resume-search">
-      <nav className="nav"><a className="brand" href="index.html">Fortune Jobs AI</a><a href="about.html">About</a><a href="find-jobs.html" style={{ color: 'var(--gold)' }}>Find Jobs</a></nav>
+      <nav className="nav"><a className="brand" href="index.html">Fortune Jobs <span className="brand-ai">AI</span></a><a href="about.html">About</a><a href="find-jobs.html" style={{ color: 'var(--gold)' }}>Find Jobs</a></nav>
       <main>
         <h1>{scoreContent.heading}</h1><p className="intro score-answer">{scoreContent.answer}</p>
         <p className="intro">Upload a resume or enter your experience and skills yourself. We’ll show an explainable fit estimate when a job listing has enough detail. You can also <a href="find-jobs.html?resume=0">search jobs without adding any details</a>.</p>

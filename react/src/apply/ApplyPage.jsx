@@ -3,6 +3,7 @@
 // company and our reviewers as a preview). "Apply by email" opens the job seeker's own
 // email program; nothing about the applicant is sent to or stored by Fortune Jobs AI.
 import React, { useEffect, useState } from 'react';
+import '../shared/brand.css';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const niceDate = (d) => { const t = Date.parse(d + 'T12:00:00'); return Number.isFinite(t) ? new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : d; };
@@ -33,7 +34,7 @@ export function ApplyPage({ client, search = window.location.search }) {
   const job = state.job;
   return (
     <div className="fja-apply">
-      <nav className="nav"><a className="brand" href="index.html">Fortune Jobs AI</a><a href="find-jobs.html">Find Jobs</a></nav>
+      <nav className="nav"><a className="brand" href="index.html">Fortune Jobs <span className="brand-ai">AI</span></a><a href="find-jobs.html">Find Jobs</a></nav>
       <main>
         {state.phase === 'loading' && <p role="status">Loading this job…</p>}
         {state.phase === 'error' && <p role="status" className="error">This job could not be loaded. Please try again in a moment.</p>}

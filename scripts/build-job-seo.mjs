@@ -60,7 +60,7 @@ function page({ path, title, description, body, faq = [], faqOnly = false, noind
     '<script type="application/ld+json">' + schema + '</script>\n' +
     (faq.length ? '<script type="application/ld+json">' + JSON.stringify(faqSchema(faq)).replaceAll('<', '\\u003c') + '</script>\n' : '') +
     '<script defer src="/source-tracking.js"></script></head><body><header><nav aria-label="Main navigation">' +
-    '<a class="brand" href="/"><img src="/favicon.svg" alt="">Fortune Jobs AI</a>' +
+    '<a class="brand" href="/"><img src="/favicon.svg" alt="">Fortune Jobs <span class="brand-ai">AI</span></a>' +
     '<a href="/find-jobs.html">Find jobs</a></nav></header><main>\n' +
     nav + '\n' + body + '\n</main><footer><a href="/jobs/">Jobs by state and city</a> · ' +
     '<a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></footer>' +
