@@ -67,6 +67,15 @@ it('respects reduced motion while retaining manual navigation', () => {
   expect(current()).toContain('2 of 3');
 });
 
+it('does not hide a banner link while a keyboard user is focused on it', () => {
+  render(<HeroBanners />);
+  const link = screen.getByRole('link', { name: 'Find your next role →' });
+  link.focus(); tick(10000);
+  expect(current()).toContain('1 of 3'); expect(document.activeElement).toBe(link);
+  link.blur(); tick(5000);
+  expect(current()).toContain('2 of 3');
+});
+
 it('stops when offscreen and cleans up its timer on unmount', () => {
   const { unmount } = render(<HeroBanners />);
   act(() => visibility([{ isIntersecting: false }])); tick(15000);

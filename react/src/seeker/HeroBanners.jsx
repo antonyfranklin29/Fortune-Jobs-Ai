@@ -28,7 +28,7 @@ export function HeroBanners() {
       if (document.hidden || reduced?.matches || !visible) return;
       timer = setTimeout(() => {
         // Pointer clicks resume after five idle seconds; keyboard readers keep their place.
-        if (!touching && !element.querySelector('.hero-banner-controls :focus-visible')) setIndex(current => (current + 1) % slides.length);
+        if (!touching && !element.querySelector(':focus-visible')) setIndex(current => (current + 1) % slides.length);
         schedule();
       }, 5000);
     }
