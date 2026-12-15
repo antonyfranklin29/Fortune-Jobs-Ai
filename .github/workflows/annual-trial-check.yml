@@ -1,0 +1,51 @@
+name: Annual billing and card trial checks
+on:
+  pull_request:
+    paths:
+      - 'supabase/functions/billing/**'
+      - 'supabase/functions/billing-webhook/**'
+      - 'supabase/functions/account-email/templates.mjs'
+      - 'migrations/pending/20261214_annual_pro_trial.sql'
+      - 'tests/billing*'
+      - 'tests/delete-account.ts'
+      - 'tests/sql/pro*'
+      - '.github/workflows/annual-trial-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mocked-payments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      # No network permission: all Stripe, auth, database and email fetches are mocked.
+      - run: deno test --no-check --allow-env --allow-read=supabase/functions,tests tests/billing.ts tests/billing-plans.ts tests/delete-account.ts tests/account-email.ts
+  disposable-trials:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: disposable-test-only
+          POSTGRES_DB: search_allowance_test
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: disposable-test-only
+      PGDATABASE: search_allowance_test
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: psql -X -v ON_ERROR_STOP=1 -f tests/sql/search-allowance-fixture.sql
+      - run: psql -X -v ON_ERROR_STOP=1 -f migrations/pending/20261210_free_search_allowance.sql
+      - run: python3 tests/sql/search_allowance_test.py
+      - run: psql -X -v ON_ERROR_STOP=1 -f tests/sql/pro-trial-fixture.sql
+      - run: psql -X -v ON_ERROR_STOP=1 -f migrations/pending/20261214_annual_pro_trial.sql
+      - run: python3 tests/sql/pro_trial_test.py

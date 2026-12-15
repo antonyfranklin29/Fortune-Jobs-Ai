@@ -19,24 +19,40 @@ const list = (items) => `<ul style="padding-left:20px">${items.map((i) => `<li s
  */
 export function render(kind, { name, data = {}, address = '' } = {}) {
   const hi = `Hi ${first(name)},`;
+  const price = data.interval === 'year' ? '$99 a year' : '$9.99 a month';
+  const renewal = data.interval === 'year' ? 'yearly' : 'monthly';
+  const failedLead = data.after_trial ? `Your trial ended and the first ${data.interval === 'year' ? '$99' : '$9.99'} subscription payment did not go through.` : `Your latest ${data.interval === 'year' ? '$99' : '$9.99'} payment for Fortune Jobs AI Pro did not go through.`;
   switch (kind) {
     case 'welcome': return {
       subject: 'Welcome to Fortune Jobs AI',
       html: layout({ address, kicker: 'WELCOME', title: 'Your account is ready.', cta: { href: `${SITE}/profile.html#resume`, label: 'Add your résumé' }, body: p(hi) + p('Thanks for joining Fortune Jobs AI. Three things to do first:') + list(['<strong>Add your résumé</strong> so we can show how well each job fits you.', '<strong>Try Fortune AI Coach</strong> on any job: why it fits, a tailored résumé and interview prep.', '<strong>Turn on job alerts</strong> to get new matching jobs by email, daily or weekly.']) }),
       text: `${hi}\n\nThanks for joining Fortune Jobs AI.\n1. Add your résumé: ${SITE}/profile.html#resume\n2. Try Fortune AI Coach on any job.\n3. Turn on job alerts: ${SITE}/email-preferences.html\n\nQuestions? Reply to this email.\nFortune Jobs AI is operated by YOU DO LMS INC.${address ? '\n' + address : ''}`,
     };
+    case 'pro_trial_started': {
+      const ends = data.ends && Number.isFinite(Date.parse(data.ends)) ? new Date(data.ends).toUTCString() : '';
+      const notice = ends ? `Your free Pro trial ends on ${ends}. Your card will then be charged ${price}, renewing automatically until you cancel. Cancel before that time from your profile under Subscription to avoid the first charge.` : 'Your free Pro trial is active. Check your profile under Subscription for the exact trial end time and first charge. Cancel before the trial ends to avoid being charged.';
+      return {
+        subject:'Your Pro trial has started — subscription details',
+        html:layout({address,kicker:'PRO TRIAL',title:'Your 15-day trial is ready.',cta:{href:`${SITE}/profile.html#subscription`,label:'View trial or cancel'},body:p(hi)+p(esc(notice))+p('No subscription payment has been collected for this trial. Your card details are held by Stripe, not Fortune Jobs AI. Your saved jobs and tracker stay available if you cancel.')}),
+        text:`${hi}\n\n${notice}\nNo subscription payment has been collected for this trial.\nView trial or cancel: ${SITE}/profile.html#subscription`,
+      };
+    }
     case 'pro_started': return {
       subject: "Thank you for subscribing to Fortune Jobs AI Pro",
-      html: layout({ address, kicker: 'PRO IS ON', title: 'Thank you for subscribing!', cta: { href: `${SITE}/find-jobs.html`, label: 'Search with Pro' }, body: p(hi) + p('Thank you for subscribing to Fortune Jobs AI Pro. Your subscription is active, and you now get:') + list(['<strong>50+ results</strong> per search', '<strong>50 Fortune AI Coach actions</strong> a day']) + p(`<strong>$9.99 a month</strong>, renewing ${day(data.renews) ? `on <strong>${esc(day(data.renews))}</strong>` : 'monthly'} until you cancel. You can cancel any time in your profile under <a href="${SITE}/profile.html#subscription">Subscription</a>; Pro stays on until the end of the month you paid for. Your payment receipt comes separately from Stripe.`) }),
-      text: `${hi}\n\nThank you for subscribing to Fortune Jobs AI Pro. Your subscription is active: 50+ results per search and 50 Fortune AI Coach actions a day.\n$9.99 a month${day(data.renews) ? `, renewing on ${day(data.renews)}` : ''}, until you cancel. Cancel any time: ${SITE}/profile.html#subscription\n\nFortune Jobs AI is operated by YOU DO LMS INC.${address ? '\n' + address : ''}`,
+      html: layout({ address, kicker: 'PRO IS ON', title: 'Thank you for subscribing!', cta: { href: `${SITE}/find-jobs.html`, label: 'Search with Pro' }, body: p(hi) + p('Thank you for subscribing to Fortune Jobs AI Pro. Your subscription is active, and you now get:') + list(['<strong>50+ results</strong> per search', '<strong>50 Fortune AI Coach actions</strong> a day']) + p(`<strong>${price}</strong>, renewing ${day(data.renews) ? `on <strong>${esc(day(data.renews))}</strong>` : renewal} until you cancel. You can cancel any time in your profile under <a href="${SITE}/profile.html#subscription">Subscription</a>; Pro stays on until the end of the billing period you paid for. Your payment receipt comes separately from Stripe.`) }),
+      text: `${hi}\n\nThank you for subscribing to Fortune Jobs AI Pro. Your subscription is active: 50+ results per search and 50 Fortune AI Coach actions a day.\n${price}${day(data.renews) ? `, renewing on ${day(data.renews)}` : ''}, until you cancel. Cancel any time: ${SITE}/profile.html#subscription\n\nFortune Jobs AI is operated by YOU DO LMS INC.${address ? '\n' + address : ''}`,
     };
     case 'pro_payment_failed': return {
       subject: 'Action needed: your Pro payment didn’t go through',
-      html: layout({ address, kicker: 'PAYMENT PROBLEM', title: 'We couldn’t take your Pro payment.', cta: { href: `${SITE}/profile.html#subscription`, label: 'Update your card' }, body: p(hi) + p('Your latest $9.99 payment for Fortune Jobs AI Pro didn’t go through. This often happens when a card expires or a bank declines the charge.') + p('Update your card from your profile under Subscription to keep Pro. Stripe will retry the payment automatically.') }),
-      text: `${hi}\n\nYour latest $9.99 payment for Fortune Jobs AI Pro didn't go through. Update your card to keep Pro: ${SITE}/profile.html#subscription\n\nFortune Jobs AI is operated by YOU DO LMS INC.${address ? '\n' + address : ''}`,
+      html: layout({ address, kicker: 'PAYMENT PROBLEM', title: 'We couldn’t take your Pro payment.', cta: { href: `${SITE}/profile.html#subscription`, label: 'Update your card' }, body: p(hi) + p(esc(failedLead)) + p('Pro access is paused while payment is overdue. Update your card from your profile under Subscription. Stripe may retry the payment automatically.') }),
+      text: `${hi}\n\n${failedLead} Pro access is paused while payment is overdue. Stripe may retry automatically. Update your card: ${SITE}/profile.html#subscription\n\nFortune Jobs AI is operated by YOU DO LMS INC.${address ? '\n' + address : ''}`,
     };
     case 'pro_cancelled': {
       const ends = day(data.ends);
+      if (data.trial) {
+        const notice = ends ? `Your trial subscription is cancelled. You will not be charged. You keep Pro access until ${ends}; then your account returns to Free. Your saved jobs and tracker remain available.` : 'Your trial subscription is cancelled and access has ended. You will not be charged. Your saved jobs and tracker remain available on Free.';
+        return {subject:'Your Pro trial subscription is cancelled',html:layout({address,kicker:'TRIAL CANCELLED',title:'You will not be charged.',body:p(hi)+p(esc(notice)),cta:{href:`${SITE}/profile.html#subscription`,label:'View subscription'}}),text:`${hi}\n\n${notice}\n${SITE}/profile.html#subscription`};
+      }
       return {
         subject: ends ? `Your Pro subscription ends on ${ends}` : 'Your Pro subscription has ended',
         html: layout({ address, kicker: 'PRO CANCELLED', title: ends ? `Pro stays on until ${ends}.` : 'Your Pro subscription has ended.', cta: { href: `${SITE}/profile.html#subscription`, label: ends ? 'Changed your mind? Keep Pro' : 'Get Pro again' }, body: p(hi) + p(ends ? `We’ve cancelled your Pro subscription as you asked. You won’t be charged again, and you keep Pro until <strong>${esc(ends)}</strong>. After that your account moves to the free plan (10 results per search, 25 AI Coach actions a day).` : 'Your Pro subscription has ended and you won’t be charged again. Your account is on the free plan (10 results per search, 25 AI Coach actions a day).') + p('Your saved jobs, résumé and alerts stay as they are.') }),
@@ -78,4 +94,4 @@ export function render(kind, { name, data = {}, address = '' } = {}) {
     default: throw new Error('unknown email');
   }
 }
-export const KINDS = ['welcome', 'pro_started', 'pro_payment_failed', 'pro_cancelled', 'account_deleted', 'review_company', 'review_post', 'post_approved', 'post_rejected', 'company_suspended'];
+export const KINDS = ['welcome', 'pro_trial_started', 'pro_started', 'pro_payment_failed', 'pro_cancelled', 'account_deleted', 'review_company', 'review_post', 'post_approved', 'post_rejected', 'company_suspended'];

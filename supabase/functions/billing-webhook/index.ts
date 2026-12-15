@@ -24,7 +24,8 @@ Deno.serve(async (req: Request) => {
   if (seen.status === 409) return json({ duplicate: true });
   try {
     const o = event.data?.object || {};
-    const subId = o.object === "subscription" ? o.id : o.subscription;
+    const reference = o.object === "subscription" ? o.id : o.subscription || o.parent?.subscription_details?.subscription;
+    const subId = typeof reference === 'object' ? reference?.id : reference;
     if (!subId || typeof subId !== "string") return json({ ok: true, note: "no subscription" });
     const sub = await stripe(secret, "GET", `subscriptions/${subId}`);
     if (sub.metadata?.site && sub.metadata.site !== "fortunejobsai") return json({ ignored: "other site" }); // the account also bills another business
@@ -54,7 +55,8 @@ Deno.serve(async (req: Request) => {
     const current = (await (await db(`subscriptions?user_id=eq.${userId}&select=stripe_subscription_id,status`)).json())[0];
     if (current?.stripe_subscription_id && current.stripe_subscription_id !== sub.id && live(current.status) && !live(sub.status))
       return json({ ok: true, note: "kept the active subscription" });
-    const row = { user_id: userId, stripe_customer_id: sub.customer, stripe_subscription_id: sub.id, status: sub.status, current_period_end: periodEnd(sub), cancel_at_period_end: !!sub.cancel_at_period_end || Number.isFinite(sub.cancel_at), livemode: !!sub.livemode, updated_at: new Date().toISOString() };
+    const recurring = sub.items?.data?.[0]?.price?.recurring?.interval;
+    const row = { user_id: userId, stripe_customer_id: sub.customer, stripe_subscription_id: sub.id, status: sub.status, trial_end: Number.isFinite(sub.trial_end) ? new Date(sub.trial_end*1000).toISOString() : null, billing_interval: ['month','year'].includes(recurring) ? recurring : null, current_period_end: periodEnd(sub), cancel_at_period_end: !!sub.cancel_at_period_end || Number.isFinite(sub.cancel_at), livemode: !!sub.livemode, updated_at: new Date().toISOString() };
     const w = await db("subscriptions", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(row) });
     if (!w.ok) throw new Error("db " + w.status);
 
@@ -64,10 +66,13 @@ Deno.serve(async (req: Request) => {
       body: JSON.stringify({ kind, user_id: userId, key, data }), signal: AbortSignal.timeout(8000),
     }).catch(() => null);
     const mails: Promise<unknown>[] = [];
-    if (event.type === "invoice.payment_failed" && o.id) mails.push(mail("pro_payment_failed", String(o.id)));
+    const invoiceStart = o.lines?.data?.[0]?.period?.start ?? o.period_start;
+    if (event.type === "invoice.payment_failed" && o.id) mails.push(mail("pro_payment_failed", String(o.id), { interval: row.billing_interval, after_trial: Number.isFinite(sub.trial_end) && invoiceStart === sub.trial_end }));
     else if (row.status === "canceled" || (live(row.status) && row.cancel_at_period_end))
-      mails.push(mail("pro_cancelled", `cancel:${sub.id}`, { ends: row.status === "canceled" ? null : (Number.isFinite(sub.cancel_at) ? new Date(sub.cancel_at * 1000).toISOString() : row.current_period_end) }));
-    else if (["active", "trialing"].includes(row.status)) mails.push(mail("pro_started", `start:${sub.id}`, { renews: row.current_period_end }));
+      mails.push(mail("pro_cancelled", `cancel:${sub.id}`, { trial: !!row.trial_end && Date.parse(row.trial_end)>Date.now(), ends: row.status === "canceled" ? null : (Number.isFinite(sub.cancel_at) ? new Date(sub.cancel_at * 1000).toISOString() : row.status === 'trialing' ? row.trial_end : row.current_period_end) }));
+    else if (row.status === 'trialing') mails.push(mail('pro_trial_started', `trial:${sub.id}`, { ends: row.trial_end, interval: row.billing_interval }));
+    else if (row.status === 'active' && event.type === 'invoice.paid' && (o.paid === true || o.status === 'paid') && o.amount_paid > 0)
+      mails.push(mail("pro_started", `start:${sub.id}`, { renews: row.current_period_end, interval: row.billing_interval }));
     await Promise.all(mails);
     return json({ ok: true, status: sub.status });
   } catch {

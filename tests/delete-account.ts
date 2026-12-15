@@ -35,6 +35,9 @@ type World = {
   deleteFailures: number;
   reuploads: number;           // re-add one file after each delete, this many times
   authDeleteStatus: number;
+  trialSubscription?: boolean;
+  stripeStatus?: number;
+  stripeCancelled?: number;
 };
 let w: World;
 function reset(seed: Record<string, string[]> = {}) {
@@ -59,10 +62,18 @@ function listing(bucket: string, folder: string, offset: number, limit: number) 
 
 (globalThis as unknown as { fetch: typeof fetch }).fetch = (async (input: Request | URL | string, init?: RequestInit) => {
   const url = new URL(typeof input === "string" ? input : input instanceof URL ? input.href : input.url);
+  if (url.origin === 'https://api.stripe.com' && w.trialSubscription) {
+    assertEquals(url.pathname,'/v1/subscriptions/sub_trial_fixture');
+    assertEquals(init?.method,'DELETE'); // immediate cancellation, never cancel_at_period_end
+    w.stripeCancelled=(w.stripeCancelled||0)+1;
+    return Response.json({}, {status:w.stripeStatus||200});
+  }
   assertEquals(url.origin, SB, `unexpected outbound request to ${url.origin}`);
   const method = init?.method ?? "GET";
   const body = init?.body ? JSON.parse(String(init.body)) : null;
   if (url.pathname === "/auth/v1/user") return Response.json({ id: UID, email: EMAIL });
+  if (url.pathname === '/rest/v1/subscriptions' && method === 'GET' && w.trialSubscription)
+    return Response.json([{stripe_subscription_id:'sub_trial_fixture',status:'trialing'}]);
   let m = url.pathname.match(/^\/storage\/v1\/object\/list\/(\w+)$/);
   if (m) {
     const folder = String(body.prefix).replace(/\/$/, "");
@@ -106,6 +117,20 @@ const bystanders = () => [`${OTHER}/resume.pdf`, `${UID}x/resume.pdf`];
 Deno.test("recent login: email and Google sign-in within 15 minutes pass", () => {
   assertEquals(mod.secondsSinceAuth(fresh("password")), 60);
   assertEquals(mod.secondsSinceAuth(fresh("oauth")), 60);
+});
+
+Deno.test('deleting a trial account cancels Stripe immediately, and cancellation failure blocks deletion',async()=>{
+  Deno.env.set('STRIPE_SECRET_KEY','sk_test_fixture_only');
+  reset();w.trialSubscription=true;
+  let response=await call(fresh());
+  assertEquals(response.status,200);
+  assertEquals(w.stripeCancelled,1);
+  assertEquals(w.authDeleted,1);
+  reset();w.trialSubscription=true;w.stripeStatus=502;
+  response=await call(fresh());
+  assertEquals(response.status,409);
+  assertEquals((await response.json()).reason,'subscription_not_cancelled');
+  assertEquals(w.authDeleted,0);
 });
 
 Deno.test("recent login fails closed without reliable authentication evidence", () => {

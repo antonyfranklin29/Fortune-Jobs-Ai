@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, beforeEach } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach } from 'vitest';
 import { ProCard, SubscriptionSection } from './ProCard.jsx';
 import { isActive } from './billing.js';
@@ -51,5 +51,39 @@ describe('Pro', () => {
     expect(screen.getByText('Active ✓')).toBeTruthy();
     expect(screen.getByText(/Renews on/)).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Manage or cancel' })).toBeTruthy();
+  });
+  it('defaults to monthly and explains the upfront yearly payment after selecting yearly', () => {
+    render(<ProCard subscription={null} />);
+    expect(screen.getByRole('radio', {name:'Monthly'}).checked).toBe(true);
+    fireEvent.click(screen.getByRole('radio', {name:'Yearly · Save 17%'}));
+    expect(screen.getByRole('table').textContent).toContain('$99');
+    expect(screen.getByText(/Billed \$99 upfront/).textContent).toContain('$8.25/month');
+    expect(screen.getByText(/Renews yearly at \$99/).textContent).toContain('Charged $99 upfront each year');
+  });
+  it('offers a trial only when the server explicitly says eligible', () => {
+    const {rerender}=render(<ProCard subscription={{plan:'free',trial_eligible:true}} signedIn />);
+    expect(screen.getByRole('button',{name:'Start 15-day free trial'})).toBeTruthy();
+    expect(screen.getByText(/Card required through Stripe/)).toBeTruthy();
+    rerender(<ProCard subscription={null} signedIn />);
+    expect(screen.queryByRole('button',{name:'Start 15-day free trial'})).toBeNull();
+  });
+  it('shows a trial deadline, automatic first charge and a Stripe cancellation button', () => {
+    render(<SubscriptionSection subscription={{status:'trialing',source:'stripe',plan:'trial',current_period_end:active.current_period_end}} />);
+    expect(screen.getByRole('status').textContent).toContain('Cancel before then');
+    expect(screen.getByRole('status').textContent).toContain('$9.99 will be charged monthly');
+    expect(screen.getByRole('button',{name:'Manage or cancel'})).toBeTruthy();
+  });
+  it('never treats a trial with a missing or expired deadline as Pro', () => {
+    expect(isActive({status:'trialing',source:'stripe'})).toBe(false);
+    expect(isActive({status:'trialing',source:'stripe',current_period_end:'2000-01-01'})).toBe(false);
+  });
+  it('confirms a Stripe trial without claiming a paid payment was received', () => {
+    render(<SubscriptionSection welcome subscription={{status:'trialing',source:'stripe',plan:'trial',current_period_end:active.current_period_end}} />);
+    expect(screen.getByText(/Your 15-day Pro trial is ready/)).toBeTruthy();
+    expect(screen.queryByText(/Welcome to Pro!/)).toBeNull();
+  });
+  it('shows the yearly renewal or paid-through cancellation date for annual members', () => {
+    render(<SubscriptionSection subscription={{...active,billing_interval:'year',cancel_at_period_end:true}} />);
+    expect(screen.getByText(/\$99\/year/).textContent).toContain('Ends on');
   });
 });
