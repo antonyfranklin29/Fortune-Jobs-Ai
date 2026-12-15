@@ -35,7 +35,7 @@ try {
     for (const i of Array.from({ length: 10 }, (_, i) => i)) {
       await page.getByRole('combobox', { name: 'Choose a banner', exact: true }).selectOption(String(i));
       const slide = page.locator('.hero-banner-slide:not([hidden])');
-      await slide.locator('img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
+      await page.waitForFunction(() => Array.from(document.querySelectorAll('.hero-banner-slide:not([hidden]) img')).every(image => image.complete && image.naturalWidth > 0));
       const geometry = await slide.evaluate(element => {
         const bounds = element.getBoundingClientRect();
         const textClipped = Array.from(element.querySelectorAll('h2,.hero-banner-description,.hero-banner-link,.hero-banner-brand')).some(text => {
