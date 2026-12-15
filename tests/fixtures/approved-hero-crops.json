@@ -1,0 +1,139 @@
+{
+  "source_sha256": "b01808eec8cfe2ad012b34b7cbe75e33ac87358fa8c74e829b6912558229aa03",
+  "source_size": [
+    1165,
+    1350
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "file": "approved-01.webp",
+      "crop": [
+        42,
+        127,
+        569,
+        357
+      ],
+      "width": 527,
+      "height": 230,
+      "bytes": 123000
+    },
+    {
+      "slide": 2,
+      "file": "approved-02.webp",
+      "crop": [
+        606,
+        127,
+        1152,
+        357
+      ],
+      "width": 546,
+      "height": 230,
+      "bytes": 116766
+    },
+    {
+      "slide": 3,
+      "file": "approved-03.webp",
+      "crop": [
+        42,
+        381,
+        570,
+        610
+      ],
+      "width": 528,
+      "height": 229,
+      "bytes": 109768
+    },
+    {
+      "slide": 4,
+      "file": "approved-04.webp",
+      "crop": [
+        607,
+        381,
+        1152,
+        610
+      ],
+      "width": 545,
+      "height": 229,
+      "bytes": 119692
+    },
+    {
+      "slide": 5,
+      "file": "approved-05.webp",
+      "crop": [
+        42,
+        634,
+        570,
+        860
+      ],
+      "width": 528,
+      "height": 226,
+      "bytes": 109202
+    },
+    {
+      "slide": 6,
+      "file": "approved-06.webp",
+      "crop": [
+        608,
+        634,
+        1152,
+        860
+      ],
+      "width": 544,
+      "height": 226,
+      "bytes": 144680
+    },
+    {
+      "slide": 7,
+      "file": "approved-07.webp",
+      "crop": [
+        42,
+        882,
+        571,
+        1101
+      ],
+      "width": 529,
+      "height": 219,
+      "bytes": 114776
+    },
+    {
+      "slide": 8,
+      "file": "approved-08.webp",
+      "crop": [
+        609,
+        882,
+        1152,
+        1101
+      ],
+      "width": 543,
+      "height": 219,
+      "bytes": 117028
+    },
+    {
+      "slide": 9,
+      "file": "approved-09.webp",
+      "crop": [
+        42,
+        1122,
+        573,
+        1338
+      ],
+      "width": 531,
+      "height": 216,
+      "bytes": 113222
+    },
+    {
+      "slide": 10,
+      "file": "approved-10.webp",
+      "crop": [
+        609,
+        1122,
+        1152,
+        1338
+      ],
+      "width": 543,
+      "height": 216,
+      "bytes": 121002
+    }
+  ]
+}

@@ -85,15 +85,17 @@ it('provides ten distinct slides, gold AI text and accurate prefiltered destinat
     fireEvent.change(screen.getByRole('combobox', { name: 'Choose a banner' }), { target: { value: String(i) } });
     expect(current()).toContain(`${i + 1} of 10`);
     const slide = container.querySelector('.hero-banner-slide:not([hidden])');
-    expect(slide.querySelector('.hero-banner-brand .hero-gold-ai').textContent).toBe('AI');
+    expect(slide.querySelector('.hero-approved-art').getAttribute('src')).toBe(HERO_SLIDES[i].image);
+    expect(slide.querySelector('.hero-approved-art').getAttribute('width')).toBe(String(HERO_SLIDES[i].width));
+    expect(slide.querySelector('h2').textContent).toBe(`${HERO_SLIDES[i].first} ${HERO_SLIDES[i].second}`);
     expect(slide.querySelector('a').getAttribute('href')).toBe(HERO_SLIDES[i].href);
   }
   expect(HERO_SLIDES[5].href).toBe('/jobs/remote/');
   expect(HERO_SLIDES[6].href).toBe('/jobs/entry-level/');
   expect(new URL(HERO_SLIDES[7].href, 'https://fortunejobsai.com').searchParams.get('sponsorship')).toBe('opt_friendly');
-  expect(container.querySelectorAll('.hero-banner-background')).toHaveLength(4);
-  expect(container.querySelector('.hero-banner-background').getAttribute('loading')).toBe('eager');
-  expect([...container.querySelectorAll('.hero-banner-background')].slice(1).every(i => i.getAttribute('loading') === 'lazy')).toBe(true);
+  expect(container.querySelectorAll('.hero-approved-art')).toHaveLength(10);
+  expect(container.querySelector('.hero-approved-art').getAttribute('loading')).toBe('eager');
+  expect([...container.querySelectorAll('.hero-approved-art')].slice(1).every(i => i.getAttribute('loading') === 'lazy')).toBe(true);
 });
 
 it('holds an open native picker even after a touch interaction', () => {

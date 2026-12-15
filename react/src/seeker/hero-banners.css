@@ -3,73 +3,17 @@
 .home-banner-intro .dashboard-title-keyword{font-size:clamp(24px,2.1vw,32px);line-height:1.17;margin:0 0 16px;letter-spacing:-.8px}
 .home-banner-intro .dashboard-eyebrow{font-size:10px;line-height:1.4;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#88621e;margin:0 0 8px}
 .home-banner-intro .hero-gold-ai{color:#906615}
-.hero-banner-slide .hero-gold-ai{color:#e8c772}
-.hero-banner-resume-slide .hero-gold-ai,.hero-banner-match-slide .hero-gold-ai,.hero-banner-saved-slide .hero-gold-ai,.hero-banner-graduate-slide .hero-gold-ai,.hero-banner-salary-slide .hero-gold-ai{color:#906615}
-.hero-banner-window{height:270px;border-radius:22px;overflow:hidden;isolation:isolate;background:#10243b;touch-action:pan-y}
-.hero-banner-slide{position:relative;height:100%;box-sizing:border-box;overflow:hidden;background:#10243b;color:#fff7e6;isolation:isolate}
+.hero-banner-window{width:100%;isolation:isolate;touch-action:pan-y}
+.hero-banner-slide{position:relative;box-sizing:border-box;width:100%;color:#10243b}
 .hero-banner-slide[hidden]{display:none}
-.hero-banner-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.hero-banner-brand{position:absolute;top:17px;left:20px;font-size:11px;font-weight:750;line-height:1.4}
-.hero-banner-copy{position:absolute;left:20px;right:20px;top:60px;bottom:17px;z-index:1;display:flex;flex-direction:column;align-items:flex-start}
-.hero-banner-slide h2{font-size:clamp(21px,2vw,29px);font-weight:800;line-height:1.12;letter-spacing:-.65px;margin:0 0 12px;color:inherit}
-.hero-banner-slide h2 em{font-style:normal;color:#e8c772}
-.hero-banner-slide .hero-banner-description{font-size:12px;line-height:1.5;margin:0;max-width:100%;color:inherit}
-.hero-banner-slide .hero-banner-link{position:relative;margin-top:auto;font-size:12px;font-weight:750;line-height:1.5;color:inherit;text-decoration:underline;text-underline-offset:4px;min-height:24px;display:inline-flex;align-items:center}
-.hero-banner-art{position:absolute;pointer-events:none}
-.hero-banner-search-slide .hero-banner-copy,.hero-banner-workspace-slide .hero-banner-copy{right:47%}
-.hero-banner-search-slide::after,.hero-banner-workspace-slide::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#10243be8 0%,#10243bd9 38%,transparent 80%)}
-.hero-banner-resume-slide,.hero-banner-saved-slide,.hero-banner-graduate-slide,.hero-banner-salary-slide{background:#fff7e6;color:#10243b}
-.hero-banner-resume-slide h2 em,.hero-banner-saved-slide h2 em,.hero-banner-graduate-slide h2 em,.hero-banner-salary-slide h2 em{color:#906615}
-.hero-banner-resume-slide .hero-banner-copy,.hero-banner-graduate-slide .hero-banner-copy,.hero-banner-salary-slide .hero-banner-copy,.hero-banner-visa-slide .hero-banner-copy{left:46%;right:17px}
-.hero-banner-resume-slide::after,.hero-banner-graduate-slide::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 25%,#fff7e6e8 48%,#fff7e6 70%)}
-.hero-banner-match-slide{background:radial-gradient(ellipse at 70% 90%,#f1dfb3 0,transparent 40%),linear-gradient(135deg,#dceffc,#a8d7f6);color:#10243b}
-.hero-banner-match-slide h2 em{color:#906615}
-.hero-banner-match-slide .hero-banner-copy,.hero-banner-tracker-slide .hero-banner-copy{align-items:center;text-align:center;top:51px}
-.hero-banner-match-slide .hero-banner-link,.hero-banner-tracker-slide .hero-banner-link{align-self:flex-start}
-.hero-match-art{display:flex;align-items:center;justify-content:center;left:16%;right:16%;bottom:48px;height:75px}
-.hero-match-art>div{border:1px solid #ffffffbd;background:#edf7ffc9;border-radius:50%;width:130px;height:85px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;text-align:center}
-.hero-match-art>div:last-child{background:#f6e7b9c9;margin-left:-16px}
-.hero-match-art b{font-size:24px;line-height:1.2;font-weight:400}
-.hero-match-art>span{background:#fff7e6;color:#906615;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;z-index:1;margin:0 -7px 0 -16px}
-.hero-banner-tracker-slide{background:radial-gradient(ellipse at 100% 0,#174c78,transparent 65%),#10243b}
-.hero-timeline{display:flex;left:18px;right:18px;bottom:54px;justify-content:space-between;isolation:isolate}
-.hero-timeline::before{content:"";position:absolute;top:20px;left:20px;right:20px;height:2px;background:#d4a843;z-index:-1}
-.hero-timeline>span{font-size:10px;display:flex;flex-direction:column;align-items:center;gap:6px}
-.hero-timeline i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff7e6;border:2px solid #d4a843;color:#10243b;font-size:23px;font-style:normal}
-.hero-bookmarks{width:43%;height:155px;right:-5px;bottom:-18px}
-.hero-banner-saved-slide .hero-banner-copy{right:35%}
-.hero-banner-graduate-slide .hero-banner-copy{top:58px}
-.hero-door{left:2%;bottom:-3px;width:40%;height:195px}
-.hero-banner-visa-slide{background:radial-gradient(ellipse at 20% 85%,#174c78,transparent 60%),#10243b}
-.hero-pay{width:42%;height:192px;left:0;bottom:0;transform:rotate(-8deg)}
-.hero-banner-salary-slide .hero-banner-copy{left:43%;top:60px}
-.hero-banner-coach-slide{background:radial-gradient(ellipse at 100% 80%,#247da9,transparent 60%),linear-gradient(145deg,#174c78,#10243b)}
-.hero-banner-coach-slide .hero-banner-copy{text-align:center;align-items:center;top:65px}
-.hero-banner-coach-slide .hero-banner-description{max-width:75%}
-.hero-banner-coach-slide .hero-banner-link{align-self:flex-start}
-.hero-coach-art{width:100%;height:125px;left:0;bottom:-17px;opacity:.55}
+.hero-banner-slide .hero-banner-link{display:block;position:relative;width:100%;color:#10243b;text-decoration:none}
+.hero-approved-frame{display:block;width:100%;max-width:527px;margin-inline:auto;aspect-ratio:2.29;overflow:hidden;border-radius:18px}
+.hero-approved-art{display:block;width:100%;height:100%;object-fit:contain}
+.hero-banner-action{display:flex;align-items:center;justify-content:flex-end;min-height:40px;padding:0 4px;font-size:12px;font-weight:700;line-height:1.4;text-decoration:underline;text-underline-offset:4px}
+.hero-banner-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .hero-banner-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px}
 .hero-banner-controls .hero-banner-arrow{appearance:none;border:0;background:transparent;color:#10243b;min-width:44px;min-height:44px;padding:0 8px;display:inline-grid;place-items:center;font:inherit;font-size:23px;cursor:pointer;box-shadow:none}
 .hero-banner-controls select{appearance:auto;min-height:44px;max-width:calc(100% - 104px);width:240px;min-width:0;padding:0 7px;border:0;background:transparent;color:#10243b;font:inherit;font-size:12px;text-overflow:ellipsis}
 .hero-banner-controls button:focus-visible,.hero-banner-controls select:focus-visible,.hero-banner-link:focus-visible{outline:3px solid #174c78;outline-offset:2px;border-radius:8px}
-@media(max-width:700px){
- .home-banner-intro .dashboard-title-keyword{font-size:24px;max-width:360px;margin-bottom:16px}
- .hero-banner-window{height:270px}
- .hero-banner-slide h2{font-size:clamp(19px,5.9vw,23px)}
- .hero-banner-slide .hero-banner-description{font-size:11px}
- .hero-banner-slide .hero-banner-link{font-size:11px}
- .hero-banner-copy{left:16px;right:16px}
- .hero-banner-brand{left:16px;top:16px;font-size:10px}
- .hero-banner-search-slide .hero-banner-copy,.hero-banner-workspace-slide .hero-banner-copy{right:43%}
- .hero-banner-resume-slide .hero-banner-copy,.hero-banner-graduate-slide .hero-banner-copy,.hero-banner-visa-slide .hero-banner-copy{left:44%;right:13px}
- .hero-banner-coach-slide .hero-banner-copy{top:70px}
-}
-@media(max-width:370px){
- .hero-banner-slide h2{font-size:19px;letter-spacing:-.6px}
- .hero-banner-resume-slide .hero-banner-copy,.hero-banner-graduate-slide .hero-banner-copy,.hero-banner-visa-slide .hero-banner-copy{left:40%;right:12px}
- .hero-banner-slide .hero-banner-description{font-size:10px}
- .hero-banner-slide .hero-banner-link{font-size:10px}
- .hero-banner-search-slide .hero-banner-copy,.hero-banner-workspace-slide .hero-banner-copy{right:36%}
- .hero-banner-brand{font-size:9px}
-}
+@media(max-width:700px){.home-banner-intro .dashboard-title-keyword{font-size:24px;max-width:360px;margin-bottom:16px}.hero-banner-action{font-size:11px}}
 @media(prefers-reduced-motion:no-preference){.hero-banner-slide:not([hidden]){animation:hero-banner-fade .25s ease-out}@keyframes hero-banner-fade{from{opacity:.5}to{opacity:1}}}
