@@ -58,3 +58,15 @@ Revert website and billing/email deployments first. Disable new trial checkout b
 
 - https://docs.stripe.com/payments/checkout/free-trials
 - https://docs.stripe.com/api/checkout/sessions/create
+
+## Activation validation — December 14 ET
+
+Franklin approved activation. Annual live price fortune_pro_yearly is provisioned at USD9900/year. Trial-ending7day reminders, upcoming-renewal reminders and the customer-portal management link are enabled. Existing portal cancellation is end-of-period; plan switching remains off. Legacy payment-update links/global legal branding were not changed.
+
+The legacy test-mode environment refused Checkout with permission_prohibited_by_controlling_platform. Stripe explicitly recommends a general sandbox instead when test mode is unavailable: https://support.stripe.com/questions/how-do-i-test-my-integration-when-test-mode-isnt-available . An existing separate sandbox was used; no live keys or platform permissions were changed.
+
+Observed sandbox contract validation: card-required Checkout completed with a synthetic test card; amount_total0,livemodefalse; subscriptiontrialing; trial_start1797307731/trial_end1798603731 (exactly15days). Settingcancel_at_period_end confirmedcancel_at=trial_end. To simulate conversion, the synthetic cancellation was reversed and trial ended early; firstinvoice amount_paid999USDcents/statuspaid/livemodefalse. Finaltestsubscriptioncancel_at_period_endtrue. This validates Stripe's contract, not a production FJA user or real charge. App entitlements, failure cases, idempotency and email routing are validated in the offline/mock/disposableDB suites.
+
+The sandbox exposed a newer-default API breaking change removingpayment_method_types. Billing and its mirrored webhook helper now explicitly pin2026-08-26.dahlia, verified by those sandbox requests. GET/POST regressiontest covers the version header and preserved card requirement. No account-wide API upgrade is performed. Changelog: https://docs.stripe.com/changelog/endive/2026-09-30/remove-payment-method-types-checkout-sessions .
+
+Hosted checks at eeb7fd0e: React/build49461178638PASS; auth/build49461178748PASS; annualbilling49461178818PASS (26offlineDeno,8allowance+9trialSQL). Initialhelperparityfailure was fixed by synchronizing the existingmirrored helper. No test was removed or weakened.
