@@ -1,0 +1,45 @@
+name: Hero banner layout checks
+on:
+  pull_request:
+    paths:
+      - 'react/src/seeker/HeroBanners*'
+      - 'react/src/seeker/hero-banners.css'
+      - 'tests/hero-banner-layout.mjs'
+      - '.github/workflows/hero-banner-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: react/package-lock.json
+      - run: npm ci
+        working-directory: react
+      - run: npm run build
+        working-directory: react
+      - run: npm install --prefix "$RUNNER_TEMP/hero-browser" --no-save playwright@1.58.2
+      - run: node "$RUNNER_TEMP/hero-browser/node_modules/playwright/cli.js" install --with-deps chromium
+      - run: node tests/hero-banner-layout.mjs
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/hero-browser/node_modules/playwright
+          QA_OUTPUT: ${{ runner.temp }}/hero-banner-qa
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hero-banner-qa
+          path: ${{ runner.temp }}/hero-banner-qa
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hero-banner-site
+          path: react/dist
+          retention-days: 3

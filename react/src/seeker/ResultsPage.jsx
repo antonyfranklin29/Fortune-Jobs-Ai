@@ -83,7 +83,7 @@ async function rememberSearch(userId,query) {
   if (filters.error) console.warn('saved filters', filters.error.message);
 }
 
-export function ResultsPage({ afterSearch, afterDashboard, heading, answer, introLinks }) {
+export function ResultsPage({ afterSearch, afterDashboard, heading, answer, introLinks, heroIntro }) {
   const [initial]=useState(()=>Object.fromEntries(new URLSearchParams(window.location.search)));
   const livePartnerQuery=partnerQuery(initial);
   const [route,setRoute]=useState(()=>readJobRoute());
@@ -282,7 +282,7 @@ export function ResultsPage({ afterSearch, afterDashboard, heading, answer, intr
         q: initial.q || (initial.resume === '1' ? profile?.current_title : ''),
         location: initial.location || (initial.resume === '1' ? [profile?.city, profile?.region].filter(Boolean).join(', ') : ''),
         country: initial.country || (initial.resume === '1' ? profile?.country : ''),
-      }} heading={heading} answer={answer} introLinks={introLinks} sort={sort} onSort={value => { setSort(value); if(!route)setSelected(0); setPage(0); }} />
+      }} heading={heading} answer={answer} introLinks={introLinks} heroIntro={heroIntro} sort={sort} onSort={value => { setSort(value); if(!route)setSelected(0); setPage(0); }} />
       {afterSearch}
       <div className="dashboard-body">
         {route && sharedStatus==='loading' && <p className="dashboard-status" role="status">Loading this job…</p>}
