@@ -4,6 +4,7 @@ on:
     paths:
       - 'react/src/seeker/HeroBanner*'
       - 'react/src/seeker/heroSlides.js'
+      - 'react/src/seeker/retinaAssets.js'
       - 'react/src/seeker/banner-art/**'
       - 'react/src/seeker/hero-banners.css'
       - 'tests/hero-banner-layout.mjs'
