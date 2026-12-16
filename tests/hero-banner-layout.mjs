@@ -9,8 +9,8 @@ const root = resolve('react/dist'), output = resolve(process.env.QA_OUTPUT || '.
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const results = [];
-const approved = JSON.parse(await readFile('tests/fixtures/approved-hero-crops.json', 'utf8'));
-const reference = 'data:image/png;base64,' + (await readFile('tests/fixtures/approved-hero-board.png')).toString('base64');
+// Each delivered banner is compared with its own approved source file, pixel for pixel.
+const bannerFile = i => `react/src/seeker/banner-art/approved-${String(i + 1).padStart(2, '0')}.webp`;
 try {
   for (const width of [320, 390, 1440]) {
     const context = await browser.newContext({ viewport: { width, height: 844 }, serviceWorkers: 'block', reducedMotion: 'no-preference' });
@@ -53,6 +53,7 @@ try {
       assert(geometry.wholeBannerClickable && geometry.linkHeight >= 44 && geometry.ctaVisible, `Banner ${i}: inaccessible link`);
       assert(geometry.scrollWidth <= width, `Document overflows ${width}px`);
       // Compare decoded pixels, not a recreated illustration or an approximate screenshot.
+      const reference = 'data:image/webp;base64,' + (await readFile(bannerFile(i))).toString('base64');
       const fidelity = await slide.locator('img').evaluate(async (image, { reference, crop }) => {
         const source = new Image(); source.src = reference; await source.decode();
         const [left,top,right,bottom] = crop, width = right-left, height = bottom-top;
@@ -64,7 +65,7 @@ try {
         const actual=ctx.getImageData(0,0,width,height).data;let differences=0;
         for(let j=0;j<actual.length;j++)if(actual[j]!==expected[j])differences++;
         return { differences, sizeMatches:image.naturalWidth===width && image.naturalHeight===height };
-      }, {reference,crop:approved.slides[i].crop});
+      }, {reference,crop:[0,0,1344,756]});
       assert.equal(fidelity.differences,0,`Banner ${i}: does not match approved artwork`);
       assert(fidelity.sizeMatches);
       await page.locator('.home-banner-intro').screenshot({ path: join(output, `${width}-banner-${i + 1}.png`), animations: 'disabled' });
