@@ -31,9 +31,10 @@ const summaries=await read('id,salary,company');
 const catalogue=await read('id,job_title,company,location,state_code,canonical_role,country,posted_at,expires_at,closed_at,source,apply_url,salary,is_remote,sponsorship,job_description,work_mode',scoped);
 const pay=salaryStats(summaries.filter(job=>advertiserName(job.company)),'');
 const payText=pay?`Listed pay: ${payRange(pay)} (25th–75th percentile of ${fmt(pay.count)} listed salary midpoints).`:'There is not enough listed pay to show a range.';
-const home={date,dateLabel:dateLabel(date),count:summaries.length,payText,
-  answer:`Fortune Jobs AI is a free job portal for U.S. college students, new graduates and job seekers. Search open jobs across the United States, compare listed pay, and match your resume to each listing. Check each original posting for current details.`};
+// The homepage only keeps the answer text: dated counts belong on nightly-refreshed pages.
+const home={answer:`Fortune Jobs AI is a free job portal for U.S. college students, new graduates and job seekers. Search open jobs across the United States, compare listed pay, and match your resume to each listing. Check each original posting for current details.`};
 await writeFile(resolve(root,'react/src/seeker/homeCatalogue.json'),JSON.stringify(home,null,2)+'\n');
+const homeEvidence={count:summaries.length,payText};
 const {roles}=JSON.parse(await readFile(resolve(root,'config/job-roles.json'),'utf8'));
 const {regions}=JSON.parse(await readFile(resolve(root,'config/us-regions.json'),'utf8'));
 const paths=new Set(JSON.parse(await readFile(resolve(root,'jobs/demand-pages.json'),'utf8')).paths);
@@ -53,7 +54,7 @@ const rows=areaListings(catalogue,target,now);
 await writeFile(resolve(root,'jobs/business-analyst/alabama/index.html'),renderArea(target,rows,new Set(),date,[],now,paths));
 const areaFacts=topAnswer({title:target.title,role:target.role,place:target.stateName,rows,date});
 pages.push({path:'/jobs/business-analyst/alabama/',rawOpen:catalogue.filter(job=>job.canonical_role===target.role && job.state_code===target.state).length,rows:rows.length,count:rows.length,entryCount:areaFacts.entryCount,pay:areaFacts.pay && {unit:areaFacts.pay.unit,count:areaFacts.pay.count,low:areaFacts.pay.low,median:areaFacts.pay.median,high:areaFacts.pay.high}});
-const evidence={fetchedAt:new Date(now).toISOString(),queries,home:{count:home.count,pay:pay && {unit:pay.unit,count:pay.count,low:pay.low,median:pay.median,high:pay.high}},pages,
+const evidence={fetchedAt:new Date(now).toISOString(),queries,home:{count:homeEvidence.count,pay:pay && {unit:pay.unit,count:pay.count,low:pay.low,median:pay.median,high:pay.high}},pages,
   countMethod:'Homepage: all US rows with closed_at IS NULL. Focused pages: existing publicRows/areaListings validity and URL deduplication; entryEvidence excludes internships. Pay: jobs/demand.mjs salaryStats, minimum 8, interpolated p25/p50/p75; no currency or period conversion.'};
 await mkdir(resolve(root,'docs/ops'),{recursive:true});
 await writeFile(resolve(root,'docs/ops/top-answer-data-2026-12-04.json'),JSON.stringify(evidence,null,2)+'\n');

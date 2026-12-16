@@ -31,6 +31,11 @@ describe('home page FAQ', () => {
     render(<SearchForm heading="Free AI job search and ATS resume score" answer={HOME_ANSWER} />);
     expect(screen.getByRole('heading', {level: 1}).nextElementSibling.textContent).toBe(HOME_ANSWER);
   });
+  it('never shows a hand-maintained job count or "as of" date (the homepage is not rebuilt nightly)', () => {
+    const html = fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../index.html'), 'utf8');
+    const stale = /\b\d{1,3}(,\d{3})+\+? (open )?jobs\b|\bas of (January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}/i;
+    for (const text of [HOME_ANSWER, ...HOME_FAQ.flatMap(({q, a}) => [q, a]), html]) expect(text).not.toMatch(stale);
+  });
   it('matches the prerendered FAQ that feeds the FAQPage structured data', () => {
     expect(HOME_FAQ).toEqual(prerenderFaq());
   });
