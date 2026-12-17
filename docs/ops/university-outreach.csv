@@ -62,7 +62,7 @@ date,school,state,email,status
 2026-11-19,University of Hartford,CT,career@hartford.edu,sent
 2026-11-19,George Washington University,DC,gwcareercenter@gwu.edu,form_submitted
 2026-11-19,Georgetown,DC,careercenter@georgetown.edu,sent
-2026-11-19,American University,DC,career@american.edu,sent
+2026-11-19,American University,DC,career@american.edu,bounced
 2026-11-19,Howard,DC,careerservices@howard.edu,sent
 2026-11-19,Gallaudet,DC,career.success@gallaudet.edu,sent
 2026-11-19,UH Manoa,HI,careers@hawaii.edu,sent
@@ -325,3 +325,13 @@ date,school,state,email,status
 2026-12-16,Seattle Pacific University,WA,spucareercenter@spu.edu,sent
 2026-12-16,Whitworth University,WA,careercenter@whitworth.edu,sent
 2026-12-16,University of Puget Sound,WA,ces@pugetsound.edu,sent
+2026-12-17,Trinity Washington University,DC,careerservices@trinitydc.edu,sent
+2026-12-17,Florida Atlantic University,FL,career@fau.edu,sent
+2026-12-17,Florida A&M University,FL,cpdcenter@famu.edu,sent
+2026-12-17,University of West Florida,FL,career@uwf.edu,sent
+2026-12-17,Florida Gulf Coast University,FL,careercenter@fgcu.edu,sent
+2026-12-17,Florida Polytechnic University,FL,careerservices@floridapoly.edu,sent
+2026-12-17,Drake University,IA,pcds@drake.edu,sent
+2026-12-17,St. Ambrose University,IA,acp@sau.edu,sent
+2026-12-17,Dordt University,IA,cdc@dordt.edu,sent
+2026-12-17,Clarke University,IA,careerservices@clarke.edu,sent
