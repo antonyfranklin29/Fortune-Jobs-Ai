@@ -16,10 +16,10 @@ Rules:
 | CPT/OPT/STEM OPT (Jobs in the USA) | ok | 2026-12-16 |
 | USA Jobs for OPT/CPT/H4EAD/L2 | skip — needs Tony to agree to group rules; post pending admin approval | 2026-12-16 |
 | OPT, STEM OPT, CPT, jobs in USA | skip — Page can't post | — |
-| JOB IN USA - JOB IN AMERICA | not tried | — |
-| USA Jobs Hiring Now | not tried | — |
-| USA Jobs & Career Opportunities, Hiring & Open to Work | not tried | — |
-| JOB in USA, Jobs in America | not tried | — |
+| JOB IN USA - JOB IN AMERICA | ok | 2026-12-19 |
+| USA Jobs Hiring Now | ok | 2026-12-19 |
+| USA Jobs & Career Opportunities, Hiring & Open to Work | ok | 2026-12-19 |
+| JOB in USA, Jobs in America | ok — posts need admin approval | 2026-12-19 |
 | USA Jobs | not tried | — |
 | USA Jobs, Jobs in USA | not tried | — |
 | USA JOBS & CAREERS | not tried | — |
