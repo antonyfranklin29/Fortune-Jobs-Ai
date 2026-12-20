@@ -96,7 +96,7 @@ const JOB_TOOLS = [
 ];
 
 /** The AI buttons under a job. One answer per tool is kept while the job stays open. */
-export function AiJobTools({ job, call = callAi, materialServices = Materials }) {
+export function AiJobTools({ job, call = callAi, materialServices = Materials, standalone = false }) {
   const [state, setState] = useState({ key: null, active: null, busy: false, error: null, results: {} });
   const [context, setContext] = useState(null);
   const [materials, setMaterials] = useState({});
@@ -153,7 +153,7 @@ export function AiJobTools({ job, call = callAi, materialServices = Materials })
         if (isDocument) {
           const material = { result: res.result, identity: nextContext?.identity || {}, generated_at: new Date().toISOString() };
           setMaterials(previous => ({ ...previous, [task]: material }));
-          if (nextContext?.userId) {
+          if (nextContext?.userId && !standalone) {
             try {
               const note = await materialServices.keepMaterial(job, task, material, nextContext.userId);
               if (currentGeneration === generation.current) setSaveNote(note);
@@ -180,13 +180,13 @@ export function AiJobTools({ job, call = callAi, materialServices = Materials })
   const Active = JOB_TOOLS.find(([t]) => t === s.active)?.[2];
   return <section className="ai-tools" aria-label="Fortune AI Coach for this job">
     <h4>Fortune AI Coach</h4>
-    <p className="ai-disclaimer">Drafts for saved jobs are kept privately in your application tracker.</p>
+    <p className="ai-disclaimer">{standalone ? 'Drafts show here. Copy or download them to keep them.' : 'Drafts for saved jobs are kept privately in your application tracker.'}</p>
     <div className="ai-buttons" role="group">{JOB_TOOLS.map(([task, label]) => <button key={task} type="button" aria-pressed={s.active === task} disabled={s.busy} onClick={() => run(task)}>{label}</button>)}</div>
     <div aria-live="polite">
       {s.busy && <p className="ai-busy">Thinking… this takes about 10 seconds.</p>}
       <AiError error={s.error} />
       <div className="ai-actions">{materials[s.active] && <button type="button" disabled={s.busy} onClick={() => run(s.active, true)}>Generate new draft</button>}
-      {materials[s.active] && context?.userId && <button className="ai-save-material" type="button" disabled={s.busy} onClick={async () => {
+      {materials[s.active] && context?.userId && !standalone && <button className="ai-save-material" type="button" disabled={s.busy} onClick={async () => {
         try { setSaveNote(await materialServices.keepMaterial(job, s.active, materials[s.active], context.userId)); }
         catch (error) { setSaveNote(error.message); }
       }}>Save draft to tracker</button>}</div>

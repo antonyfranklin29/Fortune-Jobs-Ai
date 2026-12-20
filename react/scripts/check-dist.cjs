@@ -6,7 +6,7 @@ const required = [
   'index.html', 'application-tracker.html', 'find-jobs.html', 'results.html', 'login.html',
   'employer-login.html', 'profile.html', 'employers.html',
   'resume-search.html', 'resume-builder.html', 'privacy.html',
-  'terms.html', 'about.html', 'contact.html', 'email-preferences.html', 'apply.html'
+  'terms.html', 'about.html', 'contact.html', 'email-preferences.html', 'apply.html', 'ai-studio.html'
 ];
 const missing = [];
 for (const helper of ['source-tracking.js', 'google-analytics.js']) {

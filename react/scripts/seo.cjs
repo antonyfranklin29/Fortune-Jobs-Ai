@@ -16,6 +16,7 @@ const PAGES = {
     description: 'Upload your resume (PDF or DOCX) to get a free ATS readiness score, see missing keywords and find matching jobs. Your file stays in your browser.' },
   'resume-builder.html': { url: '/resume-builder.html', title: 'Free Resume Builder with ATS Score Checker | Fortune Jobs AI',
     description: 'Build an ATS-friendly resume for free. See your ATS readiness score as you type, check a job description’s keywords and download a clean PDF.' },
+  'ai-studio.html': { url: '/ai-studio.html', title: 'AI Studio: Free AI Career Tools | Fortune Jobs AI', description: 'AI career tools in one place: build a resume, check your ATS score, and paste a job description to get a cover letter, a tailored resume, interview prep and a fit check.' },
   'about.html': { url: '/about.html', title: 'About Fortune Jobs AI: Honest, AI-Powered Job Search',
     description: 'Fortune Jobs AI helps job seekers find real U.S. jobs, with free AI resume tools and clear, honest job matching. Every listing links to the original posting.' },
   'contact.html': { url: '/contact.html', title: 'Contact Fortune Jobs AI',

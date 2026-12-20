@@ -26,7 +26,7 @@ export function Header() {
     <a href="./index.html" className="logo"><img className="brand-mark" src={logo} width="38" height="38" alt="" /><span className="logo-text">Fortune Jobs <span className="brand-ai">AI</span></span></a>
     <ul className="nav-links">
       <li><a href="./find-jobs.html" className="find-jobs-link"><span aria-hidden="true">⌕</span> Find Jobs</a></li>
-      <li><a href="./resume-builder.html"><span aria-hidden="true">✧</span> Resume Studio</a></li>
+      <li><a href="./ai-studio.html"><span aria-hidden="true">✧</span> AI Studio</a></li>
       <li><a href="./profile.html#saved"><span aria-hidden="true">♧</span> Saved Jobs</a></li>
       <li><a href="./employers.html"><span aria-hidden="true">▣</span> Employers</a></li>
     </ul>
@@ -37,7 +37,7 @@ export function Header() {
     <aside id="side-menu" className={`side-menu${menuOpen ? ' open' : ''}`} aria-label="Site menu" aria-hidden={!menuOpen} inert={menuOpen ? undefined : ''}>
       <div className="side-menu-head"><span className="logo-text">Fortune Jobs <span className="brand-ai">AI</span></span><button type="button" className="side-menu-close" aria-label="Close menu" onClick={() => setMenuOpen(false)}>×</button></div>
       <a href="./find-jobs.html"><span aria-hidden="true">⌕</span> Find Jobs</a>
-      <a href="./resume-builder.html"><span aria-hidden="true">✧</span> Resume Studio</a>
+      <a href="./ai-studio.html"><span aria-hidden="true">✧</span> AI Studio</a>
       <a href="./profile.html#saved"><span aria-hidden="true">♧</span> Saved Jobs</a>
       <a href="./employers.html"><span aria-hidden="true">▣</span> Employers</a>
       <a href={account ? './profile.html' : './login.html'}><span aria-hidden="true">◯</span> {account ? 'My profile' : 'Sign in'}</a>
