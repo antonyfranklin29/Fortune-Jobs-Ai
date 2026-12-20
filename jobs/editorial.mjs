@@ -90,3 +90,40 @@ export function editorialSection(path,rows,role,paths){
  const links=editorialLinks(path,role,paths),focus=FOCUS_GUIDANCE[path];
  return '<section class="market"><h2>'+escape(focus?.heading || 'How to use this search')+'</h2><p>'+escape(snapshot)+'</p>'+(counts.length?'<p>Explicit mentions in this page’s available listing text: '+counts.map(([name,n])=>escape(name)+' ('+n+')').join(', ')+'. These are text mentions, not a complete skill survey.</p>':'')+'<p>'+escape(focus?.text || guidance)+'</p>'+(links.length?'<h3>'+escape(focus?'Continue with a related search':'Related roles and other cities in the region')+'</h3><ul>'+links.map(([url,name])=>'<li><a href="'+escape(url)+'">'+escape(name)+'</a></li>').join('')+'</ul>':'')+'</section>';
 }
+
+// Exact owner-approved wording; this path is deliberately not a site-wide FAQ.
+export const AREA_FAQ_OVERRIDES = {
+  "/jobs/software-engineer/denver-co/": [
+    {
+      "q": "How do I find software engineer jobs in Denver on Fortune Jobs AI?",
+      "a": "Type \"Software Engineer\" and \"Denver, CO\" in the search box on the homepage and choose Quick Match. You can narrow results by date posted, experience level, job type, work mode and salary listed. No resume is needed to search. If you'd like, upload your resume to pre-fill your target role and see how well each job fits you."
+    },
+    {
+      "q": "Do \"software developer\" jobs show up when I search for software engineer?",
+      "a": "Yes. Fortune Jobs AI treats \"software engineer\" and \"software developer\" as the same kind of role, so a search for one also finds the other. Other words you add to your search still have to match. To see even more, try searching \"software developer\" too."
+    },
+    {
+      "q": "Can I search all of Colorado, not just Denver?",
+      "a": "Yes. Type \"Colorado\" or \"CO\" in the location box instead of \"Denver, CO\" to see software engineer jobs across the state. You can also open the Software Engineer jobs in Colorado page from the link on this page. Note that a Denver search shows jobs listed in Denver itself, so jobs in nearby cities like Aurora or Lakewood appear in the Colorado search."
+    },
+    {
+      "q": "Is it free to search and apply? What does Pro add?",
+      "a": "Yes, you can search and apply for free. A free account includes 10 searches in total, with up to 10 results per search, plus the free ATS resume score and the application tracker. Viewing or saving a job doesn't use a search. Pro costs $9.99 a month or $99 a year and gives you unlimited searches with 50+ results per search, plus more daily AI Coach help. Eligible new users can try Pro free for 15 days; a card is required, and the subscription starts after the trial unless you cancel."
+    },
+    {
+      "q": "How do I apply, and how current are the listings?",
+      "a": "Click Apply on any job to open the original posting on the employer's or job partner's site, then follow their application steps. Fortune Jobs AI is a job portal, not the employer, so your application goes to them, not to us. Listings are refreshed every day, and jobs we detect as closed are removed. Because a company can fill a role at any time, it's best to apply soon and check the original posting for the latest details."
+    }
+  ]
+};
+
+export function areaFaqWithEditorial(path, automatic) {
+ const extra = Object.hasOwn(AREA_FAQ_OVERRIDES,path) ? AREA_FAQ_OVERRIDES[path] : null;
+ if (!extra) return automatic;
+ const seen = new Set(automatic.map(item=>item.q.trim().toLowerCase()));
+ return [...automatic,...extra.filter(item=>{
+  const key=item.q.trim().toLowerCase();
+  if(seen.has(key))return false;
+  seen.add(key);return true;
+ })];
+}
