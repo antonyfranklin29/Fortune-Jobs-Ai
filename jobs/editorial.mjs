@@ -114,6 +114,28 @@ export const AREA_FAQ_OVERRIDES = {
       "q": "How do I apply, and how current are the listings?",
       "a": "Click Apply on any job to open the original posting on the employer's or job partner's site, then follow their application steps. Fortune Jobs AI is a job portal, not the employer, so your application goes to them, not to us. Listings are refreshed every day, and jobs we detect as closed are removed. Because a company can fill a role at any time, it's best to apply soon and check the original posting for the latest details."
     }
+  ],
+  "/jobs/software-engineer/texas/": [
+    {
+      "q": "How do I find software engineer jobs in Texas on Fortune Jobs AI?",
+      "a": "Type \"Software Engineer\" and \"Texas\" (or \"TX\") in the search box on the homepage and choose Quick Match to see jobs across the state. You can narrow results by date posted, experience level, job type, work mode and salary listed. No resume is needed to search. If you'd like, upload your resume to pre-fill your target role and see how well each job fits you."
+    },
+    {
+      "q": "Can I search a Texas city like San Antonio, Austin, Dallas or Houston?",
+      "a": "Yes. Type the city in the location box, for example \"San Antonio, TX\", and choose Quick Match. Austin, Dallas and Houston also have their own Software Engineer job pages, linked from this page. A city search shows jobs listed in that city itself, so jobs in nearby suburbs appear when you search the whole state."
+    },
+    {
+      "q": "Can I find software engineer jobs near me?",
+      "a": "Fortune Jobs AI doesn't detect your location automatically, so type your city and state in the location box (for example \"Plano, TX\") and choose Quick Match. If your town has only a few listings, search \"Texas\" to see jobs across the state, or set the work mode filter to Remote."
+    },
+    {
+      "q": "Do \"software developer\" jobs show up when I search for software engineer?",
+      "a": "Yes. Fortune Jobs AI treats \"software engineer\" and \"software developer\" as the same kind of role, so a search for one also finds the other. Other words you add to your search still have to match. To see even more, try searching \"software developer\" too."
+    },
+    {
+      "q": "Is it free to search and apply? What does Pro add?",
+      "a": "Yes, you can search and apply for free. A free account includes 10 searches in total, with up to 10 results per search, plus the free ATS resume score and the application tracker. Viewing or saving a job doesn't use a search. Pro costs $9.99 a month or $99 a year and gives you unlimited searches with 50+ results per search, plus more daily AI Coach help. Eligible new users can try Pro free for 15 days; a card is required, and the subscription starts after the trial unless you cancel."
+    }
   ]
 };
 
