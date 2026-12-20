@@ -1,0 +1,25 @@
+.studio { max-width:920px; margin:0 auto; padding:28px clamp(16px,3vw,32px) 120px; display:grid; gap:20px; }
+.studio-intro h1 { margin:4px 0 8px; font-size:clamp(28px,4vw,40px); line-height:1.15; color:#0b1238; }
+.studio-intro p { margin:0; color:#3b4a63; font-size:16px; line-height:1.55; }
+.studio-kicker { color:#9e7317 !important; font-size:13px !important; font-weight:800; letter-spacing:.14em; }
+.studio-card { background:rgba(255,255,255,.82); border:1px solid #d5e0f0; border-radius:18px; padding:20px; box-shadow:0 6px 24px #344b7414; }
+.studio-card h2 { margin:0 0 8px; font-size:21px; color:#10243b; }
+.studio-card > p { margin:0 0 14px; color:#3b4a63; line-height:1.5; }
+.studio-card .ai-skill-gap { margin:0; border:none; padding:0; background:none; }
+.studio-card .ai-skill-gap h3 { display:none; }
+.studio-links { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.studio-links a { display:grid; gap:4px; padding:16px; border:1px solid #d4a84366; border-radius:14px; background:#fffaf0; color:#10243b; text-decoration:none; }
+.studio-links a:hover { border-color:#D4A843; }
+.studio-links strong { font-size:17px; }
+.studio-links span { color:#4a5872; font-size:14px; line-height:1.45; }
+.studio-job-form { display:grid; gap:12px; }
+.studio-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.studio-job-form label { display:grid; gap:6px; font-weight:600; font-size:14px; color:#10243b; }
+.studio-optional { font-weight:400; color:#6b7890; }
+.studio-job-form input, .studio-job-form textarea { font:inherit; font-size:15px; font-weight:400; padding:10px 12px; border:1px solid rgba(16,36,59,.25); border-radius:10px; background:#fff; color:#10243b; }
+.studio-job-form textarea { resize:vertical; min-height:150px; }
+.studio-job-form button { justify-self:start; font:inherit; font-weight:700; padding:11px 20px; border:none; border-radius:10px; background:#10243b; color:#fff; cursor:pointer; }
+.studio-job-form button:disabled { opacity:.5; cursor:default; }
+.studio-hint { margin:0; font-size:13px; color:#8a5a00; }
+.studio-note { margin:0; font-size:13px; color:#5b6676; }
+@media(max-width:720px) { .studio-links, .studio-row { grid-template-columns:1fr; } .studio { padding-top:20px; } }

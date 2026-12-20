@@ -27,7 +27,8 @@ export default defineConfig({
         terms: resolve(import.meta.dirname, 'terms.html'),
         contact: resolve(import.meta.dirname, 'contact.html'),
         emailPreferences: resolve(import.meta.dirname, 'email-preferences.html'),
-        apply: resolve(import.meta.dirname, 'apply.html')
+        apply: resolve(import.meta.dirname, 'apply.html'),
+        aiStudio: resolve(import.meta.dirname, 'ai-studio.html')
       }
     }
   }
