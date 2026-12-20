@@ -4,7 +4,7 @@ Method (Franklin, Dec 19 2026): mine Search Console long-tail (4+ word) queries,
 
 | # | Page | Change | Change date (ET) | PR | Baseline window | Baseline (long-tail, 4+ words) |
 |---|---|---|---|---|---|---|
-| 1 | /jobs/software-engineer/denver-co/ | Added 5 Franklin-approved FAQ questions after the 4 automatic ones (visible + FAQPage schema) | 2026-12-19 (merged 7:48 PM) | #90 | Sep 16–Dec 16 2026 | 26 impressions, 0 clicks, avg position 22–30 |
+| 1 | /jobs/software-engineer/denver-co/ | Added 5 Franklin-approved FAQ questions after the 4 automatic ones (visible + FAQPage schema) | 2026-12-19 (merged 7:48 PM) | #90 | Sep 16–Dec 16 2026 | 26 impressions, 0 clicks, avg position 22–30. All queries, 28 days Nov 18–Dec 16: 31 impressions, 0 clicks, 0.0% CTR, avg position 30.8 |
 
 ## How to measure (every Monday SEO report)
 For each page above, from Search Console (OpenSEO, free reads), filter page = the exact URL:
