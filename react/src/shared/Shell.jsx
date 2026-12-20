@@ -2,11 +2,20 @@ import { SocialLinks } from './SocialLinks.jsx';
 import './brand.css';
 export { SocialLinks };
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import logo from '../../../newsletter-logo.png';
 import { supabase } from './supabase.js';
 
 export function Header() {
   const [account, setAccount] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setMenuOpen(false); };
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = ''; };
+  }, [menuOpen]);
   useEffect(() => {
     let active = true;
     supabase.auth.getSession().then(({ data }) => { if (active) setAccount(data.session?.user || null); });
@@ -22,6 +31,18 @@ export function Header() {
       <li><a href="./employers.html"><span aria-hidden="true">▣</span> Employers</a></li>
     </ul>
     <div className="nav-account"><a className="dashboard-user" href={account ? './profile.html' : './login.html'} aria-label={account ? 'My profile' : 'Job seeker sign in'}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2"/></svg></a></div>
+    <button type="button" className="menu-toggle" aria-label="Open menu" aria-expanded={menuOpen} aria-controls="side-menu" onClick={() => setMenuOpen(true)}><span /><span /><span /></button>
+    {typeof document !== 'undefined' && createPortal(<>
+    <div className={`side-menu-backdrop${menuOpen ? ' open' : ''}`} onClick={() => setMenuOpen(false)} aria-hidden="true" />
+    <aside id="side-menu" className={`side-menu${menuOpen ? ' open' : ''}`} aria-label="Site menu" aria-hidden={!menuOpen} inert={menuOpen ? undefined : ''}>
+      <div className="side-menu-head"><span className="logo-text">Fortune Jobs <span className="brand-ai">AI</span></span><button type="button" className="side-menu-close" aria-label="Close menu" onClick={() => setMenuOpen(false)}>×</button></div>
+      <a href="./find-jobs.html"><span aria-hidden="true">⌕</span> Find Jobs</a>
+      <a href="./resume-builder.html"><span aria-hidden="true">✧</span> Resume Studio</a>
+      <a href="./profile.html#saved"><span aria-hidden="true">♧</span> Saved Jobs</a>
+      <a href="./employers.html"><span aria-hidden="true">▣</span> Employers</a>
+      <a href={account ? './profile.html' : './login.html'}><span aria-hidden="true">◯</span> {account ? 'My profile' : 'Sign in'}</a>
+    </aside>
+    </>, document.body)}
   </nav>;
 }
 

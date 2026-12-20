@@ -334,3 +334,23 @@
 .dashboard > nav[aria-label="Main navigation"] .nav-account { border-left-color:rgba(255,255,255,.22); }
 .dashboard > nav[aria-label="Main navigation"] .dashboard-user { border-color:rgba(255,255,255,.45); color:#fff; }
 .dashboard > nav[aria-label="Main navigation"] .dashboard-user:hover { background:rgba(255,255,255,.1); }
+
+/* Mobile side menu (three-line button) */
+.dashboard .menu-toggle { display:none; flex-direction:column; justify-content:center; gap:5px; width:44px; height:44px; padding:0 11px; background:transparent; border:1px solid rgba(255,255,255,.35); border-radius:10px; cursor:pointer; }
+.dashboard .menu-toggle span { display:block; height:2px; border-radius:2px; background:#fff; }
+.side-menu, .side-menu-backdrop { display:none; }
+@media(max-width:720px) {
+  .dashboard .menu-toggle { display:flex; order:-1; flex:none; }
+  .dashboard > nav[aria-label="Main navigation"] .nav-account { border-left:none; padding-left:0; }
+  .side-menu-backdrop { display:block; position:fixed; inset:0; background:rgba(11,18,56,.45); opacity:0; pointer-events:none; transition:opacity .2s; z-index:1000; }
+  .side-menu-backdrop.open { opacity:1; pointer-events:auto; }
+  .side-menu { font-family:Inter,system-ui,sans-serif; display:flex; flex-direction:column; position:fixed; top:0; left:0; bottom:0; width:min(80vw,300px); background:#10243b; padding:16px 14px; gap:4px; transform:translateX(-100%); transition:transform .22s ease; z-index:1001; box-shadow:6px 0 24px rgba(0,0,0,.25); }
+  .side-menu.open { transform:none; }
+  .side-menu-head { display:flex; align-items:center; justify-content:space-between; padding:4px 6px 14px; margin-bottom:6px; border-bottom:1px solid rgba(255,255,255,.14); }
+  .side-menu-head .logo-text { color:#fff; font-size:19px; font-weight:800; }
+  .side-menu-close { width:40px; height:40px; border:none; background:transparent; color:#fff; font-size:30px; line-height:1; cursor:pointer; }
+  .side-menu a { display:flex; align-items:center; gap:12px; padding:14px 12px; border-radius:10px; color:#e6edf7; font-size:17px; font-weight:600; text-decoration:none; }
+  .side-menu a:first-of-type { background:#D4A843; color:#10243b; }
+  .side-menu a span { width:20px; text-align:center; }
+}
+@media(prefers-reduced-motion:reduce) { .side-menu, .side-menu-backdrop { transition:none; } }

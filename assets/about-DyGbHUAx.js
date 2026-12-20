@@ -1,0 +1,1 @@
+import"./rolldown-runtime-COiEfhsA.js";import"./modulepreload-polyfill-P2Xu9kJm.js";import{i as e,n as t,t as n}from"./brand-C587vVfh.js";import{r}from"./info-CDYDPHjj.js";e();var i=t(),a=n();(0,i.createRoot)(document.getElementById(`root`)).render((0,a.jsx)(r,{}));

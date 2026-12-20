@@ -1,0 +1,1 @@
+import"./rolldown-runtime-COiEfhsA.js";import"./modulepreload-polyfill-P2Xu9kJm.js";import{i as e,n as t,t as n}from"./brand-C587vVfh.js";import{n as r}from"./supabase-C4T1raL4.js";import{n as i,t as a}from"./info-CDYDPHjj.js";e();var o=t(),s=n(),c=i({sb:r,config:window.FJ_CONFIG});(0,o.createRoot)(document.getElementById(`root`)).render((0,s.jsx)(a,{client:c}));
