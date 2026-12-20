@@ -1,0 +1,13 @@
+# SEO FAQ experiments — change log and before/after tracking
+
+Method (Franklin, Dec 19 2026): mine Search Console long-tail (4+ word) queries, turn them into a FAQ on ONE page at a time, answers from Franklin's own words, audit-first with his okay at each stage. No JobPosting markup, no mass edits.
+
+| # | Page | Change | Change date (ET) | PR | Baseline window | Baseline (long-tail, 4+ words) |
+|---|---|---|---|---|---|---|
+| 1 | /jobs/software-engineer/denver-co/ | Added 5 Franklin-approved FAQ questions after the 4 automatic ones (visible + FAQPage schema) | 2026-12-19 (merged 7:48 PM) | #90 | Sep 16–Dec 16 2026 | 26 impressions, 0 clicks, avg position 22–30 |
+
+## How to measure (every Monday SEO report)
+For each page above, from Search Console (OpenSEO, free reads), filter page = the exact URL:
+- impressions, clicks, CTR, average position for the last complete 7 days and the same days the week before, plus totals since the change date;
+- compare with the 28 days before the change date (equal-length windows; GSC lags ~3 days, so the first fair "after" week is Dec 23–29 2026).
+Report "too early" until at least 2 complete weeks after the change date.
