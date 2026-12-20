@@ -1,5 +1,5 @@
 import {freshness,staticSeoContent} from './seo-freshness.mjs';
-import {editorialSection,WEEK_FOCUS_PAGES} from '../jobs/editorial.mjs';
+import {editorialSection,WEEK_FOCUS_PAGES,areaFaqWithEditorial} from '../jobs/editorial.mjs';
 import { access, mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -238,7 +238,7 @@ export function renderArea(target, rows, details, date, related = [], now = Date
   const facts = areaFacts(rows, role);
   const top = TOP_JOB_PAGES.has(path) ? topAnswer({title:target.title,role,place,rows,date}) : null;
   if(top) facts.pay=top.pay;
-  const faq = top ? top.faq : indexable ? areaFaq(target, facts, date, place, rows) : [];
+  const faq = areaFaqWithEditorial(path, top ? top.faq : indexable ? areaFaq(target, facts, date, place, rows) : []);
   const visible = rows.slice(0, DISPLAY_LIMIT);
   const detailIds = rows.filter(job => details.has(String(job.id))).map(job => job.id);
   const items = listingCards(rows, details);

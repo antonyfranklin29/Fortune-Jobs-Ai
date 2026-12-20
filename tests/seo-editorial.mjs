@@ -1,6 +1,57 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {editorialSection,editorialLinks,PRIORITY_PAGES,WEEK_FOCUS_PAGES} from '../jobs/editorial.mjs';
 import {renderArea,renderDemand} from '../scripts/build-job-seo.mjs';
+import {readFileSync,existsSync} from 'node:fs';
+import {AREA_FAQ_OVERRIDES,areaFaqWithEditorial} from '../jobs/editorial.mjs';
+
+const denverPath='/jobs/software-engineer/denver-co/';
+const approvedText=readFileSync(new URL('../docs/ops/denver-faq-approved-2026-12-19.md',import.meta.url),'utf8');
+const approvedFaq=[...approvedText.matchAll(/^Q: (.+)\r?\nA: (.+)$/gm)].map(([,q,a])=>({q:q.replace(/\r$/,''),a:a.replace(/\r$/,'')}));
+const decode=html=>html.replace(/&(?:amp|lt|gt|quot|#39);/g,s=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'"}[s]));
+function pageFaq(html){
+ const visible=[...((html.match(/<section class="faq"[^>]*>(.*?)<\/section>/s)||[])[1]||'').matchAll(/<h3>(.*?)<\/h3><p>(.*?)<\/p>/gs)].map(([,q,a])=>({q:decode(q),a:decode(a)}));
+ const schema=[...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(([,json])=>JSON.parse(json)).find(item=>item['@type']==='FAQPage');
+ assert.deepEqual(visible,schema?.mainEntity.map(item=>({q:item.name,a:item.acceptedAnswer.text}))||[]);
+ return visible;
+}
+test('Denver alone appends the exact approved FAQ after its unchanged four automatic questions',()=>{
+ assert.equal(approvedFaq.length,5);assert.deepEqual(Object.keys(AREA_FAQ_OVERRIDES),[denverPath]);
+ assert.deepEqual(AREA_FAQ_OVERRIDES[denverPath],approvedFaq);
+ const rows=Array.from({length:8},(_,i)=>({id:i+1,job_title:'Junior Software Engineer',company:'Example '+i,location:'Denver, CO',state_code:'CO',canonical_role:'software-engineer',country:'us',salary:'$100,000/year',posted_at:'2026-12-19',closed_at:null,apply_url:'https://example.test/jobs/'+i}));
+ const target={role:'software-engineer',title:'Software Engineer',city:'Denver',state:'CO',stateName:'Colorado'};
+ const html=renderArea(target,rows,new Set(),'2026-12-19',[],Date.parse('2026-12-19T20:00:00Z'),new Set());
+ const actual=pageFaq(html);
+ assert.equal(actual.length,9);assert.deepEqual(actual.slice(4),approvedFaq);
+ assert.deepEqual(actual.slice(0,4).map(item=>item.q),[
+  'How many Software Engineer jobs are open in Denver, CO?',
+  'How much do Software Engineer jobs in Denver, CO pay?',
+  'Which employers are hiring for Software Engineer jobs in Denver, CO?',
+  'Are there entry-level Software Engineer jobs in Denver, CO?',
+ ]);
+ assert.equal(new Set(actual.map(item=>item.q)).size,9);assert(!html.includes('JobPosting'));
+ assert.deepEqual(areaFaqWithEditorial(denverPath,actual),actual);
+ for(const other of [{...target,city:'Aurora'},{...target,city:undefined},{...target,role:'data-analyst',title:'Data Analyst'}, {...target,state:'TX',stateName:'Texas'}]){
+  const otherHtml=renderArea(other,rows,new Set(),'2026-12-19',[],Date.parse('2026-12-19T20:00:00Z'),new Set());
+  const faq=pageFaq(otherHtml);for(const item of approvedFaq)assert(!faq.some(entry=>entry.q===item.q));
+ }
+ // Every checked-in route must keep the exact-path gate; no prefix/subtree matching.
+ const sitemap=readFileSync(new URL('../sitemap.xml',import.meta.url),'utf8');
+ const automatic=[{q:'Existing automatic question',a:'Unchanged answer'}];
+ for(const [,url] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)){
+  const path=new URL(url).pathname;if(path===denverPath)continue;
+  assert.equal(areaFaqWithEditorial(path,automatic),automatic,path);
+  const file=new URL('..'+path+(path.endsWith('/')?'index.html':''),import.meta.url);
+  if(existsSync(file)){
+   const text=decode(readFileSync(file,'utf8'));
+   for(const item of approvedFaq)assert(!text.includes(item.q),path);
+  }
+ }
+});
+
+test('exported Denver FAQ preserves the approved text and visible/schema parity',()=>{
+ const html=readFileSync(new URL('../jobs/software-engineer/denver-co/index.html',import.meta.url),'utf8');
+ const faq=pageFaq(html);assert.equal(faq.length,9);assert.deepEqual(faq.slice(4),approvedFaq);
+});
 test('existing editorial pages retain observed facts without padding unrelated pages',()=>{
  assert.equal(PRIORITY_PAGES.size,21);assert.equal(WEEK_FOCUS_PAGES.size,8);
  const rows=[{company:'Real A',job_title:'Data Analyst SQL',state_code:'NC'},{company:'Real B',job_title:'Data Analyst SQL',state_code:'NC'},{company:'Jobg8',job_title:'Python',state_code:'TX'}];
