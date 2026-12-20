@@ -79,10 +79,27 @@ function salaryModel(rows,role,state,date) {
 export function planSalary(catalogue,roles,regions,now,date) {
  const rows=publicRows(catalogue,now),pages=[];
  for(const role of roles){const own=rows.filter(job=>job.canonical_role===role.id),national=salaryModel(own,role,null,date);if(national)pages.push(national);
-  for(const state of regions){const slice=salaryModel(own.filter(job=>job.state_code===state.code),role,state,date);if(slice)pages.push(slice);}}
- if(pages.length)pages.unshift({kind:'salary',path:'/salaries/',h1:'Listed salaries in current U.S. job postings',answer:'Compare listed pay by role and state using current job postings on Fortune Jobs AI. Each salary page requires at least eight open listings with usable pay in the same unit. Figures describe listed salary midpoints and the middle half of the postings, not a salary survey. Hourly and yearly rates are kept separate. Check the original listing for the full pay range and conditions.',rows:[],faq:[
+  for(const state of regions){
+   const local=own.filter(job=>job.state_code===state.code);
+   const slice=salaryModel(local,role,state,date);
+   if(slice)pages.push(slice);
+   // Preserve this previously published search destination through small samples.
+   else if(national && role.id==='data-scientist' && state.code==='CO'){
+    const units=local.map(job=>parsedPay(job.salary)?.unit);
+    const annual=units.filter(unit=>unit==='year').length;
+    const hourly=units.filter(unit=>unit==='hour').length;
+    pages.push({kind:'salary',path:'/salaries/data-scientist/colorado/',role:role.id,title:role.name,
+     state:state.code,stateName:state.name,h1:'Data Scientist salary in Colorado',
+     seoTitle:'Data Scientist Salary in Colorado | Pay and Job Listings',
+     description:'Check Colorado Data Scientist openings for listed pay, compare hourly and annual pay separately, and see why a statewide range is unavailable.',
+     answer:'There is not enough listed pay to show a Colorado Data Scientist salary range. We need at least eight open listings with usable pay in the same unit. Colorado listings reviewed: '+fmt(local.length)+'. Usable annual pay: '+fmt(annual)+'. Usable hourly pay: '+fmt(hourly)+'.',
+     rows:local,faq:[],limitedSample:true});
+   }
+  }
+ }
+ if(pages.length)pages.unshift({kind:'salary',path:'/salaries/',h1:'Listed salaries in current U.S. job postings',answer:'Compare listed pay by role and state using current job postings on Fortune Jobs AI. Each salary range requires at least eight open listings with usable pay in the same unit. Figures describe listed salary midpoints and the middle half of the postings, not a salary survey. Hourly and yearly rates are kept separate. Check the original listing for the full pay range and conditions.',rows:[],faq:[
   {q:'Where do these pay figures come from?',a:'Only current open job postings in the Fortune Jobs AI catalogue are used; no external salary survey is combined with them.'},
-  {q:'Why are some roles or states missing?',a:'A salary page requires at least eight current listings with usable pay in the same unit. We omit a page when that threshold is not met.'},
+  {q:'Why are some roles or states missing?',a:'We show a range only when at least eight current listings have usable pay in the same unit. Smaller samples may show listings alone.'},
   {q:'Are these guaranteed offers?',a:'No. Listed pay can change and an offer may depend on the employer and candidate. Confirm the full range and terms in the original posting.'}]});
  return pages;
 }
