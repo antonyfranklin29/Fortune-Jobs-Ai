@@ -11,6 +11,7 @@ const approvals=[
  {path:'/jobs/entry-level/data-analyst/',file:'entry-level-data-analyst',place:'the United States',model:true,target:{state:'TX'}},
  {path:'/jobs/data-analyst/phoenix-az/',file:'phoenix-data-analyst',place:'Phoenix, AZ',title:'Data Analyst',role:'data-analyst',auto:3,noPay:true,target:{city:'Phoenix',state:'AZ',stateName:'Arizona'}},
  {path:'/jobs/data-analyst/maryland/',file:'maryland-data-analyst',place:'Maryland',title:'Data Analyst',role:'data-analyst',target:{state:'MD',stateName:'Maryland'}},
+ {path:'/jobs/registered-nurse/california/',file:'rn-california',place:'California',title:'Registered Nurse',role:'registered-nurse',auto:5,exportAuto:4,autoQs:['How many Registered Nurse jobs are open in California?','How much do Registered Nurse jobs in California pay?','Which employers are hiring for Registered Nurse jobs in California?','Do I need a license?','Are there entry-level Registered Nurse jobs in California?'],target:{state:'CA',stateName:'California'}},
 ].map(page=>({...page,faq:[...readFileSync(new URL('../docs/ops/'+page.file+'-faq-approved-2026-12-19.md',import.meta.url),'utf8').matchAll(/^Q: (.+)\r?\nA: (.+)$/gm)].map(([,q,a])=>({q:q.replace(/\r$/,''),a:a.replace(/\r$/,'')}))}));
 const decode=html=>html.replace(/&(?:amp|lt|gt|quot|#39);/g,s=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'"}[s]));
 function pageFaq(html){
@@ -32,7 +33,7 @@ for(const page of approvals){
   const actual=pageFaq(html);
   assert.equal(actual.length,(page.auto||4)+5);assert.deepEqual(actual.slice(page.auto||4),page.faq);
   if(page.model)assert.deepEqual(actual.slice(0,4),model.faq);
-  else assert.deepEqual(actual.slice(0,page.auto||4).map(item=>item.q),[
+  else assert.deepEqual(actual.slice(0,page.auto||4).map(item=>item.q),page.autoQs||[
    `How many ${roleTitle} jobs are open in ${page.place}?`,
    ...(page.noPay?[]:[`How much do ${roleTitle} jobs in ${page.place} pay?`]),
    `Which employers are hiring for ${roleTitle} jobs in ${page.place}?`,
@@ -43,10 +44,10 @@ for(const page of approvals){
  });
  test('exported '+page.file+' preserves approved text and visible/schema parity',()=>{
   const html=readFileSync(new URL('..'+page.path+'index.html',import.meta.url),'utf8');
-  const faq=pageFaq(html);assert.equal(faq.length,(page.auto||4)+5);assert.deepEqual(faq.slice(page.auto||4),page.faq);
+  const auto=page.exportAuto||page.auto||4;const faq=pageFaq(html);assert.equal(faq.length,auto+5);assert.deepEqual(faq.slice(auto),page.faq);
  });
 }
-test('only the five exact approved routes receive editorial FAQ questions',()=>{
+test('only the exact approved routes receive editorial FAQ questions',()=>{
  const allowed=new Set(approvals.map(page=>page.path));assert.deepEqual(Object.keys(AREA_FAQ_OVERRIDES),[...allowed]);
  const automatic=[{q:'Existing automatic question',a:'Unchanged answer'}];
  const sitemap=readFileSync(new URL('../sitemap.xml',import.meta.url),'utf8');
