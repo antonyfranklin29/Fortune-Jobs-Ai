@@ -1,0 +1,1 @@
+import"./rolldown-runtime-COiEfhsA.js";import{i as e,n as t,t as n}from"./brand-C587vVfh.js";import{a as r,i,o as a}from"./info-CDYDPHjj.js";e();var o=t(),s=n(),c={"privacy.html":r,"terms.html":a,"contact.html":i}[window.location.pathname.split(`/`).pop()]||r;(0,o.createRoot)(document.getElementById(`root`)).render((0,s.jsx)(c,{}));
