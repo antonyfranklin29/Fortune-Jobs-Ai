@@ -202,6 +202,28 @@ export const AREA_FAQ_OVERRIDES = {
       "q": "Is it free to search and apply? What does Pro add?",
       "a": "Yes, you can search and apply for free. A free account includes 10 searches in total, with up to 10 results per search, plus the free ATS resume score and the application tracker. Viewing or saving a job doesn't use a search. Pro costs $9.99 a month or $99 a year and gives you unlimited searches with 50+ results per search, plus more daily AI Coach help. Eligible new users can try Pro free for 15 days; a card is required, and the subscription starts after the trial unless you cancel."
     }
+  ],
+  "/jobs/registered-nurse/california/": [
+    {
+      "q": "How do I find registered nurse jobs in California on Fortune Jobs AI?",
+      "a": "Type \"Registered Nurse\" and \"California\" (or \"CA\") in the search box on the homepage and choose Quick Match to see jobs across the state. You can narrow results by date posted, job type and salary listed. No resume is needed to search. If you'd like, upload your resume to pre-fill your target role and see how well each job fits you."
+    },
+    {
+      "q": "Can I filter nursing jobs by shift or specialty?",
+      "a": "Yes. When you search a nursing role in Quick Match, extra filters appear for shift (Day, Night, Evening, PRN or Weekend) and specialty (such as ICU, ER, Med-Surg, Home Health or OR). These filters are based on the wording in each posting, so a job that doesn't mention its shift or specialty may not appear under that filter."
+    },
+    {
+      "q": "Can I search a California city like Los Angeles or San Diego?",
+      "a": "Yes. Type the city in the location box, for example \"San Diego, CA\", and choose Quick Match. A city search shows jobs listed in that city itself, so search \"California\" to include nearby towns."
+    },
+    {
+      "q": "Are there entry-level or new-grad registered nurse jobs?",
+      "a": "Yes. Open the entry-level Registered Nurse jobs page linked from this page, or set Experience to \"Entry level\" in Quick Match. Requirements still vary by employer, so always check the original posting before you apply."
+    },
+    {
+      "q": "What other nursing jobs can I search in California?",
+      "a": "Fortune Jobs AI also has California job pages for Licensed Practical Nurse (LPN) and Certified Nursing Assistant (CNA) roles. You can search any other healthcare title the same way in Quick Match."
+    }
   ]
 };
 
