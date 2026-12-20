@@ -322,3 +322,15 @@
 }
 @keyframes fja-sheet-up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.dashboard-side.sheet-open{animation:none}}
+
+/* Navy header (Dec 2026) */
+.dashboard > nav[aria-label="Main navigation"] { background:#10243b; border-bottom:1px solid #1d3a5c; box-shadow:0 4px 22px #0b123840; }
+.dashboard > nav[aria-label="Main navigation"] .logo,
+.dashboard > nav[aria-label="Main navigation"] .logo-text { color:#fff; }
+.dashboard > nav[aria-label="Main navigation"] .nav-links a { color:#e6edf7; }
+.dashboard > nav[aria-label="Main navigation"] .nav-links a:hover { color:#fff; background:rgba(255,255,255,.1); }
+.dashboard > nav[aria-label="Main navigation"] .nav-links .find-jobs-link,
+.dashboard > nav[aria-label="Main navigation"] .nav-links .find-jobs-link:hover { color:#10243b; background:#D4A843; border-color:#D4A843; font-weight:700; }
+.dashboard > nav[aria-label="Main navigation"] .nav-account { border-left-color:rgba(255,255,255,.22); }
+.dashboard > nav[aria-label="Main navigation"] .dashboard-user { border-color:rgba(255,255,255,.45); color:#fff; }
+.dashboard > nav[aria-label="Main navigation"] .dashboard-user:hover { background:rgba(255,255,255,.1); }
