@@ -10,6 +10,7 @@ const approvals=[
  {path:'/jobs/software-engineer/texas/',file:'texas',place:'Texas',target:{state:'TX',stateName:'Texas'}},
  {path:'/jobs/entry-level/data-analyst/',file:'entry-level-data-analyst',place:'the United States',model:true,target:{state:'TX'}},
  {path:'/jobs/data-analyst/phoenix-az/',file:'phoenix-data-analyst',place:'Phoenix, AZ',title:'Data Analyst',role:'data-analyst',auto:3,noPay:true,target:{city:'Phoenix',state:'AZ',stateName:'Arizona'}},
+ {path:'/jobs/data-analyst/maryland/',file:'maryland-data-analyst',place:'Maryland',title:'Data Analyst',role:'data-analyst',target:{state:'MD',stateName:'Maryland'}},
 ].map(page=>({...page,faq:[...readFileSync(new URL('../docs/ops/'+page.file+'-faq-approved-2026-12-19.md',import.meta.url),'utf8').matchAll(/^Q: (.+)\r?\nA: (.+)$/gm)].map(([,q,a])=>({q:q.replace(/\r$/,''),a:a.replace(/\r$/,'')}))}));
 const decode=html=>html.replace(/&(?:amp|lt|gt|quot|#39);/g,s=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'"}[s]));
 function pageFaq(html){
@@ -45,7 +46,7 @@ for(const page of approvals){
   const faq=pageFaq(html);assert.equal(faq.length,(page.auto||4)+5);assert.deepEqual(faq.slice(page.auto||4),page.faq);
  });
 }
-test('only the four exact approved routes receive editorial FAQ questions',()=>{
+test('only the five exact approved routes receive editorial FAQ questions',()=>{
  const allowed=new Set(approvals.map(page=>page.path));assert.deepEqual(Object.keys(AREA_FAQ_OVERRIDES),[...allowed]);
  const automatic=[{q:'Existing automatic question',a:'Unchanged answer'}];
  const sitemap=readFileSync(new URL('../sitemap.xml',import.meta.url),'utf8');
