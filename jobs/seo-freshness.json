@@ -416,7 +416,7 @@
     "lastmod": "2026-12-20"
   },
   "/salaries/": {
-    "digest": "e83f0d208521a91ae50c36cd7f58481b73017ce395cce4c62186303e820bfaf4",
+    "digest": "ca109c04258ad1a99cbff671e4482ab2bb238157ee2788025f5fd41a8dc8d758",
     "lastmod": "2026-12-20"
   },
   "/salaries/data-analyst/": {
@@ -644,7 +644,7 @@
     "lastmod": "2026-12-16"
   },
   "/salaries/data-scientist/": {
-    "digest": "c360202cdaa1aff77e90f5ea9472558673e16b2d5b6913d8ef5a1c39fc2cc07c",
+    "digest": "228f69ed83cc9d2c84f57c009e0e99e5d40be4608f7ca97afcb9de8789b36d8e",
     "lastmod": "2026-12-20"
   },
   "/salaries/data-scientist/california/": {
@@ -8438,5 +8438,9 @@
   "/": {
     "digest": "a242ba3434476d4f936036d0f13428b28ca8c16ff973afd3172d19f067f97e35",
     "lastmod": "2026-12-16"
+  },
+  "/salaries/data-scientist/colorado/": {
+    "digest": "9321abd90802a3cea22884c19eb4ccf5a63d0a81a949b7e47ff12d628b50b49c",
+    "lastmod": "2026-12-20"
   }
 }

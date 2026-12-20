@@ -99,3 +99,32 @@ test('entry experience FAQ agrees with singular and plural evidence counts',()=>
  const page=planEntry(rows,roles,[],now,date).find(item=>item.role);
  assert.match(page.faq.find(item=>item.q==='Do I need experience?').a,/1 listing mentions 0–2 years and 1 listing says no experience required/);
 });
+
+test('Colorado Data Scientist salary URL survives sparse pay without inventing a range',()=>{
+ const role={id:'data-scientist',name:'Data Scientist'},co={code:'CO',name:'Colorado'};
+ const path='/salaries/data-scientist/colorado/';
+ const job=(i,patch={})=>row(i,{job_title:role.name,canonical_role:role.id,state_code:'CO',location:'Aurora, CO',salary:'$100,000/year',...patch});
+ const plan=items=>planSalary(items,[role],[co,{code:'TX',name:'Texas'}],now,date);
+ const local=Array.from({length:7},(_,i)=>job(i));
+ const pages=plan([...local,job(7,{salary:'$50/hour'}),job(8,{state_code:'TX'}),job(9,{closed_at:date}),job(10,{expires_at:date}),local[0]]);
+ const guide=pages.find(m=>m.path===path);
+ assert.equal(guide.rows.length,8);
+ assert(!pages.some(m=>m.state==='TX'));
+ const paths=new Set(pages.map(m=>m.path));
+ const html=renderDemand(guide,date,paths);
+ assert.match(html,/Usable annual pay: 7. Usable hourly pay: 1/);
+ assert(html.includes('rel="canonical" href="https://fortunejobsai.com'+path+'"'));
+ assert(html.includes('q=Data+Scientist&amp;location=Colorado'));
+ assert(html.includes('href="/salaries/data-scientist/"'));
+ assert(!/\$|Listed pay summary|JobPosting|FAQPage/.test(html));
+ const national=pages.find(m=>m.role && !m.state);
+ assert(renderDemand({...national,children:[guide]},date,paths).includes('href="'+path+'"'));
+ assert.deepEqual(plan([]),[]);
+ const empty=plan(Array.from({length:8},(_,i)=>job(i,{state_code:'TX'}))).find(m=>m.path===path);
+ assert.equal(empty.rows.length,0);
+ assert(!renderDemand(empty,date).includes('href="/salaries/data-scientist/"'));
+ const recovered=plan([...local,job(11)]).filter(m=>m.path===path);
+ assert.equal(recovered.length,1);
+ assert.equal(recovered[0].stats.count,8);
+ assert(renderDemand(recovered[0],date).includes('Listed pay summary'));
+});
