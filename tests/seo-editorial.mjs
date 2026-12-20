@@ -9,6 +9,7 @@ const approvals=[
  {path:'/jobs/software-engineer/denver-co/',file:'denver',place:'Denver, CO',target:{city:'Denver',state:'CO',stateName:'Colorado'}},
  {path:'/jobs/software-engineer/texas/',file:'texas',place:'Texas',target:{state:'TX',stateName:'Texas'}},
  {path:'/jobs/entry-level/data-analyst/',file:'entry-level-data-analyst',place:'the United States',model:true,target:{state:'TX'}},
+ {path:'/jobs/data-analyst/phoenix-az/',file:'phoenix-data-analyst',place:'Phoenix, AZ',title:'Data Analyst',role:'data-analyst',auto:3,noPay:true,target:{city:'Phoenix',state:'AZ',stateName:'Arizona'}},
 ].map(page=>({...page,faq:[...readFileSync(new URL('../docs/ops/'+page.file+'-faq-approved-2026-12-19.md',import.meta.url),'utf8').matchAll(/^Q: (.+)\r?\nA: (.+)$/gm)].map(([,q,a])=>({q:q.replace(/\r$/,''),a:a.replace(/\r$/,'')}))}));
 const decode=html=>html.replace(/&(?:amp|lt|gt|quot|#39);/g,s=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'"}[s]));
 function pageFaq(html){
@@ -19,31 +20,32 @@ function pageFaq(html){
 }
 
 for(const page of approvals){
- test(page.file+' appends the exact approved FAQ after its four automatic questions',()=>{
+ test(page.file+' appends the exact approved FAQ after its existing automatic questions',()=>{
   assert.equal(page.faq.length,5);assert.deepEqual(AREA_FAQ_OVERRIDES[page.path],page.faq);
-  const rows=Array.from({length:50},(_,i)=>({id:i+1,job_title:page.model?'Junior Data Analyst':'Junior Software Engineer',company:'Example '+i,location:page.place,state_code:page.target.state,canonical_role:page.model?'data-analyst':'software-engineer',country:'us',salary:'$100,000/year',posted_at:'2026-12-19',closed_at:null,apply_url:'https://example.test/jobs/'+i}));
-  const target={role:'software-engineer',title:'Software Engineer',...page.target};
+  const rows=Array.from({length:50},(_,i)=>({id:i+1,job_title:'Junior '+(page.model?'Data Analyst':page.title||'Software Engineer'),company:'Example '+i,location:page.place,state_code:page.target.state,canonical_role:page.model?'data-analyst':page.role||'software-engineer',country:'us',salary:page.noPay?null:'$100,000/year',posted_at:'2026-12-19',closed_at:null,apply_url:'https://example.test/jobs/'+i}));
+  const roleTitle=page.title||'Software Engineer';
+  const target={role:page.role||'software-engineer',title:roleTitle,...page.target};
   const now=Date.parse('2026-12-19T20:00:00Z');
   const model=page.model?planEntry(rows,[{id:'data-analyst',name:'Data Analyst'}],[],now,'2026-12-19').find(model=>model.path===page.path):null;
   const html=page.model?renderDemand(model,'2026-12-19'):renderArea(target,rows,new Set(),'2026-12-19',[],now,new Set());
   const actual=pageFaq(html);
-  assert.equal(actual.length,9);assert.deepEqual(actual.slice(4),page.faq);
+  assert.equal(actual.length,(page.auto||4)+5);assert.deepEqual(actual.slice(page.auto||4),page.faq);
   if(page.model)assert.deepEqual(actual.slice(0,4),model.faq);
-  else assert.deepEqual(actual.slice(0,4).map(item=>item.q),[
-   `How many Software Engineer jobs are open in ${page.place}?`,
-   `How much do Software Engineer jobs in ${page.place} pay?`,
-   `Which employers are hiring for Software Engineer jobs in ${page.place}?`,
-   `Are there entry-level Software Engineer jobs in ${page.place}?`,
+  else assert.deepEqual(actual.slice(0,page.auto||4).map(item=>item.q),[
+   `How many ${roleTitle} jobs are open in ${page.place}?`,
+   ...(page.noPay?[]:[`How much do ${roleTitle} jobs in ${page.place} pay?`]),
+   `Which employers are hiring for ${roleTitle} jobs in ${page.place}?`,
+   `Are there entry-level ${roleTitle} jobs in ${page.place}?`,
   ]);
-  assert.equal(new Set(actual.map(item=>item.q)).size,9);assert(!html.includes('JobPosting'));
+  assert.equal(new Set(actual.map(item=>item.q)).size,actual.length);assert(!html.includes('JobPosting'));
   assert.deepEqual(areaFaqWithEditorial(page.path,actual),actual);
  });
  test('exported '+page.file+' preserves approved text and visible/schema parity',()=>{
   const html=readFileSync(new URL('..'+page.path+'index.html',import.meta.url),'utf8');
-  const faq=pageFaq(html);assert.equal(faq.length,9);assert.deepEqual(faq.slice(4),page.faq);
+  const faq=pageFaq(html);assert.equal(faq.length,(page.auto||4)+5);assert.deepEqual(faq.slice(page.auto||4),page.faq);
  });
 }
-test('only the three exact approved routes receive editorial FAQ questions',()=>{
+test('only the four exact approved routes receive editorial FAQ questions',()=>{
  const allowed=new Set(approvals.map(page=>page.path));assert.deepEqual(Object.keys(AREA_FAQ_OVERRIDES),[...allowed]);
  const automatic=[{q:'Existing automatic question',a:'Unchanged answer'}];
  const sitemap=readFileSync(new URL('../sitemap.xml',import.meta.url),'utf8');
@@ -57,7 +59,7 @@ test('only the three exact approved routes receive editorial FAQ questions',()=>
    for(const page of approvals)for(const item of page.faq)assert(!text.includes(item.q),path);
   }
  }
- for(const target of [{role:'software-engineer',title:'Software Engineer',city:'Austin',state:'TX',stateName:'Texas'},{role:'software-engineer',title:'Software Engineer',city:'Aurora',state:'CO',stateName:'Colorado'},{role:'data-analyst',title:'Data Analyst',state:'TX',stateName:'Texas'}]){
+ for(const target of [{role:'software-engineer',title:'Software Engineer',city:'Austin',state:'TX',stateName:'Texas'},{role:'software-engineer',title:'Software Engineer',city:'Aurora',state:'CO',stateName:'Colorado'},{role:'data-analyst',title:'Data Analyst',state:'TX',stateName:'Texas'},{role:'data-analyst',title:'Data Analyst',city:'Mesa',state:'AZ',stateName:'Arizona'}]){
   const faq=pageFaq(renderArea(target,[],new Set(),'2026-12-19',[],Date.parse('2026-12-19T20:00:00Z'),new Set()));
   for(const page of approvals)for(const item of page.faq)assert(!faq.some(entry=>entry.q===item.q));
  }

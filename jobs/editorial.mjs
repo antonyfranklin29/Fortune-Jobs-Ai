@@ -158,6 +158,28 @@ export const AREA_FAQ_OVERRIDES = {
       "q": "How can I stand out when applying as a new grad?",
       "a": "Read each posting's requirements and highlight only the coursework, projects and experience you can show, such as SQL, Excel, Python or a dashboard you built. Check your resume with the free ATS resume score on Fortune Jobs AI before you apply, and keep track of every application with the free application tracker so you can follow up."
     }
+  ],
+  "/jobs/data-analyst/phoenix-az/": [
+    {
+      "q": "How do I find data analyst jobs in Phoenix on Fortune Jobs AI?",
+      "a": "Type \"Data Analyst\" and \"Phoenix, AZ\" in the search box on the homepage and choose Quick Match. You can narrow results by date posted, experience level, job type, work mode and salary listed. No resume is needed to search. If you'd like, upload your resume to pre-fill your target role and see how well each job fits you."
+    },
+    {
+      "q": "Can I search all of Arizona, not just Phoenix?",
+      "a": "Yes. Type \"Arizona\" or \"AZ\" in the location box instead of \"Phoenix, AZ\" to see data analyst jobs across the state. You can also open the Data Analyst jobs in Arizona page from the link on this page. A Phoenix search shows jobs listed in Phoenix itself, so jobs in nearby cities like Scottsdale, Tempe or Mesa appear in the Arizona search."
+    },
+    {
+      "q": "How much do data analyst jobs in Arizona pay?",
+      "a": "See the Data Analyst salary in Arizona page, linked from this page. It shows the middle range of pay from current Arizona data analyst listings that include pay, and it's refreshed daily. These figures describe advertised pay in current postings, not a salary survey or a guaranteed offer, so always check the pay in each original posting."
+    },
+    {
+      "q": "Are there remote data analyst jobs?",
+      "a": "Yes. Open the Remote Data Analyst jobs page linked from this page, or search \"Data Analyst\" in Quick Match and set the work mode filter to Remote. Some remote jobs only hire in certain states or time zones, so check the location rules in each original posting."
+    },
+    {
+      "q": "What related jobs can I search in Phoenix?",
+      "a": "If you work with data, you can also browse Phoenix job pages for Business Analyst, Data Engineer and Data Scientist roles, linked from this page. Each page lists current openings in Phoenix, and you can search any other title the same way in Quick Match."
+    }
   ]
 };
 
