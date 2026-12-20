@@ -136,6 +136,28 @@ export const AREA_FAQ_OVERRIDES = {
       "q": "Is it free to search and apply? What does Pro add?",
       "a": "Yes, you can search and apply for free. A free account includes 10 searches in total, with up to 10 results per search, plus the free ATS resume score and the application tracker. Viewing or saving a job doesn't use a search. Pro costs $9.99 a month or $99 a year and gives you unlimited searches with 50+ results per search, plus more daily AI Coach help. Eligible new users can try Pro free for 15 days; a card is required, and the subscription starts after the trial unless you cancel."
     }
+  ],
+  "/jobs/entry-level/data-analyst/": [
+    {
+      "q": "What counts as an entry-level or new-grad data analyst job on Fortune Jobs AI?",
+      "a": "We include jobs whose titles say junior, entry-level, graduate, new grad, associate or early-career, or whose descriptions mention 0–2 years of experience or \"no experience required\". Senior, lead and manager roles are left out. Requirements still vary by employer, so always check the original posting before you apply."
+    },
+    {
+      "q": "Are internships included?",
+      "a": "Internships are listed on this page too, but they're labelled \"Internship\" and kept separate from entry-level jobs, so you can tell them apart at a glance. They aren't counted in the number of open jobs shown above."
+    },
+    {
+      "q": "How do I find the newest entry-level jobs, for example ones posted in the last 3 days?",
+      "a": "Search \"Data Analyst\" in Quick Match, then set Date posted to \"Past 3 days\" (you can also choose 24 hours, a week or a month) and set Experience to \"Entry level\". Add a city or state in the location box to narrow it further."
+    },
+    {
+      "q": "Are there other entry-level analyst roles I can search?",
+      "a": "Yes. Fortune Jobs AI also has entry-level pages for Business Analyst and Cybersecurity Analyst roles. You can search any other analyst title, like program analyst or reporting analyst, in Quick Match and set Experience to \"Entry level\"."
+    },
+    {
+      "q": "How can I stand out when applying as a new grad?",
+      "a": "Read each posting's requirements and highlight only the coursework, projects and experience you can show, such as SQL, Excel, Python or a dashboard you built. Check your resume with the free ATS resume score on Fortune Jobs AI before you apply, and keep track of every application with the free application tracker so you can follow up."
+    }
   ]
 };
 
