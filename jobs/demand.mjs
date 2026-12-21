@@ -61,6 +61,68 @@ export const VIRGINIA_PT_SALARY_PATH = '/salaries/physical-therapist/virginia/';
 const correctedTravelPayStates = new Set(['WV','CT']);
 const weeklyPayTitle = /(?:\b(?:per|a)\s+(?:week|wk)\b|\bweekly\b|\/\s*(?:week|wk)\b)/i;
 const normalizePaySampleField = value => String(value ?? '').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
+const payObservationKey = (job, pay=job.salary) => JSON.stringify([job.job_title, job.location, pay].map(normalizePaySampleField));
+const weeklyAmount = /\$\s*((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?)(?:\s*(?:to|[-–—])\s*\$?\s*((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?))?\s*(?:(?:per|a)\s+(?:week|wk)|weekly|\/\s*(?:week|wk))\b/gi;
+const travelTitle = /\btravel(?:l?ing)?\b/i;
+const agencyName = /\b(?:staffing|recruitment|recruiting|alliedtravelcareers|focus staff)\b/i;
+
+function salaryRepostKey(job,pay) {
+ const observation=payObservationKey(job,pay);
+ // Keep identical generic offers from unrelated employers separate.
+ if(travelTitle.test(job.job_title) || agencyName.test(job.company))return observation;
+ const employer=normalizePaySampleField(job.company).replace(/,?\s+(?:inc|llc|ltd|corp)\.?$/,'');
+ return JSON.stringify([observation,employer]);
+}
+
+function markSalaryObservation(seen,job,pay) {
+ const key=salaryRepostKey(job,pay);
+ const description=normalizePaySampleField(job.job_description);
+ const descriptionKey=description.length>=120?JSON.stringify([payObservationKey(job,pay),description]):null;
+ const duplicate=seen.has(key) || (descriptionKey!==null && seen.has(descriptionKey));
+ seen.add(key);
+ if(descriptionKey)seen.add(descriptionKey);
+ return duplicate;
+}
+
+function explicitWeeklyPay(value) {
+ const text=String(value ?? '');
+ if(/\b(?:CAD|AUD|NZD|SGD|GBP|EUR|INR)\b|[€£₹]|\b(?:CA|C|AU|A|NZ|SG|S)\s*\$/i.test(text))return null;
+ const matches=[...text.matchAll(weeklyAmount)];
+ if(matches.length!==1)return null;
+ const [,first,second=first]=matches[0];
+ const low=Number(first.replaceAll(',','')),high=Number(second.replaceAll(',',''));
+ return low>0 && high>=low && Number.isFinite(high) ? {low,high,midpoint:(low+high)/2} : null;
+}
+
+function distinctSalaryEvidence(rows) {
+ const comparable=[], seen=new Set();
+ const weekly={seen:new Set(),values:[]}, travel={seen:new Set(),values:[]};
+ let excludedWeekly=false, collapsed=false;
+ for(const job of rows){
+  const explicit=explicitWeeklyPay(job.job_title);
+  const weeklyDescription=String(job.job_description ?? '').match(weeklyAmount);
+  if(weeklyPayTitle.test(job.job_title) || explicit || weeklyDescription){
+   excludedWeekly=true;
+   // Only an explicit rate in the title contributes to a weekly summary.
+   // A description mentioning weekly pay is enough to exclude a mixed-unit observation.
+   if(explicit){
+    const sample=travelTitle.test(job.job_title)?travel:weekly;
+    if(!markSalaryObservation(sample.seen,job,[explicit.low,explicit.high].join('-')))sample.values.push(explicit.midpoint);
+   }
+   continue;
+  }
+  if(!parsedPay(job.salary))continue;
+  if(markSalaryObservation(seen,job)){collapsed=true;continue;}
+  comparable.push(job);
+ }
+ const weeklyPay=[];
+ for(const [kind,{values}] of [['travel',travel],['other',weekly]]){
+  if(values.length>=8)weeklyPay.push({
+   kind,count:values.length,low:percentile(values,.25),median:percentile(values,.5),high:percentile(values,.75),
+  });
+ }
+ return {comparable,excludedWeekly,collapsed,weeklyPay};
+}
 
 function physicalTherapistStateSalary(rows, role, state) {
  const dedupeSample = correctedTravelPayStates.has(state.code);
@@ -69,7 +131,7 @@ function physicalTherapistStateSalary(rows, role, state) {
   if(weeklyPayTitle.test(job.job_title))return false;
   if(!dedupeSample)return true;
   // Repeated advertised inputs should contribute once even when agency URLs differ.
-  const key=JSON.stringify([job.job_title,job.location,job.salary].map(normalizePaySampleField));
+  const key=payObservationKey(job);
   if(seen.has(key))return false;
   seen.add(key);
   return true;
@@ -102,10 +164,28 @@ function physicalTherapistStateSalary(rows, role, state) {
  };
 }
 
-function salaryModel(rows,role,state,date) {
- const stats=salaryStats(rows,role.id);if(!stats)return null;
+function salaryModel(rows,role,state,date,published) {
  const place=state?.name || 'the United States',h1=role.name+' salary in '+place;
- const answer=`Based on ${fmt(stats.count)} current job listings that show pay on Fortune Jobs AI (updated ${dateLabel(date)}), listed pay for ${role.name} jobs in ${place} is ${payRange(stats)}${narrowPay(stats)?'':' (middle 50% of listed salary midpoints)'}. The median listed midpoint is ${typicalPay(stats.median,stats.unit)}. These figures describe listed pay in current postings, not a salary survey. Hourly and yearly figures are not mixed or extrapolated.`;
+ const path='/salaries/'+role.id+'/'+(state?stateSlug(state.name)+'/':'');
+ const original=salaryStats(rows,role.id);
+ // An existing URL can explain limited pay after cleaning the sample.
+ // Weekly observations alone do not create new destinations.
+ if(!original && !published.has(path))return null;
+ const {comparable,excludedWeekly,collapsed,weeklyPay}=distinctSalaryEvidence(rows);
+ const salaryMethodology=excludedWeekly || collapsed;
+ if(!original && !salaryMethodology)return null;
+ const stats=salaryMethodology?salaryStats(comparable,role.id):original;
+ const methodology='Annual and hourly comparisons exclude postings that advertise weekly rates. Matching titles, locations, and pay count once when they share an employer or detailed description, or are identified as agency or travel listings. Explicit weekly rates appear separately when the sample is large enough.';
+ if(!stats)return {
+  kind:'salary',path,role:role.id,title:role.name,state:state?.code,stateName:state?.name,h1,
+  seoTitle:role.name+' Salary in '+place.replace(/^the /,'')+' | Listed Pay',
+  description:'See how listed pay is compared for '+role.name+' jobs in '+place+', and browse current openings.',
+  answer:'There is insufficient comparable pay in '+place+' to publish an annual or hourly range for '+role.name+' jobs. Each range requires at least eight comparable observations in the same unit.',
+  rows:[],stats:null,limitedSample:true,salaryMethodology,weeklyPay,
+  faq:[{q:'Why is there no annual or hourly range?',a:'We need at least eight comparable observations in the same pay unit.'},{q:'How are weekly rates and repeat listings handled?',a:methodology}],
+ };
+ if(collapsed)stats.employers=[];
+ const answer=`Based on ${fmt(stats.count)} ${salaryMethodology?'comparable pay observations':'current job listings that show pay'} on Fortune Jobs AI (updated ${dateLabel(date)}), listed pay for ${role.name} jobs in ${place} is ${payRange(stats)}${narrowPay(stats)?'':' (middle 50% of listed salary midpoints)'}. The median listed midpoint is ${typicalPay(stats.median,stats.unit)}. These figures describe listed pay in current postings, not a salary survey. ${salaryMethodology?methodology:'Hourly and yearly figures are not mixed or extrapolated.'}`;
  const faq=[{q:'What is typical listed pay?',a:`The median listed salary midpoint is ${typicalPay(stats.median,stats.unit)} across ${fmt(stats.count)} current postings. ${narrowPay(stats)?'Most listed midpoints are close together.':'The middle 50% is '+payRange(stats)+'.'}`}];
  if(stats.employers.length)faq.push({q:'Which employers list the highest pay?',a:stats.employers.map(company=>company.name+': '+typicalPay(company.median,stats.unit)+' (median of '+company.count+' listings)').join('; ')+'. Only employers with at least two usable listings of the same pay unit are compared.'});
  const remote=salaryStats(stats.rows.filter(isRemote),role.id,5,stats.unit),onsite=salaryStats(stats.rows.filter(job=>/^(on[ -]?site)$/i.test(job.work_mode || '') && !isRemote(job)),role.id,5,stats.unit);
@@ -119,18 +199,18 @@ function salaryModel(rows,role,state,date) {
  const seoTitle=withMonth.length<=60?withMonth:role.name+' Salary in '+place.replace(/^the /,'')+': '+shortPay(stats);
  const description=snippet([`${role.name} jobs in ${place} list ${payRange(stats)}${narrowPay(stats)?'':' (middle 50%)'}.`,
   `Median ${typicalPay(stats.median,stats.unit)} from ${fmt(stats.count)} current postings, updated ${dateLabel(date)}.`,'Real listed pay, not a survey.']);
- return {kind:'salary',path:'/salaries/'+role.id+'/'+(state?stateSlug(state.name)+'/':''),role:role.id,title:role.name,state:state?.code,stateName:state?.name,h1,seoTitle,description,answer,rows:stats.rows,stats,faq:faq.slice(0,5)};
+ return {kind:'salary',path,role:role.id,title:role.name,state:state?.code,stateName:state?.name,h1,seoTitle,description,answer,rows:stats.rows,stats,faq:faq.slice(0,5),salaryMethodology,weeklyPay};
 }
-export function planSalary(catalogue,roles,regions,now,date) {
+export function planSalary(catalogue,roles,regions,now,date,published=new Set()) {
  const rows=publicRows(catalogue,now),pages=[];
- for(const role of roles){const own=rows.filter(job=>job.canonical_role===role.id),national=salaryModel(own,role,null,date);if(national)pages.push(national);
+ for(const role of roles){const own=rows.filter(job=>job.canonical_role===role.id),national=salaryModel(own,role,null,date,published);if(national)pages.push(national);
   for(const state of regions){
    const local=own.filter(job=>job.state_code===state.code);
    const useCheckedPay=role.id==='physical-therapist' &&
     ((own.length && correctedTravelPayStates.has(state.code)) || (local.length && state.code==='VA'));
    const slice=useCheckedPay
     ? physicalTherapistStateSalary(local,role,state)
-    : salaryModel(local,role,state,date);
+    : salaryModel(local,role,state,date,published);
    if(slice)pages.push(slice);
    // Preserve this previously published search destination through small samples.
    else if(national && role.id==='data-scientist' && state.code==='CO'){

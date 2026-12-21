@@ -38,7 +38,7 @@ test('salary pages use eight same-unit listings and report medians without inven
  const pages=planSalary(rows,roles,[{code:'TX',name:'Texas'}],now,date);assert.equal(pages.length,3);
  const stats=salaryStats(rows,'software-engineer');assert.equal(stats.median,95000);assert.equal(stats.low,77500);assert.equal(stats.high,112500);assert.equal(stats.employers.length,1);
  const html=renderDemand(pages[2],date);assert(html.includes('not a salary survey'));assert(html.includes('Highest listed employer medians'));assert(!html.includes('How does remote pay compare'));
- const narrow=planSalary(rows.map(job=>({...job,salary:'$100,000/year'})),roles,[],now,date)[1];assert(narrow.answer.includes('about $100,000 a year'));assert(!narrow.answer.includes('$100,000–$100,000'));
+ const narrow=planSalary(rows.map((job,i)=>({...job,job_title:'Software Engineer, Team '+i,salary:'$100,000/year'})),roles,[],now,date)[1];assert(narrow.answer.includes('about $100,000 a year'));assert(!narrow.answer.includes('$100,000–$100,000'));
  assert.equal(narrow.seoTitle.includes('~$100K/yr'),true);
 });
 
@@ -186,4 +186,39 @@ test('West Virginia and Connecticut annual comparisons exclude weekly pay and de
   assert.equal(verified.stats.median,96000);
   assert.deepEqual(verified.stats.employers,[]);
  }
+});
+
+test('other state and national salary pages separate travel, other weekly, and annual observations',()=>{
+ const role={id:'physical-therapist',name:'Physical Therapist'},region={code:'TX',name:'Texas'};
+ const job=(i,patch={})=>row(i,{canonical_role:role.id,job_title:'Physical Therapist '+i,location:'Austin, TX',salary:'$96,000/year',...patch});
+ const annual=Array.from({length:8},(_,i)=>job(i));
+ annual[0].company='First Staffing';
+ const copy=job(20,{job_title:annual[0].job_title,company:'Second Staffing'});
+ const distinctEmployers=[job(21,{job_title:'Physical Therapist',company:'Hospital One'}),
+  job(22,{job_title:'Physical Therapist',company:'Hospital Two'})];
+ const travel=Array.from({length:8},(_,i)=>job(30+i,{job_title:'Travel PT - $2,000–$2,400 per week in city '+i,salary:'$96,000–$115,200'}));
+ const travelCopy=job(40,{job_title:travel[0].job_title,salary:travel[0].salary});
+ const otherWeekly=Array.from({length:8},(_,i)=>job(45+i,{job_title:'Physical Therapist $1,000/wk shift '+i,salary:'$48,000'}));
+ const descOnly=job(60,{job_description:'Compensation is $2,200 per week. Other assignments pay $2,400 per week.',salary:'$105,600'});
+ const noisy=job(61,{job_title:'Travel PT - $2,100 per week or $2,400 per week',salary:'$104,000'});
+ const pages=planSalary([...annual,copy,...distinctEmployers,...travel,travelCopy,...otherWeekly,descOnly,noisy],[role],[region],now,date);
+ for(const model of pages.filter(p=>p.role===role.id)){
+  assert.equal(model.stats.count,10);
+  assert.equal(model.stats.median,96000);
+  assert.deepEqual(model.weeklyPay,[{kind:'travel',count:8,low:2200,median:2200,high:2200},{kind:'other',count:8,low:1000,median:1000,high:1000}]);
+  const html=renderDemand(model,date);
+  assert.match(html,/Listed weekly travel pay/);
+  assert.match(html,/Other listed weekly pay/);
+  assert.match(html,/8 comparable observations with an explicit weekly rate/);
+  assert.match(html,/\$2,200 per week/);
+  assert.doesNotMatch(html,/JobPosting/);
+ }
+ const statePath='/salaries/physical-therapist/texas/';
+ const few=travel.slice(0,4);
+ assert(!planSalary(few,[role],[region],now,date).some(p=>p.path===statePath));
+ const retained=planSalary(few,[role],[region],now,date,new Set([statePath])).find(p=>p.path===statePath);
+ assert.equal(retained.stats,null);
+ assert.deepEqual(retained.weeklyPay,[]);
+ assert.match(renderDemand(retained,date),/insufficient comparable pay/);
+ assert.match(renderDemand(retained,date),/location=Texas/);
 });
