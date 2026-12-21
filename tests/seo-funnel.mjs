@@ -32,3 +32,36 @@ test('private funnel counts deduplicate and only real live Pro conversions count
   await db.query('delete from auth.users where id=$1',[uid]);assert.equal((await db.query('select count(*)::int n from seo_signup_attribution')).rows[0].n,0);
  }finally{await db.close();}
 });
+
+test('the social report joins campaign searches and saves to each new account without inflating totals',async()=>{
+ const {PGlite}=await import('@electric-sql/pglite');
+ const db=new PGlite();
+ try{
+  await db.exec("create role anon;create role authenticated;create role service_role;create schema auth;create table auth.users(id uuid primary key,created_at timestamptz default now(),email_confirmed_at timestamptz,raw_user_meta_data jsonb default '{}');create function auth.uid() returns uuid language sql as $$select null::uuid$$;create table subscriptions(user_id uuid,status text,livemode boolean,stripe_subscription_id text,current_period_end timestamptz);create table saved_jobs(user_id uuid,created_at timestamptz default now());");
+  await db.exec(readFileSync('migrations/pending/20261124_seo_funnel.sql','utf8'));
+  const posts=JSON.parse(readFileSync('social/posts.json','utf8')).posts;
+  for(const [id,field,source] of [[16,'fb_caption','facebook'],[17,'li_caption','linkedin']]){
+   const post=posts.find(x=>x.id===id);
+   const url=new URL(post[field].replaceAll('\\_','_').match(/https:\/\/\S+/)[0]);
+   const data=new Map(),store={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};
+   const sessionId=source==='facebook'?sid:'55555555-5555-4555-8555-555555555555';
+   const env={location:url,crypto:{randomUUID:()=>sessionId},document:{referrer:''},navigator:{}};
+   const landing=load().captureLanding(store,env);
+   assert.equal(landing.path,'/jobs/software-engineer/california/');
+   assert.equal(landing.source,source);
+   assert.equal(landing.campaign,'ca_software_jobs');
+   await db.query("select seo_log_funnel($1,'landing',null)",[JSON.stringify(landing)]);
+   if(source==='facebook'){
+    for(const key of ['33333333-3333-4333-8333-333333333333','44444444-4444-4444-8444-444444444444']){
+     await db.query("select seo_log_funnel($1,'search',$2)",[JSON.stringify(landing),key]);
+    }
+    await db.query("insert into auth.users(id,email_confirmed_at,raw_user_meta_data) values($1,now(),$2)",[uid,JSON.stringify({seo_first_touch:landing})]);
+    await db.query("insert into saved_jobs(user_id) values($1),($1)",[uid]);
+   }
+  }
+  await db.query("insert into saved_jobs(user_id) values('66666666-6666-4666-8666-666666666666')");
+  const {rows}=await db.query(readFileSync('docs/ops/social-california-se-funnel.sql','utf8'));
+  const values=rows.map(r=>[r.source,Number(r.landing_sessions),Number(r.sessions_with_search),Number(r.search_launches),Number(r.signups),Number(r.confirmed_signups),Number(r.new_signups_with_saved_job)]);
+  assert.deepEqual(values,[['facebook',1,1,2,1,1,1],['linkedin',1,0,0,0,0,0]]);
+ }finally{await db.close();}
+});
