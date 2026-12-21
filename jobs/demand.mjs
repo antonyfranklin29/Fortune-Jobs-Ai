@@ -57,6 +57,35 @@ export function salaryStats(rows,role,min=8,unit) {
  return {unit,low,high,median,count:own.length,rows:own.map(item=>item.job),employers};
 }
 export const typicalPay = (median,unit)=>payRange({low:median,high:median,unit});
+export const VIRGINIA_PT_SALARY_PATH = '/salaries/physical-therapist/virginia/';
+
+function virginiaPhysicalTherapistSalary(rows, role, state) {
+ const comparable = rows.filter(job => !/(?:\b(?:per|a)\s+(?:week|wk)\b|\bweekly\b|\/\s*(?:week|wk)\b)/i.test(job.job_title));
+ const stats = salaryStats(comparable, role.id);
+ const midpoint = stats ? typicalPay(stats.median, stats.unit) : null;
+ const distribution = stats && !narrowPay(stats)
+  ? ' The middle half of listed midpoints is '+payRange(stats)+'.'
+  : '';
+ const summary = stats
+  ? 'The median listed midpoint is '+midpoint+' across '+fmt(stats.count)+' Virginia postings with usable '+(stats.unit==='hour'?'hourly':'annual')+' pay.'+distribution
+  : 'There is insufficient comparable pay in Virginia listings to publish a physical therapist salary range.';
+ return {
+  kind:'salary', path:VIRGINIA_PT_SALARY_PATH, role:role.id, title:role.name,
+  state:state.code, stateName:state.name, h1:'Physical Therapist salary in Virginia',
+  seoTitle:'Physical Therapist Salary in Virginia | Listed Pay',
+  description:stats
+   ? 'Compare listed physical therapist pay in Virginia. See the median and sample size from job postings, then browse current openings.'
+   : 'See how Fortune Jobs AI checks listed physical therapist pay in Virginia and browse current openings. A statewide pay range requires comparable listings.',
+  answer:summary+' Salary ranges require at least eight current listings with usable pay in the same unit.',
+  rows:stats?.rows || [], stats, limitedSample:!stats,
+  faq:[
+   {q:'What is typical physical therapist pay in Virginia?',a:summary},
+   {q:'How is the Virginia pay range calculated?',a:'We find the midpoint of each usable listed pay range. We show the 25th to 75th percentiles when there are enough comparable listings and the figures are far enough apart.'},
+   {q:'Does the range include hourly or weekly travel pay?',a:'Hourly and annual pay are evaluated separately. We exclude postings that advertise weekly pay in the title from this Virginia comparison.'},
+  ],
+ };
+}
+
 function salaryModel(rows,role,state,date) {
  const stats=salaryStats(rows,role.id);if(!stats)return null;
  const place=state?.name || 'the United States',h1=role.name+' salary in '+place;
@@ -81,7 +110,9 @@ export function planSalary(catalogue,roles,regions,now,date) {
  for(const role of roles){const own=rows.filter(job=>job.canonical_role===role.id),national=salaryModel(own,role,null,date);if(national)pages.push(national);
   for(const state of regions){
    const local=own.filter(job=>job.state_code===state.code);
-   const slice=salaryModel(local,role,state,date);
+   const slice=local.length && role.id==='physical-therapist' && state.code==='VA'
+    ? virginiaPhysicalTherapistSalary(local,role,state)
+    : salaryModel(local,role,state,date);
    if(slice)pages.push(slice);
    // Preserve this previously published search destination through small samples.
    else if(national && role.id==='data-scientist' && state.code==='CO'){
