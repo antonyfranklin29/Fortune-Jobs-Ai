@@ -32,6 +32,15 @@ test('nursing state page offers a state-wide recent search and keeps original Ap
  const html=renderArea({role:'registered-nurse',title:'Registered Nurse',state:'PA',stateName:'Pennsylvania'},rows,new Set(),'2026-12-08');
  assert.equal(params(html).get('location'),'Pennsylvania');assert.equal(params(html).get('state_code'),'PA');assert.ok(html.includes(url+'/0'));assert.ok(!html.includes('JobPosting'));
 });
+test('California social landing keeps the role and state when opening Quick Match',()=>{
+ const html=renderArea({role:'software-engineer',title:'Software Engineer',state:'CA',stateName:'California'},[],new Set(),'2026-12-21');
+ const q=params(html);
+ assert.equal(q.get('q'),'Software Engineer');
+ assert.equal(q.get('location'),'California');
+ assert.equal(q.get('location_scope'),'region');
+ assert.equal(q.get('region'),'California');
+ assert.equal(q.get('state_code'),'CA');
+});
 test('selected refresh preserves every unrelated sitemap date and fails closed on missing pages',()=>{
  const xml='<urlset><url><loc>https://fortunejobsai.com/salaries/data-analyst/</loc><lastmod>2026-12-01</lastmod></url><url><loc>https://fortunejobsai.com/jobs/</loc><lastmod>2026-11-30</lastmod></url></urlset>';
  const next=updateSelectedLastmods(xml,{'/salaries/data-analyst/':{lastmod:'2026-12-08'}});

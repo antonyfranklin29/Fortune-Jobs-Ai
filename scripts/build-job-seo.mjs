@@ -228,7 +228,7 @@ export function renderDemand(model,date,paths = new Set(),catalogue = []) {
 }
 
 export function focusedSearch(model) {
- if(!WEEK_FOCUS_PAGES.has(model.path) || !model.title)return '';
+ if((!WEEK_FOCUS_PAGES.has(model.path) && model.path!=='/jobs/software-engineer/california/') || !model.title)return '';
  const params=new URLSearchParams({mode:'quick',country:'us',q:model.title});
  if(model.stateName){params.set('location',model.stateName);params.set('location_scope','region');params.set('region',model.stateName);if(model.state)params.set('state_code',model.state);}
  if(model.kind==='entry-level')params.set('experience','Entry level');
@@ -260,10 +260,12 @@ export function renderArea(target, rows, details, date, related = [], now = Date
     : 'No open listings in the ' + date + ' snapshot.';
   const relatedLinks = related.length ? '<h2>Related job searches</h2><ul>' + related.map(({ target }) =>
     '<li>' + link(areaPath(target), target.title + ' jobs in ' + areaName(target)) + '</li>').join('') + '</ul>' : '';
+  const locationSearch = focusedSearch({...target,path});
+  const defaultSearch = locationSearch ? '' : '<p>' + link(siteSearch(target), city ? 'Search this city in Quick Match' : 'Search this role nationwide') + '</p>';
   const body = '<h1>' + escape(heading) + '</h1><p class="geo-answer">' +
     (top ? escape(top.answer) : indexable ? escape(answerBlock(target, facts, date, place)) : count ? 'Browse open ' + escape(target.title) + ' listings in ' + escape(place) + '. Use the original listing to confirm requirements and apply.' :
       'Our catalogue has no open ' + escape(target.title) + ' listings in ' + escape(place) + ' in this snapshot. Try a broader search.') +
-    '</p>' + updatedLine(date) + (WEEK_FOCUS_PAGES.has(path)?focusedSearch({...target,path}):'') + discoveryChips(target,discoveryPaths) + (WEEK_FOCUS_PAGES.has(path)?'':'<p>' + link(siteSearch(target), city ? 'Search this city in Quick Match' : 'Search this role nationwide') + '</p>') +
+    '</p>' + updatedLine(date) + locationSearch + discoveryChips(target,discoveryPaths) + defaultSearch +
     '<section aria-label="Open listings" data-job-page="area" data-city="' + escape(city || '') +
     '" data-state="' + state + '" data-role="' + role + '" data-detail-ids="' + detailIds.join(',') +
     '"><p role="status">' + status + '</p><ul class="listings">' + items + '</ul></section>' + renderInsights(target, rows, now) + editorialSection(path,rows,role,discoveryPaths) + renderFaq(faq) + relatedLinks;
