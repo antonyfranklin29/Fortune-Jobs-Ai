@@ -155,3 +155,35 @@ test('Virginia physical therapist pay excludes weekly-rate titles even when the 
  assert.deepEqual(faq.mainEntity.map(q=>({q:q.name,a:q.acceptedAnswer.text})),verified.faq);
  for(const {q,a} of verified.faq) assert(verifiedHtml.includes('<h3>'+q+'</h3><p>'+a+'</p>'));
 });
+
+test('West Virginia and Connecticut annual comparisons exclude weekly pay and deduplicate agency inputs',()=>{
+ const role={id:'physical-therapist',name:'Physical Therapist'};
+ const regions=[{code:'WV',name:'West Virginia'},{code:'CT',name:'Connecticut'}];
+ for(const region of regions){
+  const location=region.code==='WV'?'Fayetteville, WV':'Meriden, CT';
+  const job=(i,patch={})=>row(i,{canonical_role:role.id,state_code:region.code,location,
+   job_title:'Physical Therapist - '+i,salary:'$96,000/year',...patch});
+  const annual=Array.from({length:7},(_,i)=>job(i));
+  const agencyCopy=job(20,{job_title:' Physical Therapist  - 0 ',company:'Different agency'});
+  const weekly=job(30,{job_title:'Travel PT - $2,904 per week',salary:'$139,392'});
+  const slashRate=job(31,{job_title:'Travel PT - $2,500/wk',salary:'$120,000'});
+  const path='/salaries/physical-therapist/'+region.name.toLowerCase().replace(' ','-')+'/';
+  const models=jobs=>planSalary(jobs,[role],regions,now,date);
+  const limited=models([...annual,weekly,slashRate,agencyCopy]).find(page=>page.path===path);
+  assert.equal(limited.stats,null);
+  const html=renderDemand(limited,date);
+  assert.match(html,/insufficient comparable pay/);
+  assert.match(html,/matching titles, locations, and pay contribute one observation/);
+  assert.match(html,/Search Physical Therapist jobs in /);
+  assert.doesNotMatch(html,/\$|JobPosting/);
+  const structured=Array.from(html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g),m=>JSON.parse(m[1])).find(x=>x['@type']==='FAQPage');
+  assert.deepEqual(structured.mainEntity.map(q=>({q:q.name,a:q.acceptedAnswer.text})),limited.faq);
+  for(const {q,a} of limited.faq) assert(html.includes('<h3>'+q+'</h3><p>'+a+'</p>'));
+  // Identical titles and pay in a different location are a separate observation.
+  const otherLocation=job(40,{job_title:annual[0].job_title,location:'Other city, '+region.code});
+  const verified=models([...annual,weekly,slashRate,agencyCopy,otherLocation]).find(page=>page.path===path);
+  assert.equal(verified.stats.count,8);
+  assert.equal(verified.stats.median,96000);
+  assert.deepEqual(verified.stats.employers,[]);
+ }
+});
