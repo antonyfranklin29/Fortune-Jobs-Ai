@@ -111,3 +111,13 @@ test('near-identical salaries read as one typical figure, and large counts get t
  assert.match(text,/lists 1,048 open healthcare jobs in the United States/);
  assert.doesNotMatch(text,/across 1 role/);
 });
+
+test('NYC Business Analyst snippet uses the city name people search for',()=>{
+ const nyc={role:'business-analyst',title:'Business Analyst',city:'New York',state:'NY',stateName:'New York'};
+ const jobs=Array.from({length:5},(_,i)=>row(i,{job_title:'Business Analyst',canonical_role:nyc.role,location:'New York, NY'}));
+ const result=renderArea(nyc,jobs,new Set(),date);
+ assert.match(result,/<title>Business Analyst Jobs in NYC \| Open Listings<\/title>/);
+ assert.match(result,/content="Browse 5 open Business Analyst jobs in New York City\./);
+ assert.doesNotMatch(renderArea(nyc,jobs.slice(0,4),new Set(),date),/Business Analyst Jobs in NYC \| Open Listings/);
+ assert.doesNotMatch(renderArea({...nyc,city:'Buffalo'},jobs,new Set(),date),/Business Analyst Jobs in NYC \| Open Listings/);
+});

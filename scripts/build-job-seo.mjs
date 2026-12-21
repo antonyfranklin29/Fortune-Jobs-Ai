@@ -231,10 +231,12 @@ export function renderDemand(model,date,paths = new Set(),catalogue = []) {
  const links=(model.children || []).filter(child=>paths.has(child.path));
  const countLabel=child=>child.kind==='h1b'?child.employerCount+' employers':child.kind==='entry-level'?child.count+' jobs'+(child.internships?' + '+child.internships+(child.internships===1?' internship':' internships'):''):child.limitedSample?(child.salaryMethodology?'limited annual or hourly pay data':'local listings, limited pay data'):child.kind==='salary'?child.stats.count+' listed salaries':child.rows.length+' jobs';
  const list=links.length?'<section><h2>Browse roles and locations</h2><ul>'+links.map(child=>'<li>'+link(child.path,child.h1)+' ('+countLabel(child)+')</li>').join('')+'</ul></section>':'';
- const salarySearchLabel=model.checkedStatePay?'Search Physical Therapist jobs in '+model.stateName
+ const isPennsylvaniaDataAnalystSalary=model.path==='/salaries/data-analyst/pennsylvania/';
+ const salarySearchLabel=isPennsylvaniaDataAnalystSalary?'Search Data Analyst jobs in Pennsylvania'
+  :model.checkedStatePay?'Search Physical Therapist jobs in '+model.stateName
   :model.limitedSample && !model.salaryMethodology?'Search Data Scientist jobs in Colorado':'See open jobs';
  return page({path:model.path,title:model.seoTitle||model.h1,description:model.description||model.answer,faq,
-  faqOnly:true,body:'<h1>'+escape(model.h1)+'</h1><p class="geo-answer">'+escape(model.answer)+'</p>'+updatedLine(date)+focusedSearch(model)+ (model.limitedSample?'':discoveryChips(model,paths))+(model.role && model.kind==='entry-level' && paths.has('/jobs/'+model.role+'/')?'<p>'+link('/jobs/'+model.role+'/','Browse this role at all experience levels')+'</p>':'')+(model.role && model.kind==='salary' && !WEEK_FOCUS_PAGES.has(model.path)?'<p>'+link('/results.html?'+new URLSearchParams({mode:'quick',country:'us',q:model.title,...(model.stateName?{location:model.stateName}:{})}),salarySearchLabel)+'</p>':'')+(model.kind==='salary'?salaryDetails(model,paths,date):'')+h1bDetails(model,catalogue)+editorialSection(model.path,editorialRows,model.role,paths)+list+
+  faqOnly:true,body:'<h1>'+escape(model.h1)+'</h1><p class="geo-answer">'+escape(model.answer)+'</p>'+updatedLine(date)+focusedSearch(model)+ (model.limitedSample?'':discoveryChips(model,paths))+(model.role && model.kind==='entry-level' && paths.has('/jobs/'+model.role+'/')?'<p>'+link('/jobs/'+model.role+'/','Browse this role at all experience levels')+'</p>':'')+(model.role && model.kind==='salary' && !WEEK_FOCUS_PAGES.has(model.path)?'<p>'+link('/results.html?'+new URLSearchParams({mode:'quick',country:'us',q:model.title,...(model.stateName?{location:model.stateName}:{})}),salarySearchLabel)+'</p>'+(isPennsylvaniaDataAnalystSalary?'<p>Search also includes recent openings without listed pay.</p>':''):'')+(model.kind==='salary'?salaryDetails(model,paths,date):'')+h1bDetails(model,catalogue)+editorialSection(model.path,editorialRows,model.role,paths)+list+
   (model.rows.length?'<ul class="listings">'+listingCards(model.rows)+'</ul>':'')+renderFaq(faq),
   trail:[['Home','/'],['Jobs','/jobs/'],[model.h1,model.path]]});
 }
@@ -289,7 +291,11 @@ export function renderArea(target, rows, details, date, related = [], now = Date
   const description = indexable ? snippet([fmt(count) + ' open ' + target.title + ' jobs in ' + place + ', updated ' + dateLabel(date) + '.',
     facts.pay ? 'Listed pay: ' + shortPay(facts.pay) + '.' : '', hiring.length ? 'Hiring: ' + hiring.join(', ').replace(/\.$/, '') + '.' : '', 'See pay, requirements and the original posting.'])
     : 'Browse '+count+' open '+target.title+' jobs in '+place+'. Check listed pay and requirements, then review the original posting before applying.';
-  return page({ path, title: seoTitle, description,
+  const isNycBusinessAnalyst=indexable && path==='/jobs/business-analyst/new-york-ny/';
+  return page({ path, title: isNycBusinessAnalyst?'Business Analyst Jobs in NYC | Open Listings':seoTitle,
+    description: isNycBusinessAnalyst
+      ? 'Browse '+fmt(count)+' open Business Analyst jobs in New York City. Compare employers and requirements, then check the original posting to apply.'
+      : description,
     body, faq, noindex: !indexable, live: true,
     trail: [['Home', '/'], ['Jobs', '/jobs/'], ...stateTrail, [target.title + ' in ' + place, path]],
   });
