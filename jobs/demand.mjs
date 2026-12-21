@@ -58,30 +58,46 @@ export function salaryStats(rows,role,min=8,unit) {
 }
 export const typicalPay = (median,unit)=>payRange({low:median,high:median,unit});
 export const VIRGINIA_PT_SALARY_PATH = '/salaries/physical-therapist/virginia/';
+const correctedTravelPayStates = new Set(['WV','CT']);
+const weeklyPayTitle = /(?:\b(?:per|a)\s+(?:week|wk)\b|\bweekly\b|\/\s*(?:week|wk)\b)/i;
+const normalizePaySampleField = value => String(value ?? '').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
 
-function virginiaPhysicalTherapistSalary(rows, role, state) {
- const comparable = rows.filter(job => !/(?:\b(?:per|a)\s+(?:week|wk)\b|\bweekly\b|\/\s*(?:week|wk)\b)/i.test(job.job_title));
+function physicalTherapistStateSalary(rows, role, state) {
+ const dedupeSample = correctedTravelPayStates.has(state.code);
+ const seen = new Set();
+ const comparable = rows.filter(job => {
+  if(weeklyPayTitle.test(job.job_title))return false;
+  if(!dedupeSample)return true;
+  // Repeated advertised inputs should contribute once even when agency URLs differ.
+  const key=JSON.stringify([job.job_title,job.location,job.salary].map(normalizePaySampleField));
+  if(seen.has(key))return false;
+  seen.add(key);
+  return true;
+ });
  const stats = salaryStats(comparable, role.id);
+ // A collapsed input can have multiple agency labels. Omit employer medians for these samples.
+ if(stats && dedupeSample)stats.employers=[];
+ const place = state.name;
  const midpoint = stats ? typicalPay(stats.median, stats.unit) : null;
  const distribution = stats && !narrowPay(stats)
   ? ' The middle half of listed midpoints is '+payRange(stats)+'.'
   : '';
  const summary = stats
-  ? 'The median listed midpoint is '+midpoint+' across '+fmt(stats.count)+' Virginia postings with usable '+(stats.unit==='hour'?'hourly':'annual')+' pay.'+distribution
-  : 'There is insufficient comparable pay in Virginia listings to publish a physical therapist salary range.';
+  ? 'The median listed midpoint is '+midpoint+' across '+fmt(stats.count)+' '+place+' '+(dedupeSample?'pay observations':'postings')+' with usable '+(stats.unit==='hour'?'hourly':'annual')+' pay.'+distribution
+  : 'There is insufficient comparable pay in '+place+' listings to publish a physical therapist salary range.';
  return {
-  kind:'salary', path:VIRGINIA_PT_SALARY_PATH, role:role.id, title:role.name,
-  state:state.code, stateName:state.name, h1:'Physical Therapist salary in Virginia',
-  seoTitle:'Physical Therapist Salary in Virginia | Listed Pay',
+  kind:'salary', path:'/salaries/physical-therapist/'+stateSlug(place)+'/', role:role.id, title:role.name,
+  state:state.code, stateName:place, h1:'Physical Therapist salary in '+place,
+  seoTitle:'Physical Therapist Salary in '+place+' | Listed Pay',
   description:stats
-   ? 'Compare listed physical therapist pay in Virginia. See the median and sample size from job postings, then browse current openings.'
-   : 'See how Fortune Jobs AI checks listed physical therapist pay in Virginia and browse current openings. A statewide pay range requires comparable listings.',
-  answer:summary+' Salary ranges require at least eight current listings with usable pay in the same unit.',
-  rows:stats?.rows || [], stats, limitedSample:!stats,
+   ? 'Compare listed physical therapist pay in '+place+'. See the median and sample size from job postings, then browse current openings.'
+   : 'See how Fortune Jobs AI checks listed physical therapist pay in '+place+' and browse current openings. A statewide pay range requires comparable listings.',
+  answer:summary+(dedupeSample?' Salary ranges require at least eight comparable pay observations in the same unit.':' Salary ranges require at least eight current listings with usable pay in the same unit.'),
+  rows:stats?.rows || [], stats, limitedSample:!stats, checkedStatePay:true,
   faq:[
-   {q:'What is typical physical therapist pay in Virginia?',a:summary},
-   {q:'How is the Virginia pay range calculated?',a:'We find the midpoint of each usable listed pay range. We show the 25th to 75th percentiles when there are enough comparable listings and the figures are far enough apart.'},
-   {q:'Does the range include hourly or weekly travel pay?',a:'Hourly and annual pay are evaluated separately. We exclude postings that advertise weekly pay in the title from this Virginia comparison.'},
+   {q:'What is typical physical therapist pay in '+place+'?',a:summary},
+   {q:'How is the '+place+' pay range calculated?',a:'We find the midpoint of each usable listed pay range. We show the 25th to 75th percentiles when there are enough comparable listings and the figures are far enough apart.'+(dedupeSample?' Listings with matching titles, locations, and pay contribute one observation, including across agencies.':'')},
+   {q:'Does the range include hourly or weekly travel pay?',a:'Hourly and annual pay are evaluated separately. We exclude postings that advertise weekly pay in the title from this '+place+' comparison.'},
   ],
  };
 }
@@ -110,8 +126,10 @@ export function planSalary(catalogue,roles,regions,now,date) {
  for(const role of roles){const own=rows.filter(job=>job.canonical_role===role.id),national=salaryModel(own,role,null,date);if(national)pages.push(national);
   for(const state of regions){
    const local=own.filter(job=>job.state_code===state.code);
-   const slice=local.length && role.id==='physical-therapist' && state.code==='VA'
-    ? virginiaPhysicalTherapistSalary(local,role,state)
+   const useCheckedPay=role.id==='physical-therapist' &&
+    ((own.length && correctedTravelPayStates.has(state.code)) || (local.length && state.code==='VA'));
+   const slice=useCheckedPay
+    ? physicalTherapistStateSalary(local,role,state)
     : salaryModel(local,role,state,date);
    if(slice)pages.push(slice);
    // Preserve this previously published search destination through small samples.
