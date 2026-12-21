@@ -128,3 +128,30 @@ test('Colorado Data Scientist salary URL survives sparse pay without inventing a
  assert.equal(recovered[0].stats.count,8);
  assert(renderDemand(recovered[0],date).includes('Listed pay summary'));
 });
+
+test('Virginia physical therapist pay excludes weekly-rate titles even when the salary field is annual',()=>{
+ const role={id:'physical-therapist',name:'Physical Therapist'};
+ const region={code:'VA',name:'Virginia'};
+ const path='/salaries/physical-therapist/virginia/';
+ const job=(i,patch={})=>row(i,{canonical_role:role.id,state_code:region.code,location:'Richmond, VA',
+  job_title:role.name,salary:'$96,000/year',...patch});
+ const weekly=Array.from({length:9},(_,i)=>job(i,{job_title:'Travel Physical Therapist - $2,000 per week',salary:'$104,000/year'}));
+ const plan=rows=>planSalary(rows,[role],[region],now,date).find(model=>model.path===path);
+ const limited=plan(weekly);
+ assert.equal(limited.stats,null);
+ const paths=new Set(['/jobs/physical-therapist/virginia/']);
+ const html=renderDemand(limited,date,paths);
+ assert.match(html,/<title>Physical Therapist Salary in Virginia \| Listed Pay<\/title>/);
+ assert.match(html,/What Virginia physical therapist jobs list for pay/);
+ assert.match(html,/insufficient comparable pay/);
+ assert.match(html,/href="\/jobs\/physical-therapist\/virginia\/">Browse Virginia Physical Therapist openings/);
+ assert.doesNotMatch(html,/\$|JobPosting/);
+ const comparable=Array.from({length:8},(_,i)=>job(i+20));
+ const verified=plan([...weekly,...comparable]);
+ assert.equal(verified.stats.count,8);
+ assert.equal(verified.stats.median,96000);
+ const verifiedHtml=renderDemand(verified,date,paths);
+ const faq=Array.from(verifiedHtml.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g),m=>JSON.parse(m[1])).find(x=>x['@type']==='FAQPage');
+ assert.deepEqual(faq.mainEntity.map(q=>({q:q.name,a:q.acceptedAnswer.text})),verified.faq);
+ for(const {q,a} of verified.faq) assert(verifiedHtml.includes('<h3>'+q+'</h3><p>'+a+'</p>'));
+});

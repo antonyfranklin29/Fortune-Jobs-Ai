@@ -12,7 +12,7 @@ import {
 import {planH1b,readH1b,employerKey,employerAnchor,DOL_SOURCE,FILING_CAVEAT} from '../jobs/h1b.mjs';
 import {entryEvidence} from '../jobs/levels.mjs';
 import {TOP_JOB_PAGES, topAnswer} from '../jobs/top-answers.mjs';
-import {planRemote,planEntry,planSalary,typicalPay,planAllLevels,stateSlug} from '../jobs/demand.mjs';
+import {planRemote,planEntry,planSalary,typicalPay,planAllLevels,stateSlug,VIRGINIA_PT_SALARY_PATH} from '../jobs/demand.mjs';
 import { HUBS, MIN_HUB_JOBS, advertiserName, areaFacts, answerBlock, areaFaq, dateLabel, faqSchema, hubAnswer, hubFaq, payRange, fmt, shortPay, monthYear, snippet } from '../jobs/geo.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
@@ -153,15 +153,22 @@ export function listingCards(rows, details = new Set()) {
   }).join('\n');
 }
 export function salaryDetails(model,paths = new Set()) {
- if(model.limitedSample){
+ if(model.limitedSample && model.path!==VIRGINIA_PT_SALARY_PATH){
   const national='/salaries/'+model.role+'/';
   return '<section><h2>How to compare Colorado offers</h2><p>Compare openings at the same experience level. Check whether the listed range is base pay or includes bonuses and equity. For hourly roles, check the expected hours per week before comparing with annual pay.</p>'+
    (paths.has(national)?'<p>'+link(national,'Compare U.S. Data Scientist salaries')+' (national figures only)</p>':'')+'</section>';
  }
- if(!model.stats)return '';
+ const isVirginiaPt=model.path===VIRGINIA_PT_SALARY_PATH;
+ const heading=isVirginiaPt?'What Virginia physical therapist jobs list for pay':'Listed pay summary';
+ const relatedJobs=isVirginiaPt && paths.has('/jobs/physical-therapist/virginia/')
+  ? '<p>'+link('/jobs/physical-therapist/virginia/','Browse Virginia Physical Therapist openings')+'</p>'
+  : '';
+ if(!model.stats){
+  return isVirginiaPt?'<section><h2>'+heading+'</h2><p>Check each original posting for its pay unit and terms.</p>'+relatedJobs+'</section>':'';
+ }
  const stats=model.stats;
- return '<section><h2>Listed pay summary</h2><p>'+stats.count+' usable listings; median listed midpoint: '+escape(typicalPay(stats.median,stats.unit))+'.</p>'+
- (stats.employers.length?'<h3>Highest listed employer medians</h3><div class="hub-table" role="region" tabindex="0" aria-label="Listed employer pay medians"><table><thead><tr><th>Employer</th><th>Median listed midpoint</th><th>Listings</th></tr></thead><tbody>'+stats.employers.map(item=>'<tr><td>'+escape(item.name)+'</td><td>'+escape(typicalPay(item.median,stats.unit))+'</td><td>'+item.count+'</td></tr>').join('')+'</tbody></table></div>':'')+'</section>';
+ return '<section><h2>'+heading+'</h2><p>'+stats.count+' usable listings; median listed midpoint: '+escape(typicalPay(stats.median,stats.unit))+'.</p>'+
+ (stats.employers.length?'<h3>Highest listed employer medians</h3><div class="hub-table" role="region" tabindex="0" aria-label="Listed employer pay medians"><table><thead><tr><th>Employer</th><th>Median listed midpoint</th><th>Listings</th></tr></thead><tbody>'+stats.employers.map(item=>'<tr><td>'+escape(item.name)+'</td><td>'+escape(typicalPay(item.median,stats.unit))+'</td><td>'+item.count+'</td></tr>').join('')+'</tbody></table></div>':'')+relatedJobs+'</section>';
 }
 export function h1bDetails(model,catalogue = []) {
  if(model.kind!=='h1b')return '';
@@ -215,7 +222,7 @@ export function renderDemand(model,date,paths = new Set(),catalogue = []) {
  const countLabel=child=>child.kind==='h1b'?child.employerCount+' employers':child.kind==='entry-level'?child.count+' jobs'+(child.internships?' + '+child.internships+(child.internships===1?' internship':' internships'):''):child.limitedSample?'local listings, limited pay data':child.kind==='salary'?child.stats.count+' listed salaries':child.rows.length+' jobs';
  const list=links.length?'<section><h2>Browse roles and locations</h2><ul>'+links.map(child=>'<li>'+link(child.path,child.h1)+' ('+countLabel(child)+')</li>').join('')+'</ul></section>':'';
  return page({path:model.path,title:model.seoTitle||model.h1,description:model.description||model.answer,faq,
-  faqOnly:true,body:'<h1>'+escape(model.h1)+'</h1><p class="geo-answer">'+escape(model.answer)+'</p>'+updatedLine(date)+focusedSearch(model)+ (model.limitedSample?'':discoveryChips(model,paths))+(model.role && model.kind==='entry-level' && paths.has('/jobs/'+model.role+'/')?'<p>'+link('/jobs/'+model.role+'/','Browse this role at all experience levels')+'</p>':'')+(model.role && model.kind==='salary' && !WEEK_FOCUS_PAGES.has(model.path)?'<p>'+link('/results.html?'+new URLSearchParams({mode:'quick',country:'us',q:model.title,...(model.stateName?{location:model.stateName}:{})}),model.limitedSample?'Search Data Scientist jobs in Colorado':'See open jobs')+'</p>':'')+(model.kind==='salary'?salaryDetails(model,paths):'')+h1bDetails(model,catalogue)+editorialSection(model.path,editorialRows,model.role,paths)+list+
+  faqOnly:true,body:'<h1>'+escape(model.h1)+'</h1><p class="geo-answer">'+escape(model.answer)+'</p>'+updatedLine(date)+focusedSearch(model)+ (model.limitedSample?'':discoveryChips(model,paths))+(model.role && model.kind==='entry-level' && paths.has('/jobs/'+model.role+'/')?'<p>'+link('/jobs/'+model.role+'/','Browse this role at all experience levels')+'</p>':'')+(model.role && model.kind==='salary' && !WEEK_FOCUS_PAGES.has(model.path)?'<p>'+link('/results.html?'+new URLSearchParams({mode:'quick',country:'us',q:model.title,...(model.stateName?{location:model.stateName}:{})}),model.path===VIRGINIA_PT_SALARY_PATH?'Search Physical Therapist jobs in Virginia':model.limitedSample?'Search Data Scientist jobs in Colorado':'See open jobs')+'</p>':'')+(model.kind==='salary'?salaryDetails(model,paths):'')+h1bDetails(model,catalogue)+editorialSection(model.path,editorialRows,model.role,paths)+list+
   (model.rows.length?'<ul class="listings">'+listingCards(model.rows)+'</ul>':'')+renderFaq(faq),
   trail:[['Home','/'],['Jobs','/jobs/'],[model.h1,model.path]]});
 }
