@@ -20,9 +20,9 @@ Rules:
 | USA Jobs Hiring Now | ok | 2026-12-19 |
 | USA Jobs & Career Opportunities, Hiring & Open to Work | ok | 2026-12-19 |
 | JOB in USA, Jobs in America | ok — posts need admin approval | 2026-12-19 |
-| USA Jobs | not tried | — |
-| USA Jobs, Jobs in USA | not tried | — |
-| USA JOBS & CAREERS | not tried | — |
-| Jobs in USA - Recruiters and Job seekers in United States of America | not tried | — |
+| USA Jobs | ok — submitted 12-22 but post not visible afterwards (no pending notice); check | 2026-12-22 |
+| USA Jobs, Jobs in USA | ok | 2026-12-22 |
+| USA JOBS & CAREERS | ok — posts need admin approval | 2026-12-22 |
+| Jobs in USA - Recruiters and Job seekers in United States of America | ok — posts need admin approval | 2026-12-22 |
 | USA Job Opportunities | not tried | — |
 | Jobs in USA | not tried | — |
