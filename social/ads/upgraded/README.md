@@ -19,7 +19,10 @@ python render_ad.py --stills 2 11 21 28 38             # quick frame checks
 python thumb.py ../out/fja-upgraded-v1-cover.png
 # square: ffmpeg -i ../out/fja-upgraded-v1.mp4 -vf "crop=1080:1240:0:296,scale=940:1080,pad=1080:1080:70:0:color=0x0A1F4A" -c:a copy ../out/fja-upgraded-v1-square.mp4
 ```
-Variants: edit the `VO` lines (and `voice/tts.py`), the `beat(...)` calls in `render_frame`, and the cover text in `thumb.py`.
+Variants (built Dec 22 after Franklin approved v1): `python render_ad.py --variant opt|newgrad --out ../out/fja-<variant>-v1.mp4` (voice lines from `voice/tts_variants.py`; covers: `python thumb.py <out.png> "<hook>" "<subline>" ["<footnote>"]`). To add more: edit the `VO` lines (and `voice/tts.py`), the `beat(...)` calls in `render_frame`, and the cover text in `thumb.py`.
 
 ## Rules followed
 No job count; no "straight from employers"; no testimonials, pay, success rates or user numbers; the filter is shown with its real label "Visa and OPT mentions" (no sponsorship promise); "resume" without accents on screen; fictional resume and companies; ATS score labeled "Sample resume". Apply opens the original job posting (the app has no one-tap apply).
+
+## Standard
+Franklin (Dec 22): every Reel from now on should match this quality and template.

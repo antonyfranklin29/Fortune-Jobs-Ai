@@ -35,6 +35,37 @@ VO = [
     (35.5, "l5", "Fortune Jobs AI — fortunejobsai.com"),
 ]
 
+# Per-variant settings (base = approved v1 "Upgraded").
+CFG = {"tagline": "Your job search, upgraded.", "tag_size": 64, "hook_caption": True, "footnote": None,
+       "jobs_beat": "Jobs matched to you.", "filter": "Visa and OPT mentions", "tag": "Mentions OPT/CPT", "jobs": None}
+VARIANTS = {
+    "opt": dict(tagline="Your OPT clock doesn't pause on weekends.", tag_size=66, hook_caption=False,
+                footnote="General information, not legal advice. Confirm with your DSO.",
+                jobs_beat="Filter for OPT mentions.",
+                vo={"l1": "opt_l1", "l3": "opt_l3"},
+                captions={"l1": "Your OPT clock doesn't pause on weekends.", "l3": "find jobs that mention visa or OPT,"}),
+    "newgrad": dict(tagline="New grad? Start with jobs that actually want new grads.", tag_size=62, hook_caption=False,
+                    jobs_beat="Entry-level jobs, matched.", filter="Entry level", tag="Entry level",
+                    jobs=[("Entry-Level Data Analyst", "Lumora Analytics", "Austin, TX", False),
+                          ("Junior Data Analyst", "Quillfield Health", "Remote", True),
+                          ("Associate BI Analyst", "Harbor Lane Retail", "Denver, CO", False)],
+                    vo={"l1": "ng_l1", "l3": "ng_l3"},
+                    captions={"l1": "New grad? Start with jobs that actually want new grads.", "l3": "find entry-level jobs matched to your resume,"}),
+}
+
+
+def apply_variant(name):
+    global VO, JOBS
+    if name == "base":
+        return
+    v = VARIANTS[name]
+    for k in ("tagline", "tag_size", "hook_caption", "footnote", "jobs_beat", "filter", "tag"):
+        if k in v:
+            CFG[k] = v[k]
+    VO = [(st, v["vo"].get(key, key), v["captions"].get(key, txt)) for st, key, txt in VO]
+    if v.get("jobs"):
+        JOBS = v["jobs"]
+
 
 def rgb(c, a=1.0):
     return (c[0] / 255, c[1] / 255, c[2] / 255, a)
@@ -381,7 +412,7 @@ def job_card(ctx, x, y, job, a, opt_tag, apply_press=0.0, show_apply=False):
     title, comp, city, opt = job
     rrect(ctx, x, y, 380, 176, 22)
     ctx.set_source_rgba(1, 1, 1, 0.96 * a); ctx.fill()
-    draw_text(ctx, ((title, NAVY),), 30, x + 24, y + 38, a, 750, anchor="left")
+    draw_text(ctx, ((title, NAVY),), 30 if len(title) <= 20 else 25, x + 24, y + 38, a, 750, anchor="left")
     draw_text(ctx, ((comp, (0x33, 0x44, 0x66)),), 23, x + 24, y + 76, a, 550, anchor="left")
     draw_text(ctx, ((city, (0x5A, 0x67, 0x80)),), 22, x + 24, y + 108, a, 500, anchor="left")
     rrect(ctx, x + 24, y + 128, 136, 34, 17)
@@ -390,7 +421,7 @@ def job_card(ctx, x, y, job, a, opt_tag, apply_press=0.0, show_apply=False):
     if opt and opt_tag > 0:
         rrect(ctx, x + 170, y + 128, 186, 34, 17)
         ctx.set_source_rgba(*rgb(NAVY, 0.12 * a * opt_tag)); ctx.fill()
-        draw_text(ctx, (("Mentions OPT/CPT", NAVY),), 18, x + 263, y + 145, a * opt_tag, 700)
+        draw_text(ctx, ((CFG["tag"], NAVY),), 18, x + 263, y + 145, a * opt_tag, 700)
     if show_apply:
         s = 1 - 0.08 * math.sin(math.pi * clamp(apply_press))
         bw, bh = 112 * s, 50 * s
@@ -409,7 +440,7 @@ def toggle(ctx, x, y, on, a):
 def scene_jobs(ctx, t, a, tap=None):
     app_header(ctx, a)
     rrect(ctx, 350, 650, 380, 74, 20); ctx.set_source_rgba(1, 1, 1, 0.08 * a); ctx.fill()
-    draw_text(ctx, "Visa and OPT mentions", 23, 370, 687, a, 650, anchor="left")
+    draw_text(ctx, CFG["filter"], 23, 370, 687, a, 650, anchor="left")
     on = ease(prog(t, 19.4, 19.9))
     toggle(ctx, 632, 664, on, a)
     resort = ease(prog(t, 20.1, 20.9))
@@ -499,7 +530,9 @@ def beat(ctx, t, a0, b0, text, size=78, color=WHITE, y=BEAT_Y):
 
 
 def caption(ctx, t):
-    for start, key, text in VO:
+    for n, (start, key, text) in enumerate(VO):
+        if n == 0 and not CFG["hook_caption"]:
+            continue  # the hook is already on screen word-for-word as the big beat text
         dur = VO_LEN.get(key, 2.5)
         a = window(t, start - 0.05, start + dur + 0.35, 0.15, 0.2)
         if a <= 0:
@@ -592,7 +625,9 @@ def render_frame(t, surface=None):
         draw_logo_line(ctx, x, y, s, ease(prog(t, 0.2, 1.3)), ink, fade)
         draw_text(ctx, wordmark(86), 86, 540, 1010, ease(prog(t, 2.0, 2.7)) * fade, 800,
                   dy=20 * (1 - ease_out(prog(t, 2.0, 2.8))))
-        beat(ctx, t, 2.4, 4.0, "Your job search, upgraded.", 64, WHITE, 1150)
+        beat(ctx, t, 2.4 if CFG["hook_caption"] else 0.5, 4.0, CFG["tagline"], CFG["tag_size"], WHITE, 1170)
+        if CFG["footnote"]:
+            draw_text(ctx, CFG["footnote"], 26, 540, 1330, 0.8 * window(t, 0.8, 4.0), 500)
     elif t < 30.95:
         draw_hero(ctx, t)
     # Phone screen contents
@@ -610,7 +645,7 @@ def render_frame(t, surface=None):
     beat(ctx, t, 4.7, 8.9, "Upload your resume.")
     beat(ctx, t, 9.3, 12.9, "Know your ATS score.")
     beat(ctx, t, 13.1, 15.9, "Free.", 140, GOLD_L)
-    beat(ctx, t, 16.4, 22.8, "Jobs matched to you.")
+    beat(ctx, t, 16.4, 22.8, CFG["jobs_beat"])
     beat(ctx, t, 23.4, 29.8, "Track every application.")
     # Scene 6
     if 30.5 <= t < 35.2:
@@ -745,7 +780,9 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--stills", nargs="*", type=float)
     ap.add_argument("--stilldir", default=str(HERE.parent / "out" / "stills"))
+    ap.add_argument("--variant", default="base", choices=["base", "opt", "newgrad"])
     args = ap.parse_args()
+    apply_variant(args.variant)
     vo_lengths()
     if args.stills:
         Path(args.stilldir).mkdir(parents=True, exist_ok=True)
