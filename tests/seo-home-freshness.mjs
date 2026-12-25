@@ -1,5 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {inspect} from '../scripts/seo-audit.mjs';
 import {freshness,staticSeoContent} from '../scripts/seo-freshness.mjs';
 const html='<html><head><title>Job portal</title><meta name="description" content="Search jobs"><link rel="canonical" href="https://fortunejobsai.com/"><link rel="stylesheet" href="/asset-old.css"><script src="/asset-old.js"></script><style>body{color:red}</style></head><body><main><h1>Find jobs</h1><p>Browse current roles.</p><details><summary>Is search free?</summary><p>Search has a free option.</p></details></main></body></html>';
 test('homepage date survives clock-only and unrelated asset builds',()=>{
@@ -12,5 +14,19 @@ test('visible copy, FAQ, search links and SEO metadata changes advance homepage 
  for(const changed of [html.replace('Find jobs','Find relevant jobs'),html.replace('Search has a free option.','Search before creating an account.'),html.replace('Search jobs','Search current jobs'),html.replace('https://fortunejobsai.com/','https://fortunejobsai.com/new/'),html.replace('</main>','<a href="/jobs/">Browse roles</a></main>')]){
   const next=freshness(first,staticSeoContent(changed),'2026-12-09');
   assert.equal(next.lastmod,'2026-12-09');assert.notEqual(next.digest,first.digest);
+ }
+});
+
+test('homepage metadata serves the same job-search description in source and published HTML',async()=>{
+ const source=await readFile(new URL('../react/index.html',import.meta.url),'utf8');
+ const published=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ const expected=inspect(source,'https://fortunejobsai.com/').description;
+ assert.match(expected,/Search U\.S\. jobs by title, city or state/);
+ assert.match(expected,/free ATS resume score/);
+ for(const html of [source,published]){
+  const page=inspect(html,'https://fortunejobsai.com/');
+  assert.equal(page.description,expected);
+  assert(!page.issues.includes('description_length'));
+  assert(html.includes('<meta property="og:description" content="'+expected+'">'));
  }
 });

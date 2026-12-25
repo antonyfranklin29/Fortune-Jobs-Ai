@@ -43,7 +43,7 @@ export function graphReport(pages){
  return pages.map(p=>({...p,inbound:[...inbound.get(p.path)],outboundInternal:p.links.length,depth:depth.get(p.path)??null,uniqueWords:[...new Set(p.mainText.toLowerCase().match(/[a-z0-9'-]+/g)||[])].filter(w=>frequency.get(w)<=Math.max(1,Math.ceil(pages.length*.1))).length,mainText:undefined}));
 }
 const samples=['/','/jobs/','/jobs/software-engineer/','/jobs/software-engineer/texas/','/jobs/data-analyst/raleigh-nc/','/jobs/remote/','/jobs/remote/software-engineer/','/jobs/entry-level/','/jobs/entry-level/data-analyst/','/salaries/','/salaries/data-analyst/','/application-tracker.html','/resume-search.html'];
-export async function audit({root=null,output='docs/ops/seo-audit',fetchImpl=fetch,maxPages=1500}={}){
+export async function audit({root=null,output='docs/ops/seo-audit',fetchImpl=fetch,maxPages=root?Infinity:1500}={}){
  const recoveries=[];
  const read=async path=>{
   if(root){const clean=decodeURIComponent(new URL(path,SITE).pathname);const file=resolve(root,'.'+(clean.endsWith('/')?clean+'index.html':clean));if(!file.startsWith(resolve(root)+sep))return {status:400,body:'',headers:{}};try{return {status:200,body:await readFile(file,'utf8'),headers:{}};}catch(e){if(e.code==='ENOENT')return {status:404,body:'',headers:{}};throw e;}}
@@ -57,7 +57,9 @@ export async function audit({root=null,output='docs/ops/seo-audit',fetchImpl=fet
   return second;
  };
  const sm=await read('/sitemap.xml');if(sm.status!==200)throw Error('Sitemap unavailable');const entries=sitemapEntries(sm.body);
- const robots=await read('/robots.txt');const queue=[...new Set([...entries.map(e=>pathKey(e.url)),...samples])],seen=new Set(),pages=[],statuses={};
+ const robots=await read('/robots.txt');
+ const sitemapPaths=new Set(entries.map(e=>pathKey(e.url)));
+ const queue=[...new Set([...samples,...sitemapPaths])],seen=new Set(),pages=[],statuses={};
  // Sequential requests avoid load spikes; no external/apply URLs or query URLs are fetched.
  for(let i=0;i<queue.length && seen.size<maxPages;i++){
   const path=queue[i];if(seen.has(path))continue;seen.add(path);const r=await read(path);statuses[path]={status:r.status,location:r.headers.location||null};
@@ -65,7 +67,7 @@ export async function audit({root=null,output='docs/ops/seo-audit',fetchImpl=fet
   const p=inspect(r.body,SITE+path);p.status=r.status;
   if(/\bnoindex\b/i.test(r.headers['x-robots-tag']||''))p.noindex=true;
   if(robots.status===200 && robotsBlocked(path,robots.body))p.issues.push('robots_disallow');
-  if(entries.some(e=>pathKey(e.url)===path) && p.noindex)p.issues.push('sitemap_noindex');
+  if(sitemapPaths.has(path) && p.noindex)p.issues.push('sitemap_noindex');
   pages.push(p);
   for(const to of p.links)if(!seen.has(to)&& !/\.(?:jpg|jpeg|png|svg|pdf|docx|zip|mp4|css|js)$/i.test(to) && !/^\/(?:login|profile|employer-login|employers|email-preferences|results)\.html$/.test(to))queue.push(to);
  }
@@ -74,10 +76,10 @@ export async function audit({root=null,output='docs/ops/seo-audit',fetchImpl=fet
  for(const p of result){p.brokenLinks=p.links.filter(to=>statuses[to] && ![200,301,302,307,308].includes(statuses[to].status));if(p.brokenLinks.length)p.issues.push('broken_internal_link');if(p.path!=='/'&&!p.inbound.length)p.issues.push('orphan');if(p.depth===null||p.depth>3)p.issues.push('more_than_3_clicks');}
  let freshnessStatus='Not checked: live audit cannot prove successive-build stability.';
  if(root){try{const state=JSON.parse(await readFile(join(root,'jobs/seo-freshness.json'),'utf8'));const mismatches=entries.filter(e=>state[pathKey(e.url)] && state[pathKey(e.url)].lastmod!==e.lastmod);freshnessStatus=`${Object.keys(state).length} content fingerprints; ${mismatches.length} sitemap/manifest mismatches. Successive-build stability is covered by tests.`;}catch{freshnessStatus='No content fingerprint manifest yet: first build must seed it.';}}
- const report={generatedAt:new Date().toISOString(),mode:root?'local artifact':'public HTTP GET',sitemapUrls:entries.length,pagesChecked:result.length,truncated:queue.some(p=>!seen.has(p)),robotsStatus:robots.status,recoveries,samples:samples.map(path=>({path,status:statuses[path]?.status??null})),freshness:freshnessStatus,limitations:['Raw response HTML, not JavaScript hydration; crawler-readable content is checked directly.','Unique word count is a within-site vocabulary heuristic, not a quality score.','Only same-origin HTML links without query strings are fetched; application URLs are never requested.','Existing Organization, WebSite, BreadcrumbList and SoftwareApplication schemas are inventoried; JobPosting is forbidden. FAQPage must match visible raw HTML.','Depth covers the scanned public graph, not private/account or query-driven navigation.'],pages:result};
+ const report={generatedAt:new Date().toISOString(),mode:root?'local artifact':'public HTTP GET',sitemapUrls:entries.length,sitemapPathsChecked:[...sitemapPaths].filter(path=>seen.has(path)).length,pagesChecked:result.length,truncated:queue.some(p=>!seen.has(p)),robotsStatus:robots.status,recoveries,samples:samples.map(path=>({path,status:statuses[path]?.status??null})),freshness:freshnessStatus,limitations:['Raw response HTML, not JavaScript hydration; crawler-readable content is checked directly.','Unique word count is a within-site vocabulary heuristic, not a quality score.','Only same-origin HTML links without query strings are fetched; application URLs are never requested.','Existing Organization, WebSite, BreadcrumbList and SoftwareApplication schemas are inventoried; JobPosting is forbidden. FAQPage must match visible raw HTML.','Depth covers the scanned public graph, not private/account or query-driven navigation.'],pages:result};
  await mkdir(dirname(output),{recursive:true});await writeFile(output+'.json',JSON.stringify(report)+'\n');
  const counts={};for(const p of result)for(const issue of p.issues)counts[issue]=(counts[issue]||0)+1;
- const md=`# Technical SEO audit\n\nGenerated ${report.generatedAt}. Mode: ${report.mode}.\n\n${entries.length} sitemap URLs; ${result.length} HTML responses checked; truncated: ${report.truncated}.\n\n## Scope and limits\n\n${report.limitations.map(s=>'- '+s).join('\n')}\n\n## Transient responses\n\n${recoveries.length} public GETs recovered on one bounded recheck. Initial/final status and paths are retained in JSON. Rate limits and Retry-After responses are not retried.\n\n## Freshness\n\n${freshnessStatus}\n\n## Findings\n\n| Finding | Pages |\n|---|---:|\n${Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`| ${k} | ${n} |`).join('\n')}\n\nLength and word-count findings are review warnings, not indexing diagnoses. No pages are removed or noindexed by this audit. See JSON for every URL, title, description, status, links, inbound links, depth, word counts and schema types.\n\n## Template samples\n\n${report.samples.map(s=>'- '+s.path+': '+s.status).join('\n')}\n`;
+ const md=`# Technical SEO audit\n\nGenerated ${report.generatedAt}. Mode: ${report.mode}.\n\n${report.sitemapPathsChecked} distinct sitemap paths checked across ${entries.length} sitemap entries; ${result.length} total pages checked; truncated: ${report.truncated}.\n\n## Scope and limits\n\n${report.limitations.map(s=>'- '+s).join('\n')}\n\n## Transient responses\n\n${recoveries.length} public GETs recovered on one bounded recheck. Initial/final status and paths are retained in JSON. Rate limits and Retry-After responses are not retried.\n\n## Freshness\n\n${freshnessStatus}\n\n## Findings\n\n| Finding | Pages |\n|---|---:|\n${Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`| ${k} | ${n} |`).join('\n')}\n\nLength and word-count findings are review warnings, not indexing diagnoses. No pages are removed or noindexed by this audit. See JSON for every URL, title, description, status, links, inbound links, depth, word counts and schema types.\n\n## Template samples\n\n${report.samples.map(s=>'- '+s.path+': '+s.status).join('\n')}\n`;
  await writeFile(output+'.md',md);return report;
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
