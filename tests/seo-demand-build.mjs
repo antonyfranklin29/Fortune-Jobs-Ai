@@ -9,6 +9,8 @@ test('full generator publishes every demand type, valid sitemap/llms links, reta
   const stats=Array.from({length:6},(_,i)=>({employer_key:'example '+i+' inc',employer_name:'Example '+i+' Inc.',state_code:'TX',soc_code:'15-2051',role_id:'data-analyst',fiscal_year:2026,certified_lcas:1,median_wage_annual:100000,updated_at:'2026-11-24T00:00:00+00:00'}));
   const input=join(root,'fixture.json'),runner=join(root,'run.mjs');
   await writeFile(input,JSON.stringify({jobs,stats}));
+  const restoredPath='/jobs/data-analyst/ohio/';
+  await writeFile(join(root,'jobs/restore-published-seo.json'),JSON.stringify([restoredPath]));
   await writeFile(runner,`import {readFile} from 'node:fs/promises';import {pathToFileURL} from 'node:url';const fixture=JSON.parse(await readFile(${JSON.stringify(input)},'utf8'));globalThis.fetch=async value=>{const url=new URL(value);if(url.pathname==='/rest/v1/h1b_data_state')return Response.json([{latest_full_fy:2026,current_fy:2027,updated_at:'2026-11-24T00:00:00+00:00'}]);if(url.pathname==='/rest/v1/h1b_employer_stats')return Response.json(fixture.stats);if(url.pathname!=='/rest/v1/pre_scraped_jobs')throw Error('Unexpected network request');return Response.json(url.searchParams.get('source')==='eq.employer_direct'?[]:fixture.jobs.filter(job=>job.closed_at==null));};process.argv[1]=${JSON.stringify(join(root,'scripts/build-job-seo.mjs'))};await import(pathToFileURL(process.argv[1]));`);
   const run=(...args)=>execFileSync(process.execPath,[runner,...args],{stdio:'pipe'});run();
   const manifest=JSON.parse(await readFile(join(root,'jobs/demand-pages.json'),'utf8'));assert.equal(manifest.paths.length,12);
@@ -16,7 +18,11 @@ test('full generator publishes every demand type, valid sitemap/llms links, reta
   const h1b=await readFile(join(root,'h1b/index.html'),'utf8');assert(h1b.includes('6 employers'));assert(!h1b.includes('(0)'));
   const entry=await readFile(join(root,'jobs/entry-level/index.html'),'utf8');assert(entry.includes('6 jobs + 1 internship'));assert(entry.includes('Browse roles and locations'));
   const llms=await readFile(join(root,'llms.txt'),'utf8');for(const path of ['/jobs/remote/','/jobs/entry-level/','/salaries/','/h1b/'])assert(llms.includes('https://fortunejobsai.com'+path));
+  const restored=await readFile(join(root,restoredPath,'index.html'),'utf8');
+  assert.match(restored,/<meta name="robots" content="noindex,follow">/);
+  assert(restored.includes('href="https://fortunejobsai.com'+restoredPath+'"'));
   const sitemap=await readFile(join(root,'sitemap.xml'),'utf8');for(const path of manifest.paths)assert(sitemap.includes('<loc>https://fortunejobsai.com'+path+'</loc><lastmod>'));
+  assert(!sitemap.includes('<loc>https://fortunejobsai.com'+restoredPath+'</loc>'));
   const beforeSelected=await readFile(join(root,'jobs/seo-freshness.json'),'utf8');
   assert.throws(()=>run('--only-priority'),error=>String(error.stderr).includes('selected page no longer meets'));
   assert.equal(await readFile(join(root,'sitemap.xml'),'utf8'),sitemap);

@@ -8886,5 +8886,253 @@
   "/": {
     "digest": "a242ba3434476d4f936036d0f13428b28ca8c16ff973afd3172d19f067f97e35",
     "lastmod": "2026-12-16"
+  },
+  "/salaries/registered-nurse/california/": {
+    "digest": "573ce187100a7eb841f150684715fa293cecf0c31a5d0fd3c55db920365aa347",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/sql-developer/": {
+    "digest": "330e00567e387ea0b5c605260b5beb4d98cdfd0a78c99310f9fcce6cc9ab6bb7",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/customer-service-representative/": {
+    "digest": "e268d6de0698332cba0fec9c04075f5d3af934eec9ef956ad498296b81ba064b",
+    "lastmod": "2026-12-25"
+  },
+  "/salaries/product-manager/": {
+    "digest": "f99951a477fa7e3f56262eb9c8f03b7ff74f8008ef8f4eb137a9869a3933136f",
+    "lastmod": "2026-12-25"
+  },
+  "/salaries/customer-service-representative/": {
+    "digest": "2d7c29695613928a965692c7833d02dc2d7bf0254b5931ac62e52966a0db8b5f",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/business-analyst/colorado/": {
+    "digest": "dc872303fb47c77e55acf1b5e0a13daedb3037606f30400f7a2ef992eac64528",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/delivery-driver/district-of-columbia/": {
+    "digest": "7dca8649d9b6cdb785f08844f935b97b0bc655a2e75bfd42d39965a610d77046",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/entry-level/software-engineer/new-york/": {
+    "digest": "d85766baad0196f5a1215dbab6449380e1490b4a4b146ee41070e9a231a08b87",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/full-stack-developer/georgia/": {
+    "digest": "b9aaec3110746e8606aaabc3960dbfb2fd9c02168bb2ce7ddeee035e03831c18",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/machine-learning-engineer/massachusetts/": {
+    "digest": "f6218f1eac88c3bc36e4a619ad2f762bb91dbf95dfc0d103d24318e330370ed8",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/marketing-manager/new-york/": {
+    "digest": "51d62959c44470d17a50e3f9b563df244e70ad842f4a4245181c53272b5be5d4",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/network-engineer/california/": {
+    "digest": "d7a664a5545050c1f5bb1202b36400f22eabb269f414af5c2f4c5a8f54f61c4f",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/physical-therapist/raleigh-nc/": {
+    "digest": "3d3b29fa8d26543ed68025f06e24bd6a3e055c9556b947a9550bc4addba887ba",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/qa-engineer/massachusetts/": {
+    "digest": "c47fed611fe6e1780d31f57617e601344de26912d8545100d7c008a8d9024768",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/registered-nurse/alabama/": {
+    "digest": "9c935f482903857e2c10c6f2ab506453e6fbb682e17b1832a83732a8a04fc099",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/registered-nurse/arlington-va/": {
+    "digest": "1dfe646332549b668099a32bd36836a6af4afeeed8824f6bc1df64293a11a1c0",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/registered-nurse/atlanta-ga/": {
+    "digest": "dc878286939b349e42db153387347f7153c12c887792161f3f390f8364a78acd",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/registered-nurse/austin-tx/": {
+    "digest": "3c00212553d714ce5ece5c539a50ad0e6e01f7d752bc656c355b6d67f614ea5a",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/registered-nurse/boston-ma/": {
+    "digest": "30433f50b6c0cf832bcc9498416e0a873f3c3c70dc94454ae028e951a351ad41",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/registered-nurse/chicago-il/": {
+    "digest": "5cdaeab5557d76d06f395ee5131e855f5dc5fb42ead6b6b50c18b8a2ebae8c36",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/registered-nurse/connecticut/": {
+    "digest": "c679ebf8d1b5e87ed0ebc0568de30f93ba7e6e8dec184861c857c7fa254768af",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/registered-nurse/denver-co/": {
+    "digest": "02f73d818069c43c0506923b28c50deb5cf7bd6bc5074e88dbae4922e0de27c6",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/registered-nurse/district-of-columbia/": {
+    "digest": "9fcd9b6a764daf7f42de88feb7bb293fd55cd17511dc2d5fdab3ad60d62ec6c1",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/registered-nurse/hawaii/": {
+    "digest": "bdad73a48fb1f1c4ea811474f78196f1f7a37b61d94220b0327a45e8feaeaf62",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/registered-nurse/houston-tx/": {
+    "digest": "f2d3196b16c94f4b48d1c3967f9d19319659302f63359141d358e2357530e959",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/registered-nurse/jersey-city-nj/": {
+    "digest": "0fc95d4413bd6cbc69e1b252aff7eb557d29d03142737a233064af18deb9b129",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/registered-nurse/kansas/": {
+    "digest": "dfdf66c1e32b8ae732eabb7bd931463f72797b7bc3bd0faaaf0c50937e2da017",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/registered-nurse/los-angeles-ca/": {
+    "digest": "92ab30c2580758d4dd35fa26ea3ba1874e2b51b2a132809c58be698df61099b4",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/registered-nurse/louisiana/": {
+    "digest": "0ee473135bb590d6cebaeb9cfbc7a4a5b2a37f7798bbbaf55d277145eeb0fc04",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/registered-nurse/new-mexico/": {
+    "digest": "ca9693bb5a4e91067924ed24a464e85453628ce037b93a35ae294861db753a3b",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/registered-nurse/new-york-ny/": {
+    "digest": "565253228aac2f5abf95a961bb6b6dba81296195318e24e1dc60c857c0a8190e",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/registered-nurse/newark-nj/": {
+    "digest": "21a14c1578aae57a66d1b73fccf9a55295af5c1025c173c20a4d4a3d302c5356",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/registered-nurse/phoenix-az/": {
+    "digest": "b56b951d6133bb7ce786f73eb4ae730767167b8351d87b946003d7a7b588bf09",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/registered-nurse/san-francisco-ca/": {
+    "digest": "ede4ae160e71f82d42b563c3253bd7bb0aa755bfcfd7e143f5fcf4dd040a148d",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/registered-nurse/san-jose-ca/": {
+    "digest": "1407f399ef41193f16673f2ec940c7259b5ddac84d340bcc72f116a0c7c3d120",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/registered-nurse/washington-dc/": {
+    "digest": "7310b00fe636df8fb916a301ff1a6524a2ac624c24b3bbb649d49c82bb3fe87c",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/registered-nurse/west-virginia/": {
+    "digest": "2a824465c7fcf3be05cdef4f1d34ebadbd065d5dc3f80452108fdff4f8bf57e8",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/remote/business-intelligence-developer/": {
+    "digest": "c44b8839be202f342c705b412a572827289262ac5bc8c8d0d3447b707ef3e432",
+    "lastmod": "2026-12-25"
+  },
+  "/jobs/remote/customer-service-representative/": {
+    "digest": "f0e19ee23f893b23add525ce92573c19a54ce7defee8408356d3c6c327c386c1",
+    "lastmod": "2026-12-25"
+  },
+  "/salaries/cloud-engineer/california/": {
+    "digest": "4e0c207e04a45525479f83b309abca7ce65355a9bd2abc9add206974afd7f91c",
+    "lastmod": "2026-12-25"
+  },
+  "/salaries/cybersecurity-analyst/alabama/": {
+    "digest": "581f74b74aa6097436f731e88ef2bf6e7b61d4cbde4ed4aff6e5d54af25a1301",
+    "lastmod": "2026-12-25"
+  },
+  "/salaries/cybersecurity-analyst/florida/": {
+    "digest": "e9f5e79d53fcd518da8d79eb2e61eb20182068c1a45d0c7317fb9e7d23eb7b66",
+    "lastmod": "2026-12-25"
+  },
+  "/salaries/cybersecurity-analyst/georgia/": {
+    "digest": "fb31aa6ce47135bec9bbd504b5621eeb1c68665e1cf0bc8f4422cfa9f477f4a9",
+    "lastmod": "2026-12-25"
+  },
+  "/salaries/cybersecurity-analyst/illinois/": {
+    "digest": "d864632a1ac2483634faae8e6cb6a713d6e0e13907c1e6ffea0dc769b86a3a5c",
+    "lastmod": "2026-12-25"
+  },
+  "/salaries/cybersecurity-analyst/maryland/": {
+    "digest": "f8fcd97572837651dd0a7572502b581ba1232ee2217802e506adc291ca7c6b0a",
+    "lastmod": "2026-12-25"
+  },
+  "/salaries/data-engineer/pennsylvania/": {
+    "digest": "afb056d3e1d58484ea21e536bfa0d29cc2a07c6a8158810604a3c6423229ab55",
+    "lastmod": "2026-12-25"
+  },
+  "/salaries/data-scientist/district-of-columbia/": {
+    "digest": "660a10d14e887d0bcfada2093202b0c235c4d9b0f116ed96c82397b9e82c503c",
+    "lastmod": "2026-12-25"
+  },
+  "/salaries/devops-engineer/alabama/": {
+    "digest": "cdd53bb7337c3dfc7eb9deefdb2655d39b6830b6284eda72d45158e45b457192",
+    "lastmod": "2026-12-25"
+  },
+  "/salaries/registered-nurse/arizona/": {
+    "digest": "53e4c801d2944e6d2cf92c2ee74794f50c812631f57b8337d545cda20039c528",
+    "lastmod": "2026-12-25"
+  },
+  "/salaries/registered-nurse/connecticut/": {
+    "digest": "38f4b265b6f023d0b63626618ca3414b0a449594b4616f59d945b8f062a8770c",
+    "lastmod": "2026-12-25"
+  },
+  "/salaries/registered-nurse/illinois/": {
+    "digest": "9d1c8b89dd369e860cb7e7d2ca3ac62f6b9359d4c1c406f3473fcedc2289ce8a",
+    "lastmod": "2026-12-25"
+  },
+  "/salaries/registered-nurse/maine/": {
+    "digest": "fd12e1240a885d5bdf9f5cf4f80a5bcfb642ec8f486bddb40432f46f39eb6995",
+    "lastmod": "2026-12-25"
+  },
+  "/salaries/registered-nurse/michigan/": {
+    "digest": "8b16c62443f27b907bdf89acc68eef3372a854aa63b20477ab6278afcb2297f4",
+    "lastmod": "2026-12-25"
+  },
+  "/salaries/registered-nurse/new-mexico/": {
+    "digest": "297157994fed3780951836230a060616aa74558e1d9b9c6143508f23d7f69288",
+    "lastmod": "2026-12-25"
+  },
+  "/salaries/registered-nurse/ohio/": {
+    "digest": "d7fad9af3d7dce0abf970764d77137cdc9f11e012e3d8355f40e709cf5395956",
+    "lastmod": "2026-12-25"
+  },
+  "/salaries/registered-nurse/pennsylvania/": {
+    "digest": "e45464e2e4c5ccba42ac48d17724c4e2aa2f3288b29e08ed39b7a19c3559a6ba",
+    "lastmod": "2026-12-25"
+  },
+  "/salaries/registered-nurse/south-dakota/": {
+    "digest": "50aa90f1c2d706dbd79fd8a9d9293a46cfe254726a396900b08538cf4ff848da",
+    "lastmod": "2026-12-25"
+  },
+  "/salaries/registered-nurse/tennessee/": {
+    "digest": "84abe4cd9e124558ba17492241a7f80ea3b2d5e18c6faabb9badaef7a7fb01f9",
+    "lastmod": "2026-12-25"
+  },
+  "/salaries/registered-nurse/utah/": {
+    "digest": "cd3a27afc48f9f232df2fbe444df4cad85fc19ed3d19cb39d81ad5d77ef642af",
+    "lastmod": "2026-12-25"
+  },
+  "/salaries/registered-nurse/wisconsin/": {
+    "digest": "4d9a863fff6ca700ecfa5e2875e96764f8015f5923d063232f6bde59ea4aac86",
+    "lastmod": "2026-12-25"
+  },
+  "/salaries/sales-representative/": {
+    "digest": "1f0d2d844e3c37bbbfa5338615337231223ea8efd6d3066aa09d44bec9a305da",
+    "lastmod": "2026-12-25"
+  },
+  "/salaries/sql-developer/": {
+    "digest": "8f3af1630524d9607c1552fa315da4563f06155b83ce1d1cec59ea6997e8eb3b",
+    "lastmod": "2026-12-25"
   }
 }
