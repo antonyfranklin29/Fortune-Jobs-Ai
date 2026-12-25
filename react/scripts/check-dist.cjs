@@ -2,6 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const dist = path.resolve(__dirname, '..', 'dist');
+const site = path.resolve(__dirname, '..', '..');
 const required = [
   'index.html', 'application-tracker.html', 'find-jobs.html', 'results.html', 'login.html',
   'employer-login.html', 'profile.html', 'employers.html',
@@ -35,7 +36,9 @@ for (const page of required) {
     if (!ref || ref.startsWith('#') || /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(ref)) continue;
     const resolved = new URL(ref, `https://site.invalid/${page}`);
     const target = path.resolve(dist, '.' + decodeURIComponent(resolved.pathname));
-    if (!target.startsWith(dist + path.sep) || !fs.existsSync(target)) missing.push(`${page} → ${match[1]}`);
+    const generated = /^\/(?:jobs|salaries)\/(?:[a-z0-9-]+\/)*$/.test(resolved.pathname)
+      && fs.existsSync(path.join(site, resolved.pathname, 'index.html'));
+    if (!generated && (!target.startsWith(dist + path.sep) || !fs.existsSync(target))) missing.push(`${page} → ${match[1]}`);
   }
 }
 

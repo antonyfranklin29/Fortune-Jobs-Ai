@@ -30,3 +30,13 @@ test('homepage metadata serves the same job-search description in source and pub
   assert(html.includes('<meta property="og:description" content="'+expected+'">'));
  }
 });
+
+test('homepage crawler content links directly to current sitemap hubs',async()=>{
+ const source=await readFile(new URL('../react/index.html',import.meta.url),'utf8');
+ const published=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ const sitemap=await readFile(new URL('../sitemap.xml',import.meta.url),'utf8');
+ const links=html=>[...html.match(/<section aria-label="Browse jobs and salaries">[\s\S]*?<\/section>/)[0].matchAll(/href="([^"]+)"/g)].map(([,href])=>href);
+ assert.deepEqual(links(published),links(source));
+ assert(links(published).length>=10);
+ for(const path of links(published))assert(sitemap.includes('<loc>https://fortunejobsai.com'+path+'</loc>'));
+});

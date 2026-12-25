@@ -80,11 +80,18 @@ function head(file, p, html = '') {
 const root = path.resolve(__dirname, '..');
 async function main() {
 const {HOME_FAQ, HOME_ANSWER} = await import('../src/seeker/homeFaq.js');
+const {HOME_JOB_LINKS} = await import('../src/seeker/homeJobLinks.js');
 for (const [file, p] of Object.entries(PAGES)) {
   const f = path.join(root, file);
   let html = fs.readFileSync(f, 'utf8');
   if(file==='index.html') {
     html=html.replace(/(<main class="prerender"[^>]*><h1>)[\s\S]*?(<\/h1><p>)[\s\S]*?<\/p>/, (_,open,close)=>open+'Free AI job search and ATS resume score'+close+esc(HOME_ANSWER)+'</p>');
+    const sitemap = fs.readFileSync(path.join(root,'..','sitemap.xml'),'utf8');
+    const links = HOME_JOB_LINKS.filter(([href]) => sitemap.includes('<loc>'+SITE+href+'</loc>'));
+    const directory = '<section aria-label="Browse jobs and salaries"><h2>Browse jobs and salaries</h2><ul>'+
+      links.map(([href,label]) => '<li><a href="'+esc(href)+'">'+esc(label)+'</a></li>').join('')+'</ul></section>';
+    html=html.replace(/<section aria-label="Browse jobs and salaries">[\s\S]*?<\/section>/,'')
+      .replace('<h2>Frequently asked questions</h2>',directory+'<h2>Frequently asked questions</h2>');
     html=html.replace(/(<h2>Frequently asked questions<\/h2>)[\s\S]*?(<\/main>)/, (_,open,close)=>open+HOME_FAQ.map(({q,a})=>'<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>').join('')+close);
   }
   if(file==='resume-search.html'){

@@ -1,6 +1,6 @@
 import React from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import { SearchForm } from './SearchForm.jsx';
 import { HomeSections } from './HomeSections.jsx';
 import { Footer } from '../shared/Shell.jsx';
@@ -21,7 +21,10 @@ describe('home page SEO', () => {
 
   it('links role cards with a /jobs/ page and the /jobs/ hub', () => {
     render(<HomeSections />);
-    expect(screen.getByRole('link', { name: /Data Analyst/ }).getAttribute('href')).toBe('/jobs/data-analyst/');
+    const roleCards = within(screen.getByRole('heading', { name: 'Find jobs in your field' }).closest('section'));
+    expect(roleCards.getByRole('link', { name: /Data Analyst/ }).getAttribute('href')).toBe('/jobs/data-analyst/');
+    const directory = within(screen.getByRole('region', { name: 'Browse jobs and salaries' }));
+    expect(directory.getByRole('link', { name: 'Data Analyst jobs' }).getAttribute('href')).toBe('/jobs/data-analyst/');
     expect(screen.getByRole('link', { name: /UX Designer/ }).getAttribute('href')).toContain('results.html');
     expect(screen.getByRole('link', { name: /Browse all jobs by state and city/ }).getAttribute('href')).toBe('/jobs/');
   });
