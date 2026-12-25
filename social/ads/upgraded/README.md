@@ -26,3 +26,7 @@ No job count; no "straight from employers"; no testimonials, pay, success rates 
 
 ## Standard
 Franklin (Dec 22): every Reel from now on should match this quality and template.
+
+## Batch 2 (Dec 24): every Reel slot, mixed
+Franklin (Dec 24): all Reels new-style, mixed. Six more hooks: `ats`, `keywords`, `tracker`, `nursing` (Night shift filter), `remote` (Remote filter), `cdl` (CDL-A filter); filter labels are real app labels. Render: `python render_ad.py --variant <name> --out ../out/fja-<name>-v1.mp4`. Voice lines: `voice/tts_batch2.py`.
+`social/reels.json` / `reels-feed.json` now have 52 slots (the Make index cycles mod 52; slots 48–51 were empty before). From Dec 27 the 9 Reels rotate: ats, nursing, remote, keywords, tracker, cdl, upgraded, opt, newgrad. Note: `scripts/render-reels/refresh.py` rewrites these files — don't run it without re-applying this schedule.
