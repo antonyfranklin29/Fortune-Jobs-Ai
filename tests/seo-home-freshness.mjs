@@ -40,3 +40,15 @@ test('homepage crawler content links directly to current sitemap hubs',async()=>
  assert(links(published).length>=10);
  for(const path of links(published))assert(sitemap.includes('<loc>https://fortunejobsai.com'+path+'</loc>'));
 });
+
+test('AI Studio is indexed in the sitemap with visible static headings and inbound links',async()=>{
+ const html=await readFile(new URL('../ai-studio.html',import.meta.url),'utf8');
+ const sitemap=await readFile(new URL('../sitemap.xml',import.meta.url),'utf8');
+ assert.equal([...html.matchAll(/<h1>/g)].length,1);
+ for(const title of ['Resume tools','Tools for any job','Plan your next role']) assert(html.includes('<h2>'+title+'</h2>'));
+ assert(sitemap.includes('<loc>https://fortunejobsai.com/ai-studio.html</loc>'));
+ for(const file of ['index.html','resume-search.html']){
+  const inbound=await readFile(new URL('../'+file,import.meta.url),'utf8');
+  assert.match(inbound,/<a href="\/ai-studio.html">/);
+ }
+});

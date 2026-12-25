@@ -81,6 +81,7 @@ const root = path.resolve(__dirname, '..');
 async function main() {
 const {HOME_FAQ, HOME_ANSWER} = await import('../src/seeker/homeFaq.js');
 const {HOME_JOB_LINKS} = await import('../src/seeker/homeJobLinks.js');
+const {STUDIO_HEADING, STUDIO_INTRO, STUDIO_SECTIONS} = await import('../src/studio/studioIntro.js');
 for (const [file, p] of Object.entries(PAGES)) {
   const f = path.join(root, file);
   let html = fs.readFileSync(f, 'utf8');
@@ -94,9 +95,22 @@ for (const [file, p] of Object.entries(PAGES)) {
       .replace('<h2>Frequently asked questions</h2>',directory+'<h2>Frequently asked questions</h2>');
     html=html.replace(/(<h2>Frequently asked questions<\/h2>)[\s\S]*?(<\/main>)/, (_,open,close)=>open+HOME_FAQ.map(({q,a})=>'<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>').join('')+close);
   }
+  if(file==='index.html') {
+    html=html.replace(/(<\/main>)(?:<footer class="prerender">[\s\S]*?<\/footer>)?/, '$1<footer class="prerender"><a href="/ai-studio.html">AI Studio</a></footer>');
+  }
+  if(file==='ai-studio.html') {
+    const sections = [
+      [STUDIO_SECTIONS.resume, '<a href="/resume-builder.html">Resume builder</a> · <a href="/resume-search.html">Free ATS resume score</a>'],
+      [STUDIO_SECTIONS.job, 'Use a job description to prepare a cover letter, tailor your resume or practice an interview.'],
+      [STUDIO_SECTIONS.skills, 'Use your resume to see which skills to work on for your next role.'],
+    ];
+    const content = '<main class="prerender"><h1>'+esc(STUDIO_HEADING)+'</h1><p>'+esc(STUDIO_INTRO)+'</p>'+
+      sections.map(([title,body])=>'<section><h2>'+esc(title)+'</h2><p>'+body+'</p></section>').join('')+'</main>';
+    html=html.replace(/(<div id="root">)[\s\S]*?(<\/div>)/,'$1'+content+'$2');
+  }
   if(file==='resume-search.html'){
     const score=JSON.parse(fs.readFileSync(path.join(root,'src/resume/score-content.json'),'utf8'));
-    const block='<style>.prerender{visibility:hidden;animation:fja-prerender 0s 4s forwards}@keyframes fja-prerender{to{visibility:visible}}</style><main class="prerender" style="max-width:760px;margin:auto;padding:24px;font-family:Inter,Arial,sans-serif;color:#10243b"><h1>'+esc(score.heading)+'</h1><p>'+esc(score.answer)+'</p><h2>Frequently asked questions</h2>'+score.faq.map(({q,a})=>'<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>').join('')+'<p><a href="/privacy.html">Privacy Policy</a></p></main>';
+    const block='<style>.prerender{visibility:hidden;animation:fja-prerender 0s 4s forwards}@keyframes fja-prerender{to{visibility:visible}}</style><main class="prerender" style="max-width:760px;margin:auto;padding:24px;font-family:Inter,Arial,sans-serif;color:#10243b"><h1>'+esc(score.heading)+'</h1><p>'+esc(score.answer)+'</p><p><a href="/ai-studio.html">Explore AI Studio</a> for interview preparation, tailored application materials and skill planning.</p><h2>Frequently asked questions</h2>'+score.faq.map(({q,a})=>'<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>').join('')+'<p><a href="/privacy.html">Privacy Policy</a></p></main>';
     html=html.replace(/(<div id="root">)[\s\S]*?(<\/div>)/,'$1'+block+'$2');
   }
   if(['find-jobs.html','resume-builder.html','contact.html','privacy.html','terms.html'].includes(file)){
