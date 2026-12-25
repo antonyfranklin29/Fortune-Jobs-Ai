@@ -202,6 +202,8 @@ def draw_logo_line(ctx, x, y, s, draw=1.0, ink=LOGO_INK, alpha=1.0):
         if f >= 1.0:
             shown.append(pts[i + 1])
     ctx.stroke()
+    if draw >= 0.999:  # fully drawn: always show every node (float rounding dropped the last one)
+        shown = pts
     for p in shown:
         ctx.arc(p[0], p[1], 0.065 * s, 0, 2 * math.pi); ctx.fill()
 
