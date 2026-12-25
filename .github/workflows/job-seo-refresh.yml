@@ -52,11 +52,16 @@ jobs:
             fi
           done
 
-          if ! git diff --cached --diff-filter=D --quiet -- ':(glob)jobs/**/index.html' ':(glob)salaries/**/index.html' ':(glob)h1b/**/index.html'; then
-            git diff --cached --diff-filter=D --name-only
-            echo "Generated page removal requires an explicitly reviewed change."
-            exit 1
-          fi
+          deleted_pages=$(git diff --cached --diff-filter=D --name-only -- ':(glob)jobs/**/index.html' ':(glob)salaries/**/index.html' ':(glob)h1b/**/index.html')
+          while IFS= read -r path; do
+            if [[ -z "$path" ]]; then continue; fi
+            if [[ "$path" =~ ^jobs/posting/[0-9]+/index\.html$ ]]; then
+              echo "Allowing unavailable posting removal: $path"
+            else
+              echo "Generated page removal requires review: $path"
+              exit 1
+            fi
+          done <<< "$deleted_pages"
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

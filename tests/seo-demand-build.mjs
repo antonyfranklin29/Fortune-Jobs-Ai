@@ -8,10 +8,18 @@ test('full generator publishes every demand type, valid sitemap/llms links, reta
   const jobs=Array.from({length:45},(_,i)=>({id:i+1,canonical_role:'data-analyst',job_title:i<6?'Junior Data Analyst':i===44?'Data Analyst Intern':'Data Analyst',company:'Example '+i+' Inc.',country:'us',location:'Austin, TX',state_code:'TX',is_remote:true,posted_at:'2020-01-01',apply_url:'https://whatjobs.test/'+i+'?sig=a%2fb+X',source:'whatjobs',salary:'$100,000/year',closed_at:null}));
   const stats=Array.from({length:6},(_,i)=>({employer_key:'example '+i+' inc',employer_name:'Example '+i+' Inc.',state_code:'TX',soc_code:'15-2051',role_id:'data-analyst',fiscal_year:2026,certified_lcas:1,median_wage_annual:100000,updated_at:'2026-11-24T00:00:00+00:00'}));
   const input=join(root,'fixture.json'),runner=join(root,'run.mjs');
-  await writeFile(input,JSON.stringify({jobs,stats}));
+  const expiresAt = new Date(Date.now()+86_400_000).toISOString();
+  const posting={...jobs[6],id:501,source:'employer_direct',is_remote:false,expires_at:expiresAt,
+   job_description:'Analyze customer trends, maintain our reports and present findings to the product team.'};
+  const activePosting={...posting,id:502,apply_url:'https://employer.test/second-posting'};
+  await writeFile(input,JSON.stringify({jobs,stats,postings:[posting,activePosting]}));
   const restoredPath='/jobs/data-analyst/ohio/';
-  await writeFile(join(root,'jobs/restore-published-seo.json'),JSON.stringify([restoredPath]));
-  await writeFile(runner,`import {readFile} from 'node:fs/promises';import {pathToFileURL} from 'node:url';const fixture=JSON.parse(await readFile(${JSON.stringify(input)},'utf8'));globalThis.fetch=async value=>{const url=new URL(value);if(url.pathname==='/rest/v1/h1b_data_state')return Response.json([{latest_full_fy:2026,current_fy:2027,updated_at:'2026-11-24T00:00:00+00:00'}]);if(url.pathname==='/rest/v1/h1b_employer_stats')return Response.json(fixture.stats);if(url.pathname!=='/rest/v1/pre_scraped_jobs')throw Error('Unexpected network request');return Response.json(url.searchParams.get('source')==='eq.employer_direct'?[]:fixture.jobs.filter(job=>job.closed_at==null));};process.argv[1]=${JSON.stringify(join(root,'scripts/build-job-seo.mjs'))};await import(pathToFileURL(process.argv[1]));`);
+  const postingPath='/jobs/posting/501/';
+  const manual=join(root,'jobs/posting/503/index.html');
+  await mkdir(dirname(manual),{recursive:true});
+  await writeFile(manual,'<!doctype html><html>Handwritten page</html>');
+  await writeFile(join(root,'jobs/restore-published-seo.json'),JSON.stringify([restoredPath,postingPath]));
+  await writeFile(runner,`import {readFile} from 'node:fs/promises';import {pathToFileURL} from 'node:url';const fixture=JSON.parse(await readFile(${JSON.stringify(input)},'utf8'));globalThis.fetch=async value=>{const url=new URL(value);if(url.pathname==='/rest/v1/h1b_data_state')return Response.json([{latest_full_fy:2026,current_fy:2027,updated_at:'2026-11-24T00:00:00+00:00'}]);if(url.pathname==='/rest/v1/h1b_employer_stats')return Response.json(fixture.stats);if(url.pathname!=='/rest/v1/pre_scraped_jobs')throw Error('Unexpected network request');return Response.json(url.searchParams.get('source')==='eq.employer_direct'?fixture.postings:fixture.jobs.filter(job=>job.closed_at==null));};process.argv[1]=${JSON.stringify(join(root,'scripts/build-job-seo.mjs'))};await import(pathToFileURL(process.argv[1]));`);
   const run=(...args)=>execFileSync(process.execPath,[runner,...args],{stdio:'pipe'});run();
   const manifest=JSON.parse(await readFile(join(root,'jobs/demand-pages.json'),'utf8'));assert.equal(manifest.paths.length,12);
   for(const path of manifest.paths){const html=await readFile(join(root,path,'index.html'),'utf8');assert(html.includes('FAQPage'));assert(!html.includes('JobPosting'));}
@@ -23,12 +31,20 @@ test('full generator publishes every demand type, valid sitemap/llms links, reta
   assert(restored.includes('href="https://fortunejobsai.com'+restoredPath+'"'));
   const sitemap=await readFile(join(root,'sitemap.xml'),'utf8');for(const path of manifest.paths)assert(sitemap.includes('<loc>https://fortunejobsai.com'+path+'</loc><lastmod>'));
   assert(!sitemap.includes('<loc>https://fortunejobsai.com'+restoredPath+'</loc>'));
+  assert(sitemap.includes('<loc>https://fortunejobsai.com'+postingPath+'</loc>'));
+  assert((await readFile(join(root,postingPath,'index.html'),'utf8')).includes('data-job-page="posting"'));
   const beforeSelected=await readFile(join(root,'jobs/seo-freshness.json'),'utf8');
   assert.throws(()=>run('--only-priority'),error=>String(error.stderr).includes('selected page no longer meets'));
   assert.equal(await readFile(join(root,'sitemap.xml'),'utf8'),sitemap);
   assert.equal(await readFile(join(root,'jobs/seo-freshness.json'),'utf8'),beforeSelected);
   assert.equal(await readFile(join(root,'jobs/entry-level/index.html'),'utf8'),entry);
-  await writeFile(input,JSON.stringify({jobs:jobs.slice(0,4),stats:stats.slice(0,4)}));run();
+  const expired={...posting,expires_at:'2020-01-02'};
+  const thinInput={jobs:jobs.slice(0,4),stats:stats.slice(0,4),postings:[expired,activePosting]};
+  await writeFile(input,JSON.stringify(thinInput));
+  assert.match(run().toString(),/Removed unavailable generated posting: \/jobs\/posting\/501\//);
+  await assert.rejects(readFile(join(root,postingPath,'index.html')), {code:'ENOENT'});
+  assert((await readFile(join(root,'jobs/posting/502/index.html'),'utf8')).includes('data-job-page="posting"'));
+  assert((await readFile(manual,'utf8')).includes('Handwritten page'));
   assert.equal(JSON.parse(await readFile(join(root,'jobs/demand-pages.json'),'utf8')).paths.length,0);
   const retained=['/jobs/remote/','/jobs/entry-level/','/salaries/','/h1b/','/jobs/data-analyst/texas/','/salaries/data-analyst/texas/'];
   for(const path of retained){
@@ -41,7 +57,10 @@ test('full generator publishes every demand type, valid sitemap/llms links, reta
   const thin=await readFile(join(root,'jobs/data-analyst/austin-tx/index.html'),'utf8');assert(thin.includes('noindex,follow'));
   const after=await readFile(join(root,'sitemap.xml'),'utf8');
   for(const path of retained)assert(!after.includes('<loc>https://fortunejobsai.com'+path+'</loc>'));
-  await writeFile(input,JSON.stringify({jobs,stats}));run();
+  assert(!after.includes('<loc>https://fortunejobsai.com'+postingPath+'</loc>'));
+  assert(!JSON.parse(await readFile(join(root,'jobs/seo-freshness.json'),'utf8'))[postingPath]);
+  await writeFile(input,JSON.stringify({...thinInput,jobs,stats}));run();
+  await assert.rejects(readFile(join(root,postingPath,'index.html')), {code:'ENOENT'});
   const recovered=await readFile(join(root,'sitemap.xml'),'utf8');
   for(const path of retained){
    assert(recovered.includes('<loc>https://fortunejobsai.com'+path+'</loc>'));

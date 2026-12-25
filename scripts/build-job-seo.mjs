@@ -1,6 +1,6 @@
 import {freshness,staticSeoContent} from './seo-freshness.mjs';
 import {editorialSection,WEEK_FOCUS_PAGES,areaFaqWithEditorial} from '../jobs/editorial.mjs';
-import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
@@ -334,6 +334,27 @@ async function writePage(path, html, evidence=[]) {
 // Exact generated route shapes only. Static pages and unrelated files are outside the refresh.
 const generatedRoute = /^\/(?:jobs|salaries|h1b)\/(?:[a-z0-9-]+\/)*$/;
 
+const postingDirectory = '/jobs/posting/';
+
+async function removeUnavailablePostings(active) {
+  const directory = join(ROOT, postingDirectory.slice(1));
+  const entries = await readdir(directory, { withFileTypes: true }).catch(error => {
+    if (error.code==='ENOENT') return [];
+    throw error;
+  });
+  for (const entry of entries) {
+    if (!entry.isDirectory() || !/^\d+$/.test(entry.name) || active.has(entry.name)) continue;
+    const file = join(directory, entry.name, 'index.html');
+    const html = await readFile(file, 'utf8').catch(error => {
+      if (error.code==='ENOENT') return '';
+      throw error;
+    });
+    if (!html.startsWith('<!doctype html>\n'+GENERATED)) continue;
+    await unlink(file);
+    console.log('Removed unavailable generated posting: '+postingPath(entry.name));
+  }
+}
+
 function renderThinPage(path, active, roles, regions, weeklyPay, date) {
   const [,section,first,second,third] = path.split('/');
   const demandCategory = section==='jobs' && ['remote','entry-level'].includes(first);
@@ -346,12 +367,10 @@ function renderThinPage(path, active, roles, regions, weeklyPay, date) {
   const category = HUBS.find(hub => hub.id===first)?.label;
   const title = section==='salaries' ? (role ? role.name+' salary' : 'Listed salaries')
     : section==='h1b' ? (role ? role.name+' H-1B filing history' : 'H-1B filing history')
-    : first==='posting' ? 'Job posting unavailable'
     : (demandCategory ? (first==='remote'?'Remote ':'Entry-level ') : '')+(role?.name || category || 'U.S.')+' jobs';
   const heading = title+(place ? ' in '+place : '');
   const note = section==='salaries' ? 'Current listings provide too little comparable annual or hourly pay to show a range here. Browse broader salary comparisons or check the pay and terms in current openings.'
     : section==='h1b' ? 'There is too little recent filing data to show a comparison here. Browse available filing history or look for current job openings.'
-    : first==='posting' ? 'This job posting is no longer available here. Browse current openings in the job portal.'
     : 'There are too few current openings to show a useful list here. Try a broader role or location to find current openings in the job portal.';
   const hub = section==='jobs' ? (demandCategory ? '/jobs/'+first+'/' : '/jobs/') : '/'+section+'/';
   const roleHub = role && hub+role.id+'/';
@@ -483,7 +502,7 @@ async function build({onlyPriority=false}={}) {
     if(error.code==='ENOENT')return '[]';
     throw error;
   }));
-  const published = new Set([...Object.keys(oldFreshness),...previous.paths,...restore].filter(path=>generatedRoute.test(path)));
+  const published = new Set([...Object.keys(oldFreshness),...previous.paths,...restore].filter(path=>generatedRoute.test(path) && !path.startsWith(postingDirectory)));
   const demand = [...planRemote(catalogue,roles,now,date),...planEntry(catalogue,roles,regions,now,date),...planSalary(catalogue,roles,regions,now,date,published),...planH1b(h1b.rows,h1b.metadata,roles,regions,date)];
   const requestedRoles = new Set([...demand.map(model=>model.role).filter(Boolean),...roles.filter(role=>published.has('/jobs/'+role.id+'/')).map(role=>role.id)]);
   demand.push(...planAllLevels(catalogue,roles,now,date,requestedRoles));
@@ -536,6 +555,7 @@ async function build({onlyPriority=false}={}) {
     await writePage(areaPath(target), renderArea(target, rows, details, date, [...sameRole, ...samePlace], now, allPaths),rows);
   }
   for (const job of postings) await writePage(postingPath(job.id), renderPosting(job),[job]);
+  await removeUnavailablePostings(details);
   const thinPaths = new Set([...published,...thinDemand.keys(),...cityPages.map(({target})=>areaPath(target))]);
   thinPaths.delete('/jobs/');
   for(const path of thinPaths){
