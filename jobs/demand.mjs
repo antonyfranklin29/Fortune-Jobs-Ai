@@ -199,7 +199,10 @@ function salaryModel(rows,role,state,date,published) {
  const seoTitle=withMonth.length<=60?withMonth:role.name+' Salary in '+place.replace(/^the /,'')+': '+shortPay(stats);
  const description=snippet([`${role.name} jobs in ${place} list ${payRange(stats)}${narrowPay(stats)?'':' (middle 50%)'}.`,
   `Median ${typicalPay(stats.median,stats.unit)} from ${fmt(stats.count)} current postings, updated ${dateLabel(date)}.`,'Real listed pay, not a survey.']);
- return {kind:'salary',path,role:role.id,title:role.name,state:state?.code,stateName:state?.name,h1,seoTitle,description,answer,rows:stats.rows,stats,faq:faq.slice(0,5),salaryMethodology,weeklyPay};
+ const searchDescription=path==='/salaries/data-analyst/pennsylvania/'
+  ? 'Compare listed pay from '+fmt(stats.count)+' Pennsylvania Data Analyst pay observations. Typical listed midpoint: '+typicalPay(stats.median,stats.unit)+'. Browse current openings.'
+  : description;
+ return {kind:'salary',path,role:role.id,title:role.name,state:state?.code,stateName:state?.name,h1,seoTitle,description:searchDescription,answer,rows:stats.rows,stats,faq:faq.slice(0,5),salaryMethodology,weeklyPay};
 }
 export function planSalary(catalogue,roles,regions,now,date,published=new Set()) {
  const rows=publicRows(catalogue,now),pages=[];

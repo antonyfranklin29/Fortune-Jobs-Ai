@@ -239,3 +239,16 @@ test('salary hub explains evidence and pay periods in visible, matching FAQ answ
  assert(!renderDemand(national,date).includes(hub.faq[0].q));
  assert(!html.includes('JobPosting'));
 });
+
+test('Pennsylvania Data Analyst salary snippet uses its own comparable sample',()=>{
+ const role={id:'data-analyst',name:'Data Analyst'};
+ const rows=Array.from({length:8},(_,i)=>row(i,{job_title:role.name,canonical_role:role.id,state_code:'PA',location:'Pittsburgh, PA',salary:'$80,000/year'}));
+ const pages=planSalary(rows,[role],[{code:'PA',name:'Pennsylvania'}],now,date);
+ const state=pages.find(model=>model.state==='PA');
+ assert.match(state.description,/from 8 Pennsylvania Data Analyst pay observations/);
+ assert.match(state.description,/\$80,000 a year/);
+ assert.doesNotMatch(pages.find(model=>model.role===role.id && !model.state).description,/Pennsylvania/);
+ const html=renderDemand(state,date);
+ assert.match(html,/q=Data\+Analyst&amp;location=Pennsylvania">Search Data Analyst jobs in Pennsylvania/);
+ assert.match(html,/recent openings without listed pay/);
+});
