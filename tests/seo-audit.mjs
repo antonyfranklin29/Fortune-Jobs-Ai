@@ -1,6 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {inspect,graphReport,sitemapEntries,robotsBlocked,audit} from '../scripts/seo-audit.mjs';
-import {mkdtemp,rm,readFile} from 'node:fs/promises';
+import {mkdtemp,rm,readFile,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {freshness} from '../scripts/seo-freshness.mjs';
@@ -75,5 +75,19 @@ test('a network interruption receives only one recheck',async()=>{
    attempts++;throw new Error('mock network interruption');
   }});
   assert.equal(attempts,2);assert.equal(report.pages[0].status,0);
+ }finally{await rm(dir,{recursive:true,force:true});}
+});
+
+test('local audits check sitemap entries beyond the public crawl cap',async()=>{
+ const dir=await mkdtemp(join(tmpdir(),'fja-seo-full-'));
+ try{
+  const paths=Array.from({length:1501},(_,index)=>'/listing-'+index+'.html');
+  const entries=paths.map(path=>'<url><loc>https://fortunejobsai.com'+path+'</loc></url>').join('');
+  await writeFile(join(dir,'sitemap.xml'),'<urlset>'+entries+'</urlset>');
+  await writeFile(join(dir,'listing-1500.html'),'<html><body><h1>Last sitemap page</h1></body></html>');
+  const report=await audit({root:dir,output:join(dir,'audit')});
+  assert.equal(report.sitemapPathsChecked,1501);
+  assert.equal(report.truncated,false);
+  assert.equal(report.pages.find(page=>page.path==='/listing-1500.html')?.status,200);
  }finally{await rm(dir,{recursive:true,force:true});}
 });
