@@ -226,10 +226,18 @@ export function planSalary(catalogue,roles,regions,now,date,published=new Set())
    }
   }
  }
- if(pages.length)pages.unshift({kind:'salary',path:'/salaries/',h1:'Listed salaries in current U.S. job postings',answer:'Compare listed pay by role and state using current job postings on Fortune Jobs AI. Each salary range requires at least eight open listings with usable pay in the same unit. Figures describe listed salary midpoints and the middle half of the postings, not a salary survey. Hourly and yearly rates are kept separate. Check the original listing for the full pay range and conditions.',rows:[],faq:[
-  {q:'Where do these pay figures come from?',a:'Only current open job postings in the Fortune Jobs AI catalogue are used; no external salary survey is combined with them.'},
-  {q:'Why are some roles or states missing?',a:'We show a range only when at least eight current listings have usable pay in the same unit. Smaller samples may show listings alone.'},
-  {q:'Are these guaranteed offers?',a:'No. Listed pay can change and an offer may depend on the employer and candidate. Confirm the full range and terms in the original posting.'}]});
+ if(pages.length)pages.unshift({
+  kind:'salary',path:'/salaries/',h1:'Listed salaries in current U.S. job postings',
+  seoTitle:'U.S. Job Salaries by Role and State | Listed Pay',
+  description:'Compare pay from current U.S. job postings by role and state. See how Fortune Jobs AI calculates listed salary ranges and separates weekly, hourly and annual pay.',
+  answer:'Fortune Jobs AI compares pay from current U.S. job postings by role and state. A range uses at least eight comparable pay observations in the same pay period. Hourly, annual and weekly pay are shown separately where available. Check the original posting for the full range and terms.',
+  rows:[],faq:[
+   {q:'How does Fortune Jobs AI calculate listed salary ranges?',a:'We turn each usable posted pay range into a midpoint and compare midpoints within the same pay period. When enough comparable observations are available, the published range shows the middle half of those midpoints, from the 25th to the 75th percentile. Very close figures may appear as one approximate amount.'},
+   {q:'How are repeat listings and weekly travel pay handled?',a:'We use matching titles, locations and pay, along with employer, description or agency signals where available, to identify likely repeat listings. Explicit weekly rates are shown separately where the sample supports a weekly comparison. A weekly travel rate does not contribute to an annual or hourly range.'},
+   {q:'Why do some pages show limited pay data?',a:'A salary range needs at least eight comparable observations in the same pay period. Some job postings omit pay or use a different pay period. When the usable sample is too small, the page can still link you to current openings so you can check individual postings.'},
+   {q:'Can I use these figures to predict an offer?',a:'These figures summarize pay advertised in job postings. An offer can depend on the employer, responsibilities, experience and location. Use the figures as a starting point for comparing openings, then check the original posting for the current pay range, schedule and other terms.'}
+  ]
+ });
  return pages;
 }
 

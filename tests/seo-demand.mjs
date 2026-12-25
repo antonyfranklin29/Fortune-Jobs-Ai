@@ -222,3 +222,20 @@ test('other state and national salary pages separate travel, other weekly, and a
  assert.match(renderDemand(retained,date),/insufficient comparable pay/);
  assert.match(renderDemand(retained,date),/location=Texas/);
 });
+
+test('salary hub explains evidence and pay periods in visible, matching FAQ answers',()=>{
+ const rows=Array.from({length:8},(_,i)=>row(i,{salary:'$'+(60000+i*10000)+'/year'}));
+ const [hub,national]=planSalary(rows,roles,[],now,date);
+ const html=renderDemand(hub,date);
+ assert.equal(hub.path,'/salaries/');
+ assert.match(html,/<title>U\.S\. Job Salaries by Role and State/);
+ assert.match(html,/<link rel="canonical" href="https:\/\/fortunejobsai\.com\/salaries\/"/);
+ assert.match(hub.answer,/at least eight comparable pay observations in the same pay period/);
+ assert.match(hub.faq[1].a,/weekly travel rate does not contribute to an annual or hourly range/);
+ for(const {a} of hub.faq) assert(a.split(/\s+/).length>=40 && a.split(/\s+/).length<=60);
+ const schema=[...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(([,body])=>JSON.parse(body)).find(item=>item['@type']==='FAQPage');
+ assert.deepEqual(schema.mainEntity.map(item=>({q:item.name,a:item.acceptedAnswer.text})),hub.faq);
+ for(const {q,a} of hub.faq) assert(html.includes('<h3>'+q+'</h3><p>'+a+'</p>'));
+ assert(!renderDemand(national,date).includes(hub.faq[0].q));
+ assert(!html.includes('JobPosting'));
+});
