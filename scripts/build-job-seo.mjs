@@ -1,6 +1,6 @@
 import {freshness,staticSeoContent} from './seo-freshness.mjs';
 import {editorialSection,WEEK_FOCUS_PAGES,areaFaqWithEditorial} from '../jobs/editorial.mjs';
-import { access, mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
@@ -214,16 +214,6 @@ export function updateLlms(text,paths) {
  const at=text.indexOf('\n## ',text.indexOf('## Main pages')+13),block=start+'\n'+lines.join('\n')+'\n'+end+'\n';
  return at<0?text.trimEnd()+'\n'+block:text.slice(0,at).trimEnd()+'\n'+block+text.slice(at);
 }
-async function retireDemandPages(paths) {
- const manifest=join(ROOT,'jobs/demand-pages.json');
- const previous=JSON.parse(await readFile(manifest,'utf8').catch(error=>{if(error.code==='ENOENT')return '{"paths":[]}';throw error;}));
- for(const path of previous.paths || []){
-  if(paths.has(path) || !/^\/(?:jobs|salaries|h1b)\/(?:[a-z0-9-]+\/)*$/.test(path))continue;
-  const file=join(ROOT,path.slice(1),'index.html'),html=await readFile(file,'utf8').catch(error=>{if(error.code==='ENOENT')return '';throw error;});
-  if(html.startsWith('<!doctype html>\n'+GENERATED))await unlink(file);
- }
- await writeFile(manifest,JSON.stringify({paths:[...paths].sort()},null,2)+'\n');
-}
 export function renderDemand(model,date,paths = new Set(),catalogue = []) {
  if(TOP_JOB_PAGES.has(model.path)) model={...model,...topAnswer({title:model.title,role:model.role,place:model.stateName || 'the United States',rows:model.rows,date,entry:model.kind==='entry-level'})};
  const faq=areaFaqWithEditorial(model.path,model.faq);
@@ -335,21 +325,48 @@ async function writePage(path, html, evidence=[]) {
   await writeFile(file, html);
 }
 
-async function prunePages(directory, active, valid) {
-  const folder = join(ROOT, 'jobs', directory);
-  const entries = await readdir(folder, { withFileTypes: true }).catch(error => {
-    if (error.code === 'ENOENT') return [];
-    throw error;
-  });
-  for (const entry of entries) {
-    if (!entry.isDirectory() || !valid(entry.name) || active.has(entry.name)) continue;
-    const file = join(folder, entry.name, 'index.html');
-    const html = await readFile(file, 'utf8').catch(error => {
-      if (error.code === 'ENOENT') return '';
-      throw error;
-    });
-    if (html.startsWith('<!doctype html>\n' + GENERATED)) await unlink(file);
+// Exact generated route shapes only. Static pages and unrelated files are outside the refresh.
+const generatedRoute = /^\/(?:jobs|salaries|h1b)\/(?:[a-z0-9-]+\/)*$/;
+
+function renderThinPage(path, active, roles, regions, weeklyPay, date) {
+  const [,section,first,second,third] = path.split('/');
+  const demandCategory = section==='jobs' && ['remote','entry-level'].includes(first);
+  const roleId = demandCategory ? second : first;
+  const placeSlug = demandCategory ? third : second;
+  const role = roles.find(item => item.id===roleId);
+  const region = regions.find(item => slug(item.name)===placeSlug);
+  const city = CITIES.find(([name,code]) => slug(name)+'-'+code.toLowerCase()===placeSlug);
+  const place = region?.name || (city && city.join(', '));
+  const category = HUBS.find(hub => hub.id===first)?.label;
+  const title = section==='salaries' ? (role ? role.name+' salary' : 'Listed salaries')
+    : section==='h1b' ? (role ? role.name+' H-1B filing history' : 'H-1B filing history')
+    : first==='posting' ? 'Job posting unavailable'
+    : (demandCategory ? (first==='remote'?'Remote ':'Entry-level ') : '')+(role?.name || category || 'U.S.')+' jobs';
+  const heading = title+(place ? ' in '+place : '');
+  const note = section==='salaries' ? 'Current listings provide too little comparable annual or hourly pay to show a range here. Browse broader salary comparisons or check the pay and terms in current openings.'
+    : section==='h1b' ? 'There is too little recent filing data to show a comparison here. Browse available filing history or look for current job openings.'
+    : first==='posting' ? 'This job posting is no longer available here. Browse current openings in the job portal.'
+    : 'There are too few current openings to show a useful list here. Try a broader role or location to find current openings in the job portal.';
+  const hub = section==='jobs' ? (demandCategory ? '/jobs/'+first+'/' : '/jobs/') : '/'+section+'/';
+  const roleHub = role && hub+role.id+'/';
+  const parentState = city && regions.find(item => item.code===city[1]);
+  const stateHub = parentState && roleHub && roleHub+slug(parentState.name)+'/';
+  const alternatives = new Map();
+  for(const [to,label] of [[stateHub,parentState?.name],[roleHub,role?.name],[hub,section==='salaries'?'Browse listed salaries':section==='h1b'?'Browse filing history':'Browse related jobs']]){
+    if(to && to!==path && (to==='/jobs/' || active.has(to))) alternatives.set(to,label);
   }
+  if(roleHub)for(const candidate of regions){
+    const to=roleHub+slug(candidate.name)+'/';
+    if(to!==path && active.has(to) && !alternatives.has(to))alternatives.set(to,candidate.name);
+    if(alternatives.size>=5)break;
+  }
+  if(role)alternatives.set('/results.html?'+new URLSearchParams({mode:'quick',country:'us',q:role.name,...(place?{location:place}:{})}),'Search current '+role.name+' jobs');
+  alternatives.set('/jobs/','Browse jobs by state and city');
+  return page({path,title:heading,description:note,noindex:true,
+    body:'<h1>'+escape(heading)+'</h1><p>'+escape(note)+'</p>'+
+      (weeklyPay?.length ? salaryDetails({weeklyPay},active,date) : '')+'<h2>Explore alternatives</h2><ul>'+
+      [...alternatives].map(([to,label])=>'<li>'+link(to,label)+'</li>').join('')+'</ul>',
+    trail:[['Home','/'],['Jobs','/jobs/'],[heading,path]]});
 }
 
 export function planPages(catalogue, roles, regions, now) {
@@ -456,16 +473,24 @@ async function build({onlyPriority=false}={}) {
   const { cityPages, statePages } = planPages(catalogue, roles, regions, now);
   const indexed = [...statePages, ...cityPages.filter(({ rows }) => rows.length >= MIN_CITY_JOBS)];
   const hubs = planHubs(catalogue, roles, regions, now);
-  const demand = [...planRemote(catalogue,roles,now,date),...planEntry(catalogue,roles,regions,now,date),...planSalary(catalogue,roles,regions,now,date,new Set(previous.paths)),...planH1b(h1b.rows,h1b.metadata,roles,regions,date)];
-  demand.push(...planAllLevels(catalogue,roles,now,date,new Set(demand.map(model=>model.role).filter(Boolean))));
-  let allPaths=new Set([...demand.map(model=>model.path),...indexed.map(({target})=>areaPath(target))]);
+  const restore = JSON.parse(await readFile(join(ROOT,'jobs/restore-published-seo.json'),'utf8').catch(error=>{
+    if(error.code==='ENOENT')return '[]';
+    throw error;
+  }));
+  const published = new Set([...Object.keys(oldFreshness),...previous.paths,...restore].filter(path=>generatedRoute.test(path)));
+  const demand = [...planRemote(catalogue,roles,now,date),...planEntry(catalogue,roles,regions,now,date),...planSalary(catalogue,roles,regions,now,date,published),...planH1b(h1b.rows,h1b.metadata,roles,regions,date)];
+  const requestedRoles = new Set([...demand.map(model=>model.role).filter(Boolean),...roles.filter(role=>published.has('/jobs/'+role.id+'/')).map(role=>role.id)]);
+  demand.push(...planAllLevels(catalogue,roles,now,date,requestedRoles));
+  const thinDemand = new Map(demand.filter(model=>model.limitedSample).map(model=>[model.path,model]));
+  const indexableDemand = demand.filter(model=>!model.limitedSample);
+  let allPaths=new Set([...indexableDemand.map(model=>model.path),...indexed.map(({target})=>areaPath(target)),...hubs.map(hub=>'/jobs/'+hub.id+'/'),...postings.map(job=>postingPath(job.id))]);
   if(onlyPriority){
     const existing=new Set((await Promise.all([...allPaths].map(async path=>{
       try{await access(join(ROOT,path.slice(1),'index.html'));return path;}
       catch(error){if(error.code==='ENOENT')return null;throw error;}
     }))).filter(Boolean));
     allPaths=selectiveDiscoveryPaths(allPaths,existing);
-    const models=demand.filter(model=>WEEK_FOCUS_PAGES.has(model.path));
+    const models=indexableDemand.filter(model=>WEEK_FOCUS_PAGES.has(model.path));
     const areas=[...statePages,...cityPages].filter(({target})=>WEEK_FOCUS_PAGES.has(areaPath(target)));
     const available=new Set([...models.map(model=>model.path),...areas.map(({target})=>areaPath(target))]);
     if([...WEEK_FOCUS_PAGES].some(path=>!available.has(path)))throw Error('A selected page no longer meets its evidence threshold; preserving existing files for review.');
@@ -488,31 +513,27 @@ async function build({onlyPriority=false}={}) {
     console.log('Refreshed exactly '+available.size+' evidence-selected pages; other pages, sitemap entries and fingerprints preserved.');
     return;
   }
-  for(const model of demand){
+  for(const model of indexableDemand){
     model.children=model.kind==='all-levels'
       ? indexed.filter(({target})=>target.role===model.role && !target.city).map(({target,rows})=>({path:areaPath(target),h1:target.title+' jobs in '+target.stateName,rows}))
-      : demand.filter(child=>child!==model && child.kind===model.kind && (model.role?child.role===model.role && child.state && !model.state:child.role && !child.state));
+      : indexableDemand.filter(child=>child!==model && child.kind===model.kind && (model.role?child.role===model.role && child.state && !model.state:child.role && !child.state));
     await writePage(model.path,renderDemand(model,date,allPaths,catalogue),model.rows?.length?model.rows:(model.stats || []));
   }
-  await retireDemandPages(new Set(demand.map(model=>model.path)));
+  await writeFile(join(ROOT,'jobs/demand-pages.json'),JSON.stringify({paths:indexableDemand.map(model=>model.path).sort()},null,2)+'\n');
   for (const hub of hubs) await writePage('/jobs/' + hub.id + '/', renderHub(hub, indexed, date),hub.rows);
-  await prunePages('', new Set(hubs.map(hub => hub.id)), name => HUBS.some(hub => hub.id === name));
-  for (const { target, rows } of [...statePages, ...cityPages]) {
+  for (const { target, rows } of indexed) {
     const others = indexed.filter(page => page.target !== target);
     const sameRole = others.filter(page => page.target.role === target.role)
       .sort((a, b) => (b.target.state === target.state) - (a.target.state === target.state) || b.rows.length - a.rows.length).slice(0, 6);
     const samePlace = others.filter(page => page.target.role !== target.role && page.target.state === target.state &&
-      (page.target.city || '') === (target.city || '')).sort((a, b) => b.rows.length - a.rows.length).slice(0, 6);
-    const related = [...sameRole, ...samePlace];
-    await writePage(areaPath(target), renderArea(target, rows, details, date, related, now, allPaths),rows);
+      (page.target.city || '') === (target.city || '')).slice(0, 6);
+    await writePage(areaPath(target), renderArea(target, rows, details, date, [...sameRole, ...samePlace], now, allPaths),rows);
   }
   for (const job of postings) await writePage(postingPath(job.id), renderPosting(job),[job]);
-  await prunePages('posting', details, name => /^\d+$/.test(name));
-  const stateSlugs = new Set(regions.map(region => slug(region.name)));
-  const citySlugs = new Set(CITIES.map(([city,state]) => cityPath({role:'role',city,state}).split('/').at(-2)));
-  for (const role of roles) {
-    const active = new Set([...statePages,...cityPages].filter(page => page.target.role === role.id).map(page => areaPath(page.target).split('/').at(-2)));
-    await prunePages(role.id, active, name => stateSlugs.has(name) || citySlugs.has(name));
+  const thinPaths = new Set([...published,...thinDemand.keys(),...cityPages.map(({target})=>areaPath(target))]);
+  thinPaths.delete('/jobs/');
+  for(const path of thinPaths){
+    if(!allPaths.has(path))await writePage(path,renderThinPage(path,allPaths,roles,regions,thinDemand.get(path)?.weeklyPay,date));
   }
   const sections = [...regions].sort((a, b) => a.name.localeCompare(b.name)).map(region => {
     const pages = indexed.filter(page => page.target.state === region.code);
@@ -525,8 +546,8 @@ async function build({onlyPriority=false}={}) {
     path: '/jobs/', title: 'Browse jobs by state and city',
     description: 'Browse current U.S. job listings by state, city and role. Explore remote and entry-level searches, listed salaries and related job portal tools.',
     body: '<h1>Browse jobs by state and city</h1><p>Explore current openings by location and role, or ' +
-      link('/find-jobs.html', 'search all jobs') + '.</p>' + hubDirectory(hubs) + demandDirectory(demand) + '<section><h2>Browse roles and focused searches</h2><ul>'+demand.filter(model=>model.role && !model.state).map(model=>'<li>'+link(model.path,model.h1)+'</li>').join('')+'</ul></section>' + sections,
-    noindex: indexed.length === 0 && demand.length === 0,
+      link('/find-jobs.html', 'search all jobs') + '.</p>' + hubDirectory(hubs) + demandDirectory(indexableDemand) + '<section><h2>Browse roles and focused searches</h2><ul>'+indexableDemand.filter(model=>model.role && !model.state).map(model=>'<li>'+link(model.path,model.h1)+'</li>').join('')+'</ul></section>' + sections,
+    noindex: indexed.length === 0 && indexableDemand.length === 0,
   }));
   // Static tools in the generated sitemap section also keep content-based dates.
   for(const path of ['/application-tracker.html']){
@@ -537,9 +558,9 @@ async function build({onlyPriority=false}={}) {
   const homepage=await readFile(join(ROOT,'index.html'),'utf8');
   newFreshness['/']=freshness(oldFreshness['/'],staticSeoContent(homepage),date);
   const paths = [
-    ...(indexed.length || demand.length ? ['/jobs/'] : []),
+    ...(indexed.length || indexableDemand.length ? ['/jobs/'] : []),
     ...(newFreshness['/application-tracker.html']?['/application-tracker.html']:[]),
-    ...demand.map(model=>model.path),
+    ...indexableDemand.map(model=>model.path),
     ...hubs.map(hub => '/jobs/' + hub.id + '/'),
     ...indexed.map(({ target }) => areaPath(target)),
     ...postings.map(job => postingPath(job.id)),
