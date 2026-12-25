@@ -11,8 +11,8 @@ Rules:
 
 | Group | Status | Last posted |
 |---|---|---|
-| Jobs for OPT & CPT International Students @USA | ok | 2026-12-16 |
-| JOBS For OPT,CPT, H1B,H4,GC | ok | 2026-12-16 |
+| Jobs for OPT & CPT International Students @USA | ok | 2026-12-25 |
+| JOBS For OPT,CPT, H1B,H4,GC | ok | 2026-12-25 |
 | CPT/OPT/STEM OPT (Jobs in the USA) | ok | 2026-12-16 |
 | USA Jobs for OPT/CPT/H4EAD/L2 | skip — needs Tony to agree to group rules; post pending admin approval | 2026-12-16 |
 | OPT, STEM OPT, CPT, jobs in USA | skip — Page can't post | — |
@@ -24,5 +24,5 @@ Rules:
 | USA Jobs, Jobs in USA | ok | 2026-12-22 |
 | USA JOBS & CAREERS | ok — posts need admin approval | 2026-12-22 |
 | Jobs in USA - Recruiters and Job seekers in United States of America | ok — posts need admin approval | 2026-12-22 |
-| USA Job Opportunities | not tried | — |
-| Jobs in USA | not tried | — |
+| USA Job Opportunities | ok — posts need admin approval | 2026-12-25 |
+| Jobs in USA | ok — posts need admin approval | 2026-12-25 |
