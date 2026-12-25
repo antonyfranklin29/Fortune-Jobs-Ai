@@ -1,11 +1,11 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {mkdtemp,mkdir,copyFile,readFile,writeFile,access,rm} from 'node:fs/promises';import {tmpdir} from 'node:os';import {join,dirname,resolve,sep,basename} from 'node:path';import {fileURLToPath} from 'node:url';import {execFileSync} from 'node:child_process';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {mkdtemp,mkdir,copyFile,readFile,writeFile,rm} from 'node:fs/promises';import {tmpdir} from 'node:os';import {join,dirname,resolve,sep,basename} from 'node:path';import {fileURLToPath} from 'node:url';import {execFileSync} from 'node:child_process';
 const source=fileURLToPath(new URL('../',import.meta.url));
-test('full generator publishes every demand type, valid sitemap/llms links, then retires newly thin pages',async()=>{
+test('full generator publishes every demand type, valid sitemap/llms links, retains thin pages, and restores indexing after recovery',async()=>{
  const root=await mkdtemp(join(tmpdir(),'fortune-seo-test-'));
  try{
   await copyFile(join(source,'index.html'),join(root,'index.html'));
   for(const name of ['scripts/build-job-seo.mjs','scripts/seo-freshness.mjs','jobs/editorial.mjs','jobs/catalogue.mjs','jobs/geo.mjs','jobs/demand.mjs','jobs/top-answers.mjs','jobs/levels.mjs','jobs/h1b.mjs','config/care-sectors.json','config/job-roles.json','config/us-regions.json','config/h1b-soc-roles.json','config.js','application-tracker.html','sitemap.xml','llms.txt','react/src/shared/applyUrl.js']){const dest=join(root,name);await mkdir(dirname(dest),{recursive:true});await copyFile(join(source,name),dest);}
-  const jobs=Array.from({length:25},(_,i)=>({id:i+1,canonical_role:'data-analyst',job_title:i<6?'Junior Data Analyst':i===24?'Data Analyst Intern':'Data Analyst',company:'Example '+i+' Inc.',country:'us',location:'Austin, TX',state_code:'TX',is_remote:true,posted_at:'2020-01-01',apply_url:'https://whatjobs.test/'+i+'?sig=a%2fb+X',source:'whatjobs',salary:'$100,000/year',closed_at:null}));
+  const jobs=Array.from({length:45},(_,i)=>({id:i+1,canonical_role:'data-analyst',job_title:i<6?'Junior Data Analyst':i===44?'Data Analyst Intern':'Data Analyst',company:'Example '+i+' Inc.',country:'us',location:'Austin, TX',state_code:'TX',is_remote:true,posted_at:'2020-01-01',apply_url:'https://whatjobs.test/'+i+'?sig=a%2fb+X',source:'whatjobs',salary:'$100,000/year',closed_at:null}));
   const stats=Array.from({length:6},(_,i)=>({employer_key:'example '+i+' inc',employer_name:'Example '+i+' Inc.',state_code:'TX',soc_code:'15-2051',role_id:'data-analyst',fiscal_year:2026,certified_lcas:1,median_wage_annual:100000,updated_at:'2026-11-24T00:00:00+00:00'}));
   const input=join(root,'fixture.json'),runner=join(root,'run.mjs');
   await writeFile(input,JSON.stringify({jobs,stats}));
@@ -24,9 +24,23 @@ test('full generator publishes every demand type, valid sitemap/llms links, then
   assert.equal(await readFile(join(root,'jobs/entry-level/index.html'),'utf8'),entry);
   await writeFile(input,JSON.stringify({jobs:jobs.slice(0,4),stats:stats.slice(0,4)}));run();
   assert.equal(JSON.parse(await readFile(join(root,'jobs/demand-pages.json'),'utf8')).paths.length,0);
-  for(const path of ['/jobs/remote/','/jobs/entry-level/','/salaries/','/h1b/'])await assert.rejects(access(join(root,path,'index.html')));
+  const retained=['/jobs/remote/','/jobs/entry-level/','/salaries/','/h1b/','/jobs/data-analyst/texas/','/salaries/data-analyst/texas/'];
+  for(const path of retained){
+   const html=await readFile(join(root,path,'index.html'),'utf8');
+   assert.match(html,/<meta name="robots" content="noindex,follow">/);
+   assert(html.includes('href="/jobs/"'));
+   assert(!html.includes('JobPosting'));
+   assert(!html.includes('FAQPage'));
+  }
   const thin=await readFile(join(root,'jobs/data-analyst/austin-tx/index.html'),'utf8');assert(thin.includes('noindex,follow'));
-  const after=await readFile(join(root,'sitemap.xml'),'utf8');assert(!after.includes('/jobs/entry-level/'));assert(!after.includes('/h1b/'));
+  const after=await readFile(join(root,'sitemap.xml'),'utf8');
+  for(const path of retained)assert(!after.includes('<loc>https://fortunejobsai.com'+path+'</loc>'));
+  await writeFile(input,JSON.stringify({jobs,stats}));run();
+  const recovered=await readFile(join(root,'sitemap.xml'),'utf8');
+  for(const path of retained){
+   assert(recovered.includes('<loc>https://fortunejobsai.com'+path+'</loc>'));
+   assert(!(await readFile(join(root,path,'index.html'),'utf8')).includes('noindex,follow'));
+  }
  }finally{
   // Windows-safe cleanup: only the freshly allocated task-specific temp directory.
   assert(resolve(root).startsWith(resolve(tmpdir())+sep) && basename(root).startsWith('fortune-seo-test-'));
