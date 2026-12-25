@@ -33928,7 +33928,7 @@
   "humac inc.": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-03T16:22:58.259Z",
+    "checked_at": "2026-12-25T15:51:47.136Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -96079,7 +96079,7 @@
   "katalyst": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-22T01:26:57.344Z",
+    "checked_at": "2026-12-25T15:51:47.890Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -96100,7 +96100,7 @@
       },
       {
         "name": "Katalyst",
-        "domain": "katalystconsulting.io"
+        "domain": "letskatalyze.com"
       }
     ]
   },
@@ -103595,7 +103595,7 @@
   "digital united": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-24T19:35:29.682Z",
+    "checked_at": "2026-12-25T15:51:44.223Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -103611,28 +103611,24 @@
         "domain": "digitalunitedgroup.com"
       },
       {
-        "name": "United Digital",
-        "domain": "nonstopconsulting.net"
-      },
-      {
         "name": "Digital United",
         "domain": "digitalunited.net"
+      },
+      {
+        "name": "United Digital",
+        "domain": "nonstopconsulting.net"
       }
     ]
   },
   "hewlett packard enterprise": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-24T19:35:29.953Z",
+    "checked_at": "2026-12-25T15:51:46.291Z",
     "resolver_version": 2,
     "candidates": [
       {
         "name": "Hewlett Packard Enterprise",
         "domain": "hpe.com"
-      },
-      {
-        "name": "Hewlett Packard Enterprise",
-        "domain": "selectium.com"
       },
       {
         "name": "Hewlett Packard Enterprise",
@@ -103645,41 +103641,23 @@
       {
         "name": "Hewlett Packard Enterprise",
         "domain": "cdstechchallenge.com"
+      },
+      {
+        "name": "Hewlett",
+        "domain": "hewlett.org"
       }
     ]
   },
   "ispot": {
-    "status": "review",
-    "domain": null,
-    "checked_at": "2026-11-24T19:35:30.223Z",
-    "resolver_version": 2,
-    "candidates": [
-      {
-        "name": "iSpot",
-        "domain": "ispot.tv"
-      },
-      {
-        "name": "iSpot",
-        "domain": "ispot.ai"
-      },
-      {
-        "name": "ISPOT Interactive",
-        "domain": "ispot.com"
-      },
-      {
-        "name": "Ispot Homes",
-        "domain": "ispothomes.com"
-      },
-      {
-        "name": "iSPOT media",
-        "domain": "i-spotmedia.com"
-      }
-    ]
+    "status": "matched",
+    "domain": "ispot.tv",
+    "checked_at": "2026-12-25T15:51:47.378Z",
+    "resolver_version": 2
   },
   "naval medical command": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-24T19:35:30.500Z",
+    "checked_at": "2026-12-25T15:51:48.141Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -103695,19 +103673,19 @@
         "domain": "navalengineers.org"
       },
       {
-        "name": "Command",
-        "domain": "command.com"
+        "name": "COMMAND",
+        "domain": "heycommand.com"
       },
       {
-        "name": "Naval",
-        "domain": "nav.al"
+        "name": "Command",
+        "domain": "command.com"
       }
     ]
   },
   "new jersey manufacturers": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-24T19:35:30.778Z",
+    "checked_at": "2026-12-25T15:51:48.412Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -103727,15 +103705,15 @@
         "domain": "onpointnewjersey.com"
       },
       {
-        "name": "KIPP New Jersey",
-        "domain": "kippnj.org"
+        "name": "New Jersey Monthly",
+        "domain": "njmonthly.com"
       }
     ]
   },
   "serko ltd": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-24T19:35:31.070Z",
+    "checked_at": "2026-12-25T15:51:49.190Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -103763,7 +103741,7 @@
   "signalfire": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-24T19:35:31.333Z",
+    "checked_at": "2026-12-25T15:51:49.707Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -218573,6 +218551,464 @@
       {
         "name": "Warrant Group",
         "domain": "warrant-group.com"
+      }
+    ]
+  },
+  "ace it careers": {
+    "status": "matched",
+    "domain": "aceitcareers.com",
+    "checked_at": "2026-12-25T15:51:41.621Z",
+    "resolver_version": 2
+  },
+  "adelphi staffing, llc": {
+    "status": "matched",
+    "domain": "adelphistaffing.com",
+    "checked_at": "2026-12-25T15:51:41.912Z",
+    "resolver_version": 2
+  },
+  "american tower": {
+    "status": "matched",
+    "domain": "americantower.com",
+    "checked_at": "2026-12-25T15:51:42.175Z",
+    "resolver_version": 2
+  },
+  "avco consulting inc.": {
+    "status": "matched",
+    "domain": "avcoconsulting.com",
+    "checked_at": "2026-12-25T15:51:42.463Z",
+    "resolver_version": 2
+  },
+  "client of www.terconsultingma.com": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-25T15:51:42.926Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "client",
+        "domain": "client-relations.com"
+      },
+      {
+        "name": "Client",
+        "domain": "clientfactory.org"
+      },
+      {
+        "name": "CLIENT",
+        "domain": "client-tel.net"
+      },
+      {
+        "name": "Client",
+        "domain": "clientcounsel.com"
+      },
+      {
+        "name": "Client",
+        "domain": "admedonline.co.za"
+      }
+    ]
+  },
+  "conduct": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-25T15:51:43.168Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Conduct",
+        "domain": "conduct.ai"
+      },
+      {
+        "name": "Conduct",
+        "domain": "conducthq.com"
+      },
+      {
+        "name": "conduct",
+        "domain": "conduct.com"
+      },
+      {
+        "name": "Conduct",
+        "domain": "conduct.security"
+      },
+      {
+        "name": "Conduct",
+        "domain": "conduct.swiss"
+      }
+    ]
+  },
+  "confisa international group": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-25T15:51:43.431Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Confisa International Group",
+        "domain": "confisagroup.com"
+      },
+      {
+        "name": "CONFISA",
+        "domain": "confisa.com"
+      },
+      {
+        "name": "Confisa RD",
+        "domain": "confisa.do"
+      },
+      {
+        "name": "CONFISA CRUISES",
+        "domain": "confisa-cruises.com"
+      },
+      {
+        "name": "Babcock International Group",
+        "domain": "babcockinternational.com"
+      }
+    ]
+  },
+  "coupa software": {
+    "status": "matched",
+    "domain": "coupasoftware.org",
+    "checked_at": "2026-12-25T15:51:43.679Z",
+    "resolver_version": 2
+  },
+  "d3 embedded": {
+    "status": "matched",
+    "domain": "d3embedded.com",
+    "checked_at": "2026-12-25T15:51:43.939Z",
+    "resolver_version": 2
+  },
+  "diversified systems, inc.": {
+    "status": "matched",
+    "domain": "diversifiedsystems.com",
+    "checked_at": "2026-12-25T15:51:44.493Z",
+    "resolver_version": 2
+  },
+  "dkmrbh inc": {
+    "status": "matched",
+    "domain": "dkmrbh.com",
+    "checked_at": "2026-12-25T15:51:44.752Z",
+    "resolver_version": 2
+  },
+  "edi matrix llc": {
+    "status": "matched",
+    "domain": "edimatrix.com",
+    "checked_at": "2026-12-25T15:51:45.005Z",
+    "resolver_version": 2
+  },
+  "first entertainment credit union": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-25T15:51:45.281Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "First Entertainment Credit Union",
+        "domain": "firstent.org"
+      },
+      {
+        "name": "First Credit Union",
+        "domain": "firstcreditunion.co.nz"
+      },
+      {
+        "name": "First Credit Union",
+        "domain": "firstcu.net"
+      },
+      {
+        "name": "First Credit Union",
+        "domain": "firstcu.ca"
+      },
+      {
+        "name": "America First Credit Union",
+        "domain": "americafirst.com"
+      }
+    ]
+  },
+  "first national technology solutions": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-25T15:51:45.545Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "First National",
+        "domain": "firstna.com"
+      },
+      {
+        "name": "First Technology",
+        "domain": "firstshop.co.za"
+      },
+      {
+        "name": "First Technology",
+        "domain": "firsttech.co.za"
+      },
+      {
+        "name": "First National Bank",
+        "domain": "1stnatbk.com"
+      },
+      {
+        "name": "First Technology",
+        "domain": "firstec.net"
+      }
+    ]
+  },
+  "fitzmark": {
+    "status": "matched",
+    "domain": "fitzmark.com",
+    "checked_at": "2026-12-25T15:51:45.784Z",
+    "resolver_version": 2
+  },
+  "girikon, inc": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-25T15:51:46.043Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Girikon",
+        "domain": "girikon.com"
+      },
+      {
+        "name": "Girikon",
+        "domain": "girikon.com.au"
+      },
+      {
+        "name": "Girikon AI",
+        "domain": "girikon.ai"
+      },
+      {
+        "name": "inc",
+        "domain": "inc-sys.com"
+      },
+      {
+        "name": "8020",
+        "domain": "8020.inc"
+      }
+    ]
+  },
+  "hillside childrens center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-25T15:51:46.548Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Hillside",
+        "domain": "hillside.com"
+      },
+      {
+        "name": "Hillside",
+        "domain": "hside.org"
+      },
+      {
+        "name": "Hillside Rehab and Healthcare Center",
+        "domain": "hillsiderehabhc.com"
+      },
+      {
+        "name": "Andrus Childrens Center",
+        "domain": "drugrehabtuckahoe.com"
+      },
+      {
+        "name": "Hillside",
+        "domain": "hillside-il.org"
+      }
+    ]
+  },
+  "hirex": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-25T15:51:46.816Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "hirex",
+        "domain": "hirex.ai"
+      },
+      {
+        "name": "Hirex",
+        "domain": "gethirex.com"
+      },
+      {
+        "name": "Hirex",
+        "domain": "hirexindia.com"
+      },
+      {
+        "name": "HireX",
+        "domain": "hirex.asia"
+      },
+      {
+        "name": "Hirex",
+        "domain": "hirexit.com"
+      }
+    ]
+  },
+  "jconnect inc": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-25T15:51:47.645Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Jconnect Infotech Inc",
+        "domain": "jconnectinc.com"
+      },
+      {
+        "name": "Jconnect Infotech Inc",
+        "domain": "jconnectinfotech.com"
+      },
+      {
+        "name": "Jconnect Infotech Inc",
+        "domain": "jconnect.in"
+      },
+      {
+        "name": "inc",
+        "domain": "inc-sys.com"
+      },
+      {
+        "name": "8020",
+        "domain": "8020.inc"
+      }
+    ]
+  },
+  "parent organization": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-25T15:51:48.662Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Parent Teacher Organization",
+        "domain": "pto.org"
+      },
+      {
+        "name": "MONTESSORI PARENT ORGANIZATION",
+        "domain": "sandsparents.org"
+      },
+      {
+        "name": "VALLEMAR PARENT TEACHER ORGANIZATION",
+        "domain": "vallemarpto.org"
+      },
+      {
+        "name": "Parent",
+        "domain": "parent.app"
+      },
+      {
+        "name": "Parent",
+        "domain": "parentchildcenter.org"
+      }
+    ]
+  },
+  "san francisco campus for jewish living": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-25T15:51:48.929Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "San Francisco Campus for Jewish Living",
+        "domain": "sfcjl.org"
+      },
+      {
+        "name": "san francisco",
+        "domain": "blasthaus.com"
+      },
+      {
+        "name": "San Francisco",
+        "domain": "bsanfrancisco.com"
+      },
+      {
+        "name": "Jewish Community Center of San Francisco",
+        "domain": "jccsf.org"
+      },
+      {
+        "name": "San Francisco",
+        "domain": "sanfranciscoaduconstruction.com"
+      }
+    ]
+  },
+  "shree narayani networking solutions llc": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-25T15:51:49.460Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Narayani",
+        "domain": "narayanihospital.com"
+      },
+      {
+        "name": "Narayani",
+        "domain": "narayani.ca"
+      },
+      {
+        "name": "Networking Solutions llc",
+        "domain": "sat-internet.net"
+      },
+      {
+        "name": "Networking Solutions",
+        "domain": "networking-solutions.com"
+      },
+      {
+        "name": "Narayani Enterprises",
+        "domain": "narayanienterprises.in"
+      }
+    ]
+  },
+  "sonos": {
+    "status": "matched",
+    "domain": "sonos.com",
+    "checked_at": "2026-12-25T15:51:49.981Z",
+    "resolver_version": 2
+  },
+  "teal health": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-25T15:51:50.235Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Teal Health",
+        "domain": "getteal.com"
+      },
+      {
+        "name": "Teal",
+        "domain": "tealhq.com"
+      },
+      {
+        "name": "TEAL",
+        "domain": "tealcom.io"
+      },
+      {
+        "name": "Teal",
+        "domain": "teal.works"
+      },
+      {
+        "name": "Teal",
+        "domain": "rampedcareers.com"
+      }
+    ]
+  },
+  "tektend llc": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-25T15:51:50.521Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "LLC",
+        "domain": "llc-avocats.com"
+      },
+      {
+        "name": "w00w00",
+        "domain": "w00w00.llc"
+      },
+      {
+        "name": "Taipei101 Network",
+        "domain": "taipei101.llc"
+      },
+      {
+        "name": "CF119 Capital LLC",
+        "domain": "cf119.llc"
+      },
+      {
+        "name": "LLC Insurance Agency",
+        "domain": "llc-ins.com"
       }
     ]
   }
