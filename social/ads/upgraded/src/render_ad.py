@@ -51,6 +51,34 @@ VARIANTS = {
                           ("Associate BI Analyst", "Harbor Lane Retail", "Denver, CO", False)],
                     vo={"l1": "ng_l1", "l3": "ng_l3"},
                     captions={"l1": "New grad? Start with jobs that actually want new grads.", "l3": "find entry-level jobs matched to your resume,"}),
+    "ats": dict(tagline="Your resume might never reach a human.", tag_size=68, hook_caption=False,
+                filter="Remote", tag="Remote", jobs_beat="Jobs matched to you.",
+                vo={"l1": "ats_l1"}, captions={"l1": "Your resume might never reach a human."}),
+    "keywords": dict(tagline="Is your resume missing the keywords that matter?", tag_size=64, hook_caption=False,
+                     vo={"l1": "kw_l1"}, captions={"l1": "Is your resume missing the keywords that matter?"}),
+    "tracker": dict(tagline="Lost track of where you applied?", tag_size=70, hook_caption=False,
+                    vo={"l1": "trk_l1"}, captions={"l1": "Lost track of where you applied?"}),
+    "nursing": dict(tagline="Nurses: find shifts that fit your life.", tag_size=66, hook_caption=False,
+                    filter="Night shift", tag="Night shift", jobs_beat="Nursing jobs, your shifts.",
+                    jobs=[("RN – ICU", "Brightwell Medical", "Phoenix, AZ", False),
+                          ("RN – Med-Surg", "Cedar Valley Health", "Dallas, TX", True),
+                          ("LPN – Long-Term Care", "Maple Grove Care", "Columbus, OH", False)],
+                    vo={"l1": "nur_l1", "l3": "nur_l3"},
+                    captions={"l1": "Nurses: find shifts that fit your life.", "l3": "find nursing jobs matched to your resume,"}),
+    "remote": dict(tagline="Want remote work? Start here.", tag_size=70, hook_caption=False,
+                   filter="Remote", tag="Remote", jobs_beat="Remote jobs, matched.",
+                   jobs=[("Data Analyst", "Lumora Analytics", "Remote", False),
+                         ("Support Specialist", "Quillfield Health", "Remote", True),
+                         ("Junior Developer", "Harbor Lane Retail", "Remote", False)],
+                   vo={"l1": "rem_l1", "l3": "rem_l3"},
+                   captions={"l1": "Want remote work? Start here.", "l3": "find remote jobs matched to your resume,"}),
+    "cdl": dict(tagline="Truck drivers: CDL-A jobs, matched to you.", tag_size=64, hook_caption=False,
+                filter="CDL-A", tag="CDL-A", jobs_beat="CDL jobs, matched.",
+                jobs=[("CDL-A Regional Driver", "Ironline Freight", "Atlanta, GA", False),
+                      ("CDL-A Local Driver", "Bluepeak Logistics", "Joliet, IL", True),
+                      ("Delivery Driver", "Harbor Lane Retail", "Denver, CO", False)],
+                vo={"l1": "cdl_l1", "l3": "cdl_l3"},
+                captions={"l1": "Truck drivers: CDL-A jobs, matched to you.", "l3": "find CDL jobs matched to your resume,"}),
 }
 
 
@@ -479,7 +507,7 @@ def scene_apply_tracker(ctx, t, a):
             sy = lerp(1390, 1010, sh)
             rrect(ctx, 326, sy, 428, 420, 34); ctx.set_source_rgba(1, 1, 1, b); ctx.fill()
             rrect(ctx, 500, sy + 16, 80, 8, 4); ctx.set_source_rgba(0.8, 0.82, 0.86, b); ctx.fill()
-            draw_text(ctx, (("Junior Data Analyst", NAVY),), 30, 356, sy + 66, b, 750, anchor="left")
+            draw_text(ctx, ((JOBS[1][0], NAVY),), 30 if len(JOBS[1][0]) <= 20 else 25, 356, sy + 66, b, 750, anchor="left")
             draw_text(ctx, (("Opens the original job posting", (0x4A, 0x58, 0x72)),), 22, 356, sy + 106, b, 500, anchor="left")
             for i in range(4):
                 rrect(ctx, 356, sy + 150 + i * 34, 368 - (i % 2) * 90, 14, 7)
@@ -512,8 +540,9 @@ def scene_apply_tracker(ctx, t, a):
             prev = y0 + max(cur - 1, 0) * gap
             yc = lerp(prev, yc, ease(prog(t, hop[cur], hop[cur] + 0.4)))
             rrect(ctx, 612, yc - 32, 126, 64, 14); ctx.set_source_rgba(1, 1, 1, 0.95 * b); ctx.fill()
-            draw_text(ctx, (("Junior Data", NAVY),), 18, 624, yc - 11, b, 700, anchor="left")
-            draw_text(ctx, (("Analyst", NAVY),), 18, 624, yc + 13, b, 700, anchor="left")
+            mini = wrap_lines(JOBS[1][0], 18, 700, 104)[:2]
+            for li, ln in enumerate(mini):
+                draw_text(ctx, ((ln, NAVY),), 18, 624, yc + (-11 if len(mini) > 1 else 0) + li * 24, b, 700, anchor="left")
 
 
 # ---------- beats (on-screen text, one idea each) ----------
@@ -782,7 +811,7 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--stills", nargs="*", type=float)
     ap.add_argument("--stilldir", default=str(HERE.parent / "out" / "stills"))
-    ap.add_argument("--variant", default="base", choices=["base", "opt", "newgrad"])
+    ap.add_argument("--variant", default="base", choices=["base"] + list(VARIANTS))
     args = ap.parse_args()
     apply_variant(args.variant)
     vo_lengths()
