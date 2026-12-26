@@ -87,6 +87,10 @@ for (const [file, p] of Object.entries(PAGES)) {
   let html = fs.readFileSync(f, 'utf8');
   if(file==='index.html') {
     html=html.replace(/(<main class="prerender"[^>]*><h1>)[\s\S]*?(<\/h1><p>)[\s\S]*?<\/p>/, (_,open,close)=>open+'Free AI job search and ATS resume score'+close+esc(HOME_ANSWER)+'</p>');
+    // Match the first carousel slide so the same critical image can paint before hydration.
+    const initialBanner = '<a class="home-first-paint" href="/jobs/" aria-label="Browse jobs"><picture><source media="(max-width: 700px)" srcset="/src/seeker/banner-art/approved-01-mobile.webp"><img src="/src/seeker/banner-art/approved-01.webp" width="1344" height="756" alt="" fetchpriority="high"></picture></a>';
+    html=html.replace(/<a class="home-first-paint"[\s\S]*?<\/a>/,'')
+      .replace(/(<main class="prerender"[^>]*><h1>[\s\S]*?<\/h1><p>[\s\S]*?<\/p>)/,'$1'+initialBanner);
     const sitemap = fs.readFileSync(path.join(root,'..','sitemap.xml'),'utf8');
     const links = HOME_JOB_LINKS.filter(([href]) => sitemap.includes('<loc>'+SITE+href+'</loc>'));
     const directory = '<section aria-label="Browse jobs and salaries"><h2>Browse jobs and salaries</h2><ul>'+
