@@ -7,4 +7,4 @@ import '../../glass-light.css';
 import './react.css';
 import { LandingPage } from './seeker/LandingPage.jsx';
 
-createRoot(document.getElementById('root')).render(<LandingPage />);
+createRoot(document.getElementById('root')).render(<LandingPage mobileArtwork={document.body.dataset.page === 'home'} />);

@@ -17,3 +17,5 @@
 .hero-banner-controls button:focus-visible,.hero-banner-controls select:focus-visible,.hero-banner-link:focus-visible{outline:3px solid #174c78;outline-offset:2px;border-radius:8px}
 @media(max-width:700px){.home-banner-intro .dashboard-title-keyword{font-size:24px;max-width:360px;margin-bottom:16px}.hero-banner-action{font-size:11px}}
 @media(prefers-reduced-motion:no-preference){.hero-banner-slide:not([hidden]){animation:hero-banner-fade .25s ease-out}@keyframes hero-banner-fade{from{opacity:.5}to{opacity:1}}}
+
+@media(max-width:350px){.dashboard>nav[aria-label="Main navigation"]{gap:8px;padding-inline:12px}.dashboard>nav[aria-label="Main navigation"] .logo{gap:6px}.dashboard>nav[aria-label="Main navigation"] .logo-text{font-size:16px}}

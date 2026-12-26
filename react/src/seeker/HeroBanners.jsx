@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './hero-banners.css';
+import firstMobile from './banner-art/approved-01-mobile.webp';
 
 import { HERO_SLIDES as slides } from './heroSlides.js';
 import { GoldAI } from './HeroBannerArt.jsx';
 
-export function HeroBanners() {
+export function HeroBanners({ mobileArtwork = false }) {
   const [index, setIndex] = useState(0);
   const root = useRef(null);
   const start = useRef(null);
@@ -78,7 +79,10 @@ export function HeroBanners() {
           <h2 className="hero-banner-sr"><GoldAI text={slide.first} /> <GoldAI text={slide.second} /></h2>
           <p className="hero-banner-sr">{slide.description}</p>
           <a className="hero-banner-link" href={slide.href} aria-label={slide.action}>
-            <span className="hero-approved-frame"><img className="hero-approved-art" src={slide.image} alt="" width={slide.width} height={slide.height} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" /></span>
+            <span className="hero-approved-frame"><picture>
+              {mobileArtwork && i === 0 && <source media="(max-width: 700px)" srcSet={firstMobile} />}
+              <img className="hero-approved-art" src={slide.image} alt="" width={slide.width} height={slide.height} loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} decoding="async" />
+            </picture></span>
             <span className="hero-banner-action">{slide.action}</span>
           </a>
         </article>)}

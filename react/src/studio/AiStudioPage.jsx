@@ -5,6 +5,7 @@ import { Footer, Header, MobileTabs } from '../shared/Shell.jsx';
 import { AiJobTools, SkillGap } from '../seeker/AiTools.jsx';
 import '../styles/dashboard.css';
 import './studio.css';
+import { STUDIO_HEADING, STUDIO_INTRO, STUDIO_SECTIONS } from './studioIntro.js';
 
 const MIN_DESCRIPTION = 200;
 
@@ -19,7 +20,7 @@ export function PastedJob({ Tools = AiJobTools }) {
     setJob({ job_title: form.title.trim(), company: form.company.trim(), location: '', apply_url: '', job_description: form.description.trim() });
   }
   return <section className="studio-card" aria-labelledby="studio-job">
-    <h2 id="studio-job">Tools for any job</h2>
+    <h2 id="studio-job">{STUDIO_SECTIONS.job}</h2>
     <p>Paste a job you found anywhere. Get a cover letter, a resume tailored to it, interview practice and an honest fit check.</p>
     <form className="studio-job-form" onSubmit={submit}>
       <div className="studio-row">
@@ -39,11 +40,11 @@ export function AiStudioPage() {
     <main className="studio">
       <header className="studio-intro">
         <p className="studio-kicker">AI STUDIO</p>
-        <h1>Your AI career tools, in one place</h1>
-        <p>Build and check your resume, prepare for a specific job, and plan your next skills. Sign in to use the AI tools; free accounts get a daily allowance and Pro gets more.</p>
+        <h1>{STUDIO_HEADING}</h1>
+        <p>{STUDIO_INTRO}</p>
       </header>
       <section className="studio-card" aria-labelledby="studio-resume">
-        <h2 id="studio-resume">Resume tools</h2>
+        <h2 id="studio-resume">{STUDIO_SECTIONS.resume}</h2>
         <div className="studio-links">
           <a href="./resume-builder.html"><strong>Resume builder</strong><span>Build an ATS-friendly resume and download a PDF.</span></a>
           <a href="./resume-search.html"><strong>Free ATS resume score</strong><span>Upload a PDF or DOCX for line-by-line feedback and matching jobs.</span></a>
@@ -51,7 +52,7 @@ export function AiStudioPage() {
       </section>
       <PastedJob />
       <section className="studio-card" aria-labelledby="studio-skills">
-        <h2 id="studio-skills">Plan your next role</h2>
+        <h2 id="studio-skills">{STUDIO_SECTIONS.skills}</h2>
         <SkillGap />
       </section>
       <p className="studio-note">AI answers are suggestions. Check them before you use them, and only include facts that are true about you.</p>
