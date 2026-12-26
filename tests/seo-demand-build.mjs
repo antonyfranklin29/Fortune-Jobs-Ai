@@ -23,6 +23,16 @@ test('full generator publishes every demand type, valid sitemap/llms links, reta
   const run=(...args)=>execFileSync(process.execPath,[runner,...args],{stdio:'pipe'});run();
   const manifest=JSON.parse(await readFile(join(root,'jobs/demand-pages.json'),'utf8'));assert.equal(manifest.paths.length,12);
   for(const path of manifest.paths){const html=await readFile(join(root,path,'index.html'),'utf8');assert(html.includes('FAQPage'));assert(!html.includes('JobPosting'));}
+  const existingPage=join(root,'jobs/data-analyst/texas/index.html');
+  const sized=await readFile(existingPage,'utf8');
+  const oldLogo='<img src="/favicon.svg" alt="">';
+  const sizedLogo='<img src="/favicon.svg" width="36" height="36" alt="">';
+  assert(sized.includes(sizedLogo));
+  const savedFreshness=await readFile(join(root,'jobs/seo-freshness.json'),'utf8');
+  await writeFile(existingPage,sized.replace(sizedLogo,oldLogo));
+  run();
+  assert.equal(await readFile(existingPage,'utf8'),sized);
+  assert.equal(await readFile(join(root,'jobs/seo-freshness.json'),'utf8'),savedFreshness);
   const h1b=await readFile(join(root,'h1b/index.html'),'utf8');assert(h1b.includes('6 employers'));assert(!h1b.includes('(0)'));
   const entry=await readFile(join(root,'jobs/entry-level/index.html'),'utf8');assert(entry.includes('6 jobs + 1 internship'));assert(entry.includes('Browse roles and locations'));
   const llms=await readFile(join(root,'llms.txt'),'utf8');for(const path of ['/jobs/remote/','/jobs/entry-level/','/salaries/','/h1b/'])assert(llms.includes('https://fortunejobsai.com'+path));
