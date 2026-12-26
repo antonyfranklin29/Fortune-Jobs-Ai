@@ -90931,7 +90931,7 @@
   "alabama title loans, inc": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-22T01:26:08.875Z",
+    "checked_at": "2026-12-26T15:00:19.328Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -103769,7 +103769,7 @@
   "bdi": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-25T18:43:02.243Z",
+    "checked_at": "2026-12-26T15:00:20.504Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -103803,7 +103803,7 @@
   "cognition": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-25T18:43:02.660Z",
+    "checked_at": "2026-12-26T15:00:21.127Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -103816,22 +103816,22 @@
       },
       {
         "name": "Cognition",
+        "domain": "cognitionvp.com"
+      },
+      {
+        "name": "Cognition",
         "domain": "cognitionstudio.com"
       },
       {
         "name": "Cognition",
-        "domain": "gocognition.com"
-      },
-      {
-        "name": "COGNITION",
-        "domain": "cognitionlabs.io"
+        "domain": "cognitionhq.com"
       }
     ]
   },
   "constellation technologies": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-25T18:43:02.893Z",
+    "checked_at": "2026-12-26T15:00:21.708Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -103843,16 +103843,16 @@
         "domain": "constellationtechnologies.com.au"
       },
       {
-        "name": "Constellation Technologies",
-        "domain": "constellation.global"
+        "name": "Constellation",
+        "domain": "constellationenergy.com"
       },
       {
         "name": "Constellation Technologies",
         "domain": "jamseekapp.com"
       },
       {
-        "name": "Constellation",
-        "domain": "constellationenergy.com"
+        "name": "Constellation Brands",
+        "domain": "cbrands.com"
       }
     ]
   },
@@ -103899,7 +103899,7 @@
   "invicti security": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-25T18:43:03.833Z",
+    "checked_at": "2026-12-26T15:00:24.011Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -103919,15 +103919,15 @@
         "domain": "abnormalsecurity.com"
       },
       {
-        "name": "Keeper Security",
-        "domain": "keepersecurity.com"
+        "name": "Sign in to Invicti Enterprise",
+        "domain": "netsparkercloud.com"
       }
     ]
   },
   "leaders group/ sports business journal": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-25T18:43:04.055Z",
+    "checked_at": "2026-12-26T15:00:24.412Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -103961,7 +103961,7 @@
   "weekday ai": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-25T18:43:04.458Z",
+    "checked_at": "2026-12-26T15:00:26.990Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -219009,6 +219009,683 @@
       {
         "name": "LLC Insurance Agency",
         "domain": "llc-ins.com"
+      }
+    ]
+  },
+  "agrace": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-26T15:00:19.112Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Agrace",
+        "domain": "agrace.org"
+      },
+      {
+        "name": "agrace",
+        "domain": "agrace.com"
+      }
+    ]
+  },
+  "andreessen horowitz": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-26T15:00:19.533Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Andreessen Horowitz",
+        "domain": "a16z.com"
+      },
+      {
+        "name": "The Horowitz Andreessen Academy",
+        "domain": "theacademysf.com"
+      },
+      {
+        "name": "Horowitz",
+        "domain": "s-horowitz.com"
+      },
+      {
+        "name": "Horowitz",
+        "domain": "horowitz-ullmann.net"
+      },
+      {
+        "name": "Pflegeteam Andreessen",
+        "domain": "pflegedienst-marienhafe.de"
+      }
+    ]
+  },
+  "arizona kidney disease & hypertension centers": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-26T15:00:19.730Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Arizona Kidney Disease & Hypertension Center",
+        "domain": "akdhc.com"
+      },
+      {
+        "name": "KIDNEY DISEASE",
+        "domain": "kidneydiseasems.com"
+      },
+      {
+        "name": "Kidney Hypertension Clinic",
+        "domain": "kidneyhypertension.net"
+      },
+      {
+        "name": "Kidney Disease Consultants",
+        "domain": "kidneydiseasemd.com"
+      },
+      {
+        "name": "Boise Kidney & Hypertension Institute",
+        "domain": "boisekidney.com"
+      }
+    ]
+  },
+  "arrivia": {
+    "status": "matched",
+    "domain": "arrivia.com",
+    "checked_at": "2026-12-26T15:00:19.932Z",
+    "resolver_version": 2
+  },
+  "ascend bank": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-26T15:00:20.134Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Ascend Bank",
+        "domain": "ascend.bank"
+      },
+      {
+        "name": "Ascend",
+        "domain": "ascendtogether.com"
+      },
+      {
+        "name": "Ascend",
+        "domain": "useascend.com"
+      },
+      {
+        "name": "Ascend",
+        "domain": "ascend.io"
+      },
+      {
+        "name": "Ascend",
+        "domain": "ascendleadership.org"
+      }
+    ]
+  },
+  "awg enterprises": {
+    "status": "matched",
+    "domain": "awgenterprises.com",
+    "checked_at": "2026-12-26T15:00:20.320Z",
+    "resolver_version": 2
+  },
+  "boone county health center": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-26T15:00:20.712Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Boone County Health Center",
+        "domain": "boonecohealth.org"
+      },
+      {
+        "name": "Boone County",
+        "domain": "boonecountyky.org"
+      },
+      {
+        "name": "Boone Health",
+        "domain": "boone.health"
+      },
+      {
+        "name": "Boone County",
+        "domain": "boonemo.gov"
+      },
+      {
+        "name": "Boone County",
+        "domain": "boonecountyne.gov"
+      }
+    ]
+  },
+  "cadence design systems, inc.": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-26T15:00:20.931Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Cadence Design Systems",
+        "domain": "cadence.com"
+      },
+      {
+        "name": "Cadence Design Systems",
+        "domain": "cadence.co.in"
+      },
+      {
+        "name": "Cadence Design",
+        "domain": "cadencedesign.com"
+      },
+      {
+        "name": "Cadence design",
+        "domain": "cadence-studio.com"
+      },
+      {
+        "name": "Cadence",
+        "domain": "keepyourcadence.com"
+      }
+    ]
+  },
+  "commandengines": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-26T15:00:21.309Z",
+    "resolver_version": 2,
+    "candidates": []
+  },
+  "comtech telecommunications": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-26T15:00:21.512Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Comtech Telecommunications Corp",
+        "domain": "comtech.com"
+      },
+      {
+        "name": "Comtech",
+        "domain": "comtech.ca"
+      },
+      {
+        "name": "ComTech",
+        "domain": "comtechnc.com"
+      },
+      {
+        "name": "ComTech",
+        "domain": "comtechmax.com"
+      },
+      {
+        "name": "comtech",
+        "domain": "comtech-mct.com"
+      }
+    ]
+  },
+  "eagle mountain international church, inc.": {
+    "status": "matched",
+    "domain": "eaglemountaininternationalchurch.com",
+    "checked_at": "2026-12-26T15:00:21.937Z",
+    "resolver_version": 2
+  },
+  "early warning services, llc": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-26T15:00:22.161Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Early Warning",
+        "domain": "earlywarning.dk"
+      },
+      {
+        "name": "Early Warning®",
+        "domain": "earlywarning.com"
+      },
+      {
+        "name": "Early Warning Electromechanical Services LLC",
+        "domain": "earlywarning.ae"
+      },
+      {
+        "name": "Early Warning Labs",
+        "domain": "earlywarninglabs.com"
+      },
+      {
+        "name": "Early Warning Network",
+        "domain": "earlywarningnetwork.com.au"
+      }
+    ]
+  },
+  "equity bank": {
+    "status": "matched",
+    "domain": "equitybank.com",
+    "checked_at": "2026-12-26T15:00:22.354Z",
+    "resolver_version": 2
+  },
+  "ewing marion kauffman foundation": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-26T15:00:22.550Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Ewing Marion Kauffman School",
+        "domain": "kauffmanschool.org"
+      },
+      {
+        "name": "Kauffman",
+        "domain": "kauffman.org"
+      },
+      {
+        "name": "Kauffman",
+        "domain": "kauffmaninc.com"
+      },
+      {
+        "name": "Ewing",
+        "domain": "ewingfoley.com"
+      },
+      {
+        "name": "Kauffman",
+        "domain": "chkauffman.com"
+      }
+    ]
+  },
+  "fabrion": {
+    "status": "matched",
+    "domain": "fabrion.com",
+    "checked_at": "2026-12-26T15:00:22.730Z",
+    "resolver_version": 2
+  },
+  "fieldguide": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-26T15:00:22.913Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Fieldguide",
+        "domain": "fieldguide.com"
+      },
+      {
+        "name": "Fieldguide",
+        "domain": "fieldguide.ai"
+      },
+      {
+        "name": "Fieldguide",
+        "domain": "findplaymake.com"
+      },
+      {
+        "name": "FieldGuide IT",
+        "domain": "fieldguide.it"
+      },
+      {
+        "name": "Fieldguide Strategies",
+        "domain": "fieldguide-strategies.com"
+      }
+    ]
+  },
+  "g&w electric": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-26T15:00:23.202Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "W Electric",
+        "domain": "aandwelectric.com"
+      },
+      {
+        "name": "W Electric",
+        "domain": "k-welectric.com"
+      },
+      {
+        "name": "G Electric",
+        "domain": "jandgelectricco.com"
+      },
+      {
+        "name": "W ELECTRIC",
+        "domain": "kwelectricinc.com"
+      },
+      {
+        "name": "G&W Products",
+        "domain": "gandwproductsinc.com"
+      }
+    ]
+  },
+  "global it investors inc dba technoval alliance": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-26T15:00:23.432Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Technoval Alliance",
+        "domain": "technovalusa.com"
+      },
+      {
+        "name": "Viking Global Investors",
+        "domain": "vikingglobal.com"
+      },
+      {
+        "name": "Allianz Global Investors",
+        "domain": "allianzgi.com"
+      },
+      {
+        "name": "Global Investors",
+        "domain": "globalinvestors.com.eg"
+      },
+      {
+        "name": "Alliance Global",
+        "domain": "allianceglobalinc.com"
+      }
+    ]
+  },
+  "globus medical": {
+    "status": "matched",
+    "domain": "globusmedical.com",
+    "checked_at": "2026-12-26T15:00:23.631Z",
+    "resolver_version": 2
+  },
+  "intuitsolutions": {
+    "status": "matched",
+    "domain": "intuitsolutions.net",
+    "checked_at": "2026-12-26T15:00:23.814Z",
+    "resolver_version": 2
+  },
+  "kinetic staffing": {
+    "status": "matched",
+    "domain": "kineticstaffing.com",
+    "checked_at": "2026-12-26T15:00:24.199Z",
+    "resolver_version": 2
+  },
+  "lucid consulting group": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-26T15:00:24.623Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Lucid Consulting Group",
+        "domain": "lucidconsulting.co"
+      },
+      {
+        "name": "Lucid Consulting",
+        "domain": "lucidconsulting.com"
+      },
+      {
+        "name": "Lucid Group",
+        "domain": "lucidgroup.co.uk"
+      },
+      {
+        "name": "Lucid",
+        "domain": "lucid.app"
+      },
+      {
+        "name": "Lucid Consulting Australia",
+        "domain": "lucidconsulting.com.au"
+      }
+    ]
+  },
+  "mta solutions": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-26T15:00:24.829Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "MTA",
+        "domain": "mta.info"
+      },
+      {
+        "name": "MTA",
+        "domain": "mtasolutions.com"
+      },
+      {
+        "name": "MTA",
+        "domain": "mtatravel.com.au"
+      },
+      {
+        "name": "MTA",
+        "domain": "mta.it"
+      },
+      {
+        "name": "MTA Solutions",
+        "domain": "mta-solutions.it"
+      }
+    ]
+  },
+  "opentext": {
+    "status": "matched",
+    "domain": "opentext.com",
+    "checked_at": "2026-12-26T15:00:25.016Z",
+    "resolver_version": 2
+  },
+  "philo": {
+    "status": "matched",
+    "domain": "philo.com",
+    "checked_at": "2026-12-26T15:00:25.202Z",
+    "resolver_version": 2
+  },
+  "publicis media": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-26T15:00:25.396Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Publicis Media",
+        "domain": "publicismediafrance.com"
+      },
+      {
+        "name": "Publicis Health Media",
+        "domain": "phm.com"
+      },
+      {
+        "name": "Publicis",
+        "domain": "publicisna.com"
+      },
+      {
+        "name": "Publicis Media Germany",
+        "domain": "publicismedia.de"
+      },
+      {
+        "name": "Publicis Media Austria",
+        "domain": "publicismedia.at"
+      }
+    ]
+  },
+  "puc schools": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-26T15:00:25.589Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "PUC",
+        "domain": "puc-rio.br"
+      },
+      {
+        "name": "PUC",
+        "domain": "puc.cl"
+      },
+      {
+        "name": "PUC Minas",
+        "domain": "pucminas.br"
+      },
+      {
+        "name": "PUC Schools - Partnerships to Uplift Communities Schools",
+        "domain": "pucschools.org"
+      },
+      {
+        "name": "PUC National",
+        "domain": "pucnational.org"
+      }
+    ]
+  },
+  "risant health": {
+    "status": "matched",
+    "domain": "risanthealth.org",
+    "checked_at": "2026-12-26T15:00:25.787Z",
+    "resolver_version": 2
+  },
+  "schlumberger": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-26T15:00:25.972Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "schlumberger",
+        "domain": "nsc-schlumberger.com"
+      },
+      {
+        "name": "Schlumberger GmbH",
+        "domain": "schlumberger-ulm.de"
+      },
+      {
+        "name": "Schlumberger Wein",
+        "domain": "schlumberger.at"
+      },
+      {
+        "name": "slbiop.com",
+        "domain": "slbiop.com"
+      },
+      {
+        "name": "Schlumberger Foundation",
+        "domain": "schlumbergerfoundation.com"
+      }
+    ]
+  },
+  "sedgwick county": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-26T15:00:26.168Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Sedgwick",
+        "domain": "sedgwick.com"
+      },
+      {
+        "name": "Sedgwick County Government",
+        "domain": "sedgwickcounty.org"
+      },
+      {
+        "name": "Sedgwick County Zoo",
+        "domain": "scz.org"
+      },
+      {
+        "name": "Sedgwick",
+        "domain": "sedgwickheating.com"
+      },
+      {
+        "name": "Sedgwick",
+        "domain": "sedgwickmco.com"
+      }
+    ]
+  },
+  "sigma computing": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-26T15:00:26.359Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Sigma Computing Solutions",
+        "domain": "sigmasolutions.co.in"
+      },
+      {
+        "name": "Sigma",
+        "domain": "sigmacomputing.com"
+      },
+      {
+        "name": "SIGMA",
+        "domain": "sigmaphoto.com"
+      },
+      {
+        "name": "Sigma",
+        "domain": "sigmafoods.com"
+      },
+      {
+        "name": "Sigma Informatique",
+        "domain": "sigma.fr"
+      }
+    ]
+  },
+  "tway trustway services": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-26T15:00:26.573Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Trustway",
+        "domain": "trustwayaccounting.com"
+      },
+      {
+        "name": "Tway",
+        "domain": "twaytravel.com"
+      },
+      {
+        "name": "Tway IT Services",
+        "domain": "twayitservices.in"
+      },
+      {
+        "name": "Trustway Marketing",
+        "domain": "trustway.marketing"
+      },
+      {
+        "name": "Trustway Insurance",
+        "domain": "trustwayinsurance.com"
+      }
+    ]
+  },
+  "united states cold storage inc": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-26T15:00:26.781Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "United Cold Storage",
+        "domain": "unitedcold.com"
+      },
+      {
+        "name": "Cold Storage",
+        "domain": "hasillaut.com"
+      },
+      {
+        "name": "Cold Storage",
+        "domain": "swscoldstorage.com"
+      },
+      {
+        "name": "United States Courts",
+        "domain": "uscourts.gov"
+      },
+      {
+        "name": "United States",
+        "domain": "citywidesales.com"
+      }
+    ]
+  },
+  "zebra technologies corporation": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-26T15:00:27.249Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Zebra Technologies",
+        "domain": "zebra.com"
+      },
+      {
+        "name": "Zebra Technologies",
+        "domain": "zebratech.co.il"
+      },
+      {
+        "name": "Zebra Pen Corporation",
+        "domain": "zebrapen.com"
+      },
+      {
+        "name": "Zebra",
+        "domain": "zbr.global"
+      },
+      {
+        "name": "Zebra Medical Technologies",
+        "domain": "zebramedtech.com"
       }
     ]
   }
