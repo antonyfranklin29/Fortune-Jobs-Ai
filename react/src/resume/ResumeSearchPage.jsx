@@ -134,6 +134,7 @@ export function ResumeSearchPage() {
       <main>
         <h1>{scoreContent.heading}</h1><p className="intro score-answer">{scoreContent.answer}</p>
         <p className="intro">Upload a resume or enter your experience and skills yourself. We’ll show an explainable fit estimate when a job listing has enough detail. You can also <a href="find-jobs.html?resume=0">search jobs without adding any details</a>.</p>
+        <p className="intro"><a href="./ai-studio.html">Explore AI Studio</a> for interview preparation, tailored application materials and skill planning.</p>
         <section className="panel">
           <h2>Choose how to start</h2>
           <label className="drop" htmlFor="guestResumeFile"><strong>📄 Upload your resume</strong><span>Text-based PDF or DOCX · up to 5 MB</span><span>Review the detected details before matching</span></label>

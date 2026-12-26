@@ -40,3 +40,34 @@ test('homepage crawler content links directly to current sitemap hubs',async()=>
  assert(links(published).length>=10);
  for(const path of links(published))assert(sitemap.includes('<loc>https://fortunejobsai.com'+path+'</loc>'));
 });
+
+test('AI Studio is indexed in the sitemap with visible static headings and inbound links',async()=>{
+ const html=await readFile(new URL('../ai-studio.html',import.meta.url),'utf8');
+ const sitemap=await readFile(new URL('../sitemap.xml',import.meta.url),'utf8');
+ assert.equal([...html.matchAll(/<h1>/g)].length,1);
+ for(const title of ['Resume tools','Tools for any job','Plan your next role']) assert(html.includes('<h2>'+title+'</h2>'));
+ assert(sitemap.includes('<loc>https://fortunejobsai.com/ai-studio.html</loc>'));
+ for(const file of ['index.html','resume-search.html']){
+  const inbound=await readFile(new URL('../'+file,import.meta.url),'utf8');
+  assert.match(inbound,/<a href="\/ai-studio.html">/);
+ }
+});
+
+test('find-jobs and resume-builder publish substantive static introductions and useful links',async()=>{
+ for(const file of ['find-jobs.html','resume-builder.html']){
+  const html=await readFile(new URL('../'+file,import.meta.url),'utf8');
+  const page=inspect(html,'https://fortunejobsai.com/'+file);
+  assert.equal(page.h1.length,1);
+  assert(page.words>=80, file+' has '+page.words+' words');
+  for(const target of ['/jobs/','/resume-search.html','/ai-studio.html']) assert(page.links.includes(target),file+' → '+target);
+ }
+});
+
+test('homepage preloads the same mobile artwork as its first visible banner',async()=>{
+ const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ const mobile=html.match(/<link rel="preload" as="image" media="\(max-width: 700px\)" href="([^"]+)" fetchpriority="high">/)?.[1];
+ assert(mobile);
+ assert(html.includes('<source media="(max-width: 700px)" srcset="'+mobile+'">'));
+ assert.match(html,/<link rel="preload" as="font"[^>]+crossorigin[^>]*>/);
+ await readFile(new URL('../'+mobile.replace(/^\.\//,''),import.meta.url));
+});

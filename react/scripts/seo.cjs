@@ -81,11 +81,16 @@ const root = path.resolve(__dirname, '..');
 async function main() {
 const {HOME_FAQ, HOME_ANSWER} = await import('../src/seeker/homeFaq.js');
 const {HOME_JOB_LINKS} = await import('../src/seeker/homeJobLinks.js');
+const {STUDIO_HEADING, STUDIO_INTRO, STUDIO_SECTIONS} = await import('../src/studio/studioIntro.js');
 for (const [file, p] of Object.entries(PAGES)) {
   const f = path.join(root, file);
   let html = fs.readFileSync(f, 'utf8');
   if(file==='index.html') {
     html=html.replace(/(<main class="prerender"[^>]*><h1>)[\s\S]*?(<\/h1><p>)[\s\S]*?<\/p>/, (_,open,close)=>open+'Free AI job search and ATS resume score'+close+esc(HOME_ANSWER)+'</p>');
+    // Match the first carousel slide so the same critical image can paint before hydration.
+    const initialBanner = '<a class="home-first-paint" href="/jobs/" aria-label="Browse jobs"><picture><source media="(max-width: 700px)" srcset="/src/seeker/banner-art/approved-01-mobile.webp"><img src="/src/seeker/banner-art/approved-01.webp" width="1344" height="756" alt="" fetchpriority="high"></picture></a>';
+    html=html.replace(/<a class="home-first-paint"[\s\S]*?<\/a>/,'')
+      .replace(/(<main class="prerender"[^>]*><h1>[\s\S]*?<\/h1><p>[\s\S]*?<\/p>)/,'$1'+initialBanner);
     const sitemap = fs.readFileSync(path.join(root,'..','sitemap.xml'),'utf8');
     const links = HOME_JOB_LINKS.filter(([href]) => sitemap.includes('<loc>'+SITE+href+'</loc>'));
     const directory = '<section aria-label="Browse jobs and salaries"><h2>Browse jobs and salaries</h2><ul>'+
@@ -94,20 +99,38 @@ for (const [file, p] of Object.entries(PAGES)) {
       .replace('<h2>Frequently asked questions</h2>',directory+'<h2>Frequently asked questions</h2>');
     html=html.replace(/(<h2>Frequently asked questions<\/h2>)[\s\S]*?(<\/main>)/, (_,open,close)=>open+HOME_FAQ.map(({q,a})=>'<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>').join('')+close);
   }
+  if(file==='index.html') {
+    html=html.replace(/(<\/main>)(?:<footer class="prerender">[\s\S]*?<\/footer>)?/, '$1<footer class="prerender"><a href="/ai-studio.html">AI Studio</a></footer>');
+  }
+  if(file==='ai-studio.html') {
+    const sections = [
+      [STUDIO_SECTIONS.resume, '<a href="/resume-builder.html">Resume builder</a> · <a href="/resume-search.html">Free ATS resume score</a>'],
+      [STUDIO_SECTIONS.job, 'Use a job description to prepare a cover letter, tailor your resume or practice an interview.'],
+      [STUDIO_SECTIONS.skills, 'Use your resume to see which skills to work on for your next role.'],
+    ];
+    const content = '<main class="prerender"><h1>'+esc(STUDIO_HEADING)+'</h1><p>'+esc(STUDIO_INTRO)+'</p>'+
+      sections.map(([title,body])=>'<section><h2>'+esc(title)+'</h2><p>'+body+'</p></section>').join('')+'</main>';
+    html=html.replace(/(<div id="root">)[\s\S]*?(<\/div>)/,'$1'+content+'$2');
+  }
   if(file==='resume-search.html'){
     const score=JSON.parse(fs.readFileSync(path.join(root,'src/resume/score-content.json'),'utf8'));
-    const block='<style>.prerender{visibility:hidden;animation:fja-prerender 0s 4s forwards}@keyframes fja-prerender{to{visibility:visible}}</style><main class="prerender" style="max-width:760px;margin:auto;padding:24px;font-family:Inter,Arial,sans-serif;color:#10243b"><h1>'+esc(score.heading)+'</h1><p>'+esc(score.answer)+'</p><h2>Frequently asked questions</h2>'+score.faq.map(({q,a})=>'<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>').join('')+'<p><a href="/privacy.html">Privacy Policy</a></p></main>';
+    const block='<style>.prerender{visibility:hidden;animation:fja-prerender 0s 4s forwards}@keyframes fja-prerender{to{visibility:visible}}</style><main class="prerender" style="max-width:760px;margin:auto;padding:24px;font-family:Inter,Arial,sans-serif;color:#10243b"><h1>'+esc(score.heading)+'</h1><p>'+esc(score.answer)+'</p><p><a href="/ai-studio.html">Explore AI Studio</a> for interview preparation, tailored application materials and skill planning.</p><h2>Frequently asked questions</h2>'+score.faq.map(({q,a})=>'<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>').join('')+'<p><a href="/privacy.html">Privacy Policy</a></p></main>';
     html=html.replace(/(<div id="root">)[\s\S]*?(<\/div>)/,'$1'+block+'$2');
   }
   if(['find-jobs.html','resume-builder.html','contact.html','privacy.html','terms.html'].includes(file)){
     const copy={
-      'find-jobs.html':['Find jobs by role and location','Search the Fortune Jobs AI job portal by job title, skill, company, city or state. Quick Match uses our saved catalogue. You can search without uploading a resume. Add your experience or use the resume tools if you want a fit estimate. Review each original posting for current requirements and application instructions.','Browse jobs by state and city','https://fortunejobsai.com/jobs/'],
-      'resume-builder.html':['Free resume builder','Build a resume from experience and qualifications you can verify. Review standard sections, check keyword gaps against a job description you provide, and download a PDF. The readiness score is guidance, not an employer ATS decision or a promise of an interview. You remain responsible for the facts you include.','Check your resume','/resume-search.html'],
+      'find-jobs.html':['Find jobs by role and location','Search the Fortune Jobs AI job portal by job title, skill, company, city or state. Quick Match uses our saved catalogue. You can search without uploading a resume. Add your experience or use the resume tools if you want a fit estimate. Start with a role and place, then use the filters to narrow the results by experience level or work setting. Review each original posting for current requirements and application instructions.','Browse jobs by state and city','/jobs/'],
+      'resume-builder.html':['Free resume builder','Build a resume from experience and qualifications you can verify. Review standard sections, check keyword gaps against a job description you provide, and download a PDF. Start with contact information, relevant experience, education and skills. Review a PDF preview before downloading. The readiness score is a guide to what you can revise before applying. Check every claim and include only skills and experience you can support.','Check your resume','/resume-search.html'],
       'contact.html':['Contact Fortune Jobs AI','Send questions, feedback or employer enquiries to info@fortunejobsai.com. Include enough context to explain a website problem, but do not send passwords, payment details or API keys. Fortune Jobs AI is a job portal operated by YOU DO LMS INC. Job availability and application requirements should be checked on each original posting.','About the job portal','/about.html'],
       'privacy.html':['Privacy Policy','Fortune Jobs AI is operated by YOU DO LMS INC. Accounts store the information you choose to save. Resume files saved to profiles use private storage. Some optional AI features send the information needed for the request to Anthropic. Stripe processes payments. Optional Google Analytics loads only after you allow it on a public page. Analytics preferences let you decline; browser privacy signals disable collection. This introduction does not replace the full Privacy Policy shown in the application.','Contact us about privacy','/contact.html'],
       'terms.html':['Terms of Use and Refund Policy','These terms cover the Fortune Jobs AI job portal operated by YOU DO LMS INC. Listings and AI suggestions should be checked before you rely on them. No result guarantees a job, interview or sponsorship. Pro subscription and refund details are described in the full terms shown in the application.','Contact us about these terms','/contact.html']
     }[file];
-    const fallback='<style>.prerender{visibility:hidden;animation:fja-prerender 0s 4s forwards}@keyframes fja-prerender{to{visibility:visible}}</style><main class="prerender" style="max-width:760px;margin:auto;padding:24px;font-family:Inter,Arial,sans-serif;color:#10243b"><h1>'+esc(copy[0])+'</h1><p>'+esc(copy[1])+'</p><p><a href="'+copy[3]+'">'+esc(copy[2])+'</a> · <a href="/application-tracker.html">Free application tracker</a> · <a href="/resume-builder.html">Resume builder</a> · <a href="/index.html">Home</a></p></main>';
+    const isJobTool = file==='find-jobs.html' || file==='resume-builder.html';
+    const related = isJobTool
+      ? [['/jobs/','Browse jobs by state and city'],['/resume-search.html','Check your ATS resume score'],['/ai-studio.html','Explore AI Studio']]
+      : [[copy[3],copy[2]],['/application-tracker.html','Free application tracker'],['/resume-builder.html','Resume builder'],['/index.html','Home']];
+    const relatedLinks = related.map(([href,label])=>'<a href="'+esc(href)+'">'+esc(label)+'</a>').join(' · ');
+    const fallback='<style>.prerender{visibility:hidden;animation:fja-prerender 0s 4s forwards}@keyframes fja-prerender{to{visibility:visible}}</style><main class="prerender" style="max-width:760px;margin:auto;padding:24px;font-family:Inter,Arial,sans-serif;color:#10243b"><h1>'+esc(copy[0])+'</h1><p>'+esc(copy[1])+'</p><p>'+relatedLinks+'</p></main>';
     html=html.replace(/(<div id="root">)[\s\S]*?(<\/div>)/,'$1'+fallback+'$2');
   }
   html = html.replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, '').replace(/<title>[^<]*<\/title>/, `<title>${esc(p.title)}</title>${head(file, p, html)}`);
