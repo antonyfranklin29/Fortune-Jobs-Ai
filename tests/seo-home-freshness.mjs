@@ -62,3 +62,12 @@ test('find-jobs and resume-builder publish substantive static introductions and 
   for(const target of ['/jobs/','/resume-search.html','/ai-studio.html']) assert(page.links.includes(target),file+' → '+target);
  }
 });
+
+test('homepage preloads the same mobile artwork as its first visible banner',async()=>{
+ const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ const mobile=html.match(/<link rel="preload" as="image" media="\(max-width: 700px\)" href="([^"]+)" fetchpriority="high">/)?.[1];
+ assert(mobile);
+ assert(html.includes('<source media="(max-width: 700px)" srcset="'+mobile+'">'));
+ assert.match(html,/<link rel="preload" as="font"[^>]+crossorigin[^>]*>/);
+ await readFile(new URL('../'+mobile.replace(/^\.\//,''),import.meta.url));
+});
