@@ -1,4 +1,4 @@
-import {freshness,staticSeoContent} from './seo-freshness.mjs';
+import {freshness,staticSeoContent,LEGACY_JOB_LOGO,SIZED_JOB_LOGO} from './seo-freshness.mjs';
 import {editorialSection,WEEK_FOCUS_PAGES,areaFaqWithEditorial} from '../jobs/editorial.mjs';
 import { access, mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
@@ -60,7 +60,7 @@ function page({ path, title, description, body, faq = [], faqOnly = false, noind
     '<script type="application/ld+json">' + schema + '</script>\n' +
     (faq.length ? '<script type="application/ld+json">' + JSON.stringify(faqSchema(faq)).replaceAll('<', '\\u003c') + '</script>\n' : '') +
     '<script defer src="/source-tracking.js"></script></head><body><header><nav aria-label="Main navigation">' +
-    '<a class="brand" href="/"><img src="/favicon.svg" alt="">Fortune Jobs <span class="brand-ai">AI</span></a>' +
+    '<a class="brand" href="/">'+SIZED_JOB_LOGO+'Fortune Jobs <span class="brand-ai">AI</span></a>' +
     '<a href="/find-jobs.html">Find jobs</a></nav></header><main>\n' +
     nav + '\n' + body + '\n</main><footer><a href="/jobs/">Jobs by state and city</a> · ' +
     '<a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></footer>' +
@@ -322,11 +322,15 @@ let oldFreshness={}, newFreshness={};
 async function writePage(path, html, evidence=[]) {
   const next=freshness(oldFreshness[path],html,new Date().toISOString().slice(0,10),evidence);
   newFreshness[path]=next;
-  // Keep the original snapshot, including its visible date, when substantive content is unchanged.
-  if(oldFreshness[path]?.digest===next.digest){
-    try { await readFile(join(ROOT,path.slice(1),'index.html')); return; } catch(error) {if(error.code!=='ENOENT')throw error;}
-  }
   const file = join(ROOT, path.slice(1), 'index.html');
+  // Reserve the logo space on older exports while preserving their snapshot and lastmod.
+  if(oldFreshness[path]?.digest===next.digest){
+    try {
+      const existing=await readFile(file,'utf8');
+      if(existing.includes(LEGACY_JOB_LOGO))await writeFile(file,existing.replace(LEGACY_JOB_LOGO,SIZED_JOB_LOGO));
+      return;
+    } catch(error) {if(error.code!=='ENOENT')throw error;}
+  }
   await mkdir(dirname(file), { recursive: true });
   await writeFile(file, html);
 }
