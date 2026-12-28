@@ -155,6 +155,19 @@ export function newestFirst(a, b) {
   return (Date.parse(b.posted_at) || 0) - (Date.parse(a.posted_at) || 0) || Number(b.id) - Number(a.id);
 }
 
+export function sanJoseMlListingGroups(rows) {
+  const exact = [];
+  const related = [];
+  for (const job of rows) {
+    const group = /\bmachine[ -]+learning[ -]+engineer\b/i.test(job.job_title) ? exact : related;
+    group.push(job);
+  }
+  return [
+    { label: 'Machine Learning Engineer openings', rows: exact },
+    { label: 'Related AI engineering openings', rows: related },
+  ].filter(group => group.rows.length);
+}
+
 export async function getAreaListings(config, target, now = Date.now()) {
   const rows = await readPages(config, { source: 'not.in.(remotive,himalayas)', canonical_role: 'eq.' + target.role, state_code: 'eq.' + target.state });
   return areaListings(rows.sort(newestFirst), target, now);
