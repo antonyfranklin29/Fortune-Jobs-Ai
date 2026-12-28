@@ -66,10 +66,13 @@ export function employerUrl(provider, raw, companySite) {
   return null;
 }
 
+const splitLocations = value => String(value || '').split(/;|\||\s\/\s|\bor\b|•/i);
+const usCountry = /^(?:usa?|u\.s\.a?\.?|united states(?: of america)?)$/i;
+
 // "San Francisco, CA; New York, NY" / "Austin, Texas, United States" / "NYC (Hybrid)" → first US state found.
 export function stateOf(locations, idx) {
   for (const loc of locations) {
-    for (const part of String(loc || '').split(/;|\||\s\/\s|\bor\b|•/i)) {
+    for (const part of splitLocations(loc)) {
       const clean = part.replace(/\([^)]*\)/g, ' ').replace(/,?\s*(united states( of america)?|usa|u\.s\.a?\.?|us)\s*$/i, '').replace(/\s+/g, ' ').trim();
       if (!clean) continue;
       const st = stateFromEvidence({ location: clean }, idx);
@@ -77,6 +80,34 @@ export function stateOf(locations, idx) {
     }
   }
   return null;
+}
+
+function ashbyUsLocation(locations, idx) {
+  let fallback = null;
+  for (const location of locations) {
+    const address = location?.address?.postalAddress;
+    const country = String(address?.addressCountry || '').trim();
+    const isUs = usCountry.test(country);
+    if (country && !isUs) continue;
+
+    const city = String(address?.addressLocality || '').trim();
+    const region = String(address?.addressRegion || '').trim();
+    const structured = city && region ? city + ', ' + region : isUs ? region : '';
+    for (const candidate of [structured, location?.location]) {
+      for (const part of splitLocations(candidate)) {
+        const label = strip(part, 200);
+        // Legacy postings may omit country. A bare ambiguous name such as
+        // Georgia needs either a city or an explicit US qualifier.
+        if (!isUs && !label.includes(',')) continue;
+        const state = stateOf([label], idx);
+        if (!state) continue;
+        const match = { state, label, workplace: location?.location };
+        if (isUs) return match;
+        fallback ||= match;
+      }
+    }
+  }
+  return fallback;
 }
 
 const strip = (v, n) => String(v ?? '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -96,10 +127,10 @@ export function extract(provider, j, board) {
       workplace: j.workplaceType || '', employment: j.categories?.commitment || null, description: j.descriptionPlain || null };
     case 'ashby': {
       if (j.isListed === false) return null;
-      const region = j.address?.postalAddress?.addressRegion, city = j.address?.postalAddress?.addressLocality;
       return {
         id: j.id || j.jobUrl, title: j.title, url: j.jobUrl,
-        locations: [city && region ? `${city}, ${region}` : region, j.location, ...(j.secondaryLocations || []).map((l) => l?.location)],
+        locations: [],
+        ashbyLocations: [j, ...(j.secondaryLocations || [])],
         posted: j.publishedAt, workplace: j.workplaceType || (j.isRemote ? 'remote' : ''), employment: j.employmentType || null,
         description: j.descriptionPlain || null };
     }
@@ -176,11 +207,12 @@ export function normalize(provider, raw, board, { roles, idx, fetchedAt, maxAgeD
   const roleId = classifyRole(title, roles);
   if (!roleId) return { reject: 'no_role' };
   const locations = j.locations.filter(Boolean).map((x) => strip(x, 200));
-  const state = stateOf(locations, idx);
+  const ashbyLocation = provider === 'ashby' ? ashbyUsLocation(j.ashbyLocations, idx) : null;
+  const state = provider === 'ashby' ? ashbyLocation?.state : stateOf(locations, idx);
   if (!state) return { reject: 'no_us_state' };
   const posted = parsePostedAt(j.posted, now);
   if (posted && now - new Date(posted) > maxAgeDays * 86400000) return { reject: 'too_old' };
-  const where = `${locations.join(' ')} ${j.workplace} ${title}`;
+  const where = `${ashbyLocation ? ashbyLocation.workplace || ashbyLocation.label : locations.join(' ')} ${j.workplace} ${title}`;
   const mode = /remote/i.test(where) ? 'remote' : /hybrid/i.test(where) ? 'hybrid' : null;
   const role = roles.find((r) => r.id === roleId);
   return { row: {
@@ -192,7 +224,7 @@ export function normalize(provider, raw, board, { roles, idx, fetchedAt, maxAgeD
     country: 'us',
     job_title: title,
     company: board.name,
-    location: locations[0] || null,
+    location: ashbyLocation?.label || locations[0] || null,
     salary: null,
     apply_url: url,
     source_url: url,

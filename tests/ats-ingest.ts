@@ -70,6 +70,45 @@ Deno.test("lever, ashby and smartrecruiters shapes", () => {
   assertEquals(normalize("smartrecruiters", { id: "d", name: "Cloud Engineer", location: { city: "Pune", country: "in" } }, board("smartrecruiters"), ctx).reject, "malformed_or_non_us");
 });
 
+Deno.test("Ashby rejects foreign countries that share US state names", () => {
+  const job = { id: "foxelli", title: "AI Engineer", jobUrl: "https://jobs.ashbyhq.com/acme/foxelli",
+    location: "Lithuania", workplaceType: "Remote",
+    address: { postalAddress: { addressLocality: "Vilnius", addressRegion: "Vilnius", addressCountry: "Lithuania" } },
+    secondaryLocations: [
+      { location: "Georgia", address: { postalAddress: { addressLocality: "Tbilisi", addressCountry: "Georgia" } } },
+    ],
+  };
+  assertEquals(normalize("ashby", job, board("ashby"), ctx).reject, "no_us_state");
+  assertEquals(normalize("ashby", { ...job, location: "Georgia", address: undefined, secondaryLocations: [] }, board("ashby"), ctx).reject, "no_us_state");
+});
+
+Deno.test("Ashby uses the same qualified US location for its state and display label", () => {
+  const job = { id: "mixed", title: "Software Engineer", jobUrl: "https://jobs.ashbyhq.com/acme/mixed",
+    location: "Remote - Europe",
+    address: { postalAddress: { addressLocality: "Toronto", addressRegion: "Ontario", addressCountry: "CA" } },
+    secondaryLocations: [
+      { location: "Austin, TX" },
+      { location: "New York, NY", address: { postalAddress: { addressLocality: "New York", addressRegion: "NY", addressCountry: "USA" } } },
+    ],
+  };
+  const result = normalize("ashby", job, board("ashby"), ctx);
+  assertEquals(result.row?.country, "us");
+  assertEquals(result.row?.state_code, "NY");
+  assertEquals(result.row?.location, "New York, NY");
+  assertEquals(result.row?.is_remote, false);
+  assertEquals(result.row?.apply_url, job.jobUrl);
+  const fallback = normalize("ashby", { ...job, secondaryLocations: [{ location: "Seattle, WA (Remote)" }] }, board("ashby"), ctx);
+  assertEquals(fallback.row?.state_code, "WA");
+  assertEquals(fallback.row?.location, "Seattle, WA (Remote)");
+  assertEquals(fallback.row?.is_remote, true);
+  const explicitGeorgia = normalize("ashby", { ...job, location: "Georgia",
+    address: { postalAddress: { addressCountry: "United States", addressRegion: "Georgia" } },
+    secondaryLocations: [],
+  }, board("ashby"), ctx);
+  assertEquals(explicitGeorgia.row?.state_code, "GA");
+  assertEquals(explicitGeorgia.row?.location, "Georgia");
+});
+
 Deno.test("no guessing: non-IT, non-US, stale and remote-without-state jobs are skipped", () => {
   const gh = (title: string, loc: string, posted = "2026-11-01T00:00:00Z") => normalize("greenhouse", { id: 1, title, absolute_url: "https://boards.greenhouse.io/acme/jobs/1", location: { name: loc }, first_published: posted }, board("greenhouse"), ctx);
   assertEquals(gh("Account Executive", "Chicago, IL").reject, "no_role");
