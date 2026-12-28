@@ -13,6 +13,7 @@ test('builds rule-safe posts from fresh real jobs',()=>{
   assert.equal(posts.length,1);
   const t=posts[0].text;
   assert.ok(t.includes(bold('NOW HIRING: REGISTERED NURSE - ICU')));
-  assert.ok(t.includes('🏢 Company: Mercy Health')&&t.includes('https://fortunejobsai.com/jobs/registered-nurse/georgia/'));
+  assert.ok(t.includes('🏢 Company: Mercy Health'));
+  const url=new URL(posts[0].url);assert.equal(url.pathname,'/results.html');assert.equal(url.searchParams.get('jobId'),'1');assert.equal(url.searchParams.get('source'),'adzuna');assert.equal(url.searchParams.get('mode'),'quick');assert.ok(t.includes(posts[0].url));
   for(const bad of [/straight from/i,/direct from the employer/i,/guarantee/i,/résumé/,/\d[\d,]*\+? (open )?jobs/i]) assert.doesNotMatch(t,bad);
 });

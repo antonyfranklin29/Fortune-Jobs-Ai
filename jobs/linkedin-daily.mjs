@@ -1,7 +1,7 @@
 // Daily 9 AM ET LinkedIn job post (Make scenario "LinkedIn daily job post 9 AM ET").
 // Each nightly SEO refresh writes social/linkedin-daily.json: one post per real,
-// recently posted job, taken from the top of an indexed role+state page, so the
-// linked page lists that job. Make picks posts[day index mod length].
+// recently posted job, taken from the top of an indexed role+state page. The
+// link opens that job's detail view in the app. Make picks posts[day index mod length].
 // Rules: job portal wording only, no job counts, no pay (not parsed here),
 // never "straight from employers", never Jobg8 as the employer.
 import { advertiserName } from './geo.mjs';
@@ -32,12 +32,25 @@ export function linkedinPost(job, target, url) {
     '📍 Location: ' + where,
     '🗓️ Posted: ' + day(job.posted_at),
     '',
-    'See this role and more ' + target.title + ' openings in ' + target.stateName + ' on Fortune Jobs AI, a free job portal. Check your resume’s ATS score and track every application in one place.',
+    'See the full job on Fortune Jobs AI, a free job portal. Use the AI coach to tailor your resume, write a cover letter and prep for the interview, then apply.',
     '',
     '👉 ' + url,
     '',
     ['#Hiring', tag(target.title + 'Jobs'), tag(target.stateName + 'Jobs'), '#JobSearch', '#FortuneJobsAI'].join(' '),
   ].join('\n');
+}
+
+// Opens the job's own detail view in the app (results.html?jobId=…&source=…),
+// the same link the site's "Copy link" button makes (react/src/seeker/jobLinks.js).
+export function jobUrl(job) {
+  const url = new URL('https://fortunejobsai.com/results.html');
+  url.searchParams.set('jobId', String(job.id));
+  url.searchParams.set('source', String(job.source || 'catalogue'));
+  url.searchParams.set('q', String(job.job_title).slice(0, 120));
+  if (job.location) url.searchParams.set('location', String(job.location).slice(0, 120));
+  url.searchParams.set('mode', 'quick');
+  url.searchParams.set('country', 'us');
+  return url.href;
 }
 
 export function pickLinkedInPosts(statePages, pathFor, now, limit = 28) {
@@ -58,8 +71,9 @@ export function pickLinkedInPosts(statePages, pathFor, now, limit = 28) {
     for (const role of roles) {
       const pick = byRole.get(role)[round];
       if (!pick || posts.length >= limit) continue;
-      const url = 'https://fortunejobsai.com' + pathFor(pick.target);
-      posts.push({ job_id: String(pick.job.id), role: pick.target.title, state: pick.target.stateName, url, text: linkedinPost(pick.job, pick.target, url) });
+      if (!/^[1-9]\d{0,19}$/.test(String(pick.job.id))) continue;
+      const url = jobUrl(pick.job);
+      posts.push({ job_id: String(pick.job.id), role: pick.target.title, state: pick.target.stateName, url, page: 'https://fortunejobsai.com' + pathFor(pick.target), text: linkedinPost(pick.job, pick.target, url) });
     }
   }
   return posts;
