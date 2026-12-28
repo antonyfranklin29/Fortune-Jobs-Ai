@@ -33,6 +33,14 @@ const slug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/
 const statePath = ({ role, stateName }) => '/jobs/' + role + '/' + slug(stateName) + '/';
 const areaPath = target => target.city ? cityPath(target) : statePath(target);
 const areaName = ({ city, state, stateName }) => city ? city + ', ' + state : stateName;
+const seattleMlPath = '/jobs/machine-learning-engineer/seattle-wa/';
+const seattleMlTitle = 'Machine Learning Engineer Jobs in Seattle, WA';
+const seattleMlDescription = 'Browse open Machine Learning Engineer jobs in Seattle, WA. Compare responsibilities, work arrangements and listed pay before applying.';
+const seattleMlIntro = 'Browse Machine Learning Engineer jobs in Seattle, Washington. Look for roles in simulation, planning and AI infrastructure. Check each posting for the worksite, experience requirements and listed pay. If you’re open to a wider search, explore roles across Washington or browse remote openings.';
+const seattleMlFaq = {
+  q: 'Can I search beyond Seattle?',
+  a: 'Use the Washington jobs page to widen your search, or browse remote roles. Check the original posting for location and worksite requirements.',
+};
 const directoryState = state => '/jobs/#state-' + state.toLowerCase();
 const link = (path, label) => '<a href="' + escape(path) + '">' + escape(label) + '</a>';
 const siteSearch = ({ title, city, state }) => '/results.html?' + new URLSearchParams({
@@ -280,10 +288,12 @@ export function renderArea(target, rows, details, date, related = [], now = Date
   const path = areaPath(target);
   const indexable = count >= (city ? MIN_CITY_JOBS : statePageMinimum(role));
   const isNycBusinessAnalyst = indexable && path === '/jobs/business-analyst/new-york-ny/';
+  const isSeattleMl = indexable && path === seattleMlPath;
   const facts = areaFacts(rows, role);
   const top = TOP_JOB_PAGES.has(path) ? topAnswer({title:target.title,role,place,rows,date}) : null;
   if(top) facts.pay=top.pay;
-  const faq = areaFaqWithEditorial(path, top ? top.faq : indexable ? areaFaq(target, facts, date, place, rows) : []);
+  const baseFaq = top ? top.faq : indexable ? areaFaq(target, facts, date, place, rows) : [];
+  const faq = areaFaqWithEditorial(path, isSeattleMl ? [...baseFaq, seattleMlFaq] : baseFaq);
   const visible = rows.slice(0, DISPLAY_LIMIT);
   const detailIds = rows.filter(job => details.has(String(job.id))).map(job => job.id);
   const items = listingCards(rows, details);
@@ -293,20 +303,29 @@ export function renderArea(target, rows, details, date, related = [], now = Date
   const relatedLinks = related.length ? '<h2>Related job searches</h2><ul>' + related.map(({ target }) =>
     '<li>' + link(areaPath(target), target.title + ' jobs in ' + areaName(target)) + '</li>').join('') + '</ul>' : '';
   const locationSearch = focusedSearch({...target,path});
-  const defaultSearch = locationSearch ? '' : '<p>' + link(siteSearch(target), city ? 'Search this city in Quick Match' : 'Search this role nationwide') + '</p>';
+  const searchLabel = isSeattleMl ? 'Search Seattle Machine Learning Engineer jobs'
+    : city ? 'Search this city in Quick Match' : 'Search this role nationwide';
+  const defaultSearch = locationSearch ? '' : '<p>' + link(siteSearch(target), searchLabel) + '</p>';
   const nycIntro = 'Browse Business Analyst openings in New York City. Look for roles in data and reporting, business systems, and financial services. Check each posting for the work location, experience requirements, work arrangement, and any listed pay before you apply.';
   const nycLinks = [
     ['/jobs/business-analyst/new-york/', 'New York State Business Analyst jobs'],
     ['/jobs/entry-level/business-analyst/', 'Entry-level Business Analyst jobs'],
     ['/salaries/business-analyst/new-york/', 'New York Business Analyst salaries'],
   ].filter(([url]) => discoveryPaths.has(url));
-  const searchLinks = isNycBusinessAnalyst
-    ? (nycLinks.length ? '<nav class="discovery-chips" aria-label="Related Business Analyst pages">' +
-      nycLinks.map(([url, label]) => link(url, label)).join(' ') + '</nav>' : '')
+  const seattleLinks = [
+    ['/jobs/machine-learning-engineer/washington/', 'Washington Machine Learning Engineer jobs'],
+    ['/jobs/entry-level/machine-learning-engineer/', 'Entry-level Machine Learning Engineer jobs'],
+    ['/salaries/machine-learning-engineer/washington/', 'Washington Machine Learning Engineer salaries'],
+  ].filter(([url]) => discoveryPaths.has(url));
+  const areaLinks = isSeattleMl ? seattleLinks : nycLinks;
+  const navLabel = isSeattleMl ? 'Related Machine Learning Engineer pages' : 'Related Business Analyst pages';
+  const searchLinks = isNycBusinessAnalyst || isSeattleMl
+    ? (areaLinks.length ? '<nav class="discovery-chips" aria-label="' + navLabel + '">' +
+      areaLinks.map(([url, label]) => link(url, label)).join(' ') + '</nav>' : '')
     : discoveryChips(target,discoveryPaths);
   const faqHtml = renderFaq(faq);
-  const body = '<h1>' + escape(isNycBusinessAnalyst ? 'Business Analyst Jobs in New York City' : heading) + '</h1><p class="geo-answer">' +
-    (isNycBusinessAnalyst ? escape(nycIntro) : top ? escape(top.answer) : indexable ? escape(answerBlock(target, facts, date, place)) : count ? 'Browse open ' + escape(target.title) + ' listings in ' + escape(place) + '. Use the original listing to confirm requirements and apply.' :
+  const body = '<h1>' + escape(isSeattleMl ? seattleMlTitle : isNycBusinessAnalyst ? 'Business Analyst Jobs in New York City' : heading) + '</h1><p class="geo-answer">' +
+    (isSeattleMl ? escape(seattleMlIntro) : isNycBusinessAnalyst ? escape(nycIntro) : top ? escape(top.answer) : indexable ? escape(answerBlock(target, facts, date, place)) : count ? 'Browse open ' + escape(target.title) + ' listings in ' + escape(place) + '. Use the original listing to confirm requirements and apply.' :
       'Our catalogue has no open ' + escape(target.title) + ' listings in ' + escape(place) + ' in this snapshot. Try a broader search.') +
     '</p>' + updatedLine(date) + locationSearch + searchLinks + defaultSearch +
     '<section aria-label="Open listings" data-job-page="area" data-city="' + escape(city || '') +
@@ -321,8 +340,8 @@ export function renderArea(target, rows, details, date, related = [], now = Date
   const description = indexable ? snippet([fmt(count) + ' open ' + target.title + ' jobs in ' + place + ', updated ' + dateLabel(date) + '.',
     facts.pay ? 'Listed pay: ' + shortPay(facts.pay) + '.' : '', hiring.length ? 'Hiring: ' + hiring.join(', ').replace(/\.$/, '') + '.' : '', 'See pay, requirements and the original posting.'])
     : 'Browse '+count+' open '+target.title+' jobs in '+place+'. Check listed pay and requirements, then review the original posting before applying.';
-  return page({ path, title: isNycBusinessAnalyst?'Business Analyst Jobs in NYC | Open Listings':seoTitle,
-    description: isNycBusinessAnalyst
+  return page({ path, title: isSeattleMl ? seattleMlTitle : isNycBusinessAnalyst?'Business Analyst Jobs in NYC | Open Listings':seoTitle,
+    description: isSeattleMl ? seattleMlDescription : isNycBusinessAnalyst
       ? 'Browse open Business Analyst jobs in New York City. Compare locations, experience requirements and listed pay, then check the original posting before applying.'
       : description,
     body, faq, noindex: !indexable, live: true,
