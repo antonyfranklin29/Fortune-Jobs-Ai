@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {areaFacts,answerBlock,areaFaq,faqSchema,parsedPay,percentile,hubAnswer,hubFaq,licenseAnswer} from '../jobs/geo.mjs';
 import {renderArea,renderHub,planHubs,planPages,hubDirectory,addSitemapUrls} from '../scripts/build-job-seo.mjs';
-import {openListing} from '../jobs/catalogue.mjs';
+import {areaListings,newestFirst,openListing} from '../jobs/catalogue.mjs';
 const date='2026-11-23',now=Date.parse(date+'T15:00:00Z');
 const {roles}=JSON.parse(readFileSync('config/job-roles.json','utf8'));
 const {regions}=JSON.parse(readFileSync('config/us-regions.json','utf8'));
@@ -146,4 +146,27 @@ test('only the indexable Seattle ML page gets the dedicated snippet and FAQ',()=
  assert.match(thin,/<meta name="robots" content="noindex,follow">/);
  assert.doesNotMatch(thin,/Can I search beyond Seattle/);
  assert.doesNotMatch(renderArea({...seattle,city:'Tacoma'},rows,new Set(),date),/Can I search beyond Seattle/);
+});
+
+test('Boston groups only the verified Roche Engineer II copies in the shared area catalogue',()=>{
+ const boston={role:'machine-learning-engineer',title:'Machine Learning Engineer',city:'Boston',state:'MA',stateName:'Massachusetts'};
+ const fixture=(id,fields={})=>row(id,{
+  id,canonical_role:boston.role,job_title:'Machine Learning Engineer II',
+  company:'Roche',location:'Boston, Suffolk County',state_code:'MA',source:'adzuna',...fields,
+ });
+ const postings=[fixture(57751),fixture(57750,{job_title:'Machine Learning Engineer III'}),
+  fixture(57752,{job_title:'Machine Learning Engineer III'}),fixture(57753,{salary:'$110,000–$210,000'}),
+  fixture(90001),fixture(90002,{company:'Other Employer'}),fixture(90003,{job_title:'Research Machine Learning Engineer'})];
+ const matched=areaListings(postings,boston,now);
+ assert.deepEqual(matched.map(job=>job.id),[57750,57752,57753,90001,90002,90003]);
+ assert.equal(matched.find(job=>job.id===57753).apply_url,postings[3].apply_url);
+ const backup=postings.map(job=>job.id===57753?{...job,closed_at:date}:job);
+ assert.equal(areaListings(backup,boston,now)[0].id,57751);
+ assert.deepEqual(areaListings(postings,{...boston,city:undefined},now),postings);
+ const generated=planPages(postings,roles,regions,now).cityPages
+  .find(({target})=>target.city==='Boston'&&target.role===boston.role);
+ assert.deepEqual(generated.rows,[...matched].sort(newestFirst));
+ const html=renderArea(generated.target,generated.rows,new Set(),date);
+ assert.match(html,/Showing 6 of 6 open listings/);
+ assert.equal([...html.matchAll(/<h2>Machine Learning Engineer III<\/h2>/g)].length,2);
 });
