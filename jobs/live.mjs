@@ -1,5 +1,5 @@
 import {
-  MIN_CITY_JOBS, MIN_STATE_JOBS, statePageMinimum, DISPLAY_LIMIT, applicationUrl, getAreaListings, getEmployerPostings, jobPosting, postingPath,
+  MIN_CITY_JOBS, MIN_STATE_JOBS, statePageMinimum, DISPLAY_LIMIT, applicationUrl, getAreaListings, getEmployerPostings, jobPosting, postingPath, sanJoseMlListingGroups,
 } from './catalogue.mjs';
 
 const panel = document.querySelector('[data-job-page]');
@@ -34,16 +34,16 @@ function applyLink(job, href = applicationUrl(job.apply_url), text = 'View origi
 
 async function refreshArea() {
   const { city, state, role } = panel.dataset;
-  const list = panel.querySelector('ul');
+  const groups = panel.querySelector('[data-listing-groups]');
   const status = panel.querySelector('[role="status"]');
   const detailIds = new Set(panel.dataset.detailIds.split(',').filter(Boolean));
   try {
     const rows = await getAreaListings(window.FJ_CONFIG, { city, state, role });
     if (rows.length < (city ? MIN_CITY_JOBS : statePageMinimum(role))) noindex();
-    const visible = rows.slice(0, DISPLAY_LIMIT);
-    list.replaceChildren(...visible.map(job => {
+    const visible = groups ? rows : rows.slice(0, DISPLAY_LIMIT);
+    const card = job => {
       const item = document.createElement('li');
-      const title = textElement('h2', job.job_title);
+      const title = textElement(groups ? 'h3' : 'h2', job.job_title);
       const meta = textElement('p', job.company + ' · ' + job.location);
       const link = detailIds.has(String(job.id))
         ? applyLink(job, postingPath(job.id), 'View job details')
@@ -53,7 +53,19 @@ async function refreshArea() {
       item.append(link);
       if (job.source === 'adzuna') item.append(' ', textElement('small', 'Job source: Adzuna'));
       return item;
-    }));
+    };
+    if (groups) {
+      groups.replaceChildren(...sanJoseMlListingGroups(visible).map(group => {
+        const section = document.createElement('section');
+        const list = document.createElement('ul');
+        list.className = 'listings';
+        list.append(...group.rows.map(card));
+        section.append(textElement('h2', group.label), list);
+        return section;
+      }));
+    } else {
+      panel.querySelector('ul').replaceChildren(...visible.map(card));
+    }
     status.textContent = rows.length
       ? 'Showing ' + visible.length + ' of ' + rows.length + ' open listings.'
       : 'No open listings match this area and role. Try a broader search.';

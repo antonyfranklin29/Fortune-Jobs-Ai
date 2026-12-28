@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {areaFacts,answerBlock,areaFaq,faqSchema,parsedPay,percentile,hubAnswer,hubFaq,licenseAnswer} from '../jobs/geo.mjs';
 import {renderArea,renderHub,planHubs,planPages,hubDirectory,addSitemapUrls} from '../scripts/build-job-seo.mjs';
-import {areaListings,newestFirst,openListing} from '../jobs/catalogue.mjs';
+import {areaListings,newestFirst,openListing,sanJoseMlListingGroups} from '../jobs/catalogue.mjs';
 const date='2026-11-23',now=Date.parse(date+'T15:00:00Z');
 const {roles}=JSON.parse(readFileSync('config/job-roles.json','utf8'));
 const {regions}=JSON.parse(readFileSync('config/us-regions.json','utf8'));
@@ -171,4 +171,33 @@ test('Boston groups the verified Roche II copies and excludes the two closed Roc
  assert.match(html,/Showing 5 of 5 open listings/);
  assert.equal([...html.matchAll(/<h2>Machine Learning Engineer III<\/h2>/g)].length,1);
  assert.doesNotMatch(html,/fixture\.test\/(?:57750|57752)"/);
+});
+
+test('San Jose groups all existing listings and keeps local copy scoped to the indexable URL',()=>{
+ const city={role:'machine-learning-engineer',title:'Machine Learning Engineer',city:'San Jose',state:'CA',stateName:'California'};
+ const jobs=Array.from({length:24},(_,i)=>row(i,{
+  job_title:i===1?'University Graduate - Machine Learning Engineer':i%2?'Applied Machine Learning Engineer':'AI Engineer',
+  canonical_role:city.role,location:'San Jose, CA',state_code:'CA',salary:'$160,000 / year',
+ }));
+ const paths=new Set(['/jobs/machine-learning-engineer/california/','/jobs/machine-learning-engineer/san-francisco-ca/','/jobs/entry-level/machine-learning-engineer/']);
+ const html=renderArea(city,jobs,new Set(),date,[],now,paths);
+ assert.match(html,/<title>Machine Learning Engineer Jobs in San Jose, CA<\/title>/);
+ assert.match(html,/<h1>Machine Learning Engineer Jobs in San Jose, CA<\/h1>/);
+ assert.match(html,/content="Browse Machine Learning Engineer jobs in San Jose, CA\. See related AI engineering roles and check experience requirements and listed pay before applying\."/);
+ assert.match(html,/location=San\+Jose%2C\+CA">Search San Jose Machine Learning Engineer jobs<\/a>/);
+ assert.match(html,/California ML Engineer jobs<\/a>[\s\S]*San Francisco ML Engineer jobs<\/a>[\s\S]*Entry-level ML Engineer jobs<\/a>[\s\S]*data-listing-groups/);
+ const listings=html.match(/<div data-listing-groups>(.*?)<\/div>/s)[1];
+ assert.match(listings,/<h2>Machine Learning Engineer openings<\/h2>[\s\S]*<h3>University Graduate - Machine Learning Engineer<\/h3>[\s\S]*<h2>Related AI engineering openings<\/h2>[\s\S]*<h3>AI Engineer<\/h3>/);
+ assert.deepEqual([...listings.matchAll(/href="https:\/\/fixture\.test\/(\d+)"/g)].map(([,id])=>Number(id)).sort((a,b)=>a-b),jobs.map((_,i)=>i));
+ assert.deepEqual(sanJoseMlListingGroups(jobs).flatMap(group=>group.rows).map(job=>job.id),[
+  ...jobs.filter((_,i)=>i%2===1).map(job=>job.id),...jobs.filter((_,i)=>i%2===0).map(job=>job.id),
+ ]);
+ const faq=visibleFaq(html);
+ assert.match(faq.find(item=>item.q.startsWith('Are there entry-level ')).a,/Look for “university graduate,” “new grad,” or “early career”/);
+ assert.match(faq.find(item=>item.q.startsWith('How much')).a,/based on 24 listings/);
+ assert.deepEqual(schemas(html).find(item=>item['@type']==='FAQPage'),faqSchema(faq));
+ assert.match(renderArea(city,jobs.slice(0,4),new Set(),date),/<meta name="robots" content="noindex,follow">/);
+ const other=renderArea({...city,city:'Oakland'},jobs,new Set(),date);
+ assert.doesNotMatch(other,/data-listing-groups|Entry-level ML Engineer jobs<\/a>/);
+ assert.match(other,/Showing 20 of 24 open listings/);
 });
