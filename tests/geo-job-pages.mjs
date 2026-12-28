@@ -115,9 +115,14 @@ test('near-identical salaries read as one typical figure, and large counts get t
 test('NYC Business Analyst snippet uses the city name people search for',()=>{
  const nyc={role:'business-analyst',title:'Business Analyst',city:'New York',state:'NY',stateName:'New York'};
  const jobs=Array.from({length:5},(_,i)=>row(i,{job_title:'Business Analyst',canonical_role:nyc.role,location:'New York, NY'}));
- const result=renderArea(nyc,jobs,new Set(),date);
+ const related=new Set(['/jobs/business-analyst/new-york/','/jobs/entry-level/business-analyst/','/salaries/business-analyst/new-york/']);
+ const result=renderArea(nyc,jobs,new Set(),date,[],undefined,related);
  assert.match(result,/<title>Business Analyst Jobs in NYC \| Open Listings<\/title>/);
- assert.match(result,/content="Browse 5 open Business Analyst jobs in New York City\./);
+ assert.match(result,/content="Browse open Business Analyst jobs in New York City\. Compare locations, experience requirements and listed pay/);
+ assert.match(result,/<h1>Business Analyst Jobs in New York City<\/h1>/);
+ assert.match(result,/Browse Business Analyst openings in New York City/);
+ assert.match(result,/Related Business Analyst pages[\s\S]*New York State Business Analyst jobs[\s\S]*Entry-level Business Analyst jobs[\s\S]*New York Business Analyst salaries[\s\S]*aria-label="Open listings"/);
+ assert.match(result,/aria-label="Open listings"[\s\S]*aria-label="Frequently asked questions"[\s\S]*How to use this search/);
  assert.doesNotMatch(renderArea(nyc,jobs.slice(0,4),new Set(),date),/Business Analyst Jobs in NYC \| Open Listings/);
  assert.doesNotMatch(renderArea({...nyc,city:'Buffalo'},jobs,new Set(),date),/Business Analyst Jobs in NYC \| Open Listings/);
 });
