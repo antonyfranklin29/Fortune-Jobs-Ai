@@ -126,3 +126,24 @@ test('NYC Business Analyst snippet uses the city name people search for',()=>{
  assert.doesNotMatch(renderArea(nyc,jobs.slice(0,4),new Set(),date),/Business Analyst Jobs in NYC \| Open Listings/);
  assert.doesNotMatch(renderArea({...nyc,city:'Buffalo'},jobs,new Set(),date),/Business Analyst Jobs in NYC \| Open Listings/);
 });
+
+test('only the indexable Seattle ML page gets the dedicated snippet and FAQ',()=>{
+ const seattle={role:'machine-learning-engineer',title:'Machine Learning Engineer',city:'Seattle',state:'WA',stateName:'Washington'};
+ const rows=Array.from({length:5},(_,i)=>row(i,{job_title:'Machine Learning Engineer',canonical_role:seattle.role,location:'Seattle, WA'}));
+ const paths=new Set(['/jobs/machine-learning-engineer/washington/','/jobs/entry-level/machine-learning-engineer/','/jobs/remote/machine-learning-engineer/']);
+ const html=renderArea(seattle,rows,new Set(),date,[],now,paths);
+ const heading='Machine Learning Engineer Jobs in Seattle, WA';
+ assert.match(html,new RegExp('<title>'+heading+'<\/title>'));
+ assert.match(html,new RegExp('<h1>'+heading+'<\/h1>'));
+ assert.match(html,/content="Browse open Machine Learning Engineer jobs in Seattle, WA\. Compare responsibilities, work arrangements and listed pay before applying\."/);
+ assert.match(html,/location=Seattle%2C\+WA">Search Seattle Machine Learning Engineer jobs<\/a>/);
+ assert.match(html,/Washington Machine Learning Engineer jobs<\/a>[\s\S]*Entry-level Machine Learning Engineer jobs<\/a>[\s\S]*aria-label="Open listings"/);
+ assert.doesNotMatch(html,/href="\/jobs\/remote\/machine-learning-engineer\/"/);
+ const faq=visibleFaq(html);
+ assert.equal(faq.filter(({q})=>q==='Can I search beyond Seattle?').length,1);
+ assert.deepEqual(schemas(html).find(item=>item['@type']==='FAQPage'),faqSchema(faq));
+ const thin=renderArea(seattle,rows.slice(0,4),new Set(),date);
+ assert.match(thin,/<meta name="robots" content="noindex,follow">/);
+ assert.doesNotMatch(thin,/Can I search beyond Seattle/);
+ assert.doesNotMatch(renderArea({...seattle,city:'Tacoma'},rows,new Set(),date),/Can I search beyond Seattle/);
+});
