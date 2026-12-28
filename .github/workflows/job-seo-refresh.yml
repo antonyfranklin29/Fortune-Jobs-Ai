@@ -45,7 +45,7 @@ jobs:
       - name: Publish to the live site
         run: |
           set -euo pipefail
-          git add -A -- ':(glob)jobs/**/index.html' jobs/index.html jobs/demand-pages.json jobs/seo-freshness.json sitemap.xml llms.txt
+          git add -A -- ':(glob)jobs/**/index.html' jobs/index.html jobs/demand-pages.json jobs/seo-freshness.json sitemap.xml llms.txt social/linkedin-daily.json
           for directory in salaries h1b; do
             if [ -n "$(git ls-files --cached --others --exclude-standard -- "$directory")" ]; then
               git add -A -- ":(glob)$directory/**/index.html"

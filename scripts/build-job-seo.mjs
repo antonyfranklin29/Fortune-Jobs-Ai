@@ -12,6 +12,7 @@ import {
 import {planH1b,readH1b,employerKey,employerAnchor,DOL_SOURCE,FILING_CAVEAT} from '../jobs/h1b.mjs';
 import {entryEvidence} from '../jobs/levels.mjs';
 import {TOP_JOB_PAGES, topAnswer} from '../jobs/top-answers.mjs';
+import {pickLinkedInPosts} from '../jobs/linkedin-daily.mjs';
 import {planRemote,planEntry,planSalary,typicalPay,planAllLevels,stateSlug,NATIONAL_ENTRY_DATA_ANALYST} from '../jobs/demand.mjs';
 import { HUBS, MIN_HUB_JOBS, advertiserName, areaFacts, answerBlock, areaFaq, dateLabel, faqSchema, hubAnswer, hubFaq, payRange, fmt, shortPay, monthYear, snippet } from '../jobs/geo.mjs';
 
@@ -559,6 +560,11 @@ async function build({onlyPriority=false}={}) {
   const details = new Set(postings.map(job => String(job.id)));
   const { cityPages, statePages } = planPages(catalogue, roles, regions, now);
   const indexed = [...statePages, ...cityPages.filter(({ rows }) => rows.length >= MIN_CITY_JOBS)];
+  if(!onlyPriority){
+    const linkedin=pickLinkedInPosts(statePages,areaPath,now);
+    // Keep yesterday's posts if tonight finds too few fresh jobs.
+    if(linkedin.length>=7){await mkdir(join(ROOT,'social'),{recursive:true});await writeFile(join(ROOT,'social/linkedin-daily.json'),JSON.stringify({_about:'Daily 9 AM ET LinkedIn job post. Written by scripts/build-job-seo.mjs; Make picks posts[day mod length].',updated:date,posts:linkedin},null,1)+'\n');}
+  }
   const hubs = planHubs(catalogue, roles, regions, now);
   const restore = JSON.parse(await readFile(join(ROOT,'jobs/restore-published-seo.json'),'utf8').catch(error=>{
     if(error.code==='ENOENT')return '[]';
