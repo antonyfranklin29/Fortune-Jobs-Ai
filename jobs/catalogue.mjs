@@ -37,7 +37,7 @@ function cityName(value) {
 
 export function areaListings(rows, { city, state, role }, now = Date.now()) {
   const seen = new Set();
-  return rows.filter(job => {
+  const listings = rows.filter(job => {
     if (!openListing(job, now) || job.state_code !== state || job.canonical_role !== role ||
         (city && cityName(job.location) !== cityName(city))) return false;
     const key = applicationUrl(job.apply_url);
@@ -45,6 +45,17 @@ export function areaListings(rows, { city, state, role }, now = Date.now()) {
     seen.add(key);
     return true;
   });
+
+  if (state === 'MA' && role === 'machine-learning-engineer' && cityName(city) === 'boston') {
+    // Two verified Adzuna copies of Roche requisition 202612-131352.
+    // Keep the copy with listed pay, but leave the other copy visible if it is the only open one.
+    const isRocheEngineerII = job => job.source === 'adzuna' && job.company === 'Roche' &&
+      job.job_title === 'Machine Learning Engineer II';
+    if (listings.some(job => String(job.id) === '57753' && isRocheEngineerII(job))) {
+      return listings.filter(job => String(job.id) !== '57751' || !isRocheEngineerII(job));
+    }
+  }
+  return listings;
 }
 
 export function cityListings(rows, target, now = Date.now()) {
