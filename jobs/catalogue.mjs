@@ -36,17 +36,21 @@ function cityName(value) {
 }
 
 export function areaListings(rows, { city, state, role }, now = Date.now()) {
+  const isBostonMl = state === 'MA' && role === 'machine-learning-engineer' && cityName(city) === 'boston';
   const seen = new Set();
   const listings = rows.filter(job => {
     if (!openListing(job, now) || job.state_code !== state || job.canonical_role !== role ||
         (city && cityName(job.location) !== cityName(city))) return false;
+    // Roche requisition 202612-131353 and both associated Adzuna details returned 410.
+    if (isBostonMl && job.source === 'adzuna' && job.company === 'Roche' &&
+        job.job_title === 'Machine Learning Engineer III' && ['57750', '57752'].includes(String(job.id))) return false;
     const key = applicationUrl(job.apply_url);
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
   });
 
-  if (state === 'MA' && role === 'machine-learning-engineer' && cityName(city) === 'boston') {
+  if (isBostonMl) {
     // Two verified Adzuna copies of Roche requisition 202612-131352.
     // Keep the copy with listed pay, but leave the other copy visible if it is the only open one.
     const isRocheEngineerII = job => job.source === 'adzuna' && job.company === 'Roche' &&
