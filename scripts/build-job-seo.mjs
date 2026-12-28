@@ -12,7 +12,7 @@ import {
 import {planH1b,readH1b,employerKey,employerAnchor,DOL_SOURCE,FILING_CAVEAT} from '../jobs/h1b.mjs';
 import {entryEvidence} from '../jobs/levels.mjs';
 import {TOP_JOB_PAGES, topAnswer} from '../jobs/top-answers.mjs';
-import {planRemote,planEntry,planSalary,typicalPay,planAllLevels,stateSlug} from '../jobs/demand.mjs';
+import {planRemote,planEntry,planSalary,typicalPay,planAllLevels,stateSlug,NATIONAL_ENTRY_DATA_ANALYST} from '../jobs/demand.mjs';
 import { HUBS, MIN_HUB_JOBS, advertiserName, areaFacts, answerBlock, areaFaq, dateLabel, faqSchema, hubAnswer, hubFaq, payRange, fmt, shortPay, monthYear, snippet } from '../jobs/geo.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
@@ -39,7 +39,8 @@ const siteSearch = ({ title, city, state }) => '/results.html?' + new URLSearchP
   mode: 'quick', country: 'us', q: title, ...(city && { location: city + ', ' + state }),
 });
 
-function page({ path, title, description, body, faq = [], faqOnly = false, noindex = false, live = false, trail = [['Home', '/'], ['Jobs', '/jobs/']] }) {
+function page({ path, title, exactTitle = false, description, body, faq = [], faqOnly = false, noindex = false, live = false, trail = [['Home', '/'], ['Jobs', '/jobs/']] }) {
+  const documentTitle = exactTitle ? title : fullTitle(title);
   description=description.length>165 ? description.slice(0,162).replace(/\s+\S*$/,'')+'…' : description;
   const breadcrumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: trail.map(([name, path], index) => ({
@@ -50,10 +51,10 @@ function page({ path, title, description, body, faq = [], faqOnly = false, noind
     index === trail.length - 1 ? '<span aria-current="page">' + escape(name) + '</span>' : link(path, name)).join(' / ') + '</nav>';
   return '<!doctype html>\n' + GENERATED + '\n' +
     '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n' +
-    '<title>' + escape(fullTitle(title)) + '</title>\n' +
+    '<title>' + escape(documentTitle) + '</title>\n' +
     '<meta name="description" content="' + escape(description) + '">\n' +
     '<link rel="canonical" href="' + SITE + path + '">\n' +
-    socialTags(fullTitle(title), description, SITE + path) +
+    socialTags(documentTitle, description, SITE + path) +
     (noindex ? '<meta name="robots" content="noindex,follow">\n' : '') +
     '<link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><link rel="stylesheet" href="/jobs/jobs.css">\n' +
     '<script src="/config.js"></script>' + (live ? '<script type="module" src="/jobs/live.mjs"></script>\n' : '') +
@@ -135,16 +136,16 @@ function renderInsights(target, rows, now) {
     '<p>' + link('/resume-search.html', 'Check how your resume matches ' + target.title + ' jobs — free ATS score') + '</p></section>';
 }
 
-export function renderFaq(faq) {
+export function renderFaq(faq,recentEntryQuestion) {
   return faq.length ? '<section class="faq" aria-label="Frequently asked questions"><h2>Frequently asked questions</h2>' +
-    faq.map(({q,a}) => '<h3>' + escape(q) + '</h3><p>' + escape(a) + '</p>').join('') + '</section>' : '';
+    faq.map(({q,a}) => (q === recentEntryQuestion ? '<h3 id="recent-entry-level-jobs">' : '<h3>') + escape(q) + '</h3><p>' + escape(a) + '</p>').join('') + '</section>' : '';
 }
 const updatedLine = date => '<p class="updated">Updated <time datetime="' + date + '">' + escape(dateLabel(date)) + '</time></p>';
 
-export function listingCards(rows, details = new Set()) {
+export function listingCards(rows, details = new Set(), heading = 'h2') {
   return rows.slice(0, DISPLAY_LIMIT).map(job => {
     const detail = details.has(String(job.id));
-    return '<li><h2>' + escape(job.job_title) + '</h2><p>' + escape(job.company + ' · ' + job.location) +
+    return '<li><' + heading + '>' + escape(job.job_title) + '</' + heading + '><p>' + escape(job.company + ' · ' + job.location) +
       '</p>' + (job.posted_at ? '<p>Posted ' + escape(job.posted_at.slice(0, 10)) + '</p>' : '') + (job.source === 'jobg8' && !detail
         ? '<button type="button" data-partner-job="' + escape(JSON.stringify({source:job.source,apply_url:job.apply_url,job_title:job.job_title,company:job.company,country:job.country})) + '">Apply now</button>'
         : '<a rel="noopener noreferrer" href="' + escape(detail ? postingPath(job.id) : applicationUrl(job.apply_url)) + '">' + (detail ? 'View job details' : 'View original listing') + '</a>') +
@@ -217,6 +218,19 @@ export function updateLlms(text,paths) {
 export function renderDemand(model,date,paths = new Set(),catalogue = []) {
  if(TOP_JOB_PAGES.has(model.path)) model={...model,...topAnswer({title:model.title,role:model.role,place:model.stateName || 'the United States',rows:model.rows,date,entry:model.kind==='entry-level'})};
  const faq=areaFaqWithEditorial(model.path,model.faq);
+ const isNationalEntryAnalyst = model.path === NATIONAL_ENTRY_DATA_ANALYST;
+ const heading = isNationalEntryAnalyst ? 'Entry-Level Data Analyst Jobs for New Grads' : model.h1;
+ const recentEntryQuestion = isNationalEntryAnalyst ? faq.find(({q}) => q.startsWith('How do I find the newest entry-level jobs'))?.q : undefined;
+ const entryLinks = isNationalEntryAnalyst ? [
+  ...(recentEntryQuestion ? [['#recent-entry-level-jobs', 'How to find jobs posted in the past 3 days']] : []),
+  ...[
+   ['/jobs/entry-level/data-analyst/illinois/', 'Entry-level Data Analyst jobs in Illinois'],
+   ['/jobs/entry-level/business-analyst/', 'Entry-level Business Analyst jobs'],
+   ['/jobs/entry-level/cybersecurity-analyst/', 'Entry-level Cybersecurity Analyst jobs'],
+  ].filter(([path]) => paths.has(path)),
+ ] : [];
+ const entryNav = entryLinks.length ? '<nav class="discovery-chips" aria-label="More entry-level job searches">' +
+  entryLinks.map(([path,label]) => link(path,label)).join(' ') + '</nav>' : '';
  const editorialRows=model.kind==='entry-level'?model.rows.filter(job=>!entryEvidence(job).internship):model.rows;
  const links=(model.children || []).filter(child=>paths.has(child.path));
  const countLabel=child=>child.kind==='h1b'?child.employerCount+' employers':child.kind==='entry-level'?child.count+' jobs'+(child.internships?' + '+child.internships+(child.internships===1?' internship':' internships'):''):child.limitedSample?(child.salaryMethodology?'limited annual or hourly pay data':'local listings, limited pay data'):child.kind==='salary'?child.stats.count+' listed salaries':child.rows.length+' jobs';
@@ -225,10 +239,23 @@ export function renderDemand(model,date,paths = new Set(),catalogue = []) {
  const salarySearchLabel=isPennsylvaniaDataAnalystSalary?'Search Data Analyst jobs in Pennsylvania'
   :model.checkedStatePay?'Search Physical Therapist jobs in '+model.stateName
   :model.limitedSample && !model.salaryMethodology?'Search Data Scientist jobs in Colorado':'See open jobs';
- return page({path:model.path,title:model.seoTitle||model.h1,description:model.description||model.answer,faq,
-  faqOnly:true,body:'<h1>'+escape(model.h1)+'</h1><p class="geo-answer">'+escape(model.answer)+'</p>'+updatedLine(date)+focusedSearch(model)+ (model.limitedSample?'':discoveryChips(model,paths))+(model.role && model.kind==='entry-level' && paths.has('/jobs/'+model.role+'/')?'<p>'+link('/jobs/'+model.role+'/','Browse this role at all experience levels')+'</p>':'')+(model.role && model.kind==='salary' && !WEEK_FOCUS_PAGES.has(model.path)?'<p>'+link('/results.html?'+new URLSearchParams({mode:'quick',country:'us',q:model.title,...(model.stateName?{location:model.stateName}:{})}),salarySearchLabel)+'</p>'+(isPennsylvaniaDataAnalystSalary?'<p>Search also includes recent openings without listed pay.</p>':''):'')+(model.kind==='salary'?salaryDetails(model,paths,date):'')+h1bDetails(model,catalogue)+editorialSection(model.path,editorialRows,model.role,paths)+list+
-  (model.rows.length?'<ul class="listings">'+listingCards(model.rows)+'</ul>':'')+renderFaq(faq),
-  trail:[['Home','/'],['Jobs','/jobs/'],[model.h1,model.path]]});
+ const listings = isNationalEntryAnalyst
+  ? [
+   ['Entry-level and new-grad openings',editorialRows],
+   ['Data Analyst internships',model.rows.filter(job => entryEvidence(job).internship)],
+  ].filter(([,rows]) => rows.length).map(([label,rows]) => '<section><h2>' + label +
+   '</h2><ul class="listings">' + listingCards(rows,new Set(),'h3') + '</ul></section>').join('')
+  : model.rows.length ? '<ul class="listings">'+listingCards(model.rows)+'</ul>' : '';
+ return page({path:model.path,
+  title:isNationalEntryAnalyst ? heading + ' | Fortune Jobs AI' : model.seoTitle||heading,
+  exactTitle:isNationalEntryAnalyst,
+  description:isNationalEntryAnalyst
+   ? 'Browse junior, associate and new-grad Data Analyst jobs in the U.S. Check experience requirements, find recent openings and browse internships separately.'
+   : model.description||model.answer,faq,
+  faqOnly:true,body:'<h1>'+escape(heading)+'</h1><p class="geo-answer">'+escape(model.answer)+'</p>'+updatedLine(date)+focusedSearch(model)+ (model.limitedSample?'':discoveryChips(model,paths))+(model.role && model.kind==='entry-level' && paths.has('/jobs/'+model.role+'/')?'<p>'+link('/jobs/'+model.role+'/','Browse this role at all experience levels')+'</p>':'')+(model.role && model.kind==='salary' && !WEEK_FOCUS_PAGES.has(model.path)?'<p>'+link('/results.html?'+new URLSearchParams({mode:'quick',country:'us',q:model.title,...(model.stateName?{location:model.stateName}:{})}),salarySearchLabel)+'</p>'+(isPennsylvaniaDataAnalystSalary?'<p>Search also includes recent openings without listed pay.</p>':''):'')+(model.kind==='salary'?salaryDetails(model,paths,date):'')+h1bDetails(model,catalogue)+entryNav+
+  (isNationalEntryAnalyst ? listings + editorialSection(model.path,editorialRows,model.role,paths) + list
+   : editorialSection(model.path,editorialRows,model.role,paths) + list + listings)+renderFaq(faq,recentEntryQuestion),
+  trail:[['Home','/'],['Jobs','/jobs/'],[heading,model.path]]});
 }
 
 export function focusedSearch(model) {

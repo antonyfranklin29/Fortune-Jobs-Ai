@@ -38,10 +38,29 @@ function entryModel(rows,role,region,date) {
  return {kind:'entry-level',path:'/jobs/entry-level/'+(role?role.id+'/':'')+(region?stateSlug(region.name)+'/':''),role:role?.id,title:role?.name,state:region?.code,stateName:region?.name,
   h1:'Entry-level and new-grad '+(role?role.name+' ':'')+'jobs'+(region?' in '+region.name:''),answer,rows,faq,count:jobs.length,internships};
 }
+export const NATIONAL_ENTRY_DATA_ANALYST = '/jobs/entry-level/data-analyst/';
+
+function groupInternshipReposts(rows) {
+ const seen = new Set();
+ const normalize = value => String(value ?? '').trim().replace(/\s+/g,' ').toLowerCase();
+ // The newest catalogue row supplies the application link. Require both the
+ // same requisition reference and the same substantive text across locations.
+ return rows.filter(job => {
+  if (!entryEvidence(job).internship) return true;
+  const description = normalize(job.job_description);
+  const requisitions = [...new Set(description.match(/\b(?:jr[- ]?\d{4,}|(?:job )?(?:requisition|req)(?: id| number)?\s*[:#]\s*[a-z]*[- ]?\d{4,})\b/g) || [])];
+  if (description.length < 120 || requisitions.length !== 1) return true;
+  const key = JSON.stringify([normalize(job.company),normalize(job.job_title),requisitions[0],description]);
+  if (seen.has(key)) return false;
+  seen.add(key);
+  return true;
+ });
+}
+
 export function planEntry(catalogue,roles,regions,now,date) {
  const rows=publicRows(catalogue,now).filter(job=>entryEvidence(job).entry),pages=[];
  const eligible=items=>items.filter(job=>!entryEvidence(job).internship).length>=5;
- for(const role of roles){const own=rows.filter(job=>job.canonical_role===role.id);if(eligible(own))pages.push(entryModel(own,role,null,date));
+ for(const role of roles){const own=rows.filter(job=>job.canonical_role===role.id);if(eligible(own))pages.push(entryModel(role.id==='data-analyst' ? groupInternshipReposts(own) : own,role,null,date));
   for(const state of regions){const ownState=own.filter(job=>job.state_code===state.code);if(eligible(ownState))pages.push(entryModel(ownState,role,state,date));}}
  if(eligible(rows))pages.unshift(entryModel(rows,null,null,date));return pages;
 }
