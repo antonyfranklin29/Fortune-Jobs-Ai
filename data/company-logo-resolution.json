@@ -71326,7 +71326,7 @@
   "deputy assistant secretary for information and technology": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-09T18:57:10.797Z",
+    "checked_at": "2026-12-29T16:39:24.923Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -71346,8 +71346,8 @@
         "domain": "washcodeputy.org"
       },
       {
-        "name": "deputy",
-        "domain": "deputy.co.za"
+        "name": "Secretary",
+        "domain": "secstates.com"
       }
     ]
   },
@@ -99990,7 +99990,7 @@
   "treasury, financial crimes enforcement network": {
     "status": "review",
     "domain": null,
-    "checked_at": "2026-11-22T01:27:37.593Z",
+    "checked_at": "2026-12-29T16:39:26.181Z",
     "resolver_version": 2,
     "candidates": [
       {
@@ -220449,6 +220449,226 @@
     "status": "matched",
     "domain": "wheaton.il.us",
     "checked_at": "2026-12-28T19:17:42.491Z",
+    "resolver_version": 2
+  },
+  "air force global strike command": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-29T16:39:24.043Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Air Force Reserve Command",
+        "domain": "airforcereservecommand.com"
+      },
+      {
+        "name": "Strike Force",
+        "domain": "strikeforceprotectiveservices.com"
+      },
+      {
+        "name": "Air Force",
+        "domain": "airforce.com"
+      },
+      {
+        "name": "Marvel Strike Force",
+        "domain": "marvelstrikeforce.com"
+      },
+      {
+        "name": "Air Command",
+        "domain": "aircommandsc.net"
+      }
+    ]
+  },
+  "air space intelligence": {
+    "status": "matched",
+    "domain": "airspace-intelligence.com",
+    "checked_at": "2026-12-29T16:39:24.248Z",
+    "resolver_version": 2
+  },
+  "brightworks it": {
+    "status": "matched",
+    "domain": "brightworksit.com",
+    "checked_at": "2026-12-29T16:39:24.453Z",
+    "resolver_version": 2
+  },
+  "celerity consulting group, llc": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-29T16:39:24.691Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Celerity",
+        "domain": "celerityllc.net"
+      },
+      {
+        "name": "Celerity",
+        "domain": "celerity-solutions.com"
+      },
+      {
+        "name": "Celerity Accounting LLC",
+        "domain": "celerity.io"
+      },
+      {
+        "name": "celerity",
+        "domain": "celerity.us"
+      },
+      {
+        "name": "Celerity",
+        "domain": "celerityedu.com"
+      }
+    ]
+  },
+  "fairwinds technologies, l": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-29T16:39:25.130Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Fairwinds Technologies",
+        "domain": "fairwinds-tech.com"
+      },
+      {
+        "name": "Fairwinds",
+        "domain": "fairwinds.com"
+      },
+      {
+        "name": "Fairwinds",
+        "domain": "fairwinds.la"
+      },
+      {
+        "name": "Fairwinds",
+        "domain": "fairwindscenter.org"
+      },
+      {
+        "name": "L Technologies",
+        "domain": "gltechnologies.pl"
+      }
+    ]
+  },
+  "genesis technical staffing, inc.": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-29T16:39:25.351Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Genesis Technical & Industrial Staffing",
+        "domain": "gtstaffing.com"
+      },
+      {
+        "name": "Genesis Staffing",
+        "domain": "genesisstaffing.net"
+      },
+      {
+        "name": "Genesis Staffing,",
+        "domain": "gstaffconsulting.com"
+      },
+      {
+        "name": "Technical Staffing",
+        "domain": "etechnicalstaffing.com"
+      },
+      {
+        "name": "Synerfac Technical Staffing",
+        "domain": "synerfac.com"
+      }
+    ]
+  },
+  "northwest ambulance": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-29T16:39:25.546Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Northwest Ambulance District",
+        "domain": "northwestambulance.com"
+      },
+      {
+        "name": "Northwest Ambulance Critical Care Transport",
+        "domain": "nwamb.us"
+      },
+      {
+        "name": "Ambulance",
+        "domain": "wcambulance.com"
+      },
+      {
+        "name": "Ambulance",
+        "domain": "ambulance.qld.gov.au"
+      },
+      {
+        "name": "Ambulance",
+        "domain": "ambucopter.org.uk"
+      }
+    ]
+  },
+  "oklahoma farm bureau insurance company": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-29T16:39:25.764Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Oklahoma Farm Bureau",
+        "domain": "okfarmbureau.org"
+      },
+      {
+        "name": "Indiana Farm Bureau Insurance",
+        "domain": "infarmbureau.com"
+      },
+      {
+        "name": "Kentucky Farm Bureau Insurance",
+        "domain": "kyfb.com"
+      },
+      {
+        "name": "Southern Farm Bureau Life Insurance Company",
+        "domain": "sfbli.com"
+      },
+      {
+        "name": "Southern Farm Bureau Casualty Insurance Company",
+        "domain": "sfbcic.com"
+      }
+    ]
+  },
+  "sam's club": {
+    "status": "matched",
+    "domain": "samsclub.com",
+    "checked_at": "2026-12-29T16:39:25.963Z",
+    "resolver_version": 2
+  },
+  "u.s. mint": {
+    "status": "review",
+    "domain": null,
+    "checked_at": "2026-12-29T16:39:26.385Z",
+    "resolver_version": 2,
+    "candidates": [
+      {
+        "name": "Mint Énergie",
+        "domain": "mint-energie.com"
+      },
+      {
+        "name": "U.S. Bank",
+        "domain": "usbank.com"
+      },
+      {
+        "name": "Mint",
+        "domain": "usmint.gov"
+      },
+      {
+        "name": "MINT",
+        "domain": "mint.ai"
+      },
+      {
+        "name": "Mint",
+        "domain": "mintandlily.com"
+      }
+    ]
+  },
+  "xammax": {
+    "status": "matched",
+    "domain": "xammax.com",
+    "checked_at": "2026-12-29T16:39:26.567Z",
     "resolver_version": 2
   }
 }
